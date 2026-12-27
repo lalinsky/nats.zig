@@ -24,3 +24,7 @@ The audit now lives on `codex/nats-differential-audit`, based on 163f8ab. [fault
 ## Critical fixes approved and applied
 
 F-01/F-02 are now implemented on the audit branch. [remediation/README.md](remediation/README.md) records the source snapshot, compatibility changes, full unit/integration checks and 90 fault replays. Original fault outcomes remain historical 163f8ab evidence. The original evidence manifests identify audit commit 170ac12; post-remediation source/report/runner hashes are recorded separately under remediation.
+
+## Subsequent parser fixes
+
+F-03/F-04/F-05 are now implemented after 693f9dd. [parser-remediation/README.md](parser-remediation/README.md) records 157 passing unit tests, 194 passing integration tests and 90 fault replays with no contract failures. Earlier manifests/results identify their historical commit snapshots; parser-remediation/sha256.json identifies this stage.

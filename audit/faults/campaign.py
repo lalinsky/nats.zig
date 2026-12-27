@@ -386,7 +386,9 @@ def main():
     if args.zig_worktree:
         diff=subprocess.check_output(['git','diff','HEAD','--','src','tests','build.zig','build.zig.zon'],cwd=ROOT)
         ZREV=subprocess.check_output(['git','rev-parse','HEAD'],cwd=ROOT,text=True).strip()+'+patch-sha256:'+hashlib.sha256(diff).hexdigest()
-    OUT.mkdir(exist_ok=True,parents=True);build(args);results=[]
+    OUT.mkdir(exist_ok=True,parents=True)
+    if args.zig_worktree:(OUT/'source.patch').write_bytes(diff)
+    build(args);results=[]
     try:
         for iteration in range(1,args.repeat+1):
             for scenario in args.scenarios:

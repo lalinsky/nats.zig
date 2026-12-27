@@ -1,0 +1,25 @@
+{
+  "scope": [
+    "F-03",
+    "F-04",
+    "F-05"
+  ],
+  "includes_prior_fixes": [
+    "F-01",
+    "F-02"
+  ],
+  "unit_debug_passed": 157,
+  "unit_release_safe_passed": 157,
+  "unit_skipped": 2,
+  "integration_passed": 194,
+  "parser_regressions_passed": 5,
+  "fault_executions": 90,
+  "fault_counts": {
+    "contract_met": 87,
+    "configuration_effect": 3
+  },
+  "contract_failures": 0,
+  "harness_errors": 0,
+  "examples_built": true,
+  "production_patch_sha256": "28959e03928c02f911517c23acc3de7b2c8b5bfc4f1484bf00660c5c7ed56330"
+}

@@ -1,0 +1,21 @@
+{
+  "scenario": "cancel",
+  "client": "zig",
+  "iteration": 2,
+  "revision": "693f9dd1949b0ed3e79e250489371c67ee6f03ab+patch-sha256:28959e03928c02f911517c23acc3de7b2c8b5bfc4f1484bf00660c5c7ed56330",
+  "server_version": "2.15.4",
+  "observations": [
+    "AUDIT CONNECTED",
+    "AUDIT CANCELED 20 PENDING 0"
+  ],
+  "exit_code": 0,
+  "echo_replies": 1,
+  "fault_events": [],
+  "server_config": "listen: 127.0.0.1:49566\nmax_payload: 2097152\njetstream { store_dir: \"/Users/nevendrean/code/zig/nats.zig/audit/parser-remediation/results/cancel-zig-2/store\" }\n",
+  "elapsed_seconds": 0.441,
+  "cleanup": {
+    "worker_reaped": true,
+    "server_reaped": true
+  },
+  "verdict": "contract_met"
+}

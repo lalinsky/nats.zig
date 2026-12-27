@@ -1,0 +1,6 @@
+{
+  "url": "tls://127.0.0.1:49908",
+  "scenario": "tls_mismatch",
+  "ca": "/Users/nevendrean/code/zig/nats.zig/audit/parser-remediation/results/tls_mismatch-zig-2/ca.pem",
+  "token": null
+}

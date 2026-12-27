@@ -1,0 +1,6 @@
+{
+  "url": "nats://127.0.0.1:49995",
+  "scenario": "stalled_info",
+  "ca": null,
+  "token": null
+}

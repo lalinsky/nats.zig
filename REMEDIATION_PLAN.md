@@ -2,13 +2,13 @@
 
 Assessment date: 2026-12-27. Primary Zig target: `163f8ab28d63da9767444f39f3b7cdcd98d4a2a7` (ZeBridge's active `nats.zig` submodule). Rust reference: `nats-io/nats.rs` `cb32876970b63e55710cc3871e37e48df8eb1f06`, `async-nats` manifest version 0.53.0. All Zig locations below refer to **163f8ab**, all Rust locations to that pinned reference, unless explicitly stated otherwise.
 
-Updated after the native differential fault campaign: **183 client executions**, comprising 30 paired scenarios plus one Rust-only confirmed-ACK control, three repeats each. Results: 150 contract observations met, 27 did not meet the stated contract, 6 expected memory-consumer configuration effects; zero final harness errors. Repeated failures are not independent bugs. All private workers/servers were reaped. Those baseline runs used unchanged 163f8ab. **Approved critical remediation F-01/F-02 is now implemented on the audit branch**; see [post-remediation validation](audit/remediation/README.md). This is bounded evidence, not exhaustive certification; remaining gaps are explicitly listed. See [campaign results](audit/faults/RESULTS.md).
+Updated after the native differential fault campaign: **183 client executions**, comprising 30 paired scenarios plus one Rust-only confirmed-ACK control, three repeats each. Results: 150 contract observations met, 27 did not meet the stated contract, 6 expected memory-consumer configuration effects; zero final harness errors. Repeated failures are not independent bugs. All private workers/servers were reaped. Those baseline runs used unchanged 163f8ab. **Approved critical remediation F-01/F-02 is now implemented on the audit branch**; see [post-remediation validation](audit/remediation/README.md). This is bounded evidence, not exhaustive certification; remaining gaps are explicitly listed. See [campaign results](audit/faults/RESULTS.md). **Latest:** F-03/F-04/F-05 parser remediation also passes the full suites and 90 fault runs with no contract failures; see [parser validation](audit/parser-remediation/README.md).
 
 ## Approval boundary and target
 
 All remediation must target **ZeBridge's active 163f8ab branch/revision**, not assume the reporting workspace HEAD is deployed. Keep ConsumerConfig.mem_storage and its existing users. Do not change Zig 0.17.1, dependency pins, public method signatures, ownership conventions or fetch defaults simply for Rust parity.
 
-The user approved proceeding with critical findings. F-01 and F-02 are now implemented and tested on the audit branch. Remaining work packages are still proposals; no deployment or ZeBridge submodule update has been performed. The original baseline evidence remains intact.
+The user approved proceeding with critical findings. F-01/F-02 and the subsequent F-03/F-04/F-05 parser corrections are now implemented and tested on the audit branch. Remaining work packages are still proposals; no deployment or ZeBridge submodule update has been performed. The original baseline evidence remains intact.
 
 ## Branch and campaign status
 
@@ -59,4 +59,8 @@ Current status: discovery/architecture and selected test mapping delivered; core
 
 ## Completed critical work
 
-F-01 and F-02 are implemented, including explicit failure on interrupted drain and failed final PING append, pending-count preservation, no subscription replay after drain and compatibility tests. See [post-remediation evidence](audit/remediation/README.md). F-03/F-04/F-05 parser contract failures remain reproducible and are the next confirmed corrective work. F-06 budgets, F-07 timeout scopes and F-08 logging remain open; no correctness claim is extended to them.
+F-01 and F-02 are implemented, including explicit failure on interrupted drain and failed final PING append, pending-count preservation, no subscription replay after drain and compatibility tests. See [post-remediation evidence](audit/remediation/README.md). F-03/F-04/F-05 are now corrected in a separate parser change, with 157 unit and 194 integration passes and a 90-execution fault replay producing no contract failures. See [parser evidence](audit/parser-remediation/README.md). F-06 budgets, F-07 timeout scopes and F-08 logging remain open; no correctness claim is extended to them.
+
+## Completed parser work
+
+F-03/F-04/F-05 are implemented after 693f9dd: exact message-line/trailer CRLF, transfer only after complete validation, precise MSG/HMSG argument counts, and space/tab delimiters. New tests include all pairs of fragmentation boundaries, zero payload/header-only frames, malformed delimiters, reset/callback error ownership and allocation-failure cleanup/recovery. The next open implementation work is F-06 resource budgets, F-07 timeout scopes and F-08 logging; none is silently marked resolved by parser cleanup.

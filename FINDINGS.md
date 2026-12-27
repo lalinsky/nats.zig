@@ -2,19 +2,19 @@
 
 Assessment date: 2026-12-27. Primary Zig target: `163f8ab28d63da9767444f39f3b7cdcd98d4a2a7` (ZeBridge's active `nats.zig` submodule). Rust reference: `nats-io/nats.rs` `cb32876970b63e55710cc3871e37e48df8eb1f06`, `async-nats` manifest version 0.53.0. All Zig locations below refer to **163f8ab**, all Rust locations to that pinned reference, unless explicitly stated otherwise.
 
-Updated after the native differential fault campaign: **183 client executions**, comprising 30 paired scenarios plus one Rust-only confirmed-ACK control, three repeats each. Results: 150 contract observations met, 27 did not meet the stated contract, 6 expected memory-consumer configuration effects; zero final harness errors. Repeated failures are not independent bugs. All private workers/servers were reaped. Those baseline runs used unchanged 163f8ab. **Approved critical remediation F-01/F-02 is now implemented on the audit branch**; see [post-remediation validation](audit/remediation/README.md). This is bounded evidence, not exhaustive certification; remaining gaps are explicitly listed. See [campaign results](audit/faults/RESULTS.md).
+Updated after the native differential fault campaign: **183 client executions**, comprising 30 paired scenarios plus one Rust-only confirmed-ACK control, three repeats each. Results: 150 contract observations met, 27 did not meet the stated contract, 6 expected memory-consumer configuration effects; zero final harness errors. Repeated failures are not independent bugs. All private workers/servers were reaped. Those baseline runs used unchanged 163f8ab. **Approved critical remediation F-01/F-02 is now implemented on the audit branch**; see [post-remediation validation](audit/remediation/README.md). This is bounded evidence, not exhaustive certification; remaining gaps are explicitly listed. See [campaign results](audit/faults/RESULTS.md). **Latest:** F-03/F-04/F-05 parser remediation also passes the full suites and 90 fault runs with no contract failures; see [parser validation](audit/parser-remediation/README.md).
 
 ## Reading the evidence
 
-High severity indicates a potentially serious effect under the stated preconditions, not proof that ZeBridge has already suffered it. “Confirmed” can mean an isolated deterministic API/parser reproduction; it does not mean a successful remote exploit or a completed real-network fault test. Source-only concerns are distinguished below. Descriptions/source links below describe the pinned baseline. F-01 and F-02 are now fixed on the audit branch under user approval, with the separate post-remediation evidence linked above. Other corrections remain proposals.
+High severity indicates a potentially serious effect under the stated preconditions, not proof that ZeBridge has already suffered it. “Confirmed” can mean an isolated deterministic API/parser reproduction; it does not mean a successful remote exploit or a completed real-network fault test. Source-only concerns are distinguished below. Descriptions/source links below describe the pinned baseline. F-01 and F-02 are now fixed on the audit branch under user approval, with the separate post-remediation evidence linked above. F-03/F-04/F-05 are also fixed and separately validated; other corrections remain proposals.
 
 | ID | Priority | Status |
 |---|---|---|
 | F-01 | High | Fixed on audit branch; zero-byte rejection regression passes |
 | F-02 | High | Fixed on audit branch; delayed-delivery TCP fixture passes 3/3 |
-| F-03 | Medium | Confirmed framing gap; partly shared with Rust |
-| F-04 | Low/medium | Confirmed surplus-argument acceptance |
-| F-05 | Low | Confirmed tab compatibility gap, shared with Rust |
+| F-03 | Medium | Fixed on audit branch; complete CRLF before dispatch |
+| F-04 | Low/medium | Fixed on audit branch; exact argument count |
+| F-05 | Low | Fixed on audit branch; space/tab compatibility |
 | F-06 | High conditional | Source-supported resource-bound concern; bounded allocator experiment pending |
 | F-07 | Medium | Source-supported timeout-scope concern; adversarial timing tests pending |
 | F-08 | Medium | Credential URL logging path visible; log-capture test pending |
@@ -53,6 +53,8 @@ High severity indicates a potentially serious effect under the stated preconditi
 - **Regression:** New failing connection fragment plus executed scripted-TCP `drain` fixture. The correction must turn zero-delivery outcomes into delivery of the deferred message; extend to multiple messages, callback replies, reconnect epoch and failed enqueue before release.
 ## F-03 — Payload delivery precedes trailer validation; malformed trailers are ignored
 
+**Remediated:** implemented on the audit branch and verified by focused ownership/fragmentation tests, complete unit/integration suites and a 90-execution fault replay with no contract failures. See [parser validation](audit/parser-remediation/README.md). The following describes the unpatched baseline.
+
 - **Severity / confidence:** Medium; higher at untrusted server boundary; High; exact parser reproduction.
 - **Classification:** Confirmed Zig framing defect; malformed-trailer weakness shared by reference.
 - **Zig:** [src/parser.zig:205](https://github.com/ndrean/nats.zig/blob/163f8ab28d63da9767444f39f3b7cdcd98d4a2a7/src/parser.zig#L205); MSG_END at [src/parser.zig:234](https://github.com/ndrean/nats.zig/blob/163f8ab28d63da9767444f39f3b7cdcd98d4a2a7/src/parser.zig#L234).
@@ -65,6 +67,8 @@ High severity indicates a potentially serious effect under the stated preconditi
 - **Regression:** Two new failing parser regressions, passing single-split HMSG test as a preservation check. Extend to zero payload, EOF after payload/CR, every trailer split, random coalescing and malformed HMSG.
 ## F-04 — MSG/HMSG parsing ignores surplus arguments
 
+**Remediated:** implemented on the audit branch and verified by focused ownership/fragmentation tests, complete unit/integration suites and a 90-execution fault replay with no contract failures. See [parser validation](audit/parser-remediation/README.md). The following describes the unpatched baseline.
+
 - **Severity / confidence:** Low to medium protocol robustness; High; MSG reproduction.
 - **Classification:** Confirmed Zig defect.
 - **Zig:** [src/parser.zig:498](https://github.com/ndrean/nats.zig/blob/163f8ab28d63da9767444f39f3b7cdcd98d4a2a7/src/parser.zig#L498).
@@ -76,6 +80,8 @@ High severity indicates a potentially serious effect under the stated preconditi
 - **Minimal proposed Zig correction:** After interpreting optional reply/header lengths, require no remaining token. Keep a distinct invalid-protocol result rather than guessing which token is size.
 - **Regression:** New surplus-argument regression. Extend MSG and HMSG with/without reply across extra/missing/nonnumeric/overflow tokens and fragments.
 ## F-05 — Valid tab-delimited MSG fields are rejected
+
+**Remediated:** implemented on the audit branch and verified by focused ownership/fragmentation tests, complete unit/integration suites and a 90-execution fault replay with no contract failures. See [parser validation](audit/parser-remediation/README.md). The following describes the unpatched baseline.
 
 - **Severity / confidence:** Low interoperability risk; High; protocol text and parser reproduction.
 - **Classification:** Confirmed Zig compatibility defect; shared reference defect.
@@ -143,7 +149,7 @@ High severity indicates a potentially serious effect under the stated preconditi
 - **Rust:** [async-nats/src/connection.rs:133](https://github.com/nats-io/nats.rs/blob/cb32876970b63e55710cc3871e37e48df8eb1f06/async-nats/src/connection.rs#L133); op dispatch line 147; MSG line 185.
 - **Requirement:** [Wire protocol](https://docs.nats.io/reference/protocols/client) specifies case-insensitive operation names; official grammar also permits tab delimiters and requires CRLF framing.
 - **Discrepancy:** Pinned Rust rejects lowercase ping and tab-delimited MSG; it accepts an invalid payload trailer. Zig accepts lowercase ping, shares the tab/trailer gaps, and additionally dispatches without a complete trailer.
-- **ZeBridge impact:** Do not change Zig to reject lowercase commands to match Rust. Server-generated operations are normally uppercase, so ordinary production incompatibility was not demonstrated. Shared bugs still need Zig-specific corrections F-03/F-05.
+- **ZeBridge impact:** Do not change Zig to reject lowercase commands to match Rust. Server-generated operations are normally uppercase, so ordinary production incompatibility was not demonstrated. Zig-specific corrections F-03/F-05 are now implemented and validated; the unchanged reference observations remain historical evidence.
 - **Reproduction:** Run run_rust_parser_observations.py; exact five results in rust-parser-observations.log. Zig lowercase preservation test passes.
 - **Minimal proposed Zig correction:** Retain Zig case-insensitive dispatch; fix F-03 and F-05 against grammar. No Rust code or upstream issue was submitted.
 - **Regression:** Passing lowercase Zig regression plus tab/trailer desired-behavior tests. Any upstream report should attach the pinned observations and grammar rather than claim a production exploit.

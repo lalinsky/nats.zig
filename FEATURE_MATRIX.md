@@ -2,7 +2,7 @@
 
 Assessment date: 2026-12-27. Primary Zig target: `163f8ab28d63da9767444f39f3b7cdcd98d4a2a7` (ZeBridge's active `nats.zig` submodule). Rust reference: `nats-io/nats.rs` `cb32876970b63e55710cc3871e37e48df8eb1f06`, `async-nats` manifest version 0.53.0. All Zig locations below refer to **163f8ab**, all Rust locations to that pinned reference, unless explicitly stated otherwise.
 
-Updated after the native differential fault campaign: **183 client executions**, comprising 30 paired scenarios plus one Rust-only confirmed-ACK control, three repeats each. Results: 150 contract observations met, 27 did not meet the stated contract, 6 expected memory-consumer configuration effects; zero final harness errors. Repeated failures are not independent bugs. All private workers/servers were reaped. Those baseline runs used unchanged 163f8ab. **Approved critical remediation F-01/F-02 is now implemented on the audit branch**; see [post-remediation validation](audit/remediation/README.md). This is bounded evidence, not exhaustive certification; remaining gaps are explicitly listed. See [campaign results](audit/faults/RESULTS.md).
+Updated after the native differential fault campaign: **183 client executions**, comprising 30 paired scenarios plus one Rust-only confirmed-ACK control, three repeats each. Results: 150 contract observations met, 27 did not meet the stated contract, 6 expected memory-consumer configuration effects; zero final harness errors. Repeated failures are not independent bugs. All private workers/servers were reaped. Those baseline runs used unchanged 163f8ab. **Approved critical remediation F-01/F-02 is now implemented on the audit branch**; see [post-remediation validation](audit/remediation/README.md). This is bounded evidence, not exhaustive certification; remaining gaps are explicitly listed. See [campaign results](audit/faults/RESULTS.md). **Latest:** F-03/F-04/F-05 parser remediation also passes the full suites and 90 fault runs with no contract failures; see [parser validation](audit/parser-remediation/README.md).
 
 ## Revisions and environment
 
@@ -87,3 +87,7 @@ KV/object-store fault parity, long soaks, allocation-failure injection, all call
 ## Approved critical correction overlay
 
 The support rows above retain their baseline identities. On `codex/nats-differential-audit`, F-01 stored-reply validation and F-02 graceful drain are now corrected and verified by the full unit/integration suites and a 90-execution post-patch fault replay. Empty drain completion now requires its server PONG and a completed receiver ends with ConnectionClosed; public signatures, Zig 0.17.1 and mem_storage remain intact. See [details and compatibility notes](audit/remediation/README.md). Other findings and unsupported features remain as recorded.
+
+## Subsequent parser correction overlay
+
+F-03/F-04/F-05 are now corrected on top of the critical-fix commit. Valid MSG/HMSG supports space/tab separators and arbitrary tested splits, including empty/header-only payloads. Complete CRLF validation precedes dispatch; surplus fields and malformed trailers are rejected. The patched 90-execution Zig campaign now has no contract failures (three memory-consumer effects remain expected). See [parser validation](audit/parser-remediation/README.md). This does not resolve F-06 allocation budgets or certify all non-message control grammar.
