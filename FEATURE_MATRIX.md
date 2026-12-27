@@ -2,7 +2,7 @@
 
 Assessment date: 2026-12-27. Primary Zig target: `163f8ab28d63da9767444f39f3b7cdcd98d4a2a7` (ZeBridge's active `nats.zig` submodule). Rust reference: `nats-io/nats.rs` `cb32876970b63e55710cc3871e37e48df8eb1f06`, `async-nats` manifest version 0.53.0. All Zig locations below refer to **163f8ab**, all Rust locations to that pinned reference, unless explicitly stated otherwise.
 
-Updated after the native differential fault campaign: **183 client executions**, comprising 30 paired scenarios plus one Rust-only confirmed-ACK control, three repeats each. Results: 150 contract observations met, 27 did not meet the stated contract, 6 expected memory-consumer configuration effects; zero final harness errors. Repeated failures are not independent bugs. All private workers/servers were reaped. Production code remains unchanged at 163f8ab. This is bounded evidence, not exhaustive certification; remaining gaps are explicitly listed. See [campaign results](audit/faults/RESULTS.md).
+Updated after the native differential fault campaign: **183 client executions**, comprising 30 paired scenarios plus one Rust-only confirmed-ACK control, three repeats each. Results: 150 contract observations met, 27 did not meet the stated contract, 6 expected memory-consumer configuration effects; zero final harness errors. Repeated failures are not independent bugs. All private workers/servers were reaped. Those baseline runs used unchanged 163f8ab. **Approved critical remediation F-01/F-02 is now implemented on the audit branch**; see [post-remediation validation](audit/remediation/README.md). This is bounded evidence, not exhaustive certification; remaining gaps are explicitly listed. See [campaign results](audit/faults/RESULTS.md).
 
 ## Revisions and environment
 
@@ -83,3 +83,7 @@ The complete per-scenario table and raw evidence are in [audit/faults/RESULTS.md
 | Authentication/TLS | Both reject a wrong token, unknown CA and wrong DNS identity; both accept a private-CA-signed valid server certificate. No credential-rotation/mTLS failure campaign was added. |
 
 KV/object-store fault parity, long soaks, allocation-failure injection, all callback schedules and PostgreSQL receipt effects remain outside these experiments.
+
+## Approved critical correction overlay
+
+The support rows above retain their baseline identities. On `codex/nats-differential-audit`, F-01 stored-reply validation and F-02 graceful drain are now corrected and verified by the full unit/integration suites and a 90-execution post-patch fault replay. Empty drain completion now requires its server PONG and a completed receiver ends with ConnectionClosed; public signatures, Zig 0.17.1 and mem_storage remain intact. See [details and compatibility notes](audit/remediation/README.md). Other findings and unsupported features remain as recorded.

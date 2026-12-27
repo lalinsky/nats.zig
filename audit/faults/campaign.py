@@ -238,14 +238,19 @@ REAL=['concurrent','cancel','slow','restart_core','restart_proxy','restart_pull'
 
 def build(args):
     zig=args.zig_work;zig.mkdir(exist_ok=True,parents=True)
-    archive=subprocess.check_output(['git','archive',ZREV],cwd=ROOT)
+    archive=subprocess.check_output(['git','archive','HEAD' if args.zig_worktree else ZREV],cwd=ROOT)
     with tarfile.open(fileobj=io.BytesIO(archive)) as t:t.extractall(zig,filter='data')
+    if args.zig_worktree:
+        for path in subprocess.check_output(['git','diff','HEAD','--name-only','--diff-filter=ACMRT','--','src','tests','build.zig','build.zig.zon'],cwd=ROOT,text=True).splitlines():
+            (zig/path).parent.mkdir(exist_ok=True,parents=True)
+            shutil.copyfile(ROOT/path,zig/path)
     f=zig/'src/connection.zig';f.write_bytes(f.read_bytes()+b'\n'+(ROOT/'audit/faults/worker.zig.inc').read_bytes())
     env=os.environ.copy();env['TEST_FILTER']='doesnotexist'
     with (OUT/'zig-build.log').open('w') as log:subprocess.run(['zig','build','test-unit'],cwd=zig,env=env,stdout=log,stderr=subprocess.STDOUT,check=True,timeout=180)
     # Capture the executable from the build cache; subsequent cases run it directly.
     candidates=[f for f in (zig/'.zig-cache/o').glob('*/test') if f.is_file()]
     args.zig_binary=max(candidates,key=lambda f:f.stat().st_mtime)
+    if 'rust' not in args.clients:return
     assert subprocess.check_output(['git','rev-parse','HEAD'],cwd=args.rust_repo,text=True).strip()==RREV
     assert (args.rust_repo/'Cargo.lock').read_bytes()==(ROOT/'audit/rust-Cargo.lock').read_bytes()
     f=args.rust_repo/'async-nats/examples/audit_fault.rs'
@@ -375,20 +380,26 @@ def verdict(r):
     return 'contract_met' if ok else 'contract_not_met'
 
 def main():
-    p=argparse.ArgumentParser();p.add_argument('--zig-work',type=Path,default=Path('/private/tmp/nats-fault-zig'));p.add_argument('--rust-repo',type=Path,default=Path('/private/tmp/nats-rs-audit'));p.add_argument('--rustup-home',type=Path,default=Path('/private/tmp/nats-audit-rustup'));p.add_argument('--scenarios',nargs='*',default=FAKE+REAL);p.add_argument('--repeat',type=int,default=1);args=p.parse_args()
+    global OUT,ZREV
+    p=argparse.ArgumentParser();p.add_argument('--output-dir',type=Path);p.add_argument('--zig-worktree',action='store_true');p.add_argument('--clients',nargs='+',choices=['zig','rust'],default=['zig','rust']);p.add_argument('--zig-work',type=Path,default=Path('/private/tmp/nats-fault-zig'));p.add_argument('--rust-repo',type=Path,default=Path('/private/tmp/nats-rs-audit'));p.add_argument('--rustup-home',type=Path,default=Path('/private/tmp/nats-audit-rustup'));p.add_argument('--scenarios',nargs='*',default=FAKE+REAL);p.add_argument('--repeat',type=int,default=1);args=p.parse_args()
+    if args.output_dir:OUT=args.output_dir.resolve()
+    if args.zig_worktree:
+        diff=subprocess.check_output(['git','diff','HEAD','--','src','tests','build.zig','build.zig.zon'],cwd=ROOT)
+        ZREV=subprocess.check_output(['git','rev-parse','HEAD'],cwd=ROOT,text=True).strip()+'+patch-sha256:'+hashlib.sha256(diff).hexdigest()
     OUT.mkdir(exist_ok=True,parents=True);build(args);results=[]
     try:
         for iteration in range(1,args.repeat+1):
             for scenario in args.scenarios:
                 if scenario not in FAKE+REAL:raise ValueError(scenario)
-                for client in ('zig','rust'):
+                for client in args.clients:
                     if scenario=='ack_confirmation_loss' and client=='zig':continue
                     result=run_one(args,client,scenario,iteration);result['verdict']=verdict(result);results.append(result)
                     (OUT/f'{scenario}-{client}-{iteration}'/'result.json').write_text(json.dumps(result,indent=2)+'\n')
                     print(json.dumps({k:result.get(k) for k in ('scenario','client','iteration','exit_code','verdict','harness_error','observations') }),flush=True)
                     (OUT/'last-run.json').write_text(json.dumps(results,indent=2)+'\n')
     finally:
-        (args.rust_repo/'async-nats/examples/audit_fault.rs').unlink(missing_ok=True)
-        (args.rust_repo/'audit-runtime.json').unlink(missing_ok=True)
+        if 'rust' in args.clients:
+            (args.rust_repo/'async-nats/examples/audit_fault.rs').unlink(missing_ok=True)
+            (args.rust_repo/'audit-runtime.json').unlink(missing_ok=True)
     return int(any('harness_error' in r or r.get('exit_code')!=0 for r in results))
 if __name__=='__main__':raise SystemExit(main())

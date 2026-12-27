@@ -1,0 +1,7 @@
+./zig-pkg/tls-0.1.0-ER2e0u7RBgA4_C1wk8zHY4fKNVC-Vc8qWec_htime="2026-12-27T15:51:25+01:00" level=warning msg="Warning: No resource found to remove for project \"nats-zig-test\"."
+g/tls-0.1.0-ER2e0u7RBgA4_C1wk8zHY4fKNVC-Vc8qWec_hEgpQen4/src/connection.zig
+./zig-pkg/tls-0.1.0-ER2e0u7RBgA4_C1wk8zHY4fKNVC-Vc8qWec_hEgpQen4/src/handshake_client.zig
+./zig-pkg/tls-0.1.0-ER2e0u7RBgA4_C1wk8zHY4fKNVC-Vc8qWec_hEgpQen4/src/record.zig
+./zig-pkg/tls-0.1.0-ER2e0u7RBgA4_C1wk8zHY4fKNVC-Vc8qWec_hEgpQen4/src/protocol.zig
+./zig-pkg/tls-0.1.0-ER2e0u7RBgA4_C1wk8zHY4fKNVC-Vc8qWec_hEgpQen4/src/handshake_server.zig
+./zig-pkg/xsync-1.0.1-CcXcL0vEAQCPhwwG8ZL4jPDHOKz5YL9sNlRzrMJ3pL57/src/Event.zig

@@ -1,0 +1,10 @@
+[0K[32m
+7 of 7 tests passed
+[0m
+Slowest 5 tests: 
+  0.65ms	connection.test.critical connection drain counts already completed subscriptions once
+  0.77ms	connection.test.critical drain on an old socket cannot complete after reconnect
+  1.10ms	connection.test.critical publish validates every effective reply before appending bytes
+  1.14ms	connection.test.critical subscription drain retains arrivals until its own pong
+  1.21ms	connection.test.critical connection drain finishes callbacks before its publication barrier
+

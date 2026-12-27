@@ -27,3 +27,7 @@ Process-restart fixtures use SIGTERM and wait for private process exit before re
 The finite pull restart case records the first fetch interruption, waits for a new connection event, explicitly reissues the fetch, and then publishes a new message. It does not claim that a single finite fetch transparently survives restart. A separate `mem_restart` fixture verifies the configured consumer disappears and surfaces an absent-consumer outcome; it does not silently recreate it.
 
 Limits: this is a bounded native Debug/default-feature campaign, not exhaustive fuzzing, a long soak, OOM allocation-failure coverage, total-RSS measurement, blackholed DNS/TCP timing proof, multi-node failover, mobile/32-bit coverage, KV/object-store fault parity, or a PostgreSQL/ZeBridge business-effects proof. See the updated root reports for those remaining gaps.
+
+## Patched worktree mode
+
+The default still tests unmodified 163f8ab. `--zig-worktree --clients zig --zig-work /private/tmp/nats-critical-faults --output-dir audit/remediation/results` instead tests a saved archive plus tracked source/test/build changes and records its patch hash. Use a separate output directory to keep the baseline intact. `--clients` may select either client independently. The 183-execution summarize.py is for the original complete paired campaign; the 90-execution patched replay uses audit/remediation/validate.py.

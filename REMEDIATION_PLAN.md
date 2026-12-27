@@ -2,17 +2,17 @@
 
 Assessment date: 2026-12-27. Primary Zig target: `163f8ab28d63da9767444f39f3b7cdcd98d4a2a7` (ZeBridge's active `nats.zig` submodule). Rust reference: `nats-io/nats.rs` `cb32876970b63e55710cc3871e37e48df8eb1f06`, `async-nats` manifest version 0.53.0. All Zig locations below refer to **163f8ab**, all Rust locations to that pinned reference, unless explicitly stated otherwise.
 
-Updated after the native differential fault campaign: **183 client executions**, comprising 30 paired scenarios plus one Rust-only confirmed-ACK control, three repeats each. Results: 150 contract observations met, 27 did not meet the stated contract, 6 expected memory-consumer configuration effects; zero final harness errors. Repeated failures are not independent bugs. All private workers/servers were reaped. Production code remains unchanged at 163f8ab. This is bounded evidence, not exhaustive certification; remaining gaps are explicitly listed. See [campaign results](audit/faults/RESULTS.md).
+Updated after the native differential fault campaign: **183 client executions**, comprising 30 paired scenarios plus one Rust-only confirmed-ACK control, three repeats each. Results: 150 contract observations met, 27 did not meet the stated contract, 6 expected memory-consumer configuration effects; zero final harness errors. Repeated failures are not independent bugs. All private workers/servers were reaped. Those baseline runs used unchanged 163f8ab. **Approved critical remediation F-01/F-02 is now implemented on the audit branch**; see [post-remediation validation](audit/remediation/README.md). This is bounded evidence, not exhaustive certification; remaining gaps are explicitly listed. See [campaign results](audit/faults/RESULTS.md).
 
 ## Approval boundary and target
 
 All remediation must target **ZeBridge's active 163f8ab branch/revision**, not assume the reporting workspace HEAD is deployed. Keep ConsumerConfig.mem_storage and its existing users. Do not change Zig 0.17.1, dependency pins, public method signatures, ownership conventions or fetch defaults simply for Rust parity.
 
-This delivery contains documentation, test fragments, disposable-copy runners, inventories and evidence logs only. Production corrections below are proposed for review. **Approval is required before applying production patches.** Testing and assessment can continue independently of that gate; the bounded campaign is complete and its remaining coverage limits are explicitly retained.
+The user approved proceeding with critical findings. F-01 and F-02 are now implemented and tested on the audit branch. Remaining work packages are still proposals; no deployment or ZeBridge submodule update has been performed. The original baseline evidence remains intact.
 
 ## Branch and campaign status
 
-The requested branch is **codex/nats-differential-audit**, based on the exact deployed 163f8ab. It contains the reports, test-only fixtures and evidence; it is the intended branch for subsequently approved proposed production corrections. No production implementation has been changed. Approval remains required before applying any fix.
+The requested branch is **codex/nats-differential-audit**, based on the exact deployed 163f8ab. It contains the reports, test-only fixtures and evidence; it is the intended branch for subsequently approved proposed production corrections. Approved F-01/F-02 implementation changes are now present, with their tests and separate validation evidence.
 
 The full bounded fault campaign is executed, not merely planned: 30 paired scenarios plus one reference-only control, three repeats, 183 executions. See [RESULTS.md](audit/faults/RESULTS.md). Zero final harness errors or unreaped private workers/servers were recorded. Known contract failures are preserved as baseline evidence.
 
@@ -55,4 +55,8 @@ For acknowledgements, preserve publish IDs across retry and configure the same d
 
 The full audit is complete only after: all relevant feature families have reviewed guarantees, applicable Rust tests are mapped at assertion level, required fault scenarios run for both clients with equivalent configurations, every finding has an executed regression or explicitly accepted exclusion, and open source-only concerns are resolved or retained with evidence. macOS native results do not prove Linux/Android/32-bit lifetime and cancellation correctness. Before release, run the approved branch's pinned compiler unit/integration suites, examples and representative ZeBridge bridge/libzb owned-stack scenarios.
 
-Current status: discovery/architecture and selected test mapping delivered; core baseline, parser observations and the complete 183-execution bounded fault matrix delivered; production remediation unstarted pending approval. Further exhaustive/stress/platform/KV/object-store and ZeBridge business-effects tests remain outstanding, as listed above. The reports do not certify unreviewed features. No production code change is authorized by this report itself.
+Current status: discovery/architecture and selected test mapping delivered; core baseline, parser observations and the complete 183-execution bounded fault matrix delivered; F-01/F-02 remediation implemented and validated (152 unit / 194 integration passes; 90 post-patch fault executions). Further exhaustive/stress/platform/KV/object-store and ZeBridge business-effects tests remain outstanding, as listed above. The reports do not certify unreviewed features. Further production changes must follow the agreed scope; this report does not authorize deployment.
+
+## Completed critical work
+
+F-01 and F-02 are implemented, including explicit failure on interrupted drain and failed final PING append, pending-count preservation, no subscription replay after drain and compatibility tests. See [post-remediation evidence](audit/remediation/README.md). F-03/F-04/F-05 parser contract failures remain reproducible and are the next confirmed corrective work. F-06 budgets, F-07 timeout scopes and F-08 logging remain open; no correctness claim is extended to them.

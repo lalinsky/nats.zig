@@ -19,4 +19,8 @@ These runners intentionally do not invoke ZeBridge's broader orchestrator or the
 
 ## Follow-up campaign and branch
 
-The audit now lives on `codex/nats-differential-audit`, based on 163f8ab. [faults/RESULTS.md](faults/RESULTS.md) records 183 executions across 30 paired fault scenarios plus one reference-only scenario, each repeated three times. [faults/README.md](faults/README.md) explains the isolated workers, framing proxy, oracles and known coverage limits. All production code remains at the pinned base revision. This branch is reserved for subsequently approved proposed implementation changes.
+The audit now lives on `codex/nats-differential-audit`, based on 163f8ab. [faults/RESULTS.md](faults/RESULTS.md) records 183 executions across 30 paired fault scenarios plus one reference-only scenario, each repeated three times. [faults/README.md](faults/README.md) explains the isolated workers, framing proxy, oracles and known coverage limits. The original campaign used unchanged production code at that revision. Approved F-01/F-02 corrections are now applied on this same branch; see the remediation section below.
+
+## Critical fixes approved and applied
+
+F-01/F-02 are now implemented on the audit branch. [remediation/README.md](remediation/README.md) records the source snapshot, compatibility changes, full unit/integration checks and 90 fault replays. Original fault outcomes remain historical 163f8ab evidence. The original evidence manifests identify audit commit 170ac12; post-remediation source/report/runner hashes are recorded separately under remediation.

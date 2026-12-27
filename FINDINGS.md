@@ -2,16 +2,16 @@
 
 Assessment date: 2026-12-27. Primary Zig target: `163f8ab28d63da9767444f39f3b7cdcd98d4a2a7` (ZeBridge's active `nats.zig` submodule). Rust reference: `nats-io/nats.rs` `cb32876970b63e55710cc3871e37e48df8eb1f06`, `async-nats` manifest version 0.53.0. All Zig locations below refer to **163f8ab**, all Rust locations to that pinned reference, unless explicitly stated otherwise.
 
-Updated after the native differential fault campaign: **183 client executions**, comprising 30 paired scenarios plus one Rust-only confirmed-ACK control, three repeats each. Results: 150 contract observations met, 27 did not meet the stated contract, 6 expected memory-consumer configuration effects; zero final harness errors. Repeated failures are not independent bugs. All private workers/servers were reaped. Production code remains unchanged at 163f8ab. This is bounded evidence, not exhaustive certification; remaining gaps are explicitly listed. See [campaign results](audit/faults/RESULTS.md).
+Updated after the native differential fault campaign: **183 client executions**, comprising 30 paired scenarios plus one Rust-only confirmed-ACK control, three repeats each. Results: 150 contract observations met, 27 did not meet the stated contract, 6 expected memory-consumer configuration effects; zero final harness errors. Repeated failures are not independent bugs. All private workers/servers were reaped. Those baseline runs used unchanged 163f8ab. **Approved critical remediation F-01/F-02 is now implemented on the audit branch**; see [post-remediation validation](audit/remediation/README.md). This is bounded evidence, not exhaustive certification; remaining gaps are explicitly listed. See [campaign results](audit/faults/RESULTS.md).
 
 ## Reading the evidence
 
-High severity indicates a potentially serious effect under the stated preconditions, not proof that ZeBridge has already suffered it. “Confirmed” can mean an isolated deterministic API/parser reproduction; it does not mean a successful remote exploit or a completed real-network fault test. Source-only concerns are distinguished below. Minimal corrections are proposals awaiting approval; no fixes have been applied.
+High severity indicates a potentially serious effect under the stated preconditions, not proof that ZeBridge has already suffered it. “Confirmed” can mean an isolated deterministic API/parser reproduction; it does not mean a successful remote exploit or a completed real-network fault test. Source-only concerns are distinguished below. Descriptions/source links below describe the pinned baseline. F-01 and F-02 are now fixed on the audit branch under user approval, with the separate post-remediation evidence linked above. Other corrections remain proposals.
 
 | ID | Priority | Status |
 |---|---|---|
-| F-01 | High | Confirmed reply validation gap |
-| F-02 | High | Confirmed early drain drop; no direct ZeBridge library-drain use observed |
+| F-01 | High | Fixed on audit branch; zero-byte rejection regression passes |
+| F-02 | High | Fixed on audit branch; delayed-delivery TCP fixture passes 3/3 |
 | F-03 | Medium | Confirmed framing gap; partly shared with Rust |
 | F-04 | Low/medium | Confirmed surplus-argument acceptance |
 | F-05 | Low | Confirmed tab compatibility gap, shared with Rust |
@@ -25,6 +25,8 @@ High severity indicates a potentially serious effect under the stated preconditi
 
 ## F-01 — publishMsg omits validation of Message.reply
 
+**Remediated:** effective reply validation now occurs centrally before any queued frame bytes. See src/connection.zig, the new critical reply regression, and [validation](audit/remediation/README.md). The following describes the unpatched baseline.
+
 - **Severity / confidence:** High (conditional untrusted input); High; isolated API reproduction.
 - **Classification:** Confirmed Zig defect.
 - **Zig:** [src/connection.zig:986](https://github.com/ndrean/nats.zig/blob/163f8ab28d63da9767444f39f3b7cdcd98d4a2a7/src/connection.zig#L986); formatting at [src/connection.zig:1072](https://github.com/ndrean/nats.zig/blob/163f8ab28d63da9767444f39f3b7cdcd98d4a2a7/src/connection.zig#L1072).
@@ -36,6 +38,8 @@ High severity indicates a potentially serious effect under the stated preconditi
 - **Minimal proposed Zig correction:** Validate the effective reply, including msg.reply, centrally before building any PUB/HPUB frame. Preserve the existing public API/error style. Validate all publish entry points through that one boundary.
 - **Regression:** Existing new failing connection fragment. Add space/tab/CR/LF cases for publishMsg, publishRequest, publishRequestMsg, requestMsg and header-bearing messages; assert rejected calls append zero bytes.
 ## F-02 — Drain drops in-flight deliveries before a server barrier
+
+**Remediated:** per-subscription UNSUB/PING confirmation, queue/callback completion, reconnect invalidation and truthful failure paths are implemented. The delayed-delivery fixture now receives one message in all three repeats. See [validation](audit/remediation/README.md). The following describes the unpatched baseline.
 
 - **Severity / confidence:** High reliability risk; High; unit reproduction and paired scripted TCP reproduction, 3/3 per client.
 - **Classification:** Confirmed Zig defect relative to graceful-drain contract.

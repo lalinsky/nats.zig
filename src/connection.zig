@@ -1011,6 +1011,9 @@ pub const Connection = struct {
     }
 
     fn publishMsgInternal(self: *Self, msg: *Message, reply_override: ?[]const u8) !void {
+        // Validate the effective reply at the shared boundary, before any
+        // header encoding, queue admission or protocol bytes are appended.
+        if (reply_override orelse msg.reply) |reply| try validation.validateSubject(reply);
         var frame_size: usize = 0;
         while (true) {
             return self.publishMsgAttempt(msg, reply_override, &frame_size) catch |err| switch (err) {
@@ -1034,12 +1037,12 @@ pub const Connection = struct {
     }
 
     fn publishMsgAttempt(self: *Self, msg: *Message, reply_override: ?[]const u8, frame_size: *usize) !void {
-        if (self.drain_state.load(.acquire) == .draining_pubs) {
-            return error.DrainInProgress;
-        }
-
         try self.mutex.lock(self.io);
         defer self.mutex.unlock(self.io);
+        switch (self.drain_state.load(.acquire)) {
+            .draining_pubs, .drain_complete => return error.DrainInProgress,
+            else => {},
+        }
 
         const allocator = self.scratch.allocator();
         defer self.resetScratch();
@@ -1123,6 +1126,7 @@ pub const Connection = struct {
         if (self.status != .connected) {
             return ConnectionError.ConnectionClosed;
         }
+        if (self.drain_state.load(.acquire) != .not_draining) return error.DrainInProgress;
 
         try self.subs_mutex.lock(self.io);
         defer self.subs_mutex.unlock(self.io);
@@ -1498,6 +1502,7 @@ pub const Connection = struct {
 
             var callback: @TypeOf(self.options.callbacks.disconnected_cb) = null;
             var initial_connect_failed = false;
+            var drain_interrupted = false;
 
             {
                 try self.mutex.lock(self.io);
@@ -1519,6 +1524,7 @@ pub const Connection = struct {
                     return;
                 }
 
+                drain_interrupted = self.isDraining();
                 if (self.status == .connecting) {
                     // Initial connection: try each configured server once
                     // (selectNextServer rotates through the pool), then
@@ -1530,7 +1536,7 @@ pub const Connection = struct {
                     } else {
                         continue;
                     }
-                } else if (pool_exhausted or !self.options.reconnect.allow_reconnect) {
+                } else if (pool_exhausted or !self.options.reconnect.allow_reconnect or drain_interrupted) {
                     // Terminal; handled outside the mutex below.
                 } else {
                     // The disconnected callback fires only when an
@@ -1555,6 +1561,12 @@ pub const Connection = struct {
                     }
                 }
             }
+
+            if (drain_interrupted) {
+                self.failTerminally(true);
+                return;
+            }
+            self.finishSubscriptionDrains(true);
 
             if (initial_connect_failed) {
                 self.failTerminally(false);
@@ -2244,8 +2256,11 @@ pub const Connection = struct {
         if (sub) |s| {
             defer s.release(); // Release when done
 
-            // Check if subscription is draining - drop message if so
-            if (s.isDraining()) {
+            // UNSUB cannot retract deliveries already in flight. Accept them
+            // until the PONG for this subscription's drain barrier arrives.
+            if (s.connection_closed.load(.acquire) or
+                (s.isDraining() and !s.drain_barrier_pending.load(.acquire)))
+            {
                 log.debug("Dropping message for draining subscription {d}", .{message.sid});
                 return;
             }
@@ -2652,28 +2667,78 @@ pub const Connection = struct {
     }
 
     pub fn processPong(self: *Self) !void {
-        try self.mutex.lock(self.io);
+        const publications_confirmed = blk: {
+            try self.mutex.lock(self.io);
+            defer self.mutex.unlock(self.io);
+
+            if (self.handshake_state == .waiting_for_pong) {
+                self.handshake_state = .completed;
+                self.handshake_cond.broadcast(self.io);
+                return;
+            }
+
+            self.incoming_pongs += 1;
+            self.pong_condition.broadcast(self.io);
+            self.pings_out.store(0, .monotonic);
+            break :blk self.drain_ping_id != 0 and self.drain_ping_id == self.incoming_pongs;
+        };
+
+        self.finishSubscriptionDrains(false);
+        if (publications_confirmed) try self.notifyPublishDrainComplete();
+    }
+
+    /// Queue a subscription's UNSUB and PING on the same socket. The barrier
+    /// blocks drain completion independently of the real pending message count.
+    pub fn drainSubscriptionInternal(self: *Self, sub: *Subscription) !void {
+        self.mutex.lockUncancelable(self.io);
         defer self.mutex.unlock(self.io);
+        if (sub.isDraining()) return;
+        if (self.status != .connected or sub.connection_closed.load(.acquire)) return error.ConnectionClosed;
 
-        // Handle handshake completion
-        if (self.handshake_state == .waiting_for_pong) {
-            self.handshake_state = .completed;
-            self.handshake_cond.broadcast(self.io); // Signal handshake completion
-            log.debug("Handshake completed successfully", .{});
-            return;
-        }
+        sub.drain_barrier_pending.store(true, .release);
+        sub.draining.store(true, .release);
+        errdefer sub.closeFromConnection();
 
-        // Regular PONG handling for flush() calls
-        self.incoming_pongs += 1;
-        self.pong_condition.broadcast(self.io);
+        var buffer: [128]u8 = undefined;
+        const frame = try std.fmt.bufPrint(&buffer, "UNSUB {d}\r\nPING\r\n", .{sub.sid});
+        try self.write_buffer.appendUnmetered(frame);
+        self.outgoing_pings += 1;
+        sub.drain_ping_id = self.outgoing_pings;
+    }
 
-        log.debug("Received PONG for ping_id={}", .{self.incoming_pongs});
-
-        // Reset keep-alive ping counter - ANY PONG proves connection is alive
-        self.pings_out.store(0, .monotonic);
-
-        if (self.drain_ping_id == self.incoming_pongs) {
-            try self.notifyPublishDrainComplete();
+    /// Snapshot a bounded batch with references, then act without either
+    /// connection lock. Completion can start publication drain (taking mutex),
+    /// and releasing a subscription can join its callback task.
+    fn finishSubscriptionDrains(self: *Self, failed: bool) void {
+        while (true) {
+            var ready: [32]*Subscription = undefined;
+            var count: usize = 0;
+            {
+                self.mutex.lockUncancelable(self.io);
+                defer self.mutex.unlock(self.io);
+                self.subs_mutex.lockUncancelable(self.io);
+                defer self.subs_mutex.unlock(self.io);
+                var iter = self.subscriptions.valueIterator();
+                while (iter.next()) |ptr| {
+                    const sub = ptr.*;
+                    const eligible = if (failed)
+                        sub.isDraining() and !sub.connection_closed.load(.acquire) and !sub.isDrainComplete()
+                    else
+                        self.status == .connected and sub.drain_barrier_pending.load(.acquire) and
+                            sub.drain_ping_id != 0 and sub.drain_ping_id <= self.incoming_pongs;
+                    if (!eligible) continue;
+                    sub.drain_ping_id = 0;
+                    sub.retain();
+                    ready[count] = sub;
+                    count += 1;
+                    if (count == ready.len) break;
+                }
+            }
+            for (ready[0..count]) |sub| {
+                if (failed) sub.closeFromConnection() else sub.finishDrainBarrier();
+                sub.release();
+            }
+            if (count < ready.len) return;
         }
     }
 
@@ -2742,6 +2807,8 @@ pub const Connection = struct {
             var iter = self.subscriptions.iterator();
             while (iter.next()) |entry| {
                 const sub = entry.value_ptr.*;
+
+                if (sub.isDraining() or sub.connection_closed.load(.acquire)) continue;
 
                 // Check autounsubscribe state
                 const max = sub.max_msgs.load(.acquire);
@@ -2828,13 +2895,14 @@ pub const Connection = struct {
 
     // Connection draining
     pub fn drain(self: *Self) !void {
-        const status = self.getStatus();
-        if (status == .initialized or status == .closed or status == .connection_failed) {
-            return error.ConnectionClosed;
+        {
+            self.mutex.lockUncancelable(self.io);
+            defer self.mutex.unlock(self.io);
+            if (self.isDraining() or self.isDrainComplete()) return;
+            if (self.status != .connected) return error.ConnectionClosed;
+            self.drain_state.store(.draining_subs, .release);
         }
-
-        const prev_state = self.drain_state.cmpxchgStrong(.not_draining, .draining_subs, .acq_rel, .acquire);
-        if (prev_state != null) return; // Already draining
+        errdefer self.close();
 
         // Add one count as a blocker, to avoid early switch to the draining_pubs phase
         _ = self.drain_subscription_count.fetchAdd(1, .release);
@@ -2862,16 +2930,25 @@ pub const Connection = struct {
             var iter = self.subscriptions.valueIterator();
             while (iter.next()) |sub_ptr| {
                 const sub = sub_ptr.*;
+                if (sub.connection_closed.load(.acquire)) continue;
                 // Retained so a concurrent teardown cannot free it between
                 // the snapshot and the drain below.
                 sub.retain();
                 draining.appendAssumeCapacity(sub);
                 _ = self.drain_subscription_count.fetchAdd(1, .release);
+                sub.connection_drain_counted.store(true, .seq_cst);
             }
         }
 
         for (draining.items) |sub| {
             sub.drain();
+            // Enroll even a subscription that completed before the snapshot.
+            // The paired seq_cst operations prevent losing completion while
+            // a standalone subscription drain races connection drain.
+            if (sub.drain_succeeded.load(.seq_cst)) sub.notifyConnectionDrain();
+            if (sub.connection_closed.load(.acquire) and !sub.isDrainComplete()) {
+                return error.ConnectionClosed;
+            }
         }
     }
 
@@ -2937,14 +3014,11 @@ pub const Connection = struct {
 
         self.drain_ping_id = self.sendPing(false) catch |err| {
             if (err == error.Canceled) return error.Canceled;
-            // If a tiny control frame cannot even be appended, the write
-            // path is broken and there is no retry opportunity: publishes
-            // are rejected while draining, so no data will arrive to wake
-            // the parked flusher. Complete the drain instead of leaving
-            // waitForDrainCompletion blocked; the flush this ping was
-            // meant to confirm cannot succeed anyway.
-            log.err("Failed to send drain ping, completing drain: {}", .{err});
-            self.notifyPublishDrainComplete() catch {};
+            // A failed append cannot confirm a flush. Wake the waiter with
+            // failure and end this socket iteration; never claim drain_complete.
+            log.err("Failed to send drain ping: {}", .{err});
+            self.drain_completion.set(self.io);
+            if (self.exit_signal) |exit| exit.signal(self.io, .close_requested, err);
             return;
         };
     }
@@ -3364,4 +3438,145 @@ test "connect with TLS options fails when TLS is compiled out" {
     defer connection.deinit();
 
     try std.testing.expectError(error.TlsNotConfigured, connection.connect("nats://127.0.0.1:4222"));
+}
+
+test "critical publish validates every effective reply before appending bytes" {
+    var connection = Connection.init(std.testing.allocator, std.testing.io, .{});
+    defer connection.deinit();
+    connection.status = .connected;
+    var message = Message.init(std.testing.allocator);
+    defer message.deinit();
+    message.subject = "safe.subject";
+    message.data = "x";
+    for ([_]bool{ false, true }) |headers| {
+        if (headers) try message.headerSet("X-Test", "value");
+        for ([_][]const u8{ "", "bad reply", "bad\treply", "bad\rreply", "bad\nreply", "reply\r\nPING" }) |reply| {
+            message.reply = reply;
+            const before = connection.write_buffer.queue.getItemsAvailable();
+            try std.testing.expectError(error.InvalidSubject, connection.publishMsg(&message));
+            try std.testing.expectError(error.InvalidSubject, connection.publishRequest(message.subject, reply, message.data));
+            try std.testing.expectError(error.InvalidSubject, connection.publishRequestMsg(&message, reply));
+            try std.testing.expectEqual(before, connection.write_buffer.queue.getItemsAvailable());
+        }
+        // A valid explicit override is the effective reply, even if the
+        // unused stored reply is invalid. No public behavior is widened.
+        try connection.publishRequestMsg(&message, "safe.reply");
+    }
+}
+
+test "critical subscription drain retains arrivals until its own pong" {
+    var connection = Connection.init(std.testing.allocator, std.testing.io, .{});
+    defer connection.deinit();
+    connection.status = .connected;
+    const sub = try connection.subscribeSync("critical.drain");
+    defer sub.deinit();
+    sub.setPendingLimits(1, 0);
+    _ = try connection.sendPing(false); // An earlier flush/keepalive PONG.
+    sub.drain();
+    try std.testing.expect(!sub.isDrainComplete());
+    try std.testing.expectEqual(@as(u32, 0), sub.pending_msgs.load(.acquire));
+    try connection.processPong();
+    try std.testing.expect(!sub.isDrainComplete());
+    const msg = try connection.newMsg();
+    msg.subject = sub.subject;
+    msg.sid = sub.sid;
+    msg.data = "in flight";
+    try connection.processMsg(msg);
+    try std.testing.expectEqual(@as(u32, 1), sub.pending_msgs.load(.acquire));
+    try std.testing.expectEqual(@as(u64, 0), sub.dropped());
+    const received = try sub.nextMsg();
+    received.deinit();
+    try std.testing.expect(!sub.isDrainComplete()); // Empty, but no barrier yet.
+    try connection.processPong();
+    try sub.waitForDrainCompletion(.none);
+    try std.testing.expect(sub.isDrainComplete());
+    try std.testing.expectError(error.ConnectionClosed, sub.nextMsg());
+}
+
+test "critical connection drain finishes callbacks before its publication barrier" {
+    var connection = Connection.init(std.testing.allocator, std.testing.io, .{});
+    defer connection.deinit();
+    connection.status = .connected;
+    const sub = try connection.subscribeSync("critical.handler");
+    defer sub.deinit();
+    subscription_mod.incrementPending(sub, 0); // A callback still running.
+    try connection.drain();
+    try std.testing.expectError(error.DrainInProgress, connection.subscribeSync("too.late"));
+    try connection.processPong(); // Confirms UNSUB, not the callback's reply.
+    try std.testing.expect(!sub.isDrainComplete());
+    try connection.publish("handler.reply", "done");
+    subscription_mod.decrementPending(sub, 0);
+    try std.testing.expect(sub.isDrainComplete());
+    try std.testing.expect(!connection.isDrainComplete());
+    try std.testing.expectError(error.DrainInProgress, connection.publish("too.late", "x"));
+    try std.testing.expectError(error.ShouldClose, connection.processPong());
+    try connection.waitForDrainCompletion(.none);
+    try std.testing.expectError(error.DrainInProgress, connection.publish("after.completion", "x"));
+}
+
+test "critical drain on an old socket cannot complete after reconnect" {
+    var connection = Connection.init(std.testing.allocator, std.testing.io, .{});
+    defer connection.deinit();
+    connection.status = .connected;
+    const sub = try connection.subscribeSync("critical.old.socket");
+    defer sub.deinit();
+    sub.drain();
+    connection.status = .reconnecting;
+    connection.finishSubscriptionDrains(true);
+    try std.testing.expectError(error.ConnectionClosed, sub.waitForDrainCompletion(.none));
+    try std.testing.expect(!sub.isDrainComplete());
+    connection.status = .connected;
+    connection.outgoing_pings = 0;
+    connection.incoming_pongs = 0;
+    connection.write_buffer.reset();
+    try connection.resendSubscriptions();
+    try std.testing.expectEqual(@as(usize, 0), connection.write_buffer.queue.getItemsAvailable());
+    try connection.processPong();
+    try std.testing.expect(!sub.isDrainComplete());
+}
+
+test "critical failed drain writes never report success" {
+    var connection = Connection.init(std.testing.allocator, std.testing.io, .{});
+    defer connection.deinit();
+    connection.status = .connected;
+    const sub = try connection.subscribeSync("critical.failed.write");
+    defer sub.deinit();
+    connection.write_buffer.close();
+    sub.drain();
+    try std.testing.expectError(error.ConnectionClosed, sub.waitForDrainCompletion(.none));
+    try std.testing.expect(!sub.isDrainComplete());
+
+    var empty = Connection.init(std.testing.allocator, std.testing.io, .{});
+    defer empty.deinit();
+    empty.status = .connected;
+    empty.write_buffer.close();
+    try empty.drain();
+    try std.testing.expectError(error.ConnectionClosed, empty.waitForDrainCompletion(.none));
+    try std.testing.expect(!empty.isDrainComplete());
+}
+
+test "critical connection drain counts already completed subscriptions once" {
+    var connection = Connection.init(std.testing.allocator, std.testing.io, .{});
+    defer connection.deinit();
+    connection.status = .connected;
+    const sub = try connection.subscribeSync("critical.completed");
+    defer sub.deinit();
+    sub.drain();
+    try connection.processPong();
+    try std.testing.expect(sub.isDrainComplete());
+    try connection.drain();
+    try std.testing.expectError(error.ShouldClose, connection.processPong());
+    try connection.waitForDrainCompletion(.none);
+    try std.testing.expectEqual(@as(u32, 0), connection.drain_subscription_count.load(.acquire));
+}
+
+test "critical explicit subscription teardown fails an enrolled connection drain" {
+    var connection = Connection.init(std.testing.allocator, std.testing.io, .{});
+    defer connection.deinit();
+    connection.status = .connected;
+    const sub = try connection.subscribeSync("critical.aborted");
+    try connection.drain();
+    sub.deinit();
+    try std.testing.expectError(error.ConnectionClosed, connection.waitForDrainCompletion(.none));
+    try std.testing.expect(!connection.isDrainComplete());
 }

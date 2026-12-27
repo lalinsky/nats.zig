@@ -3,7 +3,7 @@ const nats = @import("nats");
 const xsync = @import("xsync");
 const utils = @import("utils.zig");
 
-test "subscription drain sync - immediate completion" {
+test "subscription drain sync - waits for the server barrier" {
     const io = std.testing.io;
 
     var conn = try utils.createDefaultConnection(io);
@@ -17,15 +17,12 @@ test "subscription drain sync - immediate completion" {
     try std.testing.expect(!sub.isDraining());
     try std.testing.expect(!sub.isDrainComplete());
 
-    // Drain empty subscription (should complete immediately)
+    // Even an empty subscription needs the server's unsubscribe barrier.
     sub.drain();
 
-    // Should be draining and complete immediately
     try std.testing.expect(sub.isDraining());
-    try std.testing.expect(sub.isDrainComplete());
-
-    // Wait should return immediately
     try sub.waitForDrainCompletion(.{ .duration = .{ .raw = .fromSeconds(1), .clock = .awake } });
+    try std.testing.expect(sub.isDrainComplete());
 }
 
 test "subscription drain sync - with pending messages" {
@@ -76,7 +73,8 @@ test "subscription drain sync - with pending messages" {
     defer msg2.deinit();
     try std.testing.expect(std.mem.eql(u8, msg2.data, msg2_data));
 
-    // Should now be complete
+    // Completion also waits for the unsubscribe's PONG if still in flight.
+    try sub.waitForDrainCompletion(.{ .duration = .{ .raw = .fromSeconds(1), .clock = .awake } });
     try std.testing.expect(sub.isDraining());
     try std.testing.expect(sub.isDrainComplete());
     try std.testing.expect(sub.pending_msgs.load(.acquire) == 0);
@@ -193,7 +191,7 @@ test "subscription drain blocks new messages" {
 
     // And no extra messages should be retrievable
     const maybe = sub.nextMsgTimeout(.{ .duration = .{ .raw = .fromMilliseconds(50), .clock = .awake } });
-    try std.testing.expectError(error.Timeout, maybe);
+    try std.testing.expectError(error.ConnectionClosed, maybe);
 }
 
 test "subscription drain timeout" {
@@ -327,7 +325,8 @@ test "connection drain - multiple subscriptions" {
     var msg1 = try sub1.nextMsgTimeout(.{ .duration = .{ .raw = .fromSeconds(1), .clock = .awake } });
     defer msg1.deinit();
 
-    // First subscription should be complete, but connection still draining
+    // Wait for this subscription's server barrier too.
+    try sub1.waitForDrainCompletion(.{ .duration = .{ .raw = .fromSeconds(1), .clock = .awake } });
     try std.testing.expect(sub1.isDrainComplete());
     try std.testing.expect(!sub2.isDrainComplete());
 
@@ -335,7 +334,8 @@ test "connection drain - multiple subscriptions" {
     var msg2 = try sub2.nextMsgTimeout(.{ .duration = .{ .raw = .fromSeconds(1), .clock = .awake } });
     defer msg2.deinit();
 
-    // Now both should be complete and connection drain should complete
+    // Now both should be complete and connection drain should complete.
+    try sub2.waitForDrainCompletion(.{ .duration = .{ .raw = .fromSeconds(1), .clock = .awake } });
     try std.testing.expect(sub2.isDrainComplete());
     try conn.waitForDrainCompletion(.{ .duration = .{ .raw = .fromSeconds(1), .clock = .awake } });
 }

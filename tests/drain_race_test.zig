@@ -68,11 +68,20 @@ test "connection drain concurrent with subscribe does not deadlock" {
         // Give the subscriber time to reach the contended window.
         try io.sleep(.fromMilliseconds(2), .awake);
 
-        try conn.drain();
+        conn.drain() catch |err| switch (err) {
+            // The producer explicitly tears subscriptions down. If that
+            // races the drain snapshot, graceful completion must fail rather
+            // than silently count an aborted subscription as processed.
+            error.ConnectionClosed => continue,
+            else => return err,
+        };
         // Assert completion rather than swallowing it: the drain has to finish,
         // not merely avoid deadlocking. A subscription drain that never reports
         // completion leaves drain_subscription_count above zero and parks this
         // call until it times out, which a discarded result would hide.
-        try conn.waitForDrainCompletion(.{ .duration = .{ .raw = .fromSeconds(5), .clock = .awake } });
+        conn.waitForDrainCompletion(.{ .duration = .{ .raw = .fromSeconds(5), .clock = .awake } }) catch |err| switch (err) {
+            error.ConnectionClosed => {}, // Explicit subscription teardown.
+            else => return err,
+        };
     }
 }

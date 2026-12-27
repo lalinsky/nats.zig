@@ -117,6 +117,16 @@ captured once it returns. Destroying a connection that still has live
 subscriptions panics with the number outstanding rather than leaving them
 pointing at freed connection state.
 
+For graceful shutdown, `sub.drain()` starts an asynchronous unsubscribe barrier.
+Keep consuming a synchronous subscription's pending messages, then call
+`sub.waitForDrainCompletion(timeout)`: completion waits for the server's PONG
+and all queued messages or callbacks. A completed receiver returns
+`error.ConnectionClosed`. `nc.drain()` drains all subscriptions, permits finishing
+callbacks to publish replies, then confirms the final publication flush. Wait
+with `nc.waitForDrainCompletion(timeout)` before destroying the connection.
+Explicit teardown or a lost connection during drain reports failure; `deinit()`
+is still required to release owned subscriptions and connection resources.
+
 ### Send request and wait for reply
 
 ```zig

@@ -1,0 +1,91 @@
+[0Kconnection.test.audit fault worker .. (nats/debug): Manager loop started
+(nats/debug): Connecting to server: 127.0.0.1:61479 (1 retries)
+(nats/debug): Reader loop started
+(nats/debug): Handshake state: .waiting_for_info
+(nats/debug): Flusher loop started
+(nats/debug): Read 400 bytes: INFO {"server_id":"NBUWQ2RPENER5FQ43HB5LKXDEIIMXC6INQAB2JCWGIOCC6PAP6PLUJ7U","server_name":"NBUWQ2RPENER5FQ43HB5LKXDEIIMXC6INQAB2JCWGIOCC6PAP6PLUJ7U","version":"2.15.4","proto":1,"go":"go1.27.5","host":"127.0.0.1","port":61474,"headers":true,"max_payload":2097152,"jetstream":true,"client_id":7,"client_ip":"127.0.0.1","api_lvl":5,"xkey":"XA4GRLKVFTY2Y4XROCPJQWGAE5J7ORU4GJFWLPBL2S7XMP6CZOWHEWMO"} 
+
+(nats/debug): Received INFO: {"server_id":"NBUWQ2RPENER5FQ43HB5LKXDEIIMXC6INQAB2JCWGIOCC6PAP6PLUJ7U","server_name":"NBUWQ2RPENER5FQ43HB5LKXDEIIMXC6INQAB2JCWGIOCC6PAP6PLUJ7U","version":"2.15.4","proto":1,"go":"go1.27.5","host":"127.0.0.1","port":61474,"headers":true,"max_payload":2097152,"jetstream":true,"client_id":7,"client_ip":"127.0.0.1","api_lvl":5,"xkey":"XA4GRLKVFTY2Y4XROCPJQWGAE5J7ORU4GJFWLPBL2S7XMP6CZOWHEWMO"} 
+(nats/debug): Parsed server info: id=NBUWQ2RPENER5FQ43HB5LKXDEIIMXC6INQAB2JCWGIOCC6PAP6PLUJ7U, version=2.15.4 (2.15.4), max_payload=2097152, headers=true
+(nats/debug): Sent CONNECT+PING during handshake
+(nats/debug): Handshake: sent CONNECT+PING, waiting for PONG
+(nats/debug): Handshake state: .waiting_for_pong
+(nats/debug): Read 6 bytes: PONG
+
+(nats/debug): Read 442 bytes: INFO {"server_id":"NBUWQ2RPENER5FQ43HB5LKXDEIIMXC6INQAB2JCWGIOCC6PAP6PLUJ7U","server_name":"NBUWQ2RPENER5FQ43HB5LKXDEIIMXC6INQAB2JCWGIOCC6PAP6PLUJ7U","version":"2.15.4","proto":1,"go":"go1.27.5","host":"127.0.0.1","port":61474,"headers":true,"max_payload":2097152,"jetstream":true,"client_id":7,"client_ip":"127.0.0.1","connect_info":true,"remote_account":"$G","api_lvl":5,"xkey":"XA4GRLKVFTY2Y4XROCPJQWGAE5J7ORU4GJFWLPBL2S7XMP6CZOWHEWMO"} 
+
+(nats/debug): Re-establishing subscriptions
+(nats/debug): Connected successfully to nats://127.0.0.1:61479
+(nats/debug): Received INFO: {"server_id":"NBUWQ2RPENER5FQ43HB5LKXDEIIMXC6INQAB2JCWGIOCC6PAP6PLUJ7U","server_name":"NBUWQ2RPENER5FQ43HB5LKXDEIIMXC6INQAB2JCWGIOCC6PAP6PLUJ7U","version":"2.15.4","proto":1,"go":"go1.27.5","host":"127.0.0.1","port":61474,"headers":true,"max_payload":2097152,"jetstream":true,"client_id":7,"client_ip":"127.0.0.1","connect_info":true,"remote_account":"$G","api_lvl":5,"xkey":"XA4GRLKVFTY2Y4XROCPJQWGAE5J7ORU4GJFWLPBL2S7XMP6CZOWHEWMO"} 
+(nats/debug): Connected successfully
+AUDIT CONNECTED
+(nats/debug): Parsed server info: id=NBUWQ2RPENER5FQ43HB5LKXDEIIMXC6INQAB2JCWGIOCC6PAP6PLUJ7U, version=2.15.4 (2.15.4), max_payload=2097152, headers=true
+(nats/debug): Subscribed to _INBOX.LWN6QDMWME1C77P7ZD8NF9.* with sid 1 (async)
+(nats/debug): Initialized response manager with prefix: _INBOX.LWN6QDMWME1C77P7ZD8NF9., wildcard: _INBOX.LWN6QDMWME1C77P7ZD8NF9.*
+(nats/debug): Handler fiber started for subscription 1
+(nats/debug): Published message to audit.silent with reply _INBOX.LWN6QDMWME1C77P7ZD8NF9.0
+(nats/debug): Cleaned up request map entry with rid: 0
+(nats/debug): Published message to audit.silent with reply _INBOX.LWN6QDMWME1C77P7ZD8NF9.1
+(nats/debug): Cleaned up request map entry with rid: 1
+(nats/debug): Published message to audit.silent with reply _INBOX.LWN6QDMWME1C77P7ZD8NF9.2
+(nats/debug): Cleaned up request map entry with rid: 2
+(nats/debug): Published message to audit.silent with reply _INBOX.LWN6QDMWME1C77P7ZD8NF9.3
+(nats/debug): Cleaned up request map entry with rid: 3
+(nats/debug): Published message to audit.silent with reply _INBOX.LWN6QDMWME1C77P7ZD8NF9.4
+(nats/debug): Cleaned up request map entry with rid: 4
+(nats/debug): Published message to audit.silent with reply _INBOX.LWN6QDMWME1C77P7ZD8NF9.5
+(nats/debug): Cleaned up request map entry with rid: 5
+(nats/debug): Published message to audit.silent with reply _INBOX.LWN6QDMWME1C77P7ZD8NF9.6
+(nats/debug): Cleaned up request map entry with rid: 6
+(nats/debug): Published message to audit.silent with reply _INBOX.LWN6QDMWME1C77P7ZD8NF9.7
+(nats/debug): Cleaned up request map entry with rid: 7
+(nats/debug): Read 6 bytes: PONG
+
+(nats/debug): Published message to audit.silent with reply _INBOX.LWN6QDMWME1C77P7ZD8NF9.8
+(nats/debug): Cleaned up request map entry with rid: 8
+(nats/debug): Published message to audit.silent with reply _INBOX.LWN6QDMWME1C77P7ZD8NF9.9
+(nats/debug): Cleaned up request map entry with rid: 9
+(nats/debug): Published message to audit.silent with reply _INBOX.LWN6QDMWME1C77P7ZD8NF9.10
+(nats/debug): Cleaned up request map entry with rid: 10
+(nats/debug): Published message to audit.silent with reply _INBOX.LWN6QDMWME1C77P7ZD8NF9.11
+(nats/debug): Cleaned up request map entry with rid: 11
+(nats/debug): Published message to audit.silent with reply _INBOX.LWN6QDMWME1C77P7ZD8NF9.12
+(nats/debug): Cleaned up request map entry with rid: 12
+(nats/debug): Published message to audit.silent with reply _INBOX.LWN6QDMWME1C77P7ZD8NF9.13
+(nats/debug): Cleaned up request map entry with rid: 13
+(nats/debug): Published message to audit.silent with reply _INBOX.LWN6QDMWME1C77P7ZD8NF9.14
+(nats/debug): Cleaned up request map entry with rid: 14
+(nats/debug): Published message to audit.silent with reply _INBOX.LWN6QDMWME1C77P7ZD8NF9.15
+(nats/debug): Read 6 bytes: PONG
+
+(nats/debug): Cleaned up request map entry with rid: 15
+(nats/debug): Published message to audit.silent with reply _INBOX.LWN6QDMWME1C77P7ZD8NF9.16
+(nats/debug): Cleaned up request map entry with rid: 16
+(nats/debug): Published message to audit.silent with reply _INBOX.LWN6QDMWME1C77P7ZD8NF9.17
+(nats/debug): Cleaned up request map entry with rid: 17
+(nats/debug): Published message to audit.silent with reply _INBOX.LWN6QDMWME1C77P7ZD8NF9.18
+(nats/debug): Cleaned up request map entry with rid: 18
+(nats/debug): Published message to audit.silent with reply _INBOX.LWN6QDMWME1C77P7ZD8NF9.19
+(nats/debug): Cleaned up request map entry with rid: 19
+(nats/debug): Published message to audit.echo with reply _INBOX.LWN6QDMWME1C77P7ZD8NF9.20
+(nats/debug): Read 48 bytes: MSG _INBOX.LWN6QDMWME1C77P7ZD8NF9.20 1 4
+echo
+
+(nats/debug): Delivering message to subscription 1: echo
+AUDIT CANCELED 20 PENDING 0
+(nats/debug): Closing connection
+(nats/debug): Flusher loop stopped
+(nats/debug): Subscription 1 queue closed, stopping handler
+(nats/debug): Handler fiber stopped for subscription 1
+(nats/debug): Reader loop exited
+(nats/debug): Disconnected
+(nats/debug): Manager loop exited
+(nats/debug): connection already closed; UNSUB for sid 1 not sent (the server drops it anyway)
+(nats/debug): Unsubscribed from _INBOX.LWN6QDMWME1C77P7ZD8NF9.* with sid 1
+[32mOK[0m (257.10ms)
+[32m
+1 of 1 test passed
+[0m
+Slowest 1 test: 
+  257.10ms	connection.test.audit fault worker
+
