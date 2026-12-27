@@ -1,0 +1,27 @@
+[0Kconnection.test.audit fault worker .. (nats/debug): Manager loop started
+(nats/debug): Connecting to server: localhost:58540 (1 retries)
+(nats/debug): Reader loop started
+(nats/debug): Handshake state: .waiting_for_info
+(nats/debug): Flusher loop started
+(nats/debug): Read 420 bytes: INFO {"server_id":"NCDBX6YCDPGZCLFLTYK3OGTJXNS57XJVPMPURAASJM3EONYL4YTMJYQW","server_name":"NCDBX6YCDPGZCLFLTYK3OGTJXNS57XJVPMPURAASJM3EONYL4YTMJYQW","version":"2.15.4","proto":1,"go":"go1.27.5","host":"127.0.0.1","port":58540,"headers":true,"tls_required":true,"max_payload":2097152,"jetstream":true,"client_id":6,"client_ip":"127.0.0.1","api_lvl":5,"xkey":"XCBBZEBK6FCODI47ENG5MZBUKBRORR4LLIVCJXV2YGGEYQRVSJPULSMB"} 
+
+(nats/debug): Received INFO: {"server_id":"NCDBX6YCDPGZCLFLTYK3OGTJXNS57XJVPMPURAASJM3EONYL4YTMJYQW","server_name":"NCDBX6YCDPGZCLFLTYK3OGTJXNS57XJVPMPURAASJM3EONYL4YTMJYQW","version":"2.15.4","proto":1,"go":"go1.27.5","host":"127.0.0.1","port":58540,"headers":true,"tls_required":true,"max_payload":2097152,"jetstream":true,"client_id":6,"client_ip":"127.0.0.1","api_lvl":5,"xkey":"XCBBZEBK6FCODI47ENG5MZBUKBRORR4LLIVCJXV2YGGEYQRVSJPULSMB"} 
+(nats/debug): Parsed server info: id=NCDBX6YCDPGZCLFLTYK3OGTJXNS57XJVPMPURAASJM3EONYL4YTMJYQW, version=2.15.4 (2.15.4), max_payload=2097152, headers=true
+(nats/debug): Sent CONNECT+PING during handshake
+(nats/debug): Handshake: sent CONNECT+PING, waiting for PONG
+(nats/debug): Handshake state: .waiting_for_pong
+(nats/debug): Starting TLS handshake with localhost
+(nats/debug): Reader loop exited
+(nats/debug): Flusher loop stopped
+(nats/info): Connection failed: error.CertificateIssuerNotFound
+(nats/debug): Manager loop exited
+(nats/debug): Closing connection
+AUDIT CONNECT_ERROR CertificateIssuerNotFound
+(nats/debug): Closing connection
+[32mOK[0m (16.29ms)
+[32m
+1 of 1 test passed
+[0m
+Slowest 1 test: 
+  16.29ms	connection.test.audit fault worker
+

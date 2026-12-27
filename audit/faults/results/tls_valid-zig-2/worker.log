@@ -1,0 +1,36 @@
+[0Kconnection.test.audit fault worker .. (nats/debug): Manager loop started
+(nats/debug): Connecting to server: localhost:58897 (1 retries)
+(nats/debug): Reader loop started
+(nats/debug): Read 420 bytes: INFO {"server_id":"NB2UW5P27TKLO4LV4LY3Q33PXJKI6Y4VBHUMNIS2QT5L4XDQ5XD422EM","server_name":"NB2UW5P27TKLO4LV4LY3Q33PXJKI6Y4VBHUMNIS2QT5L4XDQ5XD422EM","version":"2.15.4","proto":1,"go":"go1.27.5","host":"127.0.0.1","port":58897,"headers":true,"tls_required":true,"max_payload":2097152,"jetstream":true,"client_id":6,"client_ip":"127.0.0.1","api_lvl":5,"xkey":"XBL4PY56UWGPZUGCNXRPFCSPHAJZ6U3IWLZUNRVIWORQSIADPPWTMZOI"} 
+
+(nats/debug): Received INFO: {"server_id":"NB2UW5P27TKLO4LV4LY3Q33PXJKI6Y4VBHUMNIS2QT5L4XDQ5XD422EM","server_name":"NB2UW5P27TKLO4LV4LY3Q33PXJKI6Y4VBHUMNIS2QT5L4XDQ5XD422EM","version":"2.15.4","proto":1,"go":"go1.27.5","host":"127.0.0.1","port":58897,"headers":true,"tls_required":true,"max_payload":2097152,"jetstream":true,"client_id":6,"client_ip":"127.0.0.1","api_lvl":5,"xkey":"XBL4PY56UWGPZUGCNXRPFCSPHAJZ6U3IWLZUNRVIWORQSIADPPWTMZOI"} 
+(nats/debug): Handshake state: .waiting_for_info
+(nats/debug): Flusher loop started
+(nats/debug): Parsed server info: id=NB2UW5P27TKLO4LV4LY3Q33PXJKI6Y4VBHUMNIS2QT5L4XDQ5XD422EM, version=2.15.4 (2.15.4), max_payload=2097152, headers=true
+(nats/debug): Sent CONNECT+PING during handshake
+(nats/debug): Handshake: sent CONNECT+PING, waiting for PONG
+(nats/debug): Handshake state: .waiting_for_pong
+(nats/debug): Starting TLS handshake with localhost
+(nats/debug): TLS handshake with localhost completed
+(nats/debug): Read 468 decrypted bytes: PONG
+INFO {"server_id":"NB2UW5P27TKLO4LV4LY3Q33PXJKI6Y4VBHUMNIS2QT5L4XDQ5XD422EM","server_name":"NB2UW5P27TKLO4LV4LY3Q33PXJKI6Y4VBHUMNIS2QT5L4XDQ5XD422EM","version":"2.15.4","proto":1,"go":"go1.27.5","host":"127.0.0.1","port":58897,"headers":true,"tls_required":true,"max_payload":2097152,"jetstream":true,"client_id":6,"client_ip":"127.0.0.1","connect_info":true,"remote_account":"$G","api_lvl":5,"xkey":"XBL4PY56UWGPZUGCNXRPFCSPHAJZ6U3IWLZUNRVIWORQSIADPPWTMZOI"} 
+
+(nats/debug): Handshake completed successfully
+(nats/debug): Re-establishing subscriptions
+(nats/debug): Connected successfully to tls://localhost:58897
+(nats/debug): Received INFO: {"server_id":"NB2UW5P27TKLO4LV4LY3Q33PXJKI6Y4VBHUMNIS2QT5L4XDQ5XD422EM","server_name":"NB2UW5P27TKLO4LV4LY3Q33PXJKI6Y4VBHUMNIS2QT5L4XDQ5XD422EM","version":"2.15.4","proto":1,"go":"go1.27.5","host":"127.0.0.1","port":58897,"headers":true,"tls_required":true,"max_payload":2097152,"jetstream":true,"client_id":6,"client_ip":"127.0.0.1","connect_info":true,"remote_account":"$G","api_lvl":5,"xkey":"XBL4PY56UWGPZUGCNXRPFCSPHAJZ6U3IWLZUNRVIWORQSIADPPWTMZOI"} 
+(nats/debug): Connected successfully
+AUDIT CONNECTED
+(nats/debug): Closing connection
+(nats/debug): Parsed server info: id=NB2UW5P27TKLO4LV4LY3Q33PXJKI6Y4VBHUMNIS2QT5L4XDQ5XD422EM, version=2.15.4 (2.15.4), max_payload=2097152, headers=true
+(nats/debug): Flusher loop stopped
+(nats/debug): Reader loop exited
+(nats/debug): Disconnected
+(nats/debug): Manager loop exited
+[32mOK[0m (19.25ms)
+[32m
+1 of 1 test passed
+[0m
+Slowest 1 test: 
+  19.25ms	connection.test.audit fault worker
+

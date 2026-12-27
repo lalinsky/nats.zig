@@ -1,0 +1,6 @@
+{
+  "url": "tls://localhost:58540",
+  "scenario": "tls_unknown",
+  "ca": null,
+  "token": null
+}

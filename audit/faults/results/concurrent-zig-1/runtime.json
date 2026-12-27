@@ -1,0 +1,6 @@
+{
+  "url": "nats://127.0.0.1:58289",
+  "scenario": "concurrent",
+  "ca": null,
+  "token": null
+}

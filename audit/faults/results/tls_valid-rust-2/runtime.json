@@ -1,0 +1,6 @@
+{
+  "url": "tls://localhost:58902",
+  "scenario": "tls_valid",
+  "ca": "/Users/nevendrean/code/zig/nats.zig/audit/faults/results/tls_valid-rust-2/ca.pem",
+  "token": null
+}

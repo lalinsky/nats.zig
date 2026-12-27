@@ -1,0 +1,18 @@
+{
+  "scenario": "stalled_pong",
+  "client": "rust",
+  "iteration": 3,
+  "revision": "cb32876970b63e55710cc3871e37e48df8eb1f06",
+  "server_version": "2.15.4",
+  "observations": [
+    "AUDIT CONNECT_ERROR Error { kind: TimedOut, source: None }"
+  ],
+  "exit_code": 0,
+  "fault_events": [],
+  "elapsed_seconds": 0.464,
+  "cleanup": {
+    "worker_reaped": true,
+    "server_reaped": true
+  },
+  "verdict": "contract_met"
+}

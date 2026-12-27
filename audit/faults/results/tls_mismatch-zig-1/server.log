@@ -1,0 +1,33 @@
+[54051] 2026/12/27 14:56:06.498110 [INF] Starting nats-server
+[54051] 2026/12/27 14:56:06.498194 [INF]   Version:  2.15.4
+[54051] 2026/12/27 14:56:06.498202 [INF]   Git:      [not set]
+[54051] 2026/12/27 14:56:06.498207 [INF]   Name:     NC2VW65G2BMOSPOCEMLPBMU4QNSXMTK4K4KZWDE27YP3WPUNZOSEAZWN
+[54051] 2026/12/27 14:56:06.498215 [INF]   Node:     i5JrbaUR
+[54051] 2026/12/27 14:56:06.498220 [INF]   ID:       NC2VW65G2BMOSPOCEMLPBMU4QNSXMTK4K4KZWDE27YP3WPUNZOSEAZWN
+[54051] 2026/12/27 14:56:06.498232 [INF] Using configuration file: /Users/nevendrean/code/zig/nats.zig/audit/faults/results/tls_mismatch-zig-1/server.conf (sha256:03edc1f8912d91868decb5f9c5925a38f17dab2cab349ec81f884a12d5cbd050)
+[54051] 2026/12/27 14:56:06.498372 [INF] Starting JetStream
+[54051] 2026/12/27 14:56:06.498661 [INF]     _ ___ _____ ___ _____ ___ ___   _   __  __
+[54051] 2026/12/27 14:56:06.498667 [INF]  _ | | __|_   _/ __|_   _| _ \ __| /_\ |  \/  |
+[54051] 2026/12/27 14:56:06.498670 [INF] | || | _|  | | \__ \ | | |   / _| / _ \| |\/| |
+[54051] 2026/12/27 14:56:06.498674 [INF]  \__/|___| |_| |___/ |_| |_|_\___/_/ \_\_|  |_|
+[54051] 2026/12/27 14:56:06.498678 [INF] 
+[54051] 2026/12/27 14:56:06.498681 [INF]          https://docs.nats.io/jetstream
+[54051] 2026/12/27 14:56:06.498685 [INF] 
+[54051] 2026/12/27 14:56:06.498688 [INF] ---------------- JETSTREAM ----------------
+[54051] 2026/12/27 14:56:06.498691 [INF]   Strict:          true
+[54051] 2026/12/27 14:56:06.498695 [INF]   Max Memory:      12.00 GB
+[54051] 2026/12/27 14:56:06.498699 [INF]   Max Storage:     88.09 GB
+[54051] 2026/12/27 14:56:06.498702 [INF]   Store Directory: "/Users/nevendrean/code/zig/nats.zig/audit/faults/results/tls_mismatch-zig-1/store/jetstream"
+[54051] 2026/12/27 14:56:06.498705 [INF]   API Level:       5
+[54051] 2026/12/27 14:56:06.498708 [INF] -------------------------------------------
+[54051] 2026/12/27 14:56:06.498922 [INF] Took 540.416µs to start JetStream
+[54051] 2026/12/27 14:56:06.498978 [INF] Listening for client connections on 127.0.0.1:58550
+[54051] 2026/12/27 14:56:06.498986 [INF] TLS required for client connections
+[54051] 2026/12/27 14:56:06.498992 [INF] Server is ready
+[54051] 2026/12/27 14:56:06.510886 [ERR] 127.0.0.1:58552 - cid:5 - TLS handshake error: EOF
+[54051] 2026/12/27 14:56:06.535724 [ERR] 127.0.0.1:58553 - cid:6 - TLS handshake error: EOF
+[54051] 2026/12/27 14:56:06.537295 [INF] Trapped "terminated" signal
+[54051] 2026/12/27 14:56:06.537364 [INF] Initiating Shutdown...
+[54051] 2026/12/27 14:56:06.537381 [INF] Initiating JetStream Shutdown...
+[54051] 2026/12/27 14:56:06.537390 [INF] JetStream Shutdown
+[54051] 2026/12/27 14:56:06.537435 [INF] Server Exiting..

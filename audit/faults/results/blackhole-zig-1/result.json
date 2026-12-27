@@ -1,0 +1,27 @@
+{
+  "scenario": "blackhole",
+  "client": "zig",
+  "iteration": 1,
+  "revision": "163f8ab28d63da9767444f39f3b7cdcd98d4a2a7",
+  "server_version": "2.15.4",
+  "observations": [
+    "AUDIT CONNECTED",
+    "AUDIT READY",
+    "AUDIT STATUS connection_failed"
+  ],
+  "exit_code": 0,
+  "fault_events": [
+    {
+      "fault": "withheld_pong"
+    },
+    {
+      "fault": "withheld_pong"
+    }
+  ],
+  "elapsed_seconds": 0.836,
+  "cleanup": {
+    "worker_reaped": true,
+    "server_reaped": true
+  },
+  "verdict": "contract_met"
+}

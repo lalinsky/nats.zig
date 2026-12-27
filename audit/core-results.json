@@ -1,0 +1,28 @@
+[
+  {
+    "client": "zig",
+    "revision": "163f8ab28d63da9767444f39f3b7cdcd98d4a2a7",
+    "exit_code": 0,
+    "server": "2.15.4",
+    "max_payload": 1024,
+    "contracts": [
+      "pub/sub ten messages",
+      "headers",
+      "no responders",
+      "max payload"
+    ]
+  },
+  {
+    "client": "rust",
+    "revision": "cb32876970b63e55710cc3871e37e48df8eb1f06",
+    "exit_code": 0,
+    "server": "2.15.4",
+    "max_payload": 1024,
+    "contracts": [
+      "pub/sub ten messages",
+      "headers",
+      "no responders",
+      "max payload"
+    ]
+  }
+]

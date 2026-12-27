@@ -1,0 +1,601 @@
+[0Kconnection.test.audit fault worker .. (nats/debug): Manager loop started
+(nats/debug): Connecting to server: 127.0.0.1:58656 (1 retries)
+(nats/debug): Reader loop started
+(nats/debug): Handshake state: .waiting_for_info
+(nats/debug): Flusher loop started
+(nats/debug): Read 400 bytes: INFO {"server_id":"NAJFS7WXXZ2D24LWSGRCPHEAA4EW4R2HCIDPFTDIJM6M2GZHQ64PW2EP","server_name":"NAJFS7WXXZ2D24LWSGRCPHEAA4EW4R2HCIDPFTDIJM6M2GZHQ64PW2EP","version":"2.15.4","proto":1,"go":"go1.27.5","host":"127.0.0.1","port":58652,"headers":true,"max_payload":2097152,"jetstream":true,"client_id":7,"client_ip":"127.0.0.1","api_lvl":5,"xkey":"XAETC4BTGXPGZXI6RDQVEJWPCBGEZETMAKP5CYWIYSF7HSRATEUCGZP4"} 
+
+(nats/debug): Received INFO: {"server_id":"NAJFS7WXXZ2D24LWSGRCPHEAA4EW4R2HCIDPFTDIJM6M2GZHQ64PW2EP","server_name":"NAJFS7WXXZ2D24LWSGRCPHEAA4EW4R2HCIDPFTDIJM6M2GZHQ64PW2EP","version":"2.15.4","proto":1,"go":"go1.27.5","host":"127.0.0.1","port":58652,"headers":true,"max_payload":2097152,"jetstream":true,"client_id":7,"client_ip":"127.0.0.1","api_lvl":5,"xkey":"XAETC4BTGXPGZXI6RDQVEJWPCBGEZETMAKP5CYWIYSF7HSRATEUCGZP4"} 
+(nats/debug): Parsed server info: id=NAJFS7WXXZ2D24LWSGRCPHEAA4EW4R2HCIDPFTDIJM6M2GZHQ64PW2EP, version=2.15.4 (2.15.4), max_payload=2097152, headers=true
+(nats/debug): Sent CONNECT+PING during handshake
+(nats/debug): Handshake: sent CONNECT+PING, waiting for PONG
+(nats/debug): Handshake state: .waiting_for_pong
+(nats/debug): Read 6 bytes: PONG
+
+(nats/debug): Handshake completed successfully
+(nats/debug): Re-establishing subscriptions
+(nats/debug): Read 442 bytes: INFO {"server_id":"NAJFS7WXXZ2D24LWSGRCPHEAA4EW4R2HCIDPFTDIJM6M2GZHQ64PW2EP","server_name":"NAJFS7WXXZ2D24LWSGRCPHEAA4EW4R2HCIDPFTDIJM6M2GZHQ64PW2EP","version":"2.15.4","proto":1,"go":"go1.27.5","host":"127.0.0.1","port":58652,"headers":true,"max_payload":2097152,"jetstream":true,"client_id":7,"client_ip":"127.0.0.1","connect_info":true,"remote_account":"$G","api_lvl":5,"xkey":"XAETC4BTGXPGZXI6RDQVEJWPCBGEZETMAKP5CYWIYSF7HSRATEUCGZP4"} 
+
+(nats/debug): Received INFO: {"server_id":"NAJFS7WXXZ2D24LWSGRCPHEAA4EW4R2HCIDPFTDIJM6M2GZHQ64PW2EP","server_name":"NAJFS7WXXZ2D24LWSGRCPHEAA4EW4R2HCIDPFTDIJM6M2GZHQ64PW2EP","version":"2.15.4","proto":1,"go":"go1.27.5","host":"127.0.0.1","port":58652,"headers":true,"max_payload":2097152,"jetstream":true,"client_id":7,"client_ip":"127.0.0.1","connect_info":true,"remote_account":"$G","api_lvl":5,"xkey":"XAETC4BTGXPGZXI6RDQVEJWPCBGEZETMAKP5CYWIYSF7HSRATEUCGZP4"} 
+(nats/debug): Connected successfully
+AUDIT CONNECTED
+(nats/debug): Connected successfully to nats://127.0.0.1:58656
+(nats/debug): Parsed server info: id=NAJFS7WXXZ2D24LWSGRCPHEAA4EW4R2HCIDPFTDIJM6M2GZHQ64PW2EP, version=2.15.4 (2.15.4), max_payload=2097152, headers=true
+(nats/debug): Subscribed to audit.churn with sid 1 (sync)
+(nats/debug): Subscribed to audit.churn with sid 2 (sync)
+(nats/debug): Subscribed to audit.churn with sid 5 (sync)
+(nats/debug): Subscribed to audit.churn with sid 3 (sync)
+(nats/debug): Subscribed to _INBOX.WVCSLRSN64GJVHDM4OZ872.* with sid 4 (async)
+(nats/debug): Initialized response manager with prefix: _INBOX.WVCSLRSN64GJVHDM4OZ872., wildcard: _INBOX.WVCSLRSN64GJVHDM4OZ872.*
+(nats/debug): Handler fiber started for subscription 4
+(nats/debug): Published message to audit.echo with reply _INBOX.WVCSLRSN64GJVHDM4OZ872.2
+(nats/debug): Published message to audit.echo with reply _INBOX.WVCSLRSN64GJVHDM4OZ872.1
+(nats/debug): Published message to audit.echo with reply _INBOX.WVCSLRSN64GJVHDM4OZ872.3
+(nats/debug): Published message to audit.echo with reply _INBOX.WVCSLRSN64GJVHDM4OZ872.0
+(nats/debug): Read 47 bytes: MSG _INBOX.WVCSLRSN64GJVHDM4OZ872.2 4 4
+echo
+
+(nats/debug): Delivering message to subscription 4: echo
+(nats/debug): Read 141 bytes: MSG _INBOX.WVCSLRSN64GJVHDM4OZ872.1 4 4
+echo
+MSG _INBOX.WVCSLRSN64GJVHDM4OZ872.3 4 4
+echo
+MSG _INBOX.WVCSLRSN64GJVHDM4OZ872.0 4 4
+echo
+
+(nats/debug): Unsubscribed from audit.churn with sid 2
+(nats/debug): Delivering message to subscription 4: echo
+(nats/debug): Delivering message to subscription 4: echo
+(nats/debug): Unsubscribed from audit.churn with sid 3
+(nats/debug): Unsubscribed from audit.churn with sid 5
+(nats/debug): Subscribed to audit.churn with sid 6 (sync)
+(nats/debug): Delivering message to subscription 4: echo
+(nats/debug): Unsubscribed from audit.churn with sid 1
+(nats/debug): Published message to audit.echo with reply _INBOX.WVCSLRSN64GJVHDM4OZ872.4
+(nats/debug): Subscribed to audit.churn with sid 8 (sync)
+(nats/debug): Subscribed to audit.churn with sid 7 (sync)
+(nats/debug): Subscribed to audit.churn with sid 9 (sync)
+(nats/debug): Read 47 bytes: MSG _INBOX.WVCSLRSN64GJVHDM4OZ872.4 4 4
+echo
+
+(nats/debug): Delivering message to subscription 4: echo
+(nats/debug): Published message to audit.echo with reply _INBOX.WVCSLRSN64GJVHDM4OZ872.6
+(nats/debug): Unsubscribed from audit.churn with sid 6
+(nats/debug): Published message to audit.echo with reply _INBOX.WVCSLRSN64GJVHDM4OZ872.7
+(nats/debug): Published message to audit.echo with reply _INBOX.WVCSLRSN64GJVHDM4OZ872.5
+(nats/debug): Read 47 bytes: MSG _INBOX.WVCSLRSN64GJVHDM4OZ872.6 4 4
+echo
+
+(nats/debug): Delivering message to subscription 4: echo
+(nats/debug): Subscribed to audit.churn with sid 10 (sync)
+(nats/debug): Unsubscribed from audit.churn with sid 7
+(nats/debug): Read 47 bytes: MSG _INBOX.WVCSLRSN64GJVHDM4OZ872.7 4 4
+echo
+
+(nats/debug): Delivering message to subscription 4: echo
+(nats/debug): Read 47 bytes: MSG _INBOX.WVCSLRSN64GJVHDM4OZ872.5 4 4
+echo
+
+(nats/debug): Delivering message to subscription 4: echo
+(nats/debug): Published message to audit.echo with reply _INBOX.WVCSLRSN64GJVHDM4OZ872.8
+(nats/debug): Unsubscribed from audit.churn with sid 9
+(nats/debug): Subscribed to audit.churn with sid 11 (sync)
+(nats/debug): Read 47 bytes: MSG _INBOX.WVCSLRSN64GJVHDM4OZ872.8 4 4
+echo
+
+(nats/debug): Delivering message to subscription 4: echo
+(nats/debug): Published message to audit.echo with reply _INBOX.WVCSLRSN64GJVHDM4OZ872.9
+(nats/debug): Unsubscribed from audit.churn with sid 8
+(nats/debug): Unsubscribed from audit.churn with sid 10
+(nats/debug): Read 47 bytes: MSG _INBOX.WVCSLRSN64GJVHDM4OZ872.9 4 4
+echo
+
+(nats/debug): Delivering message to subscription 4: echo
+(nats/debug): Unsubscribed from audit.churn with sid 11
+(nats/debug): Subscribed to audit.churn with sid 13 (sync)
+(nats/debug): Subscribed to audit.churn with sid 14 (sync)
+(nats/debug): Subscribed to audit.churn with sid 15 (sync)
+(nats/debug): Subscribed to audit.churn with sid 12 (sync)
+(nats/debug): Published message to audit.echo with reply _INBOX.WVCSLRSN64GJVHDM4OZ872.12
+(nats/debug): Published message to audit.echo with reply _INBOX.WVCSLRSN64GJVHDM4OZ872.11
+(nats/debug): Published message to audit.echo with reply _INBOX.WVCSLRSN64GJVHDM4OZ872.13
+(nats/debug): Published message to audit.echo with reply _INBOX.WVCSLRSN64GJVHDM4OZ872.10
+(nats/debug): Read 48 bytes: MSG _INBOX.WVCSLRSN64GJVHDM4OZ872.12 4 4
+echo
+
+(nats/debug): Delivering message to subscription 4: echo
+(nats/debug): Unsubscribed from audit.churn with sid 15
+(nats/debug): Read 48 bytes: MSG _INBOX.WVCSLRSN64GJVHDM4OZ872.11 4 4
+echo
+
+(nats/debug): Delivering message to subscription 4: echo
+(nats/debug): Read 48 bytes: MSG _INBOX.WVCSLRSN64GJVHDM4OZ872.13 4 4
+echo
+
+(nats/debug): Subscribed to audit.churn with sid 16 (sync)
+(nats/debug): Delivering message to subscription 4: echo
+(nats/debug): Read 48 bytes: MSG _INBOX.WVCSLRSN64GJVHDM4OZ872.10 4 4
+echo
+
+(nats/debug): Delivering message to subscription 4: echo
+(nats/debug): Unsubscribed from audit.churn with sid 14
+(nats/debug): Unsubscribed from audit.churn with sid 13
+(nats/debug): Unsubscribed from audit.churn with sid 12
+(nats/debug): Published message to audit.echo with reply _INBOX.WVCSLRSN64GJVHDM4OZ872.14
+(nats/debug): Subscribed to audit.churn with sid 18 (sync)
+(nats/debug): Subscribed to audit.churn with sid 17 (sync)
+(nats/debug): Read 48 bytes: MSG _INBOX.WVCSLRSN64GJVHDM4OZ872.14 4 4
+echo
+
+(nats/debug): Delivering message to subscription 4: echo
+(nats/debug): Subscribed to audit.churn with sid 19 (sync)
+(nats/debug): Published message to audit.echo with reply _INBOX.WVCSLRSN64GJVHDM4OZ872.15
+(nats/debug): Published message to audit.echo with reply _INBOX.WVCSLRSN64GJVHDM4OZ872.16
+(nats/debug): Unsubscribed from audit.churn with sid 16
+(nats/debug): Published message to audit.echo with reply _INBOX.WVCSLRSN64GJVHDM4OZ872.17
+(nats/debug): Read 48 bytes: MSG _INBOX.WVCSLRSN64GJVHDM4OZ872.15 4 4
+echo
+
+(nats/debug): Delivering message to subscription 4: echo
+(nats/debug): Subscribed to audit.churn with sid 20 (sync)
+(nats/debug): Read 48 bytes: MSG _INBOX.WVCSLRSN64GJVHDM4OZ872.16 4 4
+echo
+
+(nats/debug): Unsubscribed from audit.churn with sid 18
+(nats/debug): Delivering message to subscription 4: echo
+(nats/debug): Read 48 bytes: MSG _INBOX.WVCSLRSN64GJVHDM4OZ872.17 4 4
+echo
+
+(nats/debug): Delivering message to subscription 4: echo
+(nats/debug): Unsubscribed from audit.churn with sid 19
+(nats/debug): Unsubscribed from audit.churn with sid 17
+(nats/debug): Published message to audit.echo with reply _INBOX.WVCSLRSN64GJVHDM4OZ872.18
+(nats/debug): Subscribed to audit.churn with sid 21 (sync)
+(nats/debug): Read 48 bytes: MSG _INBOX.WVCSLRSN64GJVHDM4OZ872.18 4 4
+echo
+
+(nats/debug): Delivering message to subscription 4: echo
+(nats/debug): Unsubscribed from audit.churn with sid 20
+(nats/debug): Published message to audit.echo with reply _INBOX.WVCSLRSN64GJVHDM4OZ872.19
+(nats/debug): Subscribed to audit.churn with sid 23 (sync)
+(nats/debug): Subscribed to audit.churn with sid 22 (sync)
+(nats/debug): Read 48 bytes: MSG _INBOX.WVCSLRSN64GJVHDM4OZ872.19 4 4
+echo
+
+(nats/debug): Delivering message to subscription 4: echo
+(nats/debug): Published message to audit.echo with reply _INBOX.WVCSLRSN64GJVHDM4OZ872.21
+(nats/debug): Unsubscribed from audit.churn with sid 21
+(nats/debug): Subscribed to audit.churn with sid 24 (sync)
+(nats/debug): Published message to audit.echo with reply _INBOX.WVCSLRSN64GJVHDM4OZ872.20
+(nats/debug): Read 48 bytes: MSG _INBOX.WVCSLRSN64GJVHDM4OZ872.21 4 4
+echo
+
+(nats/debug): Delivering message to subscription 4: echo
+(nats/debug): Read 48 bytes: MSG _INBOX.WVCSLRSN64GJVHDM4OZ872.20 4 4
+echo
+
+(nats/debug): Delivering message to subscription 4: echo
+(nats/debug): Published message to audit.echo with reply _INBOX.WVCSLRSN64GJVHDM4OZ872.22
+(nats/debug): Unsubscribed from audit.churn with sid 22
+(nats/debug): Unsubscribed from audit.churn with sid 23
+(nats/debug): Subscribed to audit.churn with sid 25 (sync)
+(nats/debug): Read 48 bytes: MSG _INBOX.WVCSLRSN64GJVHDM4OZ872.22 4 4
+echo
+
+(nats/debug): Delivering message to subscription 4: echo
+(nats/debug): Subscribed to audit.churn with sid 26 (sync)
+(nats/debug): Unsubscribed from audit.churn with sid 24
+(nats/debug): Published message to audit.echo with reply _INBOX.WVCSLRSN64GJVHDM4OZ872.23
+(nats/debug): Subscribed to audit.churn with sid 28 (sync)
+(nats/debug): Subscribed to audit.churn with sid 27 (sync)
+(nats/debug): Read 48 bytes: MSG _INBOX.WVCSLRSN64GJVHDM4OZ872.23 4 4
+echo
+
+(nats/debug): Delivering message to subscription 4: echo
+(nats/debug): Published message to audit.echo with reply _INBOX.WVCSLRSN64GJVHDM4OZ872.24
+(nats/debug): Unsubscribed from audit.churn with sid 25
+(nats/debug): Published message to audit.echo with reply _INBOX.WVCSLRSN64GJVHDM4OZ872.25
+(nats/debug): Read 48 bytes: MSG _INBOX.WVCSLRSN64GJVHDM4OZ872.24 4 4
+echo
+
+(nats/debug): Delivering message to subscription 4: echo
+(nats/debug): Published message to audit.echo with reply _INBOX.WVCSLRSN64GJVHDM4OZ872.26
+(nats/debug): Unsubscribed from audit.churn with sid 26
+(nats/debug): Subscribed to audit.churn with sid 29 (sync)
+(nats/debug): Read 48 bytes: MSG _INBOX.WVCSLRSN64GJVHDM4OZ872.25 4 4
+echo
+
+(nats/debug): Delivering message to subscription 4: echo
+(nats/debug): Read 48 bytes: MSG _INBOX.WVCSLRSN64GJVHDM4OZ872.26 4 4
+echo
+
+(nats/debug): Delivering message to subscription 4: echo
+(nats/debug): Unsubscribed from audit.churn with sid 28
+(nats/debug): Subscribed to audit.churn with sid 30 (sync)
+(nats/debug): Unsubscribed from audit.churn with sid 27
+(nats/debug): Published message to audit.echo with reply _INBOX.WVCSLRSN64GJVHDM4OZ872.27
+(nats/debug): Published message to audit.echo with reply _INBOX.WVCSLRSN64GJVHDM4OZ872.28
+(nats/debug): Read 48 bytes: MSG _INBOX.WVCSLRSN64GJVHDM4OZ872.27 4 4
+echo
+
+(nats/debug): Delivering message to subscription 4: echo
+(nats/debug): Subscribed to audit.churn with sid 32 (sync)
+(nats/debug): Subscribed to audit.churn with sid 31 (sync)
+(nats/debug): Unsubscribed from audit.churn with sid 29
+(nats/debug): Read 48 bytes: MSG _INBOX.WVCSLRSN64GJVHDM4OZ872.28 4 4
+echo
+
+(nats/debug): Delivering message to subscription 4: echo
+(nats/debug): Unsubscribed from audit.churn with sid 30
+(nats/debug): Subscribed to audit.churn with sid 33 (sync)
+(nats/debug): Published message to audit.echo with reply _INBOX.WVCSLRSN64GJVHDM4OZ872.30
+(nats/debug): Published message to audit.echo with reply _INBOX.WVCSLRSN64GJVHDM4OZ872.29
+(nats/debug): Subscribed to audit.churn with sid 34 (sync)
+(nats/debug): Published message to audit.echo with reply _INBOX.WVCSLRSN64GJVHDM4OZ872.31
+(nats/debug): Read 48 bytes: MSG _INBOX.WVCSLRSN64GJVHDM4OZ872.30 4 4
+echo
+
+(nats/debug): Delivering message to subscription 4: echo
+(nats/debug): Published message to audit.echo with reply _INBOX.WVCSLRSN64GJVHDM4OZ872.32
+(nats/debug): Read 48 bytes: MSG _INBOX.WVCSLRSN64GJVHDM4OZ872.29 4 4
+echo
+
+(nats/debug): Delivering message to subscription 4: echo
+(nats/debug): Unsubscribed from audit.churn with sid 31
+(nats/debug): Read 48 bytes: MSG _INBOX.WVCSLRSN64GJVHDM4OZ872.31 4 4
+echo
+
+(nats/debug): Delivering message to subscription 4: echo
+(nats/debug): Read 48 bytes: MSG _INBOX.WVCSLRSN64GJVHDM4OZ872.32 4 4
+echo
+
+(nats/debug): Delivering message to subscription 4: echo
+(nats/debug): Subscribed to audit.churn with sid 35 (sync)
+(nats/debug): Unsubscribed from audit.churn with sid 33
+(nats/debug): Unsubscribed from audit.churn with sid 34
+(nats/debug): Unsubscribed from audit.churn with sid 32
+(nats/debug): Published message to audit.echo with reply _INBOX.WVCSLRSN64GJVHDM4OZ872.33
+(nats/debug): Subscribed to audit.churn with sid 36 (sync)
+(nats/debug): Subscribed to audit.churn with sid 37 (sync)
+(nats/debug): Read 48 bytes: MSG _INBOX.WVCSLRSN64GJVHDM4OZ872.33 4 4
+echo
+
+(nats/debug): Delivering message to subscription 4: echo
+(nats/debug): Subscribed to audit.churn with sid 38 (sync)
+(nats/debug): Published message to audit.echo with reply _INBOX.WVCSLRSN64GJVHDM4OZ872.34
+(nats/debug): Unsubscribed from audit.churn with sid 35
+(nats/debug): Published message to audit.echo with reply _INBOX.WVCSLRSN64GJVHDM4OZ872.35
+(nats/debug): Read 48 bytes: MSG _INBOX.WVCSLRSN64GJVHDM4OZ872.34 4 4
+echo
+
+(nats/debug): Delivering message to subscription 4: echo
+(nats/debug): Unsubscribed from audit.churn with sid 36
+(nats/debug): Subscribed to audit.churn with sid 39 (sync)
+(nats/debug): Read 48 bytes: MSG _INBOX.WVCSLRSN64GJVHDM4OZ872.35 4 4
+echo
+
+(nats/debug): Delivering message to subscription 4: echo
+(nats/debug): Published message to audit.echo with reply _INBOX.WVCSLRSN64GJVHDM4OZ872.37
+(nats/debug): Unsubscribed from audit.churn with sid 37
+(nats/debug): Published message to audit.echo with reply _INBOX.WVCSLRSN64GJVHDM4OZ872.36
+(nats/debug): Subscribed to audit.churn with sid 40 (sync)
+(nats/debug): Read 48 bytes: MSG _INBOX.WVCSLRSN64GJVHDM4OZ872.37 4 4
+echo
+
+(nats/debug): Delivering message to subscription 4: echo
+(nats/debug): Read 48 bytes: MSG _INBOX.WVCSLRSN64GJVHDM4OZ872.36 4 4
+echo
+
+(nats/debug): Delivering message to subscription 4: echo
+(nats/debug): Unsubscribed from audit.churn with sid 39
+(nats/debug): Subscribed to audit.churn with sid 41 (sync)
+(nats/debug): Unsubscribed from audit.churn with sid 38
+(nats/debug): Published message to audit.echo with reply _INBOX.WVCSLRSN64GJVHDM4OZ872.38
+(nats/debug): Subscribed to audit.churn with sid 42 (sync)
+(nats/debug): Read 48 bytes: MSG _INBOX.WVCSLRSN64GJVHDM4OZ872.38 4 4
+echo
+
+(nats/debug): Delivering message to subscription 4: echo
+(nats/debug): Published message to audit.echo with reply _INBOX.WVCSLRSN64GJVHDM4OZ872.39
+(nats/debug): Subscribed to audit.churn with sid 43 (sync)
+(nats/debug): Read 48 bytes: MSG _INBOX.WVCSLRSN64GJVHDM4OZ872.39 4 4
+echo
+
+(nats/debug): Delivering message to subscription 4: echo
+(nats/debug): Unsubscribed from audit.churn with sid 40
+(nats/debug): Published message to audit.echo with reply _INBOX.WVCSLRSN64GJVHDM4OZ872.40
+(nats/debug): Unsubscribed from audit.churn with sid 41
+(nats/debug): Published message to audit.echo with reply _INBOX.WVCSLRSN64GJVHDM4OZ872.41
+(nats/debug): Read 48 bytes: MSG _INBOX.WVCSLRSN64GJVHDM4OZ872.40 4 4
+echo
+
+(nats/debug): Delivering message to subscription 4: echo
+(nats/debug): Subscribed to audit.churn with sid 44 (sync)
+(nats/debug): Read 48 bytes: MSG _INBOX.WVCSLRSN64GJVHDM4OZ872.41 4 4
+echo
+
+(nats/debug): Delivering message to subscription 4: echo
+(nats/debug): Unsubscribed from audit.churn with sid 42
+(nats/debug): Unsubscribed from audit.churn with sid 43
+(nats/debug): Published message to audit.echo with reply _INBOX.WVCSLRSN64GJVHDM4OZ872.42
+(nats/debug): Subscribed to audit.churn with sid 45 (sync)
+(nats/debug): Read 48 bytes: MSG _INBOX.WVCSLRSN64GJVHDM4OZ872.42 4 4
+echo
+
+(nats/debug): Delivering message to subscription 4: echo
+(nats/debug): Subscribed to audit.churn with sid 46 (sync)
+(nats/debug): Subscribed to audit.churn with sid 47 (sync)
+(nats/debug): Published message to audit.echo with reply _INBOX.WVCSLRSN64GJVHDM4OZ872.44
+(nats/debug): Unsubscribed from audit.churn with sid 44
+(nats/debug): Published message to audit.echo with reply _INBOX.WVCSLRSN64GJVHDM4OZ872.43
+(nats/debug): Published message to audit.echo with reply _INBOX.WVCSLRSN64GJVHDM4OZ872.45
+(nats/debug): Read 48 bytes: MSG _INBOX.WVCSLRSN64GJVHDM4OZ872.44 4 4
+echo
+
+(nats/debug): Delivering message to subscription 4: echo
+(nats/debug): Subscribed to audit.churn with sid 48 (sync)
+(nats/debug): Read 48 bytes: MSG _INBOX.WVCSLRSN64GJVHDM4OZ872.43 4 4
+echo
+
+(nats/debug): Delivering message to subscription 4: echo
+(nats/debug): Unsubscribed from audit.churn with sid 46
+(nats/debug): Read 48 bytes: MSG _INBOX.WVCSLRSN64GJVHDM4OZ872.45 4 4
+echo
+
+(nats/debug): Delivering message to subscription 4: echo
+(nats/debug): Unsubscribed from audit.churn with sid 47
+(nats/debug): Published message to audit.echo with reply _INBOX.WVCSLRSN64GJVHDM4OZ872.46
+(nats/debug): Subscribed to audit.churn with sid 49 (sync)
+(nats/debug): Unsubscribed from audit.churn with sid 45
+(nats/debug): Read 48 bytes: MSG _INBOX.WVCSLRSN64GJVHDM4OZ872.46 4 4
+echo
+
+(nats/debug): Delivering message to subscription 4: echo
+(nats/debug): Subscribed to audit.churn with sid 50 (sync)
+(nats/debug): Unsubscribed from audit.churn with sid 48
+(nats/debug): Published message to audit.echo with reply _INBOX.WVCSLRSN64GJVHDM4OZ872.47
+(nats/debug): Subscribed to audit.churn with sid 51 (sync)
+(nats/debug): Published message to audit.echo with reply _INBOX.WVCSLRSN64GJVHDM4OZ872.48
+(nats/debug): Read 48 bytes: MSG _INBOX.WVCSLRSN64GJVHDM4OZ872.47 4 4
+echo
+
+(nats/debug): Delivering message to subscription 4: echo
+(nats/debug): Unsubscribed from audit.churn with sid 49
+(nats/debug): Subscribed to audit.churn with sid 52 (sync)
+(nats/debug): Read 48 bytes: MSG _INBOX.WVCSLRSN64GJVHDM4OZ872.48 4 4
+echo
+
+(nats/debug): Delivering message to subscription 4: echo
+(nats/debug): Unsubscribed from audit.churn with sid 50
+(nats/debug): Subscribed to audit.churn with sid 53 (sync)
+(nats/debug): Published message to audit.echo with reply _INBOX.WVCSLRSN64GJVHDM4OZ872.50
+(nats/debug): Published message to audit.echo with reply _INBOX.WVCSLRSN64GJVHDM4OZ872.49
+(nats/debug): Read 48 bytes: MSG _INBOX.WVCSLRSN64GJVHDM4OZ872.50 4 4
+echo
+
+(nats/debug): Delivering message to subscription 4: echo
+(nats/debug): Unsubscribed from audit.churn with sid 52
+(nats/debug): Read 48 bytes: MSG _INBOX.WVCSLRSN64GJVHDM4OZ872.49 4 4
+echo
+
+(nats/debug): Published message to audit.echo with reply _INBOX.WVCSLRSN64GJVHDM4OZ872.51
+(nats/debug): Delivering message to subscription 4: echo
+(nats/debug): Unsubscribed from audit.churn with sid 51
+(nats/debug): Read 48 bytes: MSG _INBOX.WVCSLRSN64GJVHDM4OZ872.51 4 4
+echo
+
+(nats/debug): Delivering message to subscription 4: echo
+(nats/debug): Subscribed to audit.churn with sid 55 (sync)
+(nats/debug): Unsubscribed from audit.churn with sid 53
+(nats/debug): Subscribed to audit.churn with sid 54 (sync)
+(nats/debug): Published message to audit.echo with reply _INBOX.WVCSLRSN64GJVHDM4OZ872.52
+(nats/debug): Subscribed to audit.churn with sid 57 (sync)
+(nats/debug): Subscribed to audit.churn with sid 56 (sync)
+(nats/debug): Read 48 bytes: MSG _INBOX.WVCSLRSN64GJVHDM4OZ872.52 4 4
+echo
+
+(nats/debug): Delivering message to subscription 4: echo
+(nats/debug): Published message to audit.echo with reply _INBOX.WVCSLRSN64GJVHDM4OZ872.55
+(nats/debug): Published message to audit.echo with reply _INBOX.WVCSLRSN64GJVHDM4OZ872.53
+(nats/debug): Read 48 bytes: MSG _INBOX.WVCSLRSN64GJVHDM4OZ872.55 4 4
+echo
+
+(nats/debug): Delivering message to subscription 4: echo
+(nats/debug): Unsubscribed from audit.churn with sid 55
+(nats/debug): Published message to audit.echo with reply _INBOX.WVCSLRSN64GJVHDM4OZ872.54
+(nats/debug): Unsubscribed from audit.churn with sid 56
+(nats/debug): Read 48 bytes: MSG _INBOX.WVCSLRSN64GJVHDM4OZ872.53 4 4
+echo
+
+(nats/debug): Delivering message to subscription 4: echo
+(nats/debug): Subscribed to audit.churn with sid 58 (sync)
+(nats/debug): Read 48 bytes: MSG _INBOX.WVCSLRSN64GJVHDM4OZ872.54 4 4
+echo
+
+(nats/debug): Delivering message to subscription 4: echo
+(nats/debug): Unsubscribed from audit.churn with sid 57
+(nats/debug): Published message to audit.echo with reply _INBOX.WVCSLRSN64GJVHDM4OZ872.56
+(nats/debug): Subscribed to audit.churn with sid 59 (sync)
+(nats/debug): Unsubscribed from audit.churn with sid 54
+(nats/debug): Subscribed to audit.churn with sid 60 (sync)
+(nats/debug): Read 48 bytes: MSG _INBOX.WVCSLRSN64GJVHDM4OZ872.56 4 4
+echo
+
+(nats/debug): Delivering message to subscription 4: echo
+(nats/debug): Unsubscribed from audit.churn with sid 58
+(nats/debug): Published message to audit.echo with reply _INBOX.WVCSLRSN64GJVHDM4OZ872.57
+(nats/debug): Published message to audit.echo with reply _INBOX.WVCSLRSN64GJVHDM4OZ872.58
+(nats/debug): Subscribed to audit.churn with sid 61 (sync)
+(nats/debug): Read 48 bytes: MSG _INBOX.WVCSLRSN64GJVHDM4OZ872.57 4 4
+echo
+
+(nats/debug): Delivering message to subscription 4: echo
+(nats/debug): Subscribed to audit.churn with sid 62 (sync)
+(nats/debug): Read 48 bytes: MSG _INBOX.WVCSLRSN64GJVHDM4OZ872.58 4 4
+echo
+
+(nats/debug): Delivering message to subscription 4: echo
+(nats/debug): Unsubscribed from audit.churn with sid 60
+(nats/debug): Unsubscribed from audit.churn with sid 59
+(nats/debug): Published message to audit.echo with reply _INBOX.WVCSLRSN64GJVHDM4OZ872.60
+(nats/debug): Published message to audit.echo with reply _INBOX.WVCSLRSN64GJVHDM4OZ872.59
+(nats/debug): Read 48 bytes: MSG _INBOX.WVCSLRSN64GJVHDM4OZ872.60 4 4
+echo
+
+(nats/debug): Delivering message to subscription 4: echo
+(nats/debug): Subscribed to audit.churn with sid 64 (sync)
+(nats/debug): Subscribed to audit.churn with sid 63 (sync)
+(nats/debug): Unsubscribed from audit.churn with sid 62
+(nats/debug): Read 48 bytes: MSG _INBOX.WVCSLRSN64GJVHDM4OZ872.59 4 4
+echo
+
+(nats/debug): Delivering message to subscription 4: echo
+(nats/debug): Unsubscribed from audit.churn with sid 61
+(nats/debug): Published message to audit.echo with reply _INBOX.WVCSLRSN64GJVHDM4OZ872.61
+(nats/debug): Published message to audit.echo with reply _INBOX.WVCSLRSN64GJVHDM4OZ872.62
+(nats/debug): Subscribed to audit.churn with sid 65 (sync)
+(nats/debug): Read 48 bytes: MSG _INBOX.WVCSLRSN64GJVHDM4OZ872.61 4 4
+echo
+
+(nats/debug): Delivering message to subscription 4: echo
+(nats/debug): Read 48 bytes: MSG _INBOX.WVCSLRSN64GJVHDM4OZ872.62 4 4
+echo
+
+(nats/debug): Delivering message to subscription 4: echo
+(nats/debug): Unsubscribed from audit.churn with sid 64
+(nats/debug): Subscribed to audit.churn with sid 66 (sync)
+(nats/debug): Unsubscribed from audit.churn with sid 63
+(nats/debug): Published message to audit.echo with reply _INBOX.WVCSLRSN64GJVHDM4OZ872.63
+(nats/debug): Published message to audit.echo with reply _INBOX.WVCSLRSN64GJVHDM4OZ872.64
+(nats/debug): Subscribed to audit.churn with sid 67 (sync)
+(nats/debug): Read 48 bytes: MSG _INBOX.WVCSLRSN64GJVHDM4OZ872.63 4 4
+echo
+
+(nats/debug): Delivering message to subscription 4: echo
+(nats/debug): Subscribed to audit.churn with sid 68 (sync)
+(nats/debug): Read 48 bytes: MSG _INBOX.WVCSLRSN64GJVHDM4OZ872.64 4 4
+echo
+
+(nats/debug): Delivering message to subscription 4: echo
+(nats/debug): Unsubscribed from audit.churn with sid 65
+(nats/debug): Unsubscribed from audit.churn with sid 66
+(nats/debug): Subscribed to audit.churn with sid 69 (sync)
+(nats/debug): Published message to audit.echo with reply _INBOX.WVCSLRSN64GJVHDM4OZ872.65
+(nats/debug): Published message to audit.echo with reply _INBOX.WVCSLRSN64GJVHDM4OZ872.67
+(nats/debug): Subscribed to audit.churn with sid 70 (sync)
+(nats/debug): Read 48 bytes: MSG _INBOX.WVCSLRSN64GJVHDM4OZ872.65 4 4
+echo
+
+(nats/debug): Delivering message to subscription 4: echo
+(nats/debug): Read 48 bytes: MSG _INBOX.WVCSLRSN64GJVHDM4OZ872.67 4 4
+echo
+
+(nats/debug): Delivering message to subscription 4: echo
+(nats/debug): Published message to audit.echo with reply _INBOX.WVCSLRSN64GJVHDM4OZ872.66
+(nats/debug): Unsubscribed from audit.churn with sid 69
+(nats/debug): Unsubscribed from audit.churn with sid 67
+(nats/debug): Published message to audit.echo with reply _INBOX.WVCSLRSN64GJVHDM4OZ872.68
+(nats/debug): Subscribed to audit.churn with sid 71 (sync)
+(nats/debug): Read 48 bytes: MSG _INBOX.WVCSLRSN64GJVHDM4OZ872.66 4 4
+echo
+
+(nats/debug): Delivering message to subscription 4: echo
+(nats/debug): Read 48 bytes: MSG _INBOX.WVCSLRSN64GJVHDM4OZ872.68 4 4
+echo
+
+(nats/debug): Delivering message to subscription 4: echo
+(nats/debug): Unsubscribed from audit.churn with sid 70
+(nats/debug): Unsubscribed from audit.churn with sid 68
+(nats/debug): Subscribed to audit.churn with sid 72 (sync)
+(nats/debug): Published message to audit.echo with reply _INBOX.WVCSLRSN64GJVHDM4OZ872.70
+(nats/debug): Subscribed to audit.churn with sid 73 (sync)
+(nats/debug): Read 48 bytes: MSG _INBOX.WVCSLRSN64GJVHDM4OZ872.70 4 4
+echo
+
+(nats/debug): Delivering message to subscription 4: echo
+(nats/debug): Published message to audit.echo with reply _INBOX.WVCSLRSN64GJVHDM4OZ872.69
+(nats/debug): Published message to audit.echo with reply _INBOX.WVCSLRSN64GJVHDM4OZ872.71
+(nats/debug): Subscribed to audit.churn with sid 74 (sync)
+(nats/debug): Unsubscribed from audit.churn with sid 72
+(nats/debug): Read 48 bytes: MSG _INBOX.WVCSLRSN64GJVHDM4OZ872.69 4 4
+echo
+
+(nats/debug): Delivering message to subscription 4: echo
+(nats/debug): Unsubscribed from audit.churn with sid 71
+(nats/debug): Read 48 bytes: MSG _INBOX.WVCSLRSN64GJVHDM4OZ872.71 4 4
+echo
+
+(nats/debug): Delivering message to subscription 4: echo
+(nats/debug): Unsubscribed from audit.churn with sid 73
+(nats/debug): Subscribed to audit.churn with sid 75 (sync)
+(nats/debug): Published message to audit.echo with reply _INBOX.WVCSLRSN64GJVHDM4OZ872.72
+(nats/debug): Read 48 bytes: MSG _INBOX.WVCSLRSN64GJVHDM4OZ872.72 4 4
+echo
+
+(nats/debug): Delivering message to subscription 4: echo
+(nats/debug): Subscribed to audit.churn with sid 76 (sync)
+(nats/debug): Unsubscribed from audit.churn with sid 74
+(nats/debug): Published message to audit.echo with reply _INBOX.WVCSLRSN64GJVHDM4OZ872.73
+(nats/debug): Published message to audit.echo with reply _INBOX.WVCSLRSN64GJVHDM4OZ872.74
+(nats/debug): Read 48 bytes: MSG _INBOX.WVCSLRSN64GJVHDM4OZ872.73 4 4
+echo
+
+(nats/debug): Delivering message to subscription 4: echo
+(nats/debug): Subscribed to audit.churn with sid 78 (sync)
+(nats/debug): Subscribed to audit.churn with sid 77 (sync)
+(nats/debug): Unsubscribed from audit.churn with sid 75
+(nats/debug): Read 48 bytes: MSG _INBOX.WVCSLRSN64GJVHDM4OZ872.74 4 4
+echo
+
+(nats/debug): Delivering message to subscription 4: echo
+(nats/debug): Unsubscribed from audit.churn with sid 76
+(nats/debug): Published message to audit.echo with reply _INBOX.WVCSLRSN64GJVHDM4OZ872.75
+(nats/debug): Published message to audit.echo with reply _INBOX.WVCSLRSN64GJVHDM4OZ872.76
+(nats/debug): Read 48 bytes: MSG _INBOX.WVCSLRSN64GJVHDM4OZ872.75 4 4
+echo
+
+(nats/debug): Delivering message to subscription 4: echo
+(nats/debug): Unsubscribed from audit.churn with sid 78
+(nats/debug): Read 48 bytes: MSG _INBOX.WVCSLRSN64GJVHDM4OZ872.76 4 4
+echo
+
+(nats/debug): Delivering message to subscription 4: echo
+(nats/debug): Subscribed to audit.churn with sid 79 (sync)
+(nats/debug): Unsubscribed from audit.churn with sid 77
+(nats/debug): Published message to audit.echo with reply _INBOX.WVCSLRSN64GJVHDM4OZ872.77
+(nats/debug): Subscribed to audit.churn with sid 80 (sync)
+(nats/debug): Published message to audit.echo with reply _INBOX.WVCSLRSN64GJVHDM4OZ872.78
+(nats/debug): Read 48 bytes: MSG _INBOX.WVCSLRSN64GJVHDM4OZ872.77 4 4
+echo
+
+(nats/debug): Delivering message to subscription 4: echo
+(nats/debug): Unsubscribed from audit.churn with sid 79
+(nats/debug): Read 48 bytes: MSG _INBOX.WVCSLRSN64GJVHDM4OZ872.78 4 4
+echo
+
+(nats/debug): Delivering message to subscription 4: echo
+(nats/debug): Unsubscribed from audit.churn with sid 80
+(nats/debug): Subscribed to audit.churn with sid 81 (sync)
+(nats/debug): Published message to audit.echo with reply _INBOX.WVCSLRSN64GJVHDM4OZ872.79
+(nats/debug): Read 48 bytes: MSG _INBOX.WVCSLRSN64GJVHDM4OZ872.79 4 4
+echo
+
+(nats/debug): Delivering message to subscription 4: echo
+(nats/debug): Unsubscribed from audit.churn with sid 81
+AUDIT COMPLETED 80
+(nats/debug): Closing connection
+(nats/debug): Subscription 4 queue closed, stopping handler
+(nats/debug): Handler fiber stopped for subscription 4
+(nats/debug): Flusher loop stopped
+(nats/debug): Reader loop exited
+(nats/debug): Disconnected
+(nats/debug): Manager loop exited
+(nats/debug): connection already closed; UNSUB for sid 4 not sent (the server drops it anyway)
+(nats/debug): Unsubscribed from _INBOX.WVCSLRSN64GJVHDM4OZ872.* with sid 4
+[32mOK[0m (40.02ms)
+[32m
+1 of 1 test passed
+[0m
+Slowest 1 test: 
+  40.02ms	connection.test.audit fault worker
+

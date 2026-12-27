@@ -1,0 +1,22 @@
+{
+  "scenario": "concurrent",
+  "client": "rust",
+  "iteration": 1,
+  "revision": "cb32876970b63e55710cc3871e37e48df8eb1f06",
+  "server_version": "2.15.4",
+  "observations": [
+    "AUDIT CONNECTED",
+    "AUDIT RESTORED",
+    "AUDIT COMPLETED 80"
+  ],
+  "exit_code": 0,
+  "echo_replies": 80,
+  "fault_events": [],
+  "server_config": "listen: 127.0.0.1:58292\nmax_payload: 2097152\njetstream { store_dir: \"/Users/nevendrean/code/zig/nats.zig/audit/faults/results/concurrent-rust-1/store\" }\n",
+  "elapsed_seconds": 0.3,
+  "cleanup": {
+    "worker_reaped": true,
+    "server_reaped": true
+  },
+  "verdict": "contract_met"
+}

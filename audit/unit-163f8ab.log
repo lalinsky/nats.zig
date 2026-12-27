@@ -1,0 +1,11 @@
+[0K[32m
+145 of 145 tests passed
+[0m[33m2 tests skipped
+[0m
+Slowest 5 tests: 
+  24.42ms	queue.test.close wakes waitForSpace
+  24.86ms	tls_test.test.tls: mtls client certificate round-trip
+  25.36ms	queue.test.waitForSpace returns when space is freed
+  31.90ms	tls_test.test.tls: reconnect to a discovered server stays on tls
+  206.37ms	tls_test.test.tls: close during a stalled handshake does not hang
+

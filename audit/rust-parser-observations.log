@@ -1,0 +1,30 @@
+   Compiling async-nats v0.53.0 (/private/tmp/nats-rs-audit/async-nats)
+warning: use of deprecated associated function `tokio_rustls::rustls::ClientConfig::builder`: use `builder_with_provider()` instead
+   --> async-nats/src/tls.rs:144:41
+    |
+144 |             let builder = ClientConfig::builder().with_root_certificates(root_store);
+    |                                         ^^^^^^^
+    |
+    = note: `#[warn(deprecated)]` on by default
+
+warning: `async-nats` (lib) generated 1 warning
+warning: use of deprecated associated function `tokio_rustls::rustls::ClientConfig::builder`: use `builder_with_provider()` instead
+    --> async-nats/src/connector.rs:1677:55
+     |
+1677 |         let tls_client_config = rustls::ClientConfig::builder()
+     |                                                       ^^^^^^^
+
+warning: `async-nats` (lib test) generated 2 warnings (1 duplicate)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 1.83s
+     Running unittests src/lib.rs (target/debug/deps/async_nats-6ba255cf5a3a95f6)
+
+running 1 test
+audit incomplete_trailer: Ok(None)
+audit malformed_trailer: Ok(Some(Message { sid: 1, subject: Subject { bytes: b"foo" }, reply: None, payload: b"x", headers: None, status: None, description: None, length: 4 }))
+audit tabs: Err(Custom { kind: InvalidInput, error: "invalid number of arguments after MSG" })
+audit surplus_args: Err(Custom { kind: InvalidInput, error: "invalid number of arguments after MSG" })
+audit lowercase_ping: Err(Custom { kind: InvalidInput, error: "invalid server operation: 'ping\r\n'" })
+test connection::audit_parser_observations::audit_parser_observations ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 123 filtered out; finished in 0.00s
+

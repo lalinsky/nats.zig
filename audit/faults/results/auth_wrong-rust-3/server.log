@@ -1,0 +1,31 @@
+[54917] 2026/12/27 14:57:10.210268 [INF] Starting nats-server
+[54917] 2026/12/27 14:57:10.210553 [INF]   Version:  2.15.4
+[54917] 2026/12/27 14:57:10.210562 [INF]   Git:      [not set]
+[54917] 2026/12/27 14:57:10.210567 [INF]   Name:     NBWJDNLXROCLJGJAIWR5G2N46YCF3QEM7BJ6CWKIA7UOQM6YLUOPTRV5
+[54917] 2026/12/27 14:57:10.210576 [INF]   Node:     nDzRXau3
+[54917] 2026/12/27 14:57:10.210580 [INF]   ID:       NBWJDNLXROCLJGJAIWR5G2N46YCF3QEM7BJ6CWKIA7UOQM6YLUOPTRV5
+[54917] 2026/12/27 14:57:10.210592 [INF] Using configuration file: /Users/nevendrean/code/zig/nats.zig/audit/faults/results/auth_wrong-rust-3/server.conf (sha256:54f4be1fe5ae7ce28baaa56aeb96264d971d5a58b4bce7e44d712387facb6df9)
+[54917] 2026/12/27 14:57:10.210753 [INF] Starting JetStream
+[54917] 2026/12/27 14:57:10.211044 [INF]     _ ___ _____ ___ _____ ___ ___   _   __  __
+[54917] 2026/12/27 14:57:10.211050 [INF]  _ | | __|_   _/ __|_   _| _ \ __| /_\ |  \/  |
+[54917] 2026/12/27 14:57:10.211054 [INF] | || | _|  | | \__ \ | | |   / _| / _ \| |\/| |
+[54917] 2026/12/27 14:57:10.211062 [INF]  \__/|___| |_| |___/ |_| |_|_\___/_/ \_\_|  |_|
+[54917] 2026/12/27 14:57:10.211067 [INF] 
+[54917] 2026/12/27 14:57:10.211071 [INF]          https://docs.nats.io/jetstream
+[54917] 2026/12/27 14:57:10.211075 [INF] 
+[54917] 2026/12/27 14:57:10.211078 [INF] ---------------- JETSTREAM ----------------
+[54917] 2026/12/27 14:57:10.211081 [INF]   Strict:          true
+[54917] 2026/12/27 14:57:10.211086 [INF]   Max Memory:      12.00 GB
+[54917] 2026/12/27 14:57:10.211090 [INF]   Max Storage:     88.08 GB
+[54917] 2026/12/27 14:57:10.211093 [INF]   Store Directory: "/Users/nevendrean/code/zig/nats.zig/audit/faults/results/auth_wrong-rust-3/store/jetstream"
+[54917] 2026/12/27 14:57:10.211097 [INF]   API Level:       5
+[54917] 2026/12/27 14:57:10.211100 [INF] -------------------------------------------
+[54917] 2026/12/27 14:57:10.211360 [INF] Took 601.334µs to start JetStream
+[54917] 2026/12/27 14:57:10.211405 [INF] Listening for client connections on 127.0.0.1:59258
+[54917] 2026/12/27 14:57:10.211414 [INF] Server is ready
+[54917] 2026/12/27 14:57:10.281238 [ERR] 127.0.0.1:59261 - cid:6 - authentication error - Token "[REDACTED]"
+[54917] 2026/12/27 14:57:10.282821 [INF] Trapped "terminated" signal
+[54917] 2026/12/27 14:57:10.282883 [INF] Initiating Shutdown...
+[54917] 2026/12/27 14:57:10.282899 [INF] Initiating JetStream Shutdown...
+[54917] 2026/12/27 14:57:10.282909 [INF] JetStream Shutdown
+[54917] 2026/12/27 14:57:10.282970 [INF] Server Exiting..

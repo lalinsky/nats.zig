@@ -1,0 +1,30 @@
+[54000] 2026/12/27 14:56:03.887743 [INF] Starting nats-server
+[54000] 2026/12/27 14:56:03.887937 [INF]   Version:  2.15.4
+[54000] 2026/12/27 14:56:03.887961 [INF]   Git:      [not set]
+[54000] 2026/12/27 14:56:03.887971 [INF]   Name:     NBGNDYYMBVGJCHQ5Z7YTKBME5WYYD3BLND6KFLTBO67CQ364EBMN4UOS
+[54000] 2026/12/27 14:56:03.887989 [INF]   Node:     t4EWZuJq
+[54000] 2026/12/27 14:56:03.888003 [INF]   ID:       NBGNDYYMBVGJCHQ5Z7YTKBME5WYYD3BLND6KFLTBO67CQ364EBMN4UOS
+[54000] 2026/12/27 14:56:03.888057 [INF] Using configuration file: /Users/nevendrean/code/zig/nats.zig/audit/faults/results/publish_ack_loss-rust-1/server.conf (sha256:e3c2515d8e934b5fe20baa0a10a479493efb1cda648fcd43e3b7d1d47c02d040)
+[54000] 2026/12/27 14:56:03.888385 [INF] Starting JetStream
+[54000] 2026/12/27 14:56:03.888876 [INF]     _ ___ _____ ___ _____ ___ ___   _   __  __
+[54000] 2026/12/27 14:56:03.888888 [INF]  _ | | __|_   _/ __|_   _| _ \ __| /_\ |  \/  |
+[54000] 2026/12/27 14:56:03.888894 [INF] | || | _|  | | \__ \ | | |   / _| / _ \| |\/| |
+[54000] 2026/12/27 14:56:03.888900 [INF]  \__/|___| |_| |___/ |_| |_|_\___/_/ \_\_|  |_|
+[54000] 2026/12/27 14:56:03.888910 [INF] 
+[54000] 2026/12/27 14:56:03.888916 [INF]          https://docs.nats.io/jetstream
+[54000] 2026/12/27 14:56:03.888921 [INF] 
+[54000] 2026/12/27 14:56:03.888927 [INF] ---------------- JETSTREAM ----------------
+[54000] 2026/12/27 14:56:03.888932 [INF]   Strict:          true
+[54000] 2026/12/27 14:56:03.888939 [INF]   Max Memory:      12.00 GB
+[54000] 2026/12/27 14:56:03.888945 [INF]   Max Storage:     88.09 GB
+[54000] 2026/12/27 14:56:03.888954 [INF]   Store Directory: "/Users/nevendrean/code/zig/nats.zig/audit/faults/results/publish_ack_loss-rust-1/store/jetstream"
+[54000] 2026/12/27 14:56:03.888968 [INF]   API Level:       5
+[54000] 2026/12/27 14:56:03.888974 [INF] -------------------------------------------
+[54000] 2026/12/27 14:56:03.889320 [INF] Took 910.292µs to start JetStream
+[54000] 2026/12/27 14:56:03.889425 [INF] Listening for client connections on 127.0.0.1:58505
+[54000] 2026/12/27 14:56:03.889449 [INF] Server is ready
+[54000] 2026/12/27 14:56:04.586200 [INF] Trapped "terminated" signal
+[54000] 2026/12/27 14:56:04.586775 [INF] Initiating Shutdown...
+[54000] 2026/12/27 14:56:04.586885 [INF] Initiating JetStream Shutdown...
+[54000] 2026/12/27 14:56:04.588309 [INF] JetStream Shutdown
+[54000] 2026/12/27 14:56:04.588526 [INF] Server Exiting..

@@ -1,0 +1,28 @@
+{
+  "scenario": "blackhole",
+  "client": "rust",
+  "iteration": 2,
+  "revision": "cb32876970b63e55710cc3871e37e48df8eb1f06",
+  "server_version": "2.15.4",
+  "observations": [
+    "AUDIT CONNECTED",
+    "AUDIT RESTORED",
+    "AUDIT READY",
+    "AUDIT STATUS Disconnected"
+  ],
+  "exit_code": 0,
+  "fault_events": [
+    {
+      "fault": "withheld_pong"
+    },
+    {
+      "fault": "withheld_pong"
+    }
+  ],
+  "elapsed_seconds": 0.872,
+  "cleanup": {
+    "worker_reaped": true,
+    "server_reaped": true
+  },
+  "verdict": "contract_met"
+}

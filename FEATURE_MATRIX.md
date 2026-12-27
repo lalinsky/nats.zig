@@ -1,0 +1,85 @@
+# Feature matrix
+
+Assessment date: 2026-12-27. Primary Zig target: `163f8ab28d63da9767444f39f3b7cdcd98d4a2a7` (ZeBridge's active `nats.zig` submodule). Rust reference: `nats-io/nats.rs` `cb32876970b63e55710cc3871e37e48df8eb1f06`, `async-nats` manifest version 0.53.0. All Zig locations below refer to **163f8ab**, all Rust locations to that pinned reference, unless explicitly stated otherwise.
+
+Updated after the native differential fault campaign: **183 client executions**, comprising 30 paired scenarios plus one Rust-only confirmed-ACK control, three repeats each. Results: 150 contract observations met, 27 did not meet the stated contract, 6 expected memory-consumer configuration effects; zero final harness errors. Repeated failures are not independent bugs. All private workers/servers were reaped. Production code remains unchanged at 163f8ab. This is bounded evidence, not exhaustive certification; remaining gaps are explicitly listed. See [campaign results](audit/faults/RESULTS.md).
+
+## Revisions and environment
+
+| Item | Exact identity / evidence |
+|---|---|
+| Deployment target | `ndrean/nats.zig` `163f8ab28d63da9767444f39f3b7cdcd98d4a2a7`, commit “zebridge 46: ConsumerConfig.mem_storage”, 2026-12-17 |
+| Audit branch | `codex/nats-differential-audit`, created directly from 163f8ab; unchanged production source versus that revision. This branch is reserved for subsequently approved proposed corrections. |
+| Original workspace distinction | The initial main checkout was `135c0da6d69c5e8dfe041217718d455319d2fdae`, lacking mem_storage and its notes. The audit branch now starts at the correct deployed revision and retains that field. |
+| ZeBridge | `/Users/nevendrean/code/zig/ZeBridge`, HEAD `66e288365ee44528dd12c48609a533676a8819e3`; NATS submodule clean at 163f8ab |
+| ZeBridge worktree caveat | Existing changes in package/lock/dev files and `.env.bridge`; no credentials read, no downstream files modified. Usage evidence is source inspection, not proof of every deployed runtime setting. |
+| Rust | `https://github.com/nats-io/nats.rs`, `cb32876970b63e55710cc3871e37e48df8eb1f06`, 2026-12-11; shallow checkout in `/private/tmp/nats-rs-audit` |
+| Zig toolchain | CI pins **0.17.1**, locally 0.17.1; manifest minimum 0.17.0. No compiler pin changed. |
+| Zig dependencies | xsync v1.0.1 `f552fb09958bb27e0c3dee47de9635624ab18020`; tls.zig `60d0ced283fc710f25ce43ab400ce91d1f75c05a` |
+| Rust test toolchain | Isolated Rust/Cargo 1.89.0; installed Cargo 1.80.1 could not build the reference. Temporary RUSTUP_HOME used; default user's toolchain not changed. |
+| Rust dependency resolution | Reference did not provide a tracked root lockfile; generated lockfile preserved as `audit/rust-Cargo.lock`. Restricted baseline used `--no-default-features --features ring` (dev features also enable service/server_2_10); an additional `--lib --locked` run uses default features. |
+| Server/platform | Homebrew `nats-server` 2.15.4, macOS arm64; differential servers each bind loopback on a separate ephemeral port with `max_payload: 1024`. |
+
+## Feature families
+
+“Present” means source/API support, not end-to-end equivalence. “Observed” means a source call site; absence is reported as “not observed”, not proof of non-use. Full public declarations and tests are indexed in `audit/zig-inventory.tsv` and `audit/rust-inventory.tsv`.
+
+| Zig surface / location | async-nats equivalent | Zig support and limits | ZeBridge usage evidence |
+|---|---|---|---|
+| Connection.init/connect, connection.zig:574/682 | ConnectOptions/connect, client.rs; connector.rs | TCP, explicit server list; caller owns stable Connection address | transport.zig:279/292; generation_producer.zig:352 |
+| addServer, server_pool.zig | ServerAddr, connector server pool | Discovery through asynchronous INFO; sticky TLS | Cluster/leaf reconnect configuration supported; exact live pool not inspected |
+| publish/publishMsg, connection.zig:973/986 | Client.publish/publish_with_headers | Core pub/sub; acceptance means queued, not persisted | transport.zig; mutation_admission.zig:198 |
+| publishRequest/publishRequestMsg, connection.zig:992/1007 | publish_with_reply(_and_headers) | Reply subject and headers; publishMsg reply validation gap F-01 | transport.zig:587, query reply path |
+| subscribe/subscribeSync, connection.zig:1163/1185 | Subscriber stream | Callback or synchronous queue; wildcard subscriptions | transport.zig:514/624; no core callback subscriptions observed in principal production paths |
+| queueSubscribe/queueSubscribeSync, connection.zig:1198/1221 | queue_subscribe | Queue groups; local validation restricts queue characters | mutation_admission.zig:275; transport.zig:613 |
+| autoUnsubscribe, subscription.zig:341 | unsubscribe_after | Total local consumed limit; restored on reconnect | Not observed in inspected production call sites |
+| nextMsg/nextMsgBatch/tryNextMsg, subscription.zig:371/422/412 | StreamExt.next / stream batching | Explicit message ownership; timeout and nonblocking variants | Synchronous receiver paths in transport and bridge |
+| setPendingLimits/dropped, subscription.zig:260/267 | subscription_capacity, Event::SlowConsumer | Count/byte limits; in-band loss error for sync subscribers | Relevant to libzb load; no blanket application override assumed |
+| request/requestMsg, connection.zig:1363/1381 | Client.request/send_request | Shared wildcard reply mux; no-responders status | JetStream APIs; transport has additional custom query reply subscription |
+| requestMany, connection.zig:1414 | Subscription plus custom collection | Max count, sentinel, stall timeout; no assumed one-to-one high-level Rust API | Used internally for multi-message/direct operations; direct app usage not established |
+| flush, connection.zig:1325 | Client.flush, client.rs:859 | Zig PING/PONG server barrier; Rust flush semantics require separate comparison (see architecture) | Transport and JetStream interest setup |
+| reconnect, connection.zig:934 | force_reconnect, client.rs:935 | Backoff, retry budget, replay subscriptions, separate pending publishes | transport.zig:298 overrides retry budget; first connect retried by application |
+| drain/close/deinit, connection.zig:2830/858/598 | Client.drain, Subscriber.drain, Drop | Explicit teardown; drain drops arrivals too early (F-02) | No Connection.drain/Subscription.drain call found in inspected ZeBridge src/libzb src; application batch drains are different operations |
+| ConnectionCallbacks, connection.zig:217 | Event callback/state watcher | Disconnect/reconnect/closed/error/slow consumer | Capability used by library, specific application wiring varies |
+| Credentials options, connection.zig:386; creds.zig | ConnectOptions auth callbacks, credentials, JWT/NKey | Token, user/password, file/in-memory creds, nonce signer, credential replacement | transport.zig:292; nats_endpoint.zig:9; enrollment paths |
+| TLS options, connection.zig:353 | TLS configuration in options.rs/connector.rs/tls.rs | TLS 1.2/1.3, CA, hostname override, mTLS, handshake-first, build-time disable | nats_endpoint.zig:9; transport.zig:304. Production trust settings not audited live |
+| Inbox prefix, connection.zig:438 | custom_inbox_prefix | Principal-scoped inboxes and internal consumers | transport.zig:297; tenant permission design |
+| JetStream context/domain, jetstream.zig:1145/1155 | jetstream::Context/with_domain | API domain routing, request timeout | transport.zig:314/315 (main and seed domains) |
+| Stream CRUD/list/purge, jetstream.zig:1505 onward | jetstream context/stream | Pagination; limits, retention, storage, replicas, selected optional fields | generation_producer and mutation_admission stream provisioning |
+| Consumer CRUD/config, jetstream.zig:1663 onward | context/stream consumer APIs | Durable/ephemeral config, policies, heartbeat/flow fields, inactivity and **mem_storage** | mutation_listener.zig:978; libzb/client.zig:9026 sets mem_storage=true |
+| JetStream publish/PublishOptions, jetstream.zig:2407/2424 | Context.publish, publish::PublishAckFuture | Synchronous publish-ack Result; message IDs/expectations; not Rust's asynchronous ack pipeline | nats_publisher.zig:316/326/341 uses stable msg_id on retry |
+| Push/queue push, jetstream.zig:2089 onward | consumer::push, Stream | Callback/sync, manual or automatic ack; status handling | Not observed in inspected bridge/libzb transport; notes corroborate pull-only usage |
+| PullSubscription/fetch/nextDelivered, jetstream.zig:538/694/562 | consumer::pull fetch/batch/messages | Outstanding request tracking, reconnect epoch, partial batch return, idle_after_first | mutation_listener.zig:978/1034; transport.zig:156/162/204 |
+| PullInbox/MultiBatch, jetstream.zig:938/949 | Multiple pull consumer streams coordinated by app | Shared inbox scheduling; no direct single Rust object equivalence | libzb follower paths; exact scheduling invariants remain to stress-test |
+| ACK/NAK/delay/TERM/WPI, jetstream_message.zig:80 onward | Message.ack/ack_with, jetstream/message.rs:286/327 | Atomic local final-ack guard; no server-confirmed ACK API | mutation_listener.zig:2490 acks after durable outcomes |
+| Confirmed/double acknowledgement | Message.double_ack, message.rs:372/428 | Unsupported high-level capability; regular ack enqueue is not confirmation | ZeBridge uses ordinary ack; correctness relies on durable receipt/dedup replay, not ack() delivery proof |
+| getMsg/direct get/delete/erase, jetstream.zig:1822 onward | stream raw/direct message APIs | Sequence/subject lookup; tenant-scoped subject-form direct get | transport.zig:390/461/469 |
+| getMsgs, jetstream.zig:1850 | direct batch APIs | Stub, NotImplemented; not a completed feature | tests/jetstream_get_msg_test.zig:294 explicitly tests stub |
+| KV manager/bind/put/CAS/delete/purge/status, jetstream_kv.zig:298 onward | jetstream::kv::Store/Context APIs | Lazy bind; revision operations and manager | transport.zig:391; generation_producer.zig:2054 |
+| KV watch/history/keys/filtering, jetstream_kv.zig:491 onward | kv watch/history/keys | Push consumer-backed watch and enumeration | Capability present; specific production watch usages not exhaustively traced |
+| Object store manager/put/get/list/delete, jetstream_objstore.zig:306 onward | jetstream::object_store | Chunked streaming, metadata, digest verification function | generation_producer.zig:1027/1872; transport.zig:363/422/442 |
+| NUID/inbox, Result, validation, timestamps, NKeys helpers | id generator, Subject, errors, nkeys crate | Supporting API; algorithm internals not reviewed here | Enrollment/minting call sites and transport; no cryptanalytic evaluation |
+| WebSocket, service framework, ordered-consumer recovery, newest server extensions | websocket/service/ordered consumers, feature-gated APIs | No corresponding complete high-level Zig surface identified; passing config fields is not equivalent to implementing a lifecycle | Not required by inspected Zig consumers; do not add for parity alone |
+
+## Authoritative references
+
+Protocol: [NATS client protocol](https://docs.nats.io/reference/protocols/client), [official protocol source](https://github.com/nats-io/nats.docs/blob/master/reference/nats-protocol/nats-protocol/README.md), [subject rules](https://docs.nats.io/concepts/subjects), [header ADR-4](https://github.com/nats-io/nats-architecture-and-design/blob/main/adr/ADR-4.md). Documentation is mutable; the retrieved legacy protocol text's digest is recorded in `audit/protocol-source.sha256`. Source revisions above, rather than a moving “main”, govern the implementation comparison.
+
+## Fault-campaign evidence overlay
+
+The complete per-scenario table and raw evidence are in [audit/faults/RESULTS.md](audit/faults/RESULTS.md). The feature matrix denotes source support, not blanket correctness. The following specific guarantees now have paired native experiments:
+
+| Feature family | Tested guarantee / observed limitation |
+|---|---|
+| Framing/parser | Seeded fragmented/coalesced MSG and HMSG preserve 20 ordered payloads/headers per run; empty payload accepted; truncated body, length overflow and header > total produce no delivery. Invalid trailer acceptance and tab rejection are shared defects; early delivery and surplus-argument acceptance are additional Zig defects. |
+| Drain | Delayed authorized delivery is lost by both clients before confirmation: F-02 and R-02 confirmed over scripted TCP. |
+| Liveness/deadlines | Both detect withheld keepalive PONG, bound stalled INFO/PONG handshakes, and complete shutdown/cancellation under a blocked writer. Global DNS/TCP/queue-admission deadline proof is still absent. |
+| Concurrency/subscriptions | Each client completes 80 simultaneous request/replies with subscription churn per run; 20 canceled requests followed by a working request. Zig pending request map returns to zero. |
+| Slow consumers | Equal eight-message capacity, 64 one-byte messages: each receives 8/drops 56. This does not equate total byte/RSS budgets. |
+| Reconnection | Core subscriptions restore after private server restart and proxy reset; delivery before/after interruption succeeds. A disrupted finite JetStream pull can be explicitly reissued after reconnect. |
+| Memory consumer | With the same file stream and mem_storage=true consumer, consumer INFO returns 404 after restart for both; neither fixture silently recreates it. This is expected configuration behavior. |
+| Acknowledgements | Dropping one consumer ACK causes same-sequence redelivery (delivery count 2), with ack-pending zero after retry. Dropping one publish ACK and retrying a stable ID stores one message, sequence 1, duplicate=true. |
+| Confirmed ACK | Rust-only control times out after confirmation is dropped although broker ack-pending is zero. Zig remains unsupported; no replacement feature was added. |
+| Authentication/TLS | Both reject a wrong token, unknown CA and wrong DNS identity; both accept a private-CA-signed valid server certificate. No credential-rotation/mTLS failure campaign was added. |
+
+KV/object-store fault parity, long soaks, allocation-failure injection, all callback schedules and PostgreSQL receipt effects remain outside these experiments.

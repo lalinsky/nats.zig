@@ -1,0 +1,18 @@
+{
+  "scenario": "tls_unknown",
+  "client": "rust",
+  "iteration": 3,
+  "revision": "cb32876970b63e55710cc3871e37e48df8eb1f06",
+  "server_version": "2.15.4",
+  "observations": [
+    "AUDIT CONNECT_ERROR Error { kind: Io, source: Some(Custom { kind: InvalidData, error: InvalidCertificate(UnknownIssuer) }) }"
+  ],
+  "exit_code": 0,
+  "server_config": "listen: 127.0.0.1:59277\nmax_payload: 2097152\njetstream { store_dir: \"/Users/nevendrean/code/zig/nats.zig/audit/faults/results/tls_unknown-rust-3/store\" }\ntls { cert_file: \"/Users/nevendrean/code/zig/nats.zig/audit/faults/results/tls_unknown-rust-3/cert.pem\", key_file: \"/Users/nevendrean/code/zig/nats.zig/audit/faults/results/tls_unknown-rust-3/key.pem\" }\n",
+  "elapsed_seconds": 0.343,
+  "cleanup": {
+    "worker_reaped": true,
+    "server_reaped": true
+  },
+  "verdict": "contract_met"
+}

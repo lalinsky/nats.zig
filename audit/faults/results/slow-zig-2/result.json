@@ -1,0 +1,31 @@
+{
+  "scenario": "slow",
+  "client": "zig",
+  "iteration": 2,
+  "revision": "163f8ab28d63da9767444f39f3b7cdcd98d4a2a7",
+  "server_version": "2.15.4",
+  "observations": [
+    "AUDIT CONNECTED",
+    "AUDIT READY",
+    "AUDIT RECEIVE_ERROR SlowConsumer",
+    "AUDIT MESSAGE 1 BYTES 1 HEADER - DATA x",
+    "AUDIT MESSAGE 2 BYTES 1 HEADER - DATA x",
+    "AUDIT MESSAGE 3 BYTES 1 HEADER - DATA x",
+    "AUDIT MESSAGE 4 BYTES 1 HEADER - DATA x",
+    "AUDIT MESSAGE 5 BYTES 1 HEADER - DATA x",
+    "AUDIT MESSAGE 6 BYTES 1 HEADER - DATA x",
+    "AUDIT MESSAGE 7 BYTES 1 HEADER - DATA x",
+    "AUDIT MESSAGE 8 BYTES 1 HEADER - DATA x",
+    "AUDIT RECEIVE_ERROR Timeout",
+    "AUDIT RECEIVED 8 DROPPED 56 LOSS_ERRORS 1"
+  ],
+  "exit_code": 0,
+  "fault_events": [],
+  "server_config": "listen: 127.0.0.1:58680\nmax_payload: 2097152\njetstream { store_dir: \"/Users/nevendrean/code/zig/nats.zig/audit/faults/results/slow-zig-2/store\" }\n",
+  "elapsed_seconds": 0.96,
+  "cleanup": {
+    "worker_reaped": true,
+    "server_reaped": true
+  },
+  "verdict": "contract_met"
+}

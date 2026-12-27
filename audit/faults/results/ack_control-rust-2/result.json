@@ -1,0 +1,114 @@
+{
+  "scenario": "ack_control",
+  "client": "rust",
+  "iteration": 2,
+  "revision": "cb32876970b63e55710cc3871e37e48df8eb1f06",
+  "server_version": "2.15.4",
+  "observations": [
+    "AUDIT CONNECTED",
+    "AUDIT RESTORED",
+    "AUDIT READY",
+    "AUDIT FETCHED 1",
+    "AUDIT ACK_RETURNED SEQ 1",
+    "AUDIT SECOND_ERROR Ok(None)"
+  ],
+  "exit_code": 0,
+  "consumer_final": {
+    "type": "io.nats.jetstream.api.v1.consumer_info_response",
+    "stream_name": "AUDIT",
+    "name": "D",
+    "created": "2026-12-27T13:56:33.546368Z",
+    "config": {
+      "durable_name": "D",
+      "name": "D",
+      "deliver_policy": "all",
+      "ack_policy": "explicit",
+      "ack_wait": 300000000,
+      "max_deliver": 5,
+      "replay_policy": "instant",
+      "max_waiting": 512,
+      "max_ack_pending": 1000,
+      "num_replicas": 0,
+      "metadata": {
+        "_nats.level": "5",
+        "_nats.req.level": "0",
+        "_nats.ver": "2.15.4"
+      }
+    },
+    "delivered": {
+      "consumer_seq": 1,
+      "stream_seq": 1,
+      "last_active": "2026-12-27T13:56:33.612714Z"
+    },
+    "ack_floor": {
+      "consumer_seq": 1,
+      "stream_seq": 1,
+      "last_active": "2026-12-27T13:56:33.613148Z"
+    },
+    "num_ack_pending": 0,
+    "num_redelivered": 0,
+    "num_waiting": 0,
+    "num_pending": 0,
+    "ts": "2026-12-27T13:56:34.52416Z"
+  },
+  "stream_final": {
+    "type": "io.nats.jetstream.api.v1.stream_info_response",
+    "total": 0,
+    "offset": 0,
+    "limit": 0,
+    "config": {
+      "name": "AUDIT",
+      "subjects": [
+        "audit.data"
+      ],
+      "retention": "limits",
+      "max_consumers": -1,
+      "max_msgs": -1,
+      "max_bytes": -1,
+      "max_age": 0,
+      "max_msgs_per_subject": -1,
+      "max_msg_size": -1,
+      "discard": "old",
+      "storage": "file",
+      "num_replicas": 1,
+      "duplicate_window": 60000000000,
+      "compression": "none",
+      "allow_direct": false,
+      "mirror_direct": false,
+      "sealed": false,
+      "deny_delete": false,
+      "deny_purge": false,
+      "allow_rollup_hdrs": false,
+      "consumer_limits": {},
+      "allow_msg_ttl": false,
+      "metadata": {
+        "_nats.level": "5",
+        "_nats.req.level": "0",
+        "_nats.ver": "2.15.4"
+      }
+    },
+    "created": "2026-12-27T13:56:33.544252Z",
+    "state": {
+      "messages": 1,
+      "bytes": 48,
+      "first_seq": 1,
+      "first_ts": "2026-12-27T13:56:33.548388Z",
+      "last_seq": 1,
+      "last_ts": "2026-12-27T13:56:33.548388Z",
+      "num_subjects": 1,
+      "consumer_count": 1
+    },
+    "cluster": {
+      "leader": "NC55PIMGBVLV5CZZ6YPBGH2ZQK5WSPEANFTB2V3VI35O2DP6YLCV2DKR"
+    },
+    "ts": "2026-12-27T13:56:34.524456Z"
+  },
+  "fault_events": [],
+  "server_config": "listen: 127.0.0.1:58840\nmax_payload: 2097152\njetstream { store_dir: \"/Users/nevendrean/code/zig/nats.zig/audit/faults/results/ack_control-rust-2/store\" }\n",
+  "elapsed_seconds": 1.103,
+  "cleanup": {
+    "worker_reaped": true,
+    "server_reaped": true
+  },
+  "verdict": "contract_met"
+}

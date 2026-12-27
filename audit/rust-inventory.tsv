@@ -1,0 +1,1558 @@
+file	line	declaration
+src/auth.rs	16	pub fn new() -> Auth {
+src/auth_utils.rs	26	pub(crate) async fn load_creds(path: &Path) -> io::Result<String> {
+src/auth_utils.rs	34	pub(crate) fn parse_jwt_and_key_from_creds(contents: &str) -> io::Result<(&str, KeyPair)> {
+src/auth_utils.rs	81	fn parse_decorated_jwt(contents: &str) -> Option<&str> {
+src/auth_utils.rs	88	fn parse_decorated_nkey(contents: &str) -> Option<&str> {
+src/client.rs	39	fn server_version_at_least(version: &str, major: i64, minor: i64, patch: i64) -> bool {
+src/client.rs	51	fn from(err: tokio::sync::mpsc::error::SendError<Command>) -> Self {
+src/client.rs	57	fn from(err: tokio_util::sync::PollSendError<Command>) -> Self {
+src/client.rs	70	fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+src/client.rs	80	pub(crate) fn max_payload_message((max_payload, size): (usize, usize)) -> String {
+src/client.rs	85	fn max_payload_error(sizes: (usize, usize)) -> PublishError {
+src/client.rs	120	fn publish_with_reply<S, R>(
+src/client.rs	130	fn publish_message(
+src/client.rs	136	fn subscribe<S>(
+src/client.rs	144	fn send_request<S>(
+src/client.rs	153	fn timeout(&self) -> Option<Duration>;
+src/client.rs	158	fn send_request<S: ToSubject>(
+src/client.rs	168	fn timeout(&self) -> Option<Duration> {
+src/client.rs	174	fn publish_with_reply<S, R>(
+src/client.rs	187	async fn publish_message(&self, msg: OutboundMessage) -> Result<(), PublishError> {
+src/client.rs	206	fn subscribe<S>(&self, subject: S) -> impl Future<Output = Result<Subscriber, SubscribeError>>
+src/client.rs	217	fn poll_ready(mut self: Pin<&mut Self>, cx: &mut Context<'_>) -> Poll<Result<(), Self::Error>> {
+src/client.rs	221	fn start_send(mut self: Pin<&mut Self>, msg: OutboundMessage) -> Result<(), Self::Error> {
+src/client.rs	229	fn poll_flush(mut self: Pin<&mut Self>, cx: &mut Context<'_>) -> Poll<Result<(), Self::Error>> {
+src/client.rs	233	fn poll_close(mut self: Pin<&mut Self>, cx: &mut Context<'_>) -> Poll<Result<(), Self::Error>> {
+src/client.rs	240	pub(crate) fn new(
+src/client.rs	269	pub(crate) fn maybe_validate_publish_subject<S: ToSubject>(
+src/client.rs	284	pub(crate) fn validate_subscribe_subject<S: ToSubject>(
+src/client.rs	306	pub fn timeout(&self) -> Option<Duration> {
+src/client.rs	329	pub fn try_server_info(&self) -> Option<ServerInfo> {
+src/client.rs	346	pub fn server_info(&self) -> ServerInfo {
+src/client.rs	365	pub fn max_payload(&self) -> usize {
+src/client.rs	372	pub(crate) fn check_payload_size(
+src/client.rs	405	pub fn is_server_compatible(&self, major: i64, minor: i64, patch: i64) -> bool {
+src/client.rs	427	pub async fn publish<S: ToSubject>(
+src/client.rs	469	pub async fn publish_with_headers<S: ToSubject>(
+src/client.rs	509	pub async fn publish_with_reply<S: ToSubject, R: ToSubject>(
+src/client.rs	554	pub async fn publish_with_reply_and_headers<S: ToSubject, R: ToSubject>(
+src/client.rs	593	pub async fn request<S: ToSubject>(
+src/client.rs	617	pub async fn request_with_headers<S: ToSubject>(
+src/client.rs	643	pub async fn send_request<S: ToSubject>(
+src/client.rs	754	pub fn new_inbox(&self) -> String {
+src/client.rs	778	pub async fn subscribe<S: ToSubject>(&self, subject: S) -> Result<Subscriber, SubscribeError> {
+src/client.rs	819	pub async fn queue_subscribe<S: ToSubject>(
+src/client.rs	859	pub async fn flush(&self) -> Result<(), FlushError> {
+src/client.rs	896	pub async fn drain(&self) -> Result<(), DrainError> {
+src/client.rs	915	pub fn connection_state(&self) -> State {
+src/client.rs	935	pub async fn force_reconnect(&self) -> Result<(), ReconnectError> {
+src/client.rs	994	pub async fn set_server_pool<A: crate::ToServerAddrs>(
+src/client.rs	1047	pub async fn server_pool(&self) -> Result<Vec<crate::Server>, ServerPoolError> {
+src/client.rs	1074	pub fn statistics(&self) -> Arc<Statistics> {
+src/client.rs	1089	pub fn new() -> Request {
+src/client.rs	1105	pub fn payload(mut self, payload: Bytes) -> Request {
+src/client.rs	1130	pub fn headers(mut self, headers: HeaderMap) -> Request {
+src/client.rs	1153	pub fn timeout(mut self, timeout: Option<Duration>) -> Request {
+src/client.rs	1173	pub fn inbox(mut self, inbox: String) -> Request {
+src/client.rs	1184	fn from(err: tokio::sync::mpsc::error::SendError<Command>) -> Self {
+src/client.rs	1211	fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+src/client.rs	1235	fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+src/client.rs	1246	fn from(err: tokio::sync::mpsc::error::SendError<Command>) -> Self {
+src/client.rs	1262	fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+src/client.rs	1276	fn from(err: tokio::sync::mpsc::error::SendError<Command>) -> Self {
+src/client.rs	1297	fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+src/client.rs	1313	fn from(e: PublishError) -> Self {
+src/client.rs	1319	fn from(e: SubscribeError) -> Self {
+src/client.rs	1335	fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+src/client.rs	1366	fn compares_three_numbers() {
+src/client.rs	1376	fn pre_release_counts_as_its_release() {
+src/client.rs	1382	fn unparsable_version_is_not_compatible() {
+src/client.rs	1406	fn negative_arguments_match_any_parsed_version() {
+src/connection.rs	77	fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+src/connection.rs	100	pub(crate) fn new(
+src/connection.rs	117	pub(crate) fn is_write_buf_full(&self) -> bool {
+src/connection.rs	122	pub(crate) fn should_flush(&self) -> ShouldFlush {
+src/connection.rs	135	pub(crate) fn try_read_op(&mut self) -> Result<Option<ServerOp>, io::Error> {
+src/connection.rs	447	pub(crate) fn read_op(&mut self) -> impl Future<Output = io::Result<Option<ServerOp>>> + '_ {
+src/connection.rs	454	pub(crate) fn poll_read_op(
+src/connection.rs	492	pub(crate) async fn easy_write_and_flush<'a>(
+src/connection.rs	506	pub(crate) fn enqueue_write_op(&mut self, item: &ClientOp) {
+src/connection.rs	626	pub(crate) fn poll_write(&mut self, cx: &mut Context<'_>) -> Poll<io::Result<()>> {
+src/connection.rs	637	fn poll_write_sequential(&mut self, cx: &mut Context<'_>) -> Poll<io::Result<()>> {
+src/connection.rs	675	fn poll_write_vectored(&mut self, cx: &mut Context<'_>) -> Poll<io::Result<()>> {
+src/connection.rs	728	fn write(&mut self, buf: impl Into<Bytes>) {
+src/connection.rs	753	fn write_headers(&mut self, headers: &HeaderMap, len: usize) {
+src/connection.rs	770	fn small_write(&mut self) -> impl fmt::Write + '_ {
+src/connection.rs	776	fn write_str(&mut self, s: &str) -> fmt::Result {
+src/connection.rs	788	pub(crate) fn poll_flush(&mut self, cx: &mut Context<'_>) -> Poll<io::Result<()>> {
+src/connection.rs	810	pub(crate) fn new(inner: WebSocketStream<T>) -> Self {
+src/connection.rs	823	fn poll_read(
+src/connection.rs	864	fn poll_write(
+src/connection.rs	885	fn poll_flush(self: Pin<&mut Self>, cx: &mut Context<'_>) -> Poll<std::io::Result<()>> {
+src/connection.rs	892	fn poll_shutdown(self: Pin<&mut Self>, cx: &mut Context<'_>) -> Poll<std::io::Result<()>> {
+src/connection.rs	909	async fn ok() {
+src/connection.rs	919	async fn ping() {
+src/connection.rs	929	async fn pong() {
+src/connection.rs	939	async fn info() {
+src/connection.rs	982	async fn error() {
+src/connection.rs	1004	async fn message_header_value_with_carriage_return() {
+src/connection.rs	1022	async fn message() {
+src/connection.rs	1169	async fn unknown() {
+src/connection.rs	1224	async fn msg_with_non_utf8_subject_returns_error() {
+src/connection.rs	1236	async fn hmsg_with_non_utf8_subject_returns_error() {
+src/connection.rs	1253	async fn err_without_message_returns_error() {
+src/connection.rs	1267	async fn msg_with_oversized_length_returns_error() {
+src/connection.rs	1281	async fn hmsg_with_oversized_length_returns_error() {
+src/connection.rs	1304	async fn publish() {
+src/connection.rs	1374	async fn publish_with_headers_over_flatten_threshold() {
+src/connection.rs	1432	async fn subscribe() {
+src/connection.rs	1471	async fn unsubscribe() {
+src/connection.rs	1502	async fn ping() {
+src/connection.rs	1520	async fn pong() {
+src/connection.rs	1538	async fn connect() {
+src/connector.rs	101	fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
+src/connector.rs	125	fn new(addr: ServerAddr) -> Self {
+src/connector.rs	135	fn new_discovered(addr: ServerAddr) -> Self {
+src/connector.rs	230	fn server_key(addr: &ServerAddr) -> (String, u16) {
+src/connector.rs	234	pub(crate) fn reconnect_delay_callback_default(attempts: usize) -> Duration {
+src/connector.rs	245	fn url_asks_for_tls(addr: &ServerAddr) -> bool {
+src/connector.rs	253	fn tls_asked_by(options: &ConnectorOptions, servers: &[Server]) -> Option<Cow<'static, str>> {
+src/connector.rs	279	fn without_user_info(addr: &ServerAddr) -> String {
+src/connector.rs	295	fn refused_url<'a>(
+src/connector.rs	316	fn refused_tls(options: &ConnectorOptions, tls_asked_by: Option<&str>) -> Option<String> {
+src/connector.rs	329	fn refused_tls(_options: &ConnectorOptions, _tls_asked_by: Option<&str>) -> Option<String> {
+src/connector.rs	341	fn discovered_addr(entry: &str, websocket: bool) -> Result<ServerAddr, &'static str> {
+src/connector.rs	365	fn no_tls_name(addr: &ServerAddr) -> String {
+src/connector.rs	378	fn presented_name(name: &str) -> String {
+src/connector.rs	400	fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
+src/connector.rs	406	fn source(&self) -> Option<&(dyn std::error::Error + 'static)> {
+src/connector.rs	413	fn quoted(entry: &str) -> String {
+src/connector.rs	424	pub(crate) fn parse_server_version(version: &str) -> Option<(u64, u64, u64)> {
+src/connector.rs	435	fn sends_info_after_first_pong(version: &str) -> bool {
+src/connector.rs	441	async fn next_op(connection: &mut Connection) -> Result<ServerOp, ConnectError> {
+src/connector.rs	487	pub(crate) fn new<A: ToServerAddrs>(
+src/connector.rs	561	pub(crate) fn set_server_pool(
+src/connector.rs	645	pub(crate) fn server_pool(&self) -> Vec<Server> {
+src/connector.rs	658	fn listed_addr(&self, addr: &ServerAddr) -> ServerAddr {
+src/connector.rs	677	fn learned_over_tls(&self, addr: &ServerAddr) -> bool {
+src/connector.rs	695	fn tls_name<'a>(&'a self, addr: &'a ServerAddr) -> Option<&'a str> {
+src/connector.rs	711	fn skip_without_tls_name(&mut self, addr: &ServerAddr) -> bool {
+src/connector.rs	747	fn add_discovered_servers(
+src/connector.rs	813	fn replace_discovered_servers(
+src/connector.rs	834	pub(crate) async fn connect(&mut self) -> Result<(ServerInfo, Connection), ConnectError> {
+src/connector.rs	866	pub(crate) async fn try_connect(&mut self) -> Result<(ServerInfo, Connection), ConnectError> {
+src/connector.rs	1008	async fn try_connect_to_server(
+src/connector.rs	1109	async fn tls_handshake<S>(
+src/connector.rs	1192	fn name_check_failed(
+src/connector.rs	1249	pub(crate) async fn try_connect_to(
+src/connector.rs	1515	async fn info_after_first_pong(
+src/connector.rs	1559	pub(crate) fn info_received(&mut self, info: &ServerInfo) {
+src/connector.rs	1580	async fn config_tls_without_roots_names_the_feature() {
+src/connector.rs	1596	async fn config_tls_loads_the_platform_roots_off_the_runtime_thread() {
+src/connector.rs	1640	fn options() -> ConnectorOptions {
+src/connector.rs	1666	fn servers(urls: &[&str]) -> Vec<Server> {
+src/connector.rs	1673	fn tls_is_asked_for_by_every_tls_setting() {
+src/connector.rs	1761	fn tls_optional_asks_for_no_tls() {
+src/connector.rs	1776	fn connect_urls_entries_are_host_port() {
+src/connector.rs	1842	fn connector(urls: &[&str], options: ConnectorOptions) -> Connector {
+src/connector.rs	1856	fn addr(url: &str) -> ServerAddr {
+src/connector.rs	1860	fn pool(connector: &Connector) -> Vec<&str> {
+src/connector.rs	1869	fn listed(connector: &Connector) -> Vec<String> {
+src/connector.rs	1878	fn discovered_servers_keep_the_transport_and_tls_they_were_learned_on() {
+src/connector.rs	1927	fn a_discovered_server_gains_tls_and_never_loses_it() {
+src/connector.rs	1952	fn a_server_given_in_a_pool_is_verified_as_configured() {
+src/connector.rs	1993	fn a_pool_made_from_the_listed_pool_keeps_the_state_of_each_server() {
+src/connector.rs	2046	fn a_server_given_in_a_pool_keeps_the_tls_it_was_learned_with() {
+src/connector.rs	2093	fn quotes_the_pool_url_that_asks_for_tls_cut_at_256_bytes() {
+src/connector.rs	2120	fn a_ws_url_given_in_a_pool_is_dialed_as_written() {
+src/connector.rs	2133	fn an_entry_for_a_known_server_adds_nothing() {
+src/connector.rs	2167	fn a_server_the_pool_left_out_lends_no_name_to_what_it_lists() {
+src/connector.rs	2195	fn a_server_that_drops_out_of_the_list_is_learned_again() {
+src/connector.rs	2229	fn tls_name(connector: &Connector, url: &str) -> Option<String> {
+src/connector.rs	2236	fn a_server_learned_over_tls_is_verified_against_the_name_it_was_learned_under() {
+src/connector.rs	2270	fn a_server_learned_without_tls_follows_the_configured_name() {
+src/connector.rs	2334	fn a_discovered_server_without_a_name_is_skipped() {
+src/connector.rs	2359	fn connector_with_discovered_servers(seed: &str, options: ConnectorOptions) -> Connector {
+src/connector.rs	2374	fn tls_server_name_overrides_every_name() {
+src/connector.rs	2402	fn verify_discovered_servers_by_ip_verifies_a_discovered_ip_against_itself() {
+src/connector.rs	2427	fn the_error_without_a_name_names_the_settings_that_give_one() {
+src/connector.rs	2445	fn logs_of(run: impl FnOnce()) -> String {
+src/connector.rs	2449	fn write(&mut self, buf: &[u8]) -> std::io::Result<usize> {
+src/connector.rs	2453	fn flush(&mut self) -> std::io::Result<()> {
+src/connector.rs	2471	fn cuts_the_url_in_the_warning_for_a_skipped_server() {
+src/connector.rs	2499	fn a_failed_name_check_names_the_expected_and_presented_names() {
+src/connector.rs	2622	fn skipped_entries_are_quoted_escaped_and_cut() {
+src/connector.rs	2631	fn waits_after_the_first_pong_only_for_2_12_0_and_later() {
+src/connector.rs	2659	fn reconnect_delay_callback_duration() {
+src/crypto.rs	16	pub(crate) fn new() -> Self {
+src/crypto.rs	20	pub(crate) fn update(&mut self, chunk: &[u8]) {
+src/crypto.rs	24	pub(crate) fn finish(self) -> [u8; 32] {
+src/datetime.rs	54	pub fn parse_rfc3339(s: &str) -> Result<DateTime, crate::Error> {
+src/datetime.rs	63	pub fn parse_rfc3339(s: &str) -> Result<DateTime, crate::Error> {
+src/datetime.rs	71	pub fn from_nanos(nanos: i128) -> Result<DateTime, crate::Error> {
+src/datetime.rs	81	pub fn from_nanos(nanos: i128) -> Result<DateTime, crate::Error> {
+src/datetime.rs	102	pub fn now() -> DateTime {
+src/datetime.rs	108	pub fn now() -> DateTime {
+src/datetime.rs	126	pub(crate) fn serialize<S>(
+src/datetime.rs	135	pub(crate) fn deserialize<'de, D>(
+src/datetime.rs	146	pub(crate) fn serialize<S>(
+src/datetime.rs	155	pub(crate) fn deserialize<'de, D>(
+src/datetime.rs	171	pub fn add_std_duration(
+src/datetime.rs	189	pub fn add_std_duration(
+src/datetime.rs	229	fn rfc3339_full_precision_is_byte_identical() {
+src/datetime.rs	236	fn rfc3339_roundtrips() {
+src/datetime.rs	244	fn parse_rfc3339_matches_from_nanos() {
+src/datetime.rs	254	fn parse_rfc3339_server_format_variants() {
+src/datetime.rs	287	fn rfc3339_trailing_zero_fractions_are_instant_equal() {
+src/datetime.rs	310	fn from_nanos_handles_negative_sub_second() {
+src/datetime.rs	324	fn rfc3339_option_serde() {
+src/datetime.rs	346	fn parse_rfc3339_normalizes_offset() {
+src/datetime.rs	357	fn datetime_is_time_by_default() {
+src/datetime.rs	358	fn assert_offset_date_time(_: time::OffsetDateTime) {}
+src/datetime.rs	364	fn datetime_is_chrono_when_enabled() {
+src/datetime.rs	365	fn assert_chrono(_: chrono::DateTime<chrono::Utc>) {}
+src/error.rs	30	pub fn new(kind: Kind) -> Self {
+src/error.rs	34	pub fn with_source<S>(kind: Kind, source: S) -> Self
+src/error.rs	45	pub fn kind(&self) -> Kind {
+src/error.rs	54	fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+src/error.rs	67	fn source(&self) -> Option<&(dyn std::error::Error + 'static)> {
+src/error.rs	78	fn from(kind: Kind) -> Self {
+src/error.rs	98	fn fmt(&self, f: &mut Formatter<'_>) -> std::fmt::Result {
+src/error.rs	110	fn new() {
+src/error.rs	117	fn with_source() {
+src/error.rs	125	fn kind() {
+src/error.rs	134	fn display_without_source() {
+src/error.rs	140	fn from() {
+src/header.rs	67	fn deserialize<D>(deserializer: D) -> Result<Self, D::Error>
+src/header.rs	82	fn serialize<S>(&self, serializer: S) -> Result<S::Ok, S::Error>
+src/header.rs	92	fn from_iter<T: IntoIterator<Item = (HeaderName, HeaderValue)>>(iter: T) -> Self {
+src/header.rs	102	pub fn iter(&self) -> std::collections::hash_map::Iter<'_, HeaderName, Vec<HeaderValue>> {
+src/header.rs	114	fn next(&mut self) -> Option<Self::Item> {
+src/header.rs	130	pub fn new() -> Self {
+src/header.rs	149	pub fn is_empty(&self) -> bool {
+src/header.rs	153	pub fn len(&self) -> usize {
+src/header.rs	159	pub(crate) fn wire_len(&self) -> usize {
+src/header.rs	185	pub fn insert<K: IntoHeaderName, V: IntoHeaderValue>(&mut self, name: K, value: V) {
+src/header.rs	204	pub fn append<K: IntoHeaderName, V: IntoHeaderValue>(&mut self, name: K, value: V) {
+src/header.rs	228	pub fn get<K: IntoHeaderName>(&self, key: K) -> Option<&HeaderValue> {
+src/header.rs	245	pub fn get_last<K: IntoHeaderName>(&self, key: K) -> Option<&HeaderValue> {
+src/header.rs	265	pub fn get_all<K: IntoHeaderName>(&self, key: K) -> GetAll<'_, HeaderValue> {
+src/header.rs	277	pub(crate) fn write_to<B: BufMut>(&self, buf: &mut B) {
+src/header.rs	313	fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
+src/header.rs	319	fn as_ref(&self) -> &[u8] {
+src/header.rs	325	fn as_ref(&self) -> &str {
+src/header.rs	331	fn from(v: i16) -> Self {
+src/header.rs	339	fn from(v: i32) -> Self {
+src/header.rs	347	fn from(v: i64) -> Self {
+src/header.rs	355	fn from(v: isize) -> Self {
+src/header.rs	363	fn from(v: u16) -> Self {
+src/header.rs	371	fn from(v: u32) -> Self {
+src/header.rs	379	fn from(v: u64) -> Self {
+src/header.rs	387	fn from(v: usize) -> Self {
+src/header.rs	397	fn from_str(s: &str) -> Result<Self, Self::Err> {
+src/header.rs	409	fn try_from(value: &str) -> Result<Self, Self::Error> {
+src/header.rs	418	fn try_from(value: &String) -> Result<Self, Self::Error> {
+src/header.rs	428	fn try_from(value: String) -> Result<Self, Self::Error> {
+src/header.rs	435	pub fn new() -> Self {
+src/header.rs	451	pub fn from_lossy(value: &str) -> Self {
+src/header.rs	463	pub fn as_str(&self) -> &str {
+src/header.rs	473	fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+src/header.rs	483	fn validate_header_value(s: &str) -> Result<(), ParseHeaderValueError> {
+src/header.rs	492	fn into_header_name(self) -> HeaderName;
+src/header.rs	496	fn into_header_name(self) -> HeaderName {
+src/header.rs	513	fn into_header_name(self) -> HeaderName {
+src/header.rs	530	fn into_header_name(self) -> HeaderName {
+src/header.rs	538	fn into_header_value(self) -> HeaderValue;
+src/header.rs	542	fn into_header_value(self) -> HeaderValue {
+src/header.rs	548	fn into_header_value(self) -> HeaderValue {
+src/header.rs	558	fn into_header_value(self) -> HeaderValue {
+src/header.rs	587	fn as_str(&self) -> &'static str {
+src/header.rs	617	fn from_str() {
+src/header.rs	724	pub(crate) fn as_str(&self) -> &str {
+src/header.rs	731	fn from(value: String) -> CustomHeader {
+src/header.rs	740	fn from(value: &'a str) -> CustomHeader {
+src/header.rs	784	fn as_str(&self) -> &str {
+src/header.rs	795	fn from_str(s: &str) -> Result<Self, Self::Err> {
+src/header.rs	812	fn try_from(value: &str) -> Result<Self, Self::Error> {
+src/header.rs	822	fn try_from(value: String) -> Result<Self, Self::Error> {
+src/header.rs	836	fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
+src/header.rs	842	fn as_ref(&self) -> &[u8] {
+src/header.rs	848	fn as_ref(&self) -> &str {
+src/header.rs	854	fn serialize<S>(&self, serializer: S) -> Result<S::Ok, S::Error>
+src/header.rs	863	fn deserialize<D>(deserializer: D) -> Result<Self, D::Error>
+src/header.rs	879	fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+src/header.rs	886	fn validate_header_name(s: &str) -> Result<(), ParseHeaderNameError> {
+src/header.rs	902	fn to_bytes(headers: &HeaderMap) -> Vec<u8> {
+src/header.rs	909	fn try_from() {
+src/header.rs	916	fn append() {
+src/header.rs	937	fn get_string() {
+src/header.rs	957	fn insert() {
+src/header.rs	971	fn serialize() {
+src/header.rs	983	fn wire_len_matches_serialized() {
+src/header.rs	996	fn is_empty() {
+src/header.rs	1007	fn parse_value() {
+src/header.rs	1014	fn valid_header_name() {
+src/header.rs	1026	fn dollar_header_name() {
+src/header.rs	1038	fn invalid_header_name_with_space() {
+src/header.rs	1050	fn invalid_header_name_with_special_chars() {
+src/header.rs	1062	fn from_static_eq() {
+src/header.rs	1070	fn header_name_serde() {
+src/header.rs	1084	fn header_name_from_string() {
+src/header.rs	1092	fn header_value_from_string_with_trait() {
+src/header.rs	1101	fn header_value_try_from_string() {
+src/header.rs	1110	fn header_map_backward_compatible_deserialization() {
+src/header.rs	1143	fn header_map_serialization_new_format() {
+src/header.rs	1160	fn header_map_roundtrip_compatibility() {
+src/header.rs	1179	fn header_map_invalid_format_error() {
+src/header.rs	1191	fn header_map_empty_cases() {
+src/header.rs	1207	fn header_map_mixed_legacy_detection() {
+src/header.rs	1224	fn header_map_insert_replaces_line_breaks() {
+src/header.rs	1237	fn header_value_from_lossy_replaces_line_breaks() {
+src/header.rs	1243	fn header_value_try_from_rejects_line_breaks() {
+src/header.rs	1256	fn header_name_into_trait_rejects_cr() {
+src/header.rs	1263	fn header_name_into_trait_rejects_lf() {
+src/header.rs	1270	fn header_name_into_trait_rejects_space() {
+src/header.rs	1277	fn header_name_into_trait_rejects_colon() {
+src/header.rs	1284	fn header_name_from_string_rejects_control_chars() {
+src/header.rs	1290	fn header_value_try_from_string_ref() {
+src/header.rs	1297	fn parse_errors_are_comparable() {
+src/header.rs	1303	fn valid_header_values_still_work() {
+src/header.rs	1311	fn header_name_try_from_str() {
+src/header.rs	1321	fn header_name_try_from_string() {
+src/header.rs	1332	fn valid_header_names_still_work() {
+src/header.rs	1342	fn header_map_large_headers() {
+src/id_generator.rs	28	pub(crate) fn next() -> String {
+src/id_generator.rs	38	pub(crate) fn next() -> String {
+src/id_generator.rs	54	fn test_next_generates_non_empty() {
+src/id_generator.rs	60	fn test_next_generates_unique() {
+src/id_generator.rs	67	fn test_next_reasonable_length() {
+src/id_generator.rs	74	fn test_next_alphanumeric() {
+src/jetstream/account.rs	17	fn negative_as_none<'de, D>(deserializer: D) -> Result<Option<i64>, D::Error>
+src/jetstream/consumer/mod.rs	40	fn into_consumer_config(self) -> Config;
+src/jetstream/consumer/mod.rs	52	pub fn new(config: T, info: consumer::Info, context: Context) -> Self {
+src/jetstream/consumer/mod.rs	86	pub async fn info(&mut self) -> Result<&consumer::Info, ConsumerInfoError> {
+src/jetstream/consumer/mod.rs	116	pub async fn get_info(&self) -> Result<consumer::Info, ConsumerInfoError> {
+src/jetstream/consumer/mod.rs	147	pub fn cached_info(&self) -> &consumer::Info {
+src/jetstream/consumer/mod.rs	181	pub async fn reset(
+src/jetstream/consumer/mod.rs	207	fn try_from_consumer_config(
+src/jetstream/consumer/mod.rs	281	fn deserialize_go_zero_time_as_none<'de, D>(deserializer: D) -> Result<Option<DateTime>, D::Error>
+src/jetstream/consumer/mod.rs	505	fn from(cc: &Config) -> Config {
+src/jetstream/consumer/mod.rs	511	fn from(s: &str) -> Config {
+src/jetstream/consumer/mod.rs	520	fn into_consumer_config(self) -> Config {
+src/jetstream/consumer/mod.rs	525	fn into_consumer_config(self) -> Config {
+src/jetstream/consumer/mod.rs	531	fn try_from_consumer_config(config: Config) -> Result<Self, crate::Error>
+src/jetstream/consumer/mod.rs	618	fn is_default<T: Default + Eq>(t: &T) -> bool {
+src/jetstream/consumer/mod.rs	623	pub(crate) fn deserialize<'de, T, D>(deserializer: D) -> Result<T, D::Error>
+src/jetstream/consumer/mod.rs	643	pub(crate) fn serialize<T, S>(value: &T, serializer: S) -> Result<S::Ok, S::Error>
+src/jetstream/consumer/mod.rs	659	fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+src/jetstream/consumer/mod.rs	676	fn backoff(attempt: u32, _: &impl std::error::Error) -> Duration {
+src/jetstream/consumer/mod.rs	688	fn poll_missed_heartbeat(
+src/jetstream/consumer/pull.rs	96	pub async fn messages(&self) -> Result<Stream, StreamError> {
+src/jetstream/consumer/pull.rs	137	pub fn stream(&self) -> StreamBuilder<'_> {
+src/jetstream/consumer/pull.rs	141	pub async fn request_batch<I: Into<BatchConfig>>(
+src/jetstream/consumer/pull.rs	212	pub fn fetch(&self) -> FetchBuilder<'_> {
+src/jetstream/consumer/pull.rs	257	pub fn batch(&self) -> BatchBuilder<'_> {
+src/jetstream/consumer/pull.rs	304	pub fn sequence(&self, batch: usize) -> Result<Sequence, BatchError> {
+src/jetstream/consumer/pull.rs	342	async fn batch(batch: BatchConfig, consumer: &Consumer<Config>) -> Result<Batch, BatchError> {
+src/jetstream/consumer/pull.rs	370	fn poll_next(
+src/jetstream/consumer/pull.rs	451	fn poll_next(
+src/jetstream/consumer/pull.rs	555	pub async fn messages(self) -> Result<Ordered, StreamError> {
+src/jetstream/consumer/pull.rs	644	fn from(config: OrderedConfig) -> Self {
+src/jetstream/consumer/pull.rs	684	fn try_from_consumer_config(
+src/jetstream/consumer/pull.rs	712	fn into_consumer_config(self) -> super::Config {
+src/jetstream/consumer/pull.rs	777	fn poll_next(
+src/jetstream/consumer/pull.rs	922	fn drop(&mut self) {
+src/jetstream/consumer/pull.rs	929	fn terminate(&mut self) {
+src/jetstream/consumer/pull.rs	934	async fn stream(
+src/jetstream/consumer/pull.rs	1071	fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+src/jetstream/consumer/pull.rs	1088	fn from(err: MessagesError) -> Self {
+src/jetstream/consumer/pull.rs	1133	fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+src/jetstream/consumer/pull.rs	1151	fn poll_next(
+src/jetstream/consumer/pull.rs	1400	pub fn new(consumer: &'a Consumer<Config>) -> Self {
+src/jetstream/consumer/pull.rs	1452	pub fn max_bytes_per_batch(mut self, max_bytes: usize) -> Self {
+src/jetstream/consumer/pull.rs	1494	pub fn max_messages_per_batch(mut self, batch: usize) -> Self {
+src/jetstream/consumer/pull.rs	1532	pub fn heartbeat(mut self, heartbeat: Duration) -> Self {
+src/jetstream/consumer/pull.rs	1571	pub fn expires(mut self, expires: Duration) -> Self {
+src/jetstream/consumer/pull.rs	1612	pub fn min_pending(mut self, min_pending: usize) -> Self {
+src/jetstream/consumer/pull.rs	1620	pub fn priority(mut self, priority: usize) -> Self {
+src/jetstream/consumer/pull.rs	1661	pub fn min_ack_pending(mut self, min_ack_pending: usize) -> Self {
+src/jetstream/consumer/pull.rs	1700	pub fn group<T: Into<String>>(mut self, group: T) -> Self {
+src/jetstream/consumer/pull.rs	1737	pub async fn messages(self) -> Result<Stream, StreamError> {
+src/jetstream/consumer/pull.rs	1818	pub fn new(consumer: &'a Consumer<Config>) -> Self {
+src/jetstream/consumer/pull.rs	1865	pub fn max_bytes(mut self, max_bytes: usize) -> Self {
+src/jetstream/consumer/pull.rs	1902	pub fn max_messages(mut self, batch: usize) -> Self {
+src/jetstream/consumer/pull.rs	1940	pub fn heartbeat(mut self, heartbeat: Duration) -> Self {
+src/jetstream/consumer/pull.rs	1980	pub fn expires(mut self, expires: Duration) -> Self {
+src/jetstream/consumer/pull.rs	2023	pub fn min_pending(mut self, min_pending: usize) -> Self {
+src/jetstream/consumer/pull.rs	2031	pub fn priority(mut self, priority: usize) -> Self {
+src/jetstream/consumer/pull.rs	2074	pub fn min_ack_pending(mut self, min_ack_pending: usize) -> Self {
+src/jetstream/consumer/pull.rs	2114	pub fn group<T: Into<String>>(mut self, group: T) -> Self {
+src/jetstream/consumer/pull.rs	2147	pub async fn messages(self) -> Result<Batch, BatchError> {
+src/jetstream/consumer/pull.rs	2212	pub fn new(consumer: &'a Consumer<Config>) -> Self {
+src/jetstream/consumer/pull.rs	2258	pub fn max_bytes(mut self, max_bytes: usize) -> Self {
+src/jetstream/consumer/pull.rs	2296	pub fn max_messages(mut self, batch: usize) -> Self {
+src/jetstream/consumer/pull.rs	2334	pub fn heartbeat(mut self, heartbeat: Duration) -> Self {
+src/jetstream/consumer/pull.rs	2377	pub fn min_pending(mut self, min_pending: usize) -> Self {
+src/jetstream/consumer/pull.rs	2420	pub fn min_ack_pending(mut self, min_ack_pending: usize) -> Self {
+src/jetstream/consumer/pull.rs	2460	pub fn group<T: Into<String>>(mut self, group: T) -> Self {
+src/jetstream/consumer/pull.rs	2499	pub fn expires(mut self, expires: Duration) -> Self {
+src/jetstream/consumer/pull.rs	2532	pub async fn messages(self) -> Result<Batch, BatchError> {
+src/jetstream/consumer/pull.rs	2590	fn is_default<T: Default + Eq>(t: &T) -> bool {
+src/jetstream/consumer/pull.rs	2714	fn into_consumer_config(self) -> consumer::Config {
+src/jetstream/consumer/pull.rs	2720	fn into_consumer_config(self) -> consumer::Config {
+src/jetstream/consumer/pull.rs	2763	fn try_from_consumer_config(config: consumer::Config) -> Result<Self, crate::Error> {
+src/jetstream/consumer/pull.rs	2815	fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+src/jetstream/consumer/pull.rs	2839	fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+src/jetstream/consumer/pull.rs	2854	fn from(err: SubscribeError) -> Self {
+src/jetstream/consumer/pull.rs	2860	fn from(err: BatchRequestError) -> Self {
+src/jetstream/consumer/pull.rs	2873	fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+src/jetstream/consumer/pull.rs	2896	fn clamp_batch(batch: usize, max_batch: i64) -> usize {
+src/jetstream/consumer/pull.rs	2905	fn clamp_expires(expires: Duration, max_expires: Duration) -> Duration {
+src/jetstream/consumer/pull.rs	2914	fn clamp_heartbeat(heartbeat: Duration, expires: Duration) -> Duration {
+src/jetstream/consumer/pull.rs	2920	fn ordered_batch_config(info: &consumer::Info) -> BatchConfig {
+src/jetstream/consumer/pull.rs	2936	async fn recreate_consumer_stream(
+src/jetstream/consumer/push.rs	92	pub async fn messages(&self) -> Result<Messages, StreamError> {
+src/jetstream/consumer/push.rs	127	fn poll_next(mut self: Pin<&mut Self>, cx: &mut task::Context<'_>) -> Poll<Option<Self::Item>> {
+src/jetstream/consumer/push.rs	280	fn try_from_consumer_config(config: super::Config) -> Result<Self, crate::Error> {
+src/jetstream/consumer/push.rs	321	fn into_consumer_config(self) -> jetstream::consumer::Config {
+src/jetstream/consumer/push.rs	364	fn into_consumer_config(self) -> jetstream::consumer::Config {
+src/jetstream/consumer/push.rs	368	fn is_default<T: Default + Eq>(t: &T) -> bool {
+src/jetstream/consumer/push.rs	426	fn try_from_consumer_config(
+src/jetstream/consumer/push.rs	457	fn into_consumer_config(self) -> super::Config {
+src/jetstream/consumer/push.rs	501	pub async fn messages(self) -> Result<Ordered, StreamError> {
+src/jetstream/consumer/push.rs	555	pub(crate) fn idle_heartbeats(&self) -> u64 {
+src/jetstream/consumer/push.rs	561	pub(crate) fn consumer_info(&self) -> BoxFuture<'static, Result<super::Info, crate::Error>> {
+src/jetstream/consumer/push.rs	577	pub(crate) fn delivered_all(&self, info: &super::Info) -> bool {
+src/jetstream/consumer/push.rs	588	fn poll_next(mut self: Pin<&mut Self>, cx: &mut task::Context<'_>) -> Poll<Option<Self::Item>> {
+src/jetstream/consumer/push.rs	820	fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+src/jetstream/consumer/push.rs	834	fn from(err: MessagesError) -> Self {
+src/jetstream/consumer/push.rs	862	fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+src/jetstream/consumer/push.rs	883	fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+src/jetstream/consumer/push.rs	895	async fn recreate_consumer_and_subscription(
+src/jetstream/consumer/push.rs	923	async fn recreate_ephemeral_consumer(
+src/jetstream/context.rs	68	fn request<S, T, V>(
+src/jetstream/context.rs	80	fn send_request<S: ToSubject>(
+src/jetstream/context.rs	88	fn publish<S>(
+src/jetstream/context.rs	96	fn publish_message(
+src/jetstream/context.rs	103	fn client(&self) -> crate::Client;
+src/jetstream/context.rs	110	fn timeout(&self) -> Duration;
+src/jetstream/context.rs	137	fn spawn_acker(
+src/jetstream/context.rs	195	fn default() -> Self {
+src/jetstream/context.rs	210	pub fn new() -> ContextBuilder<Yes> {
+src/jetstream/context.rs	217	pub fn api_prefix<T: Into<String>>(self, prefix: T) -> ContextBuilder<No> {
+src/jetstream/context.rs	231	pub fn domain<T: Into<String>>(self, domain: T) -> ContextBuilder<No> {
+src/jetstream/context.rs	258	pub fn timeout(self, timeout: Duration) -> ContextBuilder<Yes>
+src/jetstream/context.rs	276	pub fn ack_timeout(self, ack_timeout: Duration) -> ContextBuilder<Yes>
+src/jetstream/context.rs	293	pub fn max_ack_inflight(self, capacity: usize) -> ContextBuilder<Yes>
+src/jetstream/context.rs	312	pub fn backpressure_on_inflight(self, enabled: bool) -> ContextBuilder<Yes>
+src/jetstream/context.rs	329	pub fn concurrency_limit(self, limit: Option<usize>) -> ContextBuilder<Yes>
+src/jetstream/context.rs	345	pub fn build(self, client: Client) -> Context {
+src/jetstream/context.rs	365	pub(crate) fn new(client: Client) -> Context {
+src/jetstream/context.rs	371	pub fn set_timeout(&mut self, timeout: Duration) {
+src/jetstream/context.rs	376	pub(crate) fn timeout_or_default(&self) -> Duration {
+src/jetstream/context.rs	382	pub(crate) fn apply_timeout(
+src/jetstream/context.rs	395	pub(crate) fn recovery_context(&self) -> Context {
+src/jetstream/context.rs	404	pub fn client(&self) -> Client {
+src/jetstream/context.rs	413	pub async fn wait_for_acks(&self) {
+src/jetstream/context.rs	421	pub(crate) fn with_prefix<T: ToString>(client: Client, prefix: T) -> Context {
+src/jetstream/context.rs	428	pub(crate) fn with_domain<T: AsRef<str>>(client: Client, domain: T) -> Context {
+src/jetstream/context.rs	472	pub async fn publish<S: ToSubject>(
+src/jetstream/context.rs	502	pub async fn publish_with_headers<S: ToSubject>(
+src/jetstream/context.rs	537	pub async fn send_publish<S: ToSubject>(
+src/jetstream/context.rs	608	pub async fn query_account(&self) -> Result<Account, AccountError> {
+src/jetstream/context.rs	641	pub async fn create_stream<S>(
+src/jetstream/context.rs	720	pub async fn get_stream_no_info<T: AsRef<str>>(
+src/jetstream/context.rs	755	pub async fn get_stream<T: AsRef<str>>(&self, stream: T) -> Result<Stream, GetStreamError> {
+src/jetstream/context.rs	805	pub async fn get_or_create_stream<S>(
+src/jetstream/context.rs	854	pub async fn delete_stream<T: AsRef<str>>(
+src/jetstream/context.rs	906	pub async fn update_stream<S>(&self, config: S) -> Result<Info, UpdateStreamError>
+src/jetstream/context.rs	954	pub async fn create_or_update_stream(&self, config: Config) -> Result<Info, CreateStreamError> {
+src/jetstream/context.rs	984	pub async fn stream_by_subject<T: Into<String>>(
+src/jetstream/context.rs	1033	pub fn stream_names(&self) -> StreamNames {
+src/jetstream/context.rs	1061	pub fn streams(&self) -> Streams {
+src/jetstream/context.rs	1085	pub async fn get_key_value<T: Into<String>>(&self, bucket: T) -> Result<Store, KeyValueError> {
+src/jetstream/context.rs	1145	pub async fn create_key_value(
+src/jetstream/context.rs	1193	pub async fn update_key_value(
+src/jetstream/context.rs	1249	pub async fn create_or_update_key_value(
+src/jetstream/context.rs	1302	pub async fn delete_key_value<T: AsRef<str>>(
+src/jetstream/context.rs	1352	pub async fn get_consumer_from_stream<T, C, S>(
+src/jetstream/context.rs	1411	pub async fn delete_consumer_from_stream<C: AsRef<str>, S: AsRef<str>>(
+src/jetstream/context.rs	1460	pub async fn create_consumer_on_stream<C: IntoConsumerConfig + FromConsumer, S: AsRef<str>>(
+src/jetstream/context.rs	1496	pub async fn update_consumer_on_stream<C: IntoConsumerConfig + FromConsumer, S: AsRef<str>>(
+src/jetstream/context.rs	1533	pub async fn create_consumer_strict_on_stream<
+src/jetstream/context.rs	1546	async fn create_consumer_on_stream_action<
+src/jetstream/context.rs	1609	pub async fn request<S, T, V>(&self, subject: S, payload: &T) -> Result<V, RequestError>
+src/jetstream/context.rs	1645	pub async fn send_request<S: ToSubject>(
+src/jetstream/context.rs	1688	pub async fn create_object_store(
+src/jetstream/context.rs	1750	pub async fn get_object_store<T: AsRef<str>>(
+src/jetstream/context.rs	1787	pub async fn delete_object_store<T: AsRef<str>>(
+src/jetstream/context.rs	1805	fn send_request<S: ToSubject>(
+src/jetstream/context.rs	1816	fn publish_with_reply<S, R>(
+src/jetstream/context.rs	1829	fn publish_message(
+src/jetstream/context.rs	1838	fn client(&self) -> crate::Client {
+src/jetstream/context.rs	1844	fn request<S, T, V>(
+src/jetstream/context.rs	1859	fn timeout(&self) -> Duration {
+src/jetstream/context.rs	1865	fn send_request<S: ToSubject>(
+src/jetstream/context.rs	1875	fn publish<S: ToSubject>(
+src/jetstream/context.rs	1883	fn publish_message(
+src/jetstream/context.rs	1911	fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+src/jetstream/context.rs	1936	fn drop(&mut self) {
+src/jetstream/context.rs	1946	async fn next_with_timeout(mut self) -> Result<PublishAck, PublishError> {
+src/jetstream/context.rs	1981	fn into_future(self) -> Self::IntoFuture {
+src/jetstream/context.rs	2014	fn poll_next(
+src/jetstream/context.rs	2090	fn poll_next(
+src/jetstream/context.rs	2165	fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+src/jetstream/context.rs	2178	fn from(error: crate::RequestError) -> Self {
+src/jetstream/context.rs	2197	fn from(err: super::errors::Error) -> Self {
+src/jetstream/context.rs	2217	fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+src/jetstream/context.rs	2232	fn from(error: super::errors::Error) -> Self {
+src/jetstream/context.rs	2247	fn from(error: RequestError) -> Self {
+src/jetstream/context.rs	2277	fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+src/jetstream/context.rs	2295	fn from(error: super::errors::Error) -> Self {
+src/jetstream/context.rs	2306	fn from(error: RequestError) -> Self {
+src/jetstream/context.rs	2331	fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+src/jetstream/context.rs	2350	fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+src/jetstream/context.rs	2378	fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+src/jetstream/context.rs	2403	fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+src/jetstream/context.rs	2431	fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+src/jetstream/context.rs	2464	fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+src/jetstream/context.rs	2489	fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+src/jetstream/context.rs	2502	fn from(err: RequestError) -> Self {
+src/jetstream/context.rs	2529	fn map_to_kv(stream: super::stream::Stream, prefix: String, bucket: String) -> Store {
+src/jetstream/context.rs	2562	fn from(err: KvToStreamConfigError) -> Self {
+src/jetstream/context.rs	2576	fn from(err: KvToStreamConfigError) -> Self {
+src/jetstream/context.rs	2590	fn kv_to_stream_config(
+src/jetstream/errors.rs	700	pub fn code(&self) -> usize {
+src/jetstream/errors.rs	705	pub fn error_code(&self) -> ErrorCode {
+src/jetstream/errors.rs	709	pub fn kind(&self) -> ErrorCode {
+src/jetstream/errors.rs	715	fn fmt(&self, fmt: &mut fmt::Formatter<'_>) -> fmt::Result {
+src/jetstream/kv/bucket.rs	27	pub fn bucket(&self) -> &str {
+src/jetstream/kv/bucket.rs	32	pub fn values(&self) -> u64 {
+src/jetstream/kv/bucket.rs	37	pub fn history(&self) -> i64 {
+src/jetstream/kv/bucket.rs	42	pub fn max_age(&self) -> Duration {
+src/jetstream/kv/mod.rs	48	fn kv_operation_from_stream_message(message: &StreamMessage) -> Result<Operation, EntryError> {
+src/jetstream/kv/mod.rs	68	fn kv_operation_from_message(message: &crate::message::Message) -> Result<Operation, EntryError> {
+src/jetstream/kv/mod.rs	106	pub(crate) fn is_valid_bucket_name(bucket_name: &str) -> bool {
+src/jetstream/kv/mod.rs	110	pub(crate) fn is_valid_key(key: &str) -> bool {
+src/jetstream/kv/mod.rs	169	fn from_str(s: &str) -> Result<Self, Self::Err> {
+src/jetstream/kv/mod.rs	183	fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+src/jetstream/kv/mod.rs	229	pub async fn status(&self) -> Result<Status, StatusError> {
+src/jetstream/kv/mod.rs	265	pub async fn create<T: AsRef<str>>(
+src/jetstream/kv/mod.rs	300	pub async fn create_with_ttl<T: AsRef<str>>(
+src/jetstream/kv/mod.rs	309	async fn create_maybe_ttl<T: AsRef<str>>(
+src/jetstream/kv/mod.rs	364	pub async fn put<T: AsRef<str>>(&self, key: T, value: bytes::Bytes) -> Result<u64, PutError> {
+src/jetstream/kv/mod.rs	389	async fn entry_maybe_revision<T: Into<String>>(
+src/jetstream/kv/mod.rs	517	pub async fn entry<T: Into<String>>(&self, key: T) -> Result<Option<Entry>, EntryError> {
+src/jetstream/kv/mod.rs	544	pub async fn entry_for_revision<T: Into<String>>(
+src/jetstream/kv/mod.rs	577	pub async fn watch<T: AsRef<str>>(&self, key: T) -> Result<Watch, WatchError> {
+src/jetstream/kv/mod.rs	608	pub async fn watch_many<T, K>(&self, keys: K) -> Result<Watch, WatchError>
+src/jetstream/kv/mod.rs	643	pub async fn watch_from_revision<T: AsRef<str>>(
+src/jetstream/kv/mod.rs	682	pub async fn watch_with_history<T: AsRef<str>>(&self, key: T) -> Result<Watch, WatchError> {
+src/jetstream/kv/mod.rs	714	pub async fn watch_many_with_history<T: AsRef<str>, K: IntoIterator<Item = T>>(
+src/jetstream/kv/mod.rs	723	async fn watch_many_with_deliver_policy<T: AsRef<str>, K: IntoIterator<Item = T>>(
+src/jetstream/kv/mod.rs	772	async fn watch_with_deliver_policy<T: AsRef<str>>(
+src/jetstream/kv/mod.rs	840	pub async fn watch_all(&self) -> Result<Watch, WatchError> {
+src/jetstream/kv/mod.rs	870	pub async fn watch_all_from_revision(&self, revision: u64) -> Result<Watch, WatchError> {
+src/jetstream/kv/mod.rs	903	pub async fn get<T: Into<String>>(&self, key: T) -> Result<Option<Bytes>, EntryError> {
+src/jetstream/kv/mod.rs	937	pub async fn update<T: AsRef<str>>(
+src/jetstream/kv/mod.rs	946	async fn update_maybe_ttl<T: AsRef<str>>(
+src/jetstream/kv/mod.rs	1005	pub async fn delete<T: AsRef<str>>(&self, key: T) -> Result<(), DeleteError> {
+src/jetstream/kv/mod.rs	1032	pub async fn delete_expect_revision<T: AsRef<str>>(
+src/jetstream/kv/mod.rs	1095	pub async fn purge<T: AsRef<str>>(&self, key: T) -> Result<(), PurgeError> {
+src/jetstream/kv/mod.rs	1124	pub async fn purge_with_ttl<T: AsRef<str>>(
+src/jetstream/kv/mod.rs	1157	pub async fn purge_expect_revision<T: AsRef<str>>(
+src/jetstream/kv/mod.rs	1192	pub async fn purge_expect_revision_with_ttl<T: AsRef<str>>(
+src/jetstream/kv/mod.rs	1202	async fn purge_expect_revision_maybe_ttl<T: AsRef<str>>(
+src/jetstream/kv/mod.rs	1267	pub async fn history<T: AsRef<str>>(&self, key: T) -> Result<History, HistoryError> {
+src/jetstream/kv/mod.rs	1341	pub async fn keys(&self) -> Result<Keys, HistoryError> {
+src/jetstream/kv/mod.rs	1382	fn poll_next(
+src/jetstream/kv/mod.rs	1427	fn size_hint(&self) -> (usize, Option<usize>) {
+src/jetstream/kv/mod.rs	1447	fn poll_next(
+src/jetstream/kv/mod.rs	1491	fn size_hint(&self) -> (usize, Option<usize>) {
+src/jetstream/kv/mod.rs	1497	fn entry(
+src/jetstream/kv/mod.rs	1540	fn poll_next(
+src/jetstream/kv/mod.rs	1594	fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
+src/jetstream/kv/mod.rs	1614	fn from(error: UpdateError) -> Self {
+src/jetstream/kv/mod.rs	1629	fn from(error: PutError) -> Self {
+src/jetstream/kv/mod.rs	1641	fn from(error: EntryError) -> Self {
+src/jetstream/kv/mod.rs	1653	fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
+src/jetstream/kv/mod.rs	1674	fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
+src/jetstream/kv/mod.rs	1693	fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
+src/jetstream/kv/mod.rs	1720	fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
+src/jetstream/kv/mod.rs	1744	fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
+src/jetstream/kv/mod.rs	1757	fn from(err: PublishError) -> Self {
+src/jetstream/kv/mod.rs	1775	fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
+src/jetstream/kv/mod.rs	1786	fn from(err: OrderedError) -> Self {
+src/jetstream/message.rs	46	pub fn new(subject: Subject, payload: Bytes, headers: Option<HeaderMap>) -> Self {
+src/jetstream/message.rs	56	fn from(message: OutboundMessage) -> Self {
+src/jetstream/message.rs	74	pub fn build() -> Self {
+src/jetstream/message.rs	79	pub fn payload(mut self, payload: Bytes) -> Self {
+src/jetstream/message.rs	84	pub fn headers(mut self, headers: HeaderMap) -> Self {
+src/jetstream/message.rs	90	pub fn header<N: IntoHeaderName, V: IntoHeaderValue>(mut self, name: N, value: V) -> Self {
+src/jetstream/message.rs	98	pub fn message_id<T: AsRef<str>>(self, id: T) -> Self {
+src/jetstream/message.rs	104	pub fn expected_last_message_id<T: AsRef<str>>(self, last_message_id: T) -> Self {
+src/jetstream/message.rs	112	pub fn expected_last_sequence(self, last_sequence: u64) -> Self {
+src/jetstream/message.rs	120	pub fn expected_last_subject_sequence(self, subject_sequence: u64) -> Self {
+src/jetstream/message.rs	129	pub fn expected_stream<T: AsRef<str>>(self, stream: T) -> Self {
+src/jetstream/message.rs	136	pub fn ttl(self, ttl: Duration) -> Self {
+src/jetstream/message.rs	142	pub fn outbound_message<S: ToSubject>(self, subject: S) -> OutboundMessage {
+src/jetstream/message.rs	160	fn try_from(message: crate::Message) -> Result<Self, Self::Error> {
+src/jetstream/message.rs	221	fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+src/jetstream/message.rs	232	fn deref(&self) -> &Self::Target {
+src/jetstream/message.rs	238	fn from(source: Message) -> crate::Message {
+src/jetstream/message.rs	247	pub fn split(mut self) -> (crate::Message, Acker) {
+src/jetstream/message.rs	286	pub async fn ack(&self) -> Result<(), Error> {
+src/jetstream/message.rs	327	pub async fn ack_with(&self, kind: AckKind) -> Result<(), Error> {
+src/jetstream/message.rs	372	pub async fn double_ack_with(&self, ack_kind: AckKind) -> Result<(), Error> {
+src/jetstream/message.rs	428	pub async fn double_ack(&self) -> Result<(), Error> {
+src/jetstream/message.rs	434	pub fn info(&self) -> Result<Info<'_>, Error> {
+src/jetstream/message.rs	448	pub(crate) fn parse_info(mut reply: &str) -> Result<Info<'_>, Error> {
+src/jetstream/message.rs	570	pub fn new(context: Context, reply: Option<Subject>) -> Self {
+src/jetstream/message.rs	607	pub async fn ack(&self) -> Result<(), Error> {
+src/jetstream/message.rs	652	pub async fn ack_with(&self, kind: AckKind) -> Result<(), Error> {
+src/jetstream/message.rs	702	pub async fn double_ack_with(&self, ack_kind: AckKind) -> Result<(), Error> {
+src/jetstream/message.rs	764	pub async fn double_ack(&self) -> Result<(), Error> {
+src/jetstream/message.rs	791	fn from(kind: AckKind) -> Self {
+src/jetstream/message.rs	848	fn expected_stream_replaces_line_breaks() {
+src/jetstream/message.rs	859	fn parses_v1_nine_token_reply() {
+src/jetstream/message.rs	876	fn parses_v2_eleven_token_reply_without_domain() {
+src/jetstream/message.rs	891	fn parses_v2_eleven_token_reply_with_domain() {
+src/jetstream/message.rs	903	fn parses_v2_twelve_token_reply_with_trailing_token() {
+src/jetstream/message.rs	912	fn ignores_tokens_beyond_twelve() {
+src/jetstream/message.rs	921	fn rejects_eight_token_reply() {
+src/jetstream/message.rs	927	fn rejects_ten_token_reply() {
+src/jetstream/message.rs	933	fn rejects_wrong_prefix() {
+src/jetstream/message.rs	939	fn rejects_non_numeric_sequence() {
+src/jetstream/mod.rs	164	pub fn new(client: Client) -> Context {
+src/jetstream/mod.rs	183	pub fn with_domain<T: AsRef<str>>(client: Client, domain: T) -> Context {
+src/jetstream/mod.rs	202	pub fn with_prefix(client: Client, prefix: &str) -> Context {
+src/jetstream/mod.rs	209	pub(crate) fn is_valid_name(name: &str) -> bool {
+src/jetstream/mod.rs	221	fn test_is_valid_name() {
+src/jetstream/object_store/mod.rs	51	pub(crate) fn is_valid_bucket_name(bucket_name: &str) -> bool {
+src/jetstream/object_store/mod.rs	55	pub(crate) fn is_valid_object_name(object_name: &str) -> bool {
+src/jetstream/object_store/mod.rs	63	pub(crate) fn encode_object_name(object_name: &str) -> String {
+src/jetstream/object_store/mod.rs	120	pub async fn get<T: AsRef<str> + Send>(&self, object_name: T) -> Result<Object, GetError> {
+src/jetstream/object_store/mod.rs	124	fn get_impl<'bucket, 'future, T>(
+src/jetstream/object_store/mod.rs	182	pub async fn delete<T: AsRef<str>>(&self, object_name: T) -> Result<(), DeleteError> {
+src/jetstream/object_store/mod.rs	237	pub async fn info<T: AsRef<str>>(&self, object_name: T) -> Result<ObjectInfo, InfoError> {
+src/jetstream/object_store/mod.rs	296	pub async fn put<T>(
+src/jetstream/object_store/mod.rs	445	pub async fn watch(&self) -> Result<Watch, WatchError> {
+src/jetstream/object_store/mod.rs	451	pub async fn watch_with_history(&self) -> Result<Watch, WatchError> {
+src/jetstream/object_store/mod.rs	456	async fn watch_with_deliver_policy(
+src/jetstream/object_store/mod.rs	495	pub async fn list(&self) -> Result<List, ListError> {
+src/jetstream/object_store/mod.rs	530	pub async fn seal(&mut self) -> Result<(), SealError> {
+src/jetstream/object_store/mod.rs	571	pub async fn update_metadata<A: AsRef<str>>(
+src/jetstream/object_store/mod.rs	685	pub async fn add_link<T, O>(&self, name: T, object: O) -> Result<ObjectInfo, AddLinkError>
+src/jetstream/object_store/mod.rs	765	pub async fn add_bucket_link<T: ToString, U: ToString>(
+src/jetstream/object_store/mod.rs	812	async fn publish_meta(store: &ObjectStore, info: &ObjectInfo) -> Result<(), PublishMetadataError> {
+src/jetstream/object_store/mod.rs	861	fn poll_next(
+src/jetstream/object_store/mod.rs	892	fn poll_next(
+src/jetstream/object_store/mod.rs	950	fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+src/jetstream/object_store/mod.rs	960	pub(crate) fn new(info: ObjectInfo, stream: stream::Stream) -> Self {
+src/jetstream/object_store/mod.rs	974	pub fn info(&self) -> &ObjectInfo {
+src/jetstream/object_store/mod.rs	980	fn poll_read(
+src/jetstream/object_store/mod.rs	1144	fn is_default<T: Default + Eq>(t: &T) -> bool {
+src/jetstream/object_store/mod.rs	1186	fn from(s: &str) -> ObjectMetadata {
+src/jetstream/object_store/mod.rs	1195	fn as_info(&self) -> &ObjectInfo;
+src/jetstream/object_store/mod.rs	1199	fn as_info(&self) -> &ObjectInfo {
+src/jetstream/object_store/mod.rs	1204	fn as_info(&self) -> &ObjectInfo {
+src/jetstream/object_store/mod.rs	1210	fn from(info: ObjectInfo) -> Self {
+src/jetstream/object_store/mod.rs	1233	fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+src/jetstream/object_store/mod.rs	1251	fn from(error: InfoError) -> Self {
+src/jetstream/object_store/mod.rs	1276	fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+src/jetstream/object_store/mod.rs	1299	fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+src/jetstream/object_store/mod.rs	1317	fn from(err: InfoError) -> Self {
+src/jetstream/object_store/mod.rs	1338	fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+src/jetstream/object_store/mod.rs	1353	fn from(err: InfoError) -> Self {
+src/jetstream/object_store/mod.rs	1378	fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+src/jetstream/object_store/mod.rs	1407	fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+src/jetstream/object_store/mod.rs	1429	fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+src/jetstream/object_store/mod.rs	1438	fn from(error: PublishMetadataError) -> Self {
+src/jetstream/object_store/mod.rs	1450	fn from(error: PublishMetadataError) -> Self {
+src/jetstream/object_store/mod.rs	1468	fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+src/jetstream/object_store/mod.rs	1494	fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+src/jetstream/object_store/mod.rs	1507	fn from(err: super::context::UpdateStreamError) -> Self {
+src/jetstream/object_store/mod.rs	1524	fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+src/jetstream/object_store/mod.rs	1535	fn from(err: OrderedError) -> Self {
+src/jetstream/stream.rs	61	fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
+src/jetstream/stream.rs	78	fn from(err: crate::RequestError) -> Self {
+src/jetstream/stream.rs	99	fn from(err: serde_json::Error) -> Self {
+src/jetstream/stream.rs	105	fn from(err: StreamMessageError) -> Self {
+src/jetstream/stream.rs	118	fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
+src/jetstream/stream.rs	157	pub async fn info(&mut self) -> Result<&Info, InfoError> {
+src/jetstream/stream.rs	187	pub fn cached_info(&self) -> &Info {
+src/jetstream/stream.rs	195	pub async fn get_info(&self) -> Result<Info, InfoError> {
+src/jetstream/stream.rs	226	pub async fn info_with_subjects<F: AsRef<str>>(
+src/jetstream/stream.rs	273	pub fn info_builder(&self) -> StreamInfoBuilder {
+src/jetstream/stream.rs	296	pub fn direct_get_builder(&self) -> DirectGetBuilder<WithHeaders> {
+src/jetstream/stream.rs	334	pub async fn direct_get_next_for_subject<T: Into<String>>(
+src/jetstream/stream.rs	383	pub async fn direct_get_first_for_subject<T: Into<String>>(
+src/jetstream/stream.rs	429	pub async fn direct_get(&self, sequence: u64) -> Result<StreamMessage, DirectGetError> {
+src/jetstream/stream.rs	464	pub async fn direct_get_last_for_subject<T: Into<String>>(
+src/jetstream/stream.rs	492	pub fn raw_message_builder(&self) -> RawMessageBuilder<WithHeaders> {
+src/jetstream/stream.rs	525	pub async fn get_raw_message(&self, sequence: u64) -> Result<StreamMessage, RawMessageError> {
+src/jetstream/stream.rs	552	pub async fn get_first_raw_message_by_subject<T: AsRef<str>>(
+src/jetstream/stream.rs	587	pub async fn get_next_raw_message_by_subject<T: AsRef<str>>(
+src/jetstream/stream.rs	620	pub async fn get_last_raw_message_by_subject(
+src/jetstream/stream.rs	653	pub async fn delete_message(&self, sequence: u64) -> Result<bool, DeleteMessageError> {
+src/jetstream/stream.rs	693	pub fn purge(&self) -> Purge<No, No> {
+src/jetstream/stream.rs	717	pub async fn purge_subject<T>(&self, subject: T) -> Result<PurgeResponse, PurgeError>
+src/jetstream/stream.rs	747	pub async fn create_consumer<C: IntoConsumerConfig + FromConsumer>(
+src/jetstream/stream.rs	780	pub async fn update_consumer<C: IntoConsumerConfig + FromConsumer>(
+src/jetstream/stream.rs	814	pub async fn create_consumer_strict<C: IntoConsumerConfig + FromConsumer>(
+src/jetstream/stream.rs	839	pub async fn consumer_info<T: AsRef<str>>(
+src/jetstream/stream.rs	875	pub async fn get_consumer<T: FromConsumer + IntoConsumerConfig>(
+src/jetstream/stream.rs	915	pub async fn get_or_create_consumer<T: FromConsumer + IntoConsumerConfig>(
+src/jetstream/stream.rs	955	pub async fn delete_consumer(&self, name: &str) -> Result<DeleteStatus, ConsumerError> {
+src/jetstream/stream.rs	989	pub async fn pause_consumer(
+src/jetstream/stream.rs	1018	pub async fn resume_consumer(&self, name: &str) -> Result<PauseResponse, ConsumerError> {
+src/jetstream/stream.rs	1047	pub async fn unpin_consumer(&self, name: &str, group: &str) -> Result<(), ConsumerError> {
+src/jetstream/stream.rs	1065	async fn request_pause_consumer(
+src/jetstream/stream.rs	1112	pub async fn reset_consumer(
+src/jetstream/stream.rs	1146	pub fn consumer_names(&self) -> ConsumerNames {
+src/jetstream/stream.rs	1175	pub fn consumers(&self) -> Consumers {
+src/jetstream/stream.rs	1195	fn new(context: Context, name: String) -> Self {
+src/jetstream/stream.rs	1204	pub fn with_deleted(mut self, deleted: bool) -> Self {
+src/jetstream/stream.rs	1209	pub fn subjects<S: Into<String>>(mut self, subject: S) -> Self {
+src/jetstream/stream.rs	1214	pub async fn fetch(self) -> Result<InfoWithSubjects, InfoError> {
+src/jetstream/stream.rs	1409	fn from(sc: &Config) -> Config {
+src/jetstream/stream.rs	1415	fn from(s: &str) -> Config {
+src/jetstream/stream.rs	1424	fn default_consumer_limits_as_none<'de, D>(
+src/jetstream/stream.rs	1551	async fn stream_info_with_details(
+src/jetstream/stream.rs	1595	pub fn new(context: Context, mut info: Info, subject: String) -> Self {
+src/jetstream/stream.rs	1614	fn poll_next(
+src/jetstream/stream.rs	1802	fn try_from(value: RawMessage) -> Result<Self, Self::Error> {
+src/jetstream/stream.rs	1824	fn is_continuation(c: char) -> bool {
+src/jetstream/stream.rs	1830	fn parse_headers(
+src/jetstream/stream.rs	1904	fn is_default<T: Default + Eq>(t: &T) -> bool {
+src/jetstream/stream.rs	1973	fn negative_duration_as_none<'de, D>(
+src/jetstream/stream.rs	2070	pub fn new(name: impl Into<String>, deliver_subject: impl Into<String>) -> Self {
+src/jetstream/stream.rs	2119	pub fn filter<T: Into<String>>(mut self, filter: T) -> Purge<SEQUENCE, KEEP> {
+src/jetstream/stream.rs	2126	pub(crate) fn build<I>(stream: &Stream<I>) -> Purge<No, No> {
+src/jetstream/stream.rs	2143	pub fn keep(self, keep: u64) -> Purge<No, Yes> {
+src/jetstream/stream.rs	2162	pub fn sequence(self, sequence: u64) -> Purge<Yes, No> {
+src/jetstream/stream.rs	2184	fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
+src/jetstream/stream.rs	2204	fn into_future(self) -> Self::IntoFuture {
+src/jetstream/stream.rs	2252	fn poll_next(
+src/jetstream/stream.rs	2330	fn poll_next(
+src/jetstream/stream.rs	2400	fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
+src/jetstream/stream.rs	2426	fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
+src/jetstream/stream.rs	2462	fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
+src/jetstream/stream.rs	2478	fn from(err: super::errors::Error) -> Self {
+src/jetstream/stream.rs	2494	fn from(err: super::context::RequestError) -> Self {
+src/jetstream/stream.rs	2518	fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
+src/jetstream/stream.rs	2546	fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
+src/jetstream/stream.rs	2562	fn from(err: super::errors::Error) -> Self {
+src/jetstream/stream.rs	2567	fn from(err: super::errors::Error) -> Self {
+src/jetstream/stream.rs	2576	fn from(err: super::errors::Error) -> Self {
+src/jetstream/stream.rs	2585	fn from(err: ConsumerError) -> Self {
+src/jetstream/stream.rs	2612	fn from(err: ConsumerError) -> Self {
+src/jetstream/stream.rs	2641	fn from(err: super::context::RequestError) -> Self {
+src/jetstream/stream.rs	2649	fn from(err: super::context::RequestError) -> Self {
+src/jetstream/stream.rs	2659	fn from(err: super::context::RequestError) -> Self {
+src/jetstream/stream.rs	2689	fn from_message(message: crate::Message) -> Result<Self, DirectGetError>;
+src/jetstream/stream.rs	2693	fn from_message(message: crate::Message) -> Result<Self, DirectGetError> {
+src/jetstream/stream.rs	2699	fn from_message(message: crate::Message) -> Result<Self, DirectGetError> {
+src/jetstream/stream.rs	2714	fn new(context: Context, stream_name: String) -> DirectGetBuilder<WithHeaders> {
+src/jetstream/stream.rs	2726	async fn send_internal<R: DirectGetResponse>(&self) -> Result<R, DirectGetError> {
+src/jetstream/stream.rs	2778	pub fn sequence(mut self, seq: u64) -> Self {
+src/jetstream/stream.rs	2784	pub fn last_by_subject<S: Into<String>>(mut self, subject: S) -> Self {
+src/jetstream/stream.rs	2790	pub fn next_by_subject<S: Into<String>>(mut self, subject: S) -> Self {
+src/jetstream/stream.rs	2798	pub async fn send(self) -> Result<StreamMessage, DirectGetError> {
+src/jetstream/stream.rs	2805	pub async fn send(self) -> Result<StreamValue, DirectGetError> {
+src/jetstream/stream.rs	2826	fn from_raw_message(message: RawMessage) -> Result<Self, RawMessageError>;
+src/jetstream/stream.rs	2830	fn from_raw_message(message: RawMessage) -> Result<Self, RawMessageError> {
+src/jetstream/stream.rs	2837	fn from_raw_message(message: RawMessage) -> Result<Self, RawMessageError> {
+src/jetstream/stream.rs	2862	fn new(context: Context, stream_name: String) -> Self {
+src/jetstream/stream.rs	2874	async fn send_internal<R: RawMessageResponse>(&self) -> Result<R, RawMessageError> {
+src/jetstream/stream.rs	2906	pub fn sequence(mut self, seq: u64) -> Self {
+src/jetstream/stream.rs	2912	pub fn last_by_subject<S: Into<String>>(mut self, subject: S) -> Self {
+src/jetstream/stream.rs	2918	pub fn next_by_subject<S: Into<String>>(mut self, subject: S) -> Self {
+src/jetstream/stream.rs	2926	pub async fn send(self) -> Result<StreamMessage, RawMessageError> {
+src/jetstream/stream.rs	2933	pub async fn send(self) -> Result<StreamValue, RawMessageError> {
+src/jetstream/stream.rs	2943	fn consumer_limits_de() {
+src/jetstream/stream.rs	2956	fn consumer_limits_omitted_when_none() {
+src/jetstream/stream.rs	2963	fn raw_message_header_value_with_carriage_return() {
+src/lib.rs	499	fn new(subject: Subject, prefix: Subject) -> Multiplexer {
+src/lib.rs	508	fn insert(&mut self, token: String, sender: oneshot::Sender<Message>) {
+src/lib.rs	515	fn remove(&mut self, token: &str) -> Option<oneshot::Sender<Message>> {
+src/lib.rs	530	fn prune(&mut self) {
+src/lib.rs	542	fn prune_and_shrink(&mut self) {
+src/lib.rs	553	fn has_spare_capacity(&self) -> bool {
+src/lib.rs	559	fn is_prunable(&self) -> bool {
+src/lib.rs	582	pub(crate) fn new(
+src/lib.rs	609	pub(crate) async fn process<'a>(&'a mut self, receiver: &'a mut mpsc::Receiver<Command>) {
+src/lib.rs	626	fn ping(&mut self) -> Poll<ExitReason> {
+src/lib.rs	661	fn poll(mut self: Pin<&mut Self>, cx: &mut Context<'_>) -> Poll<Self::Output> {
+src/lib.rs	831	fn poll_prune(&mut self, cx: &mut Context<'_>) {
+src/lib.rs	840	fn handle_server_op(&mut self, server_op: ServerOp) {
+src/lib.rs	956	fn handle_command(&mut self, command: Command) {
+src/lib.rs	1110	async fn handle_disconnect(&mut self) -> Result<(), ConnectError> {
+src/lib.rs	1118	async fn handle_reconnect(&mut self) -> Result<(), ConnectError> {
+src/lib.rs	1169	pub async fn connect_with_options<A: ToServerAddrs>(
+src/lib.rs	1279	fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
+src/lib.rs	1359	pub async fn connect<A: ToServerAddrs>(addrs: A) -> Result<Client, ConnectError> {
+src/lib.rs	1390	fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
+src/lib.rs	1410	fn from(err: io::Error) -> Self {
+src/lib.rs	1443	fn new(
+src/lib.rs	1472	pub async fn unsubscribe(&mut self) -> Result<(), UnsubscribeError> {
+src/lib.rs	1508	pub async fn unsubscribe_after(&mut self, unsub_after: u64) -> Result<(), UnsubscribeError> {
+src/lib.rs	1550	pub async fn drain(&mut self) -> Result<(), UnsubscribeError> {
+src/lib.rs	1566	fn from(err: tokio::sync::mpsc::error::SendError<Command>) -> Self {
+src/lib.rs	1572	fn drop_unsubscribe_command(sid: u64) -> Command {
+src/lib.rs	1577	fn drop(&mut self) {
+src/lib.rs	1608	fn poll_next(mut self: Pin<&mut Self>, cx: &mut Context<'_>) -> Poll<Option<Self::Item>> {
+src/lib.rs	1619	fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+src/lib.rs	1628	fn from(server_error: ServerError) -> Self {
+src/lib.rs	1634	fn from(client_error: ClientError) -> Self {
+src/lib.rs	1655	fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+src/lib.rs	1667	fn new(error: String) -> ServerError {
+src/lib.rs	1677	fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+src/lib.rs	1750	fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
+src/lib.rs	1751	fn redact(secret: &Option<String>) -> Option<&'static str> {
+src/lib.rs	1813	fn from_str(input: &str) -> Result<Self, Self::Err> {
+src/lib.rs	1832	pub fn from_url(url: Url) -> io::Result<Self> {
+src/lib.rs	1848	pub fn into_inner(self) -> Url {
+src/lib.rs	1853	pub fn tls_required(&self) -> bool {
+src/lib.rs	1858	pub fn has_user_pass(&self) -> bool {
+src/lib.rs	1862	pub fn scheme(&self) -> &str {
+src/lib.rs	1867	pub fn host(&self) -> &str {
+src/lib.rs	1879	pub fn is_websocket(&self) -> bool {
+src/lib.rs	1885	pub fn port(&self) -> u16 {
+src/lib.rs	1890	pub fn as_url_str(&self) -> &str {
+src/lib.rs	1895	pub fn username(&self) -> Option<&str> {
+src/lib.rs	1905	pub fn password(&self) -> Option<&str> {
+src/lib.rs	1910	pub async fn socket_addrs(&self) -> io::Result<impl Iterator<Item = SocketAddr> + '_> {
+src/lib.rs	1924	fn to_server_addrs(&self) -> io::Result<Self::Iter>;
+src/lib.rs	1929	fn to_server_addrs(&self) -> io::Result<Self::Iter> {
+src/lib.rs	1936	fn to_server_addrs(&self) -> io::Result<Self::Iter> {
+src/lib.rs	1944	fn to_server_addrs(&self) -> io::Result<Self::Iter> {
+src/lib.rs	1951	fn to_server_addrs(&self) -> io::Result<Self::Iter> {
+src/lib.rs	1962	fn to_server_addrs(&self) -> io::Result<Self::Iter> {
+src/lib.rs	1970	fn to_server_addrs(&self) -> io::Result<Self::Iter> {
+src/lib.rs	1978	fn to_server_addrs(&self) -> io::Result<Self::Iter> {
+src/lib.rs	1985	fn to_server_addrs(&self) -> io::Result<Self::Iter> {
+src/lib.rs	1994	pub(crate) fn is_valid_publish_subject<T: AsRef<str>>(subject: T) -> bool {
+src/lib.rs	2007	pub(crate) fn is_valid_subject<T: AsRef<str>>(subject: T) -> bool {
+src/lib.rs	2024	pub(crate) fn is_valid_queue_group(queue_group: &str) -> bool {
+src/lib.rs	2038	fn from(err: $origin) -> Self {
+src/lib.rs	2061	fn connect_info_debug_redacts_secrets() {
+src/lib.rs	2090	fn server_address_ipv6() {
+src/lib.rs	2096	fn server_address_ipv4() {
+src/lib.rs	2102	fn server_address_scheme_is_compared_without_case() {
+src/lib.rs	2113	fn server_address_domain() {
+src/lib.rs	2119	fn to_server_addrs_vec_str() {
+src/lib.rs	2128	fn to_server_addrs_arr_str() {
+src/lib.rs	2137	fn to_server_addrs_vec_string() {
+src/lib.rs	2146	fn to_server_addrs_arr_string() {
+src/lib.rs	2155	fn to_server_ports_arr_string() {
+src/lib.rs	2191	async fn drop_subscriber_in_runtime_full_command_channel_eventually_unsubscribes() {
+src/lib.rs	2211	fn drop_subscriber_outside_runtime_open_command_channel_sends_unsubscribe() {
+src/lib.rs	2229	fn drop_subscriber_outside_runtime_full_command_channel_is_best_effort() {
+src/lib.rs	2245	fn drop_subscriber_outside_runtime_closed_command_channel_does_not_panic() {
+src/lib.rs	2255	async fn drop_subscriber_in_runtime_closed_command_channel_does_not_panic() {
+src/lib.rs	2266	fn multiplexer() -> Multiplexer {
+src/lib.rs	2273	fn reply() -> Message {
+src/lib.rs	2289	fn insert_pending(
+src/lib.rs	2300	fn insert_abandoned(multiplexer: &mut Multiplexer, token: String) {
+src/lib.rs	2308	fn answer(
+src/lib.rs	2321	fn multiplexer_prunes_abandoned_requests() {
+src/lib.rs	2332	fn multiplexer_keeps_pending_requests() {
+src/lib.rs	2354	fn answer_burst(multiplexer: &mut Multiplexer, count: usize) {
+src/lib.rs	2370	fn multiplexer_prunes_abandoned_requests_after_burst() {
+src/lib.rs	2382	fn multiplexer_prunes_rarely_while_requests_grow() {
+src/lib.rs	2399	fn multiplexer_does_not_prune_under_steady_load() {
+src/lib.rs	2424	fn multiplexer_releases_capacity_after_burst() {
+src/lib.rs	2435	fn pend_after_burst(
+src/lib.rs	2446	fn multiplexer_keeps_capacity_while_a_quarter_of_its_peak_is_pending() {
+src/lib.rs	2457	fn multiplexer_releases_capacity_once_fewer_than_an_eighth_of_it_is_pending() {
+src/lib.rs	2471	fn idle_multiplexer_is_not_prunable() {
+src/options.rs	101	fn fmt(&self, f: &mut fmt::Formatter<'_>) -> Result<(), fmt::Error> {
+src/options.rs	130	fn default() -> ConnectOptions {
+src/options.rs	182	pub fn new() -> ConnectOptions {
+src/options.rs	214	pub async fn connect<A: ToServerAddrs>(self, addrs: A) -> Result<Client, ConnectError> {
+src/options.rs	238	pub fn with_auth_callback<F, Fut>(callback: F) -> Self
+src/options.rs	262	pub fn with_token(token: String) -> Self {
+src/options.rs	280	pub fn token(mut self, token: String) -> Self {
+src/options.rs	297	pub fn with_user_and_password(user: String, pass: String) -> Self {
+src/options.rs	315	pub fn user_and_password(mut self, user: String, pass: String) -> Self {
+src/options.rs	336	pub fn with_nkey(seed: String) -> Self {
+src/options.rs	358	pub fn nkey(mut self, seed: String) -> Self {
+src/options.rs	388	pub fn with_jwt<F, Fut>(jwt: String, sign_cb: F) -> Self
+src/options.rs	424	pub fn jwt<F, Fut>(mut self, jwt: String, sign_cb: F) -> Self
+src/options.rs	463	pub async fn with_credentials_file(path: impl AsRef<Path>) -> io::Result<Self> {
+src/options.rs	486	pub async fn credentials_file(self, path: impl AsRef<Path>) -> io::Result<Self> {
+src/options.rs	519	pub fn with_credentials(creds: &str) -> io::Result<Self> {
+src/options.rs	554	pub fn credentials(self, creds: &str) -> io::Result<Self> {
+src/options.rs	583	pub fn add_root_certificates(mut self, path: PathBuf) -> ConnectOptions {
+src/options.rs	604	pub fn add_client_certificate(mut self, cert: PathBuf, key: PathBuf) -> ConnectOptions {
+src/options.rs	632	pub fn require_tls(mut self, is_required: bool) -> ConnectOptions {
+src/options.rs	640	pub fn tls_first(mut self) -> ConnectOptions {
+src/options.rs	667	pub fn tls_optional(mut self) -> ConnectOptions {
+src/options.rs	695	pub fn tls_server_name<T: ToString>(mut self, name: T) -> ConnectOptions {
+src/options.rs	723	pub fn verify_discovered_servers_by_ip(mut self) -> ConnectOptions {
+src/options.rs	742	pub fn ping_interval(mut self, ping_interval: Duration) -> ConnectOptions {
+src/options.rs	761	pub fn no_echo(mut self) -> ConnectOptions {
+src/options.rs	781	pub fn subscription_capacity(mut self, capacity: usize) -> ConnectOptions {
+src/options.rs	804	pub fn connection_timeout(mut self, timeout: Duration) -> ConnectOptions {
+src/options.rs	828	pub fn request_timeout(mut self, timeout: Option<Duration>) -> ConnectOptions {
+src/options.rs	893	pub fn event_callback<F, Fut>(mut self, cb: F) -> ConnectOptions
+src/options.rs	920	pub fn reconnect_delay_callback<F>(mut self, cb: F) -> ConnectOptions
+src/options.rs	959	pub fn reconnect_to_server_callback<F, Fut>(mut self, cb: F) -> ConnectOptions
+src/options.rs	984	pub fn client_capacity(mut self, capacity: usize) -> ConnectOptions {
+src/options.rs	1003	pub fn custom_inbox_prefix<T: ToString>(mut self, prefix: T) -> ConnectOptions {
+src/options.rs	1021	pub fn name<T: ToString>(mut self, name: T) -> ConnectOptions {
+src/options.rs	1031	pub fn retry_on_initial_connect(mut self) -> ConnectOptions {
+src/options.rs	1055	pub fn max_reconnects<T: Into<Option<usize>>>(mut self, max_reconnects: T) -> ConnectOptions {
+src/options.rs	1085	pub fn skip_subject_validation(mut self, skip: bool) -> ConnectOptions {
+src/options.rs	1094	pub fn ignore_discovered_servers(mut self) -> ConnectOptions {
+src/options.rs	1102	pub fn retain_servers_order(mut self) -> ConnectOptions {
+src/options.rs	1138	pub fn tls_client_config(mut self, config: rustls::ClientConfig) -> ConnectOptions {
+src/options.rs	1157	pub fn read_buffer_capacity(mut self, size: u16) -> ConnectOptions {
+src/options.rs	1189	pub fn local_address(mut self, address: SocketAddr) -> ConnectOptions {
+src/options.rs	1202	pub(crate) async fn call(&self, arg: A) -> T {
+src/options.rs	1208	fn fmt(&self, f: &mut fmt::Formatter<'_>) -> Result<(), fmt::Error> {
+src/options.rs	1219	pub fn new(s: impl ToString) -> Self {
+src/options.rs	1225	fn fmt(&self, f: &mut Formatter<'_>) -> fmt::Result {
+src/options.rs	1231	fn fmt(&self, f: &mut Formatter<'_>) -> fmt::Result {
+src/service/endpoint.rs	41	fn poll_next(
+src/service/endpoint.rs	95	fn size_hint(&self) -> (usize, Option<usize>) {
+src/service/endpoint.rs	102	pub async fn stop(&mut self) -> Result<(), std::io::Error> {
+src/service/endpoint.rs	144	fn from(inner: Inner) -> Self {
+src/service/endpoint.rs	160	fn from(inner: &Inner) -> Self {
+src/service/endpoint.rs	203	pub(crate) fn serialize<S>(
+src/service/endpoint.rs	216	pub(crate) fn deserialize<'de, D>(deserializer: D) -> Result<Option<error::Error>, D::Error>
+src/service/endpoint.rs	256	pub(crate) fn null_meta_as_default<'de, D>(
+src/service/endpoint.rs	271	fn error_serde() {
+src/service/error.rs	27	fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+src/service/error.rs	41	fn display_prints_code_then_status() {
+src/service/mod.rs	148	fn new(client: Client) -> Self {
+src/service/mod.rs	159	pub fn description<S: ToString>(mut self, description: S) -> Self {
+src/service/mod.rs	165	pub fn stats_handler<F>(mut self, handler: F) -> Self
+src/service/mod.rs	174	pub fn metadata(mut self, metadata: HashMap<String, String>) -> Self {
+src/service/mod.rs	180	pub fn queue_group<S: ToString>(mut self, queue_group: S) -> Self {
+src/service/mod.rs	186	pub async fn start<N: ToString, V: ToString>(
+src/service/mod.rs	215	fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+src/service/mod.rs	258	fn add_service(&self, config: Config) -> Self::Output;
+src/service/mod.rs	285	fn service_builder(&self) -> ServiceBuilder;
+src/service/mod.rs	291	fn add_service(&self, config: Config) -> Self::Output {
+src/service/mod.rs	296	fn service_builder(&self) -> ServiceBuilder {
+src/service/mod.rs	333	async fn add(client: Client, config: Config) -> Result<Service, Error> {
+src/service/mod.rs	443	pub async fn stop(self) -> Result<(), Error> {
+src/service/mod.rs	452	pub async fn reset(&mut self) {
+src/service/mod.rs	462	pub async fn stats(&self) -> HashMap<String, endpoint::Stats> {
+src/service/mod.rs	473	pub async fn info(&self) -> Info {
+src/service/mod.rs	493	pub fn group<S: ToString>(&self, prefix: S) -> Group {
+src/service/mod.rs	513	pub fn group_with_queue_group<S: ToString, Z: ToString>(
+src/service/mod.rs	547	pub fn endpoint_builder(&self) -> EndpointBuilder {
+src/service/mod.rs	572	pub async fn endpoint<S: ToString>(&self, subject: S) -> Result<Endpoint, Error> {
+src/service/mod.rs	611	pub fn group<S: ToString>(&self, prefix: S) -> Group {
+src/service/mod.rs	631	pub fn group_with_queue_group<S: ToString, Z: ToString>(
+src/service/mod.rs	662	pub async fn endpoint<S: ToString>(&self, subject: S) -> Result<Endpoint, Error> {
+src/service/mod.rs	683	pub fn endpoint_builder(&self) -> EndpointBuilder {
+src/service/mod.rs	696	async fn verb_subscription(
+src/service/mod.rs	714	fn info_with_endpoints(info: &Info, endpoints_state: &Mutex<Endpoints>) -> Info {
+src/service/mod.rs	761	pub async fn respond(&self, response: Result<Bytes, error::Error>) -> Result<(), PublishError> {
+src/service/mod.rs	793	pub async fn respond_with_headers(
+src/service/mod.rs	861	fn new(
+src/service/mod.rs	881	pub fn name<S: ToString>(mut self, name: S) -> EndpointBuilder {
+src/service/mod.rs	887	pub fn metadata(mut self, metadata: HashMap<String, String>) -> EndpointBuilder {
+src/service/mod.rs	893	pub fn queue_group<S: ToString>(mut self, queue_group: S) -> EndpointBuilder {
+src/service/mod.rs	899	pub async fn add<S: ToString>(self, subject: S) -> Result<Endpoint, Error> {
+src/service/mod.rs	943	fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+src/service/mod.rs	953	async fn test_group_with_queue_group() {
+src/service/mod.rs	975	async fn test_respond_with_headers_overrides_error_headers() {
+src/service/mod.rs	1025	async fn test_respond_with_headers_preserves_headers_on_success() {
+src/status.rs	33	fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
+src/status.rs	39	fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
+src/status.rs	47	fn new() -> InvalidStatusCode {
+src/status.rs	92	pub fn from_u16(src: u16) -> Result<StatusCode, InvalidStatusCode> {
+src/status.rs	103	pub fn from_bytes(src: &[u8]) -> Result<StatusCode, InvalidStatusCode> {
+src/status.rs	131	pub fn as_u16(&self) -> u16 {
+src/status.rs	137	pub fn is_informational(&self) -> bool {
+src/status.rs	143	pub fn is_success(&self) -> bool {
+src/status.rs	149	pub fn is_redirection(&self) -> bool {
+src/status.rs	155	pub fn is_client_error(&self) -> bool {
+src/status.rs	161	pub fn is_server_error(&self) -> bool {
+src/status.rs	167	fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
+src/status.rs	181	fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
+src/status.rs	189	fn default() -> StatusCode {
+src/status.rs	196	fn eq(&self, other: &u16) -> bool {
+src/status.rs	203	fn eq(&self, other: &StatusCode) -> bool {
+src/status.rs	210	fn from(status: StatusCode) -> u16 {
+src/status.rs	218	fn from_str(s: &str) -> Result<StatusCode, InvalidStatusCode> {
+src/status.rs	225	fn from(t: &'a StatusCode) -> Self {
+src/status.rs	234	fn try_from(t: &'a [u8]) -> Result<Self, Self::Error> {
+src/status.rs	243	fn try_from(t: &'a str) -> Result<Self, Self::Error> {
+src/status.rs	252	fn try_from(t: u16) -> Result<Self, Self::Error> {
+src/subject.rs	16	fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
+src/subject.rs	81	pub fn from_utf8<T>(input: T) -> Result<Self, Utf8Error>
+src/subject.rs	104	pub fn as_str(&self) -> &str {
+src/subject.rs	122	pub fn into_string(self) -> String {
+src/subject.rs	135	pub fn is_valid(&self) -> bool {
+src/subject.rs	155	pub fn validated(s: impl AsRef<str>) -> Result<Subject, SubjectError> {
+src/subject.rs	214	fn from(s: &'a str) -> Self {
+src/subject.rs	223	fn from(s: String) -> Self {
+src/subject.rs	234	fn try_from(bytes: Bytes) -> Result<Self, Self::Error> {
+src/subject.rs	241	fn as_ref(&self) -> &str {
+src/subject.rs	249	fn deref(&self) -> &Self::Target {
+src/subject.rs	260	fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
+src/subject.rs	266	fn to_subject(&self) -> Subject;
+src/subject.rs	270	fn to_subject(&self) -> Subject {
+src/subject.rs	276	fn to_subject(&self) -> Subject {
+src/subject.rs	282	fn to_subject(&self) -> Subject {
+src/subject.rs	288	fn serialize<S>(&self, serializer: S) -> Result<S::Ok, S::Error>
+src/subject.rs	297	fn deserialize<D>(deserializer: D) -> Result<Self, D::Error>
+src/tls.rs	26	pub(crate) async fn load_certs(path: PathBuf) -> io::Result<Vec<CertificateDer<'static>>> {
+src/tls.rs	44	pub(crate) async fn load_key(path: PathBuf) -> io::Result<PrivateKeyDer<'static>> {
+src/tls.rs	60	pub(crate) fn needs_platform_roots(options: &ConnectorOptions) -> bool {
+src/tls.rs	72	fn add_native_roots(root_store: &mut RootCertStore) -> io::Result<()> {
+src/tls.rs	93	fn add_native_roots(_root_store: &mut RootCertStore) -> io::Result<()> {
+src/tls.rs	100	pub(crate) async fn config_tls(options: &ConnectorOptions) -> io::Result<ClientConfig> {
+src/tls.rs	106	pub(crate) async fn config_tls_with(
+tests/abandoned_request_tests.rs	85	fn assert_abandoned_requests_are_freed<F, Fut>(options: ConnectOptions, abandon: F)
+tests/abandoned_request_tests.rs	141	async fn settle(client: &Client, since: isize) -> isize {
+tests/abandoned_request_tests.rs	153	async fn wait_until(what: &str, condition: impl Fn() -> bool) {
+tests/abandoned_request_tests.rs	162	async fn in_batches<F, Fut>(count: usize, abandon: F)
+tests/abandoned_request_tests.rs	174	fn timed_out_requests_are_freed() {
+tests/abandoned_request_tests.rs	188	fn dropped_requests_are_freed() {
+tests/abandoned_request_tests.rs	200	fn timed_out_publish_acks_are_freed() {
+tests/abandoned_request_tests.rs	223	fn dropped_publish_acks_are_freed() {
+tests/abandoned_request_tests.rs	240	async fn abandon_at_once(client: &Client, count: usize) {
+tests/abandoned_request_tests.rs	249	fn abandoned_burst_is_freed_without_further_requests() {
+tests/abandoned_request_tests.rs	257	fn abandoned_burst_is_freed_while_replies_arrive() {
+tests/abandoned_request_tests.rs	287	fn abandoned_requests_are_freed_on_reconnect() {
+tests/client_tests.rs	34	async fn force_reconnect() {
+tests/client_tests.rs	82	async fn basic_pub_sub() {
+tests/client_tests.rs	108	async fn queue_sub() {
+tests/client_tests.rs	155	async fn cloned_client() {
+tests/client_tests.rs	180	async fn publish_with_headers() {
+tests/client_tests.rs	213	async fn publish_request() {
+tests/client_tests.rs	239	async fn request() {
+tests/client_tests.rs	266	async fn request_timeout() {
+tests/client_tests.rs	281	async fn request_no_responders() {
+tests/client_tests.rs	296	async fn request_builder() {
+tests/client_tests.rs	320	async fn unsubscribe() {
+tests/client_tests.rs	347	async fn unsubscribe_after() {
+tests/client_tests.rs	367	async fn unsubscribe_after_immediate() {
+tests/client_tests.rs	388	async fn unsubscribe_after_reconnect() {
+tests/client_tests.rs	538	async fn dropped_subscriber_not_replayed_after_reconnect() {
+tests/client_tests.rs	663	async fn connect_invalid() {
+tests/client_tests.rs	668	async fn connect_domain() {
+tests/client_tests.rs	673	async fn connect_invalid_tls_over_ip() {
+tests/client_tests.rs	684	async fn reconnect_fallback() {
+tests/client_tests.rs	717	async fn token_auth() {
+tests/client_tests.rs	731	async fn user_pass_auth() {
+tests/client_tests.rs	746	async fn required_auth_not_provided() {
+tests/client_tests.rs	757	async fn user_pass_auth_wrong_pass() {
+tests/client_tests.rs	770	async fn connection_callbacks() {
+tests/client_tests.rs	817	async fn lame_duck_callback() {
+tests/client_tests.rs	846	async fn slow_consumers() {
+tests/client_tests.rs	883	async fn no_echo() {
+tests/client_tests.rs	911	async fn reconnect_failures() {
+tests/client_tests.rs	932	async fn reconnect_delay_callback_custom() {
+tests/client_tests.rs	981	async fn connect_timeout() {
+tests/client_tests.rs	1025	async fn inbox_prefix() {
+tests/client_tests.rs	1052	async fn connection_state() {
+tests/client_tests.rs	1062	async fn publish_error_should_be_nameable() {
+tests/client_tests.rs	1070	async fn retry_on_initial_connect() {
+tests/client_tests.rs	1113	async fn retained_servers_order() {
+tests/client_tests.rs	1143	async fn multiple_auth_methods() {
+tests/client_tests.rs	1181	async fn custom_auth_callback() {
+tests/client_tests.rs	1196	async fn custom_auth_callback_jwt() {
+tests/client_tests.rs	1218	async fn max_reconnects() {
+tests/client_tests.rs	1247	async fn publish_payload_size() {
+tests/client_tests.rs	1268	async fn payload_size_boundary_matches_server() {
+tests/client_tests.rs	1309	async fn publish_with_headers_payload_size() {
+tests/client_tests.rs	1347	async fn request_payload_size() {
+tests/client_tests.rs	1375	async fn publish_message_payload_size() {
+tests/client_tests.rs	1395	async fn sink_payload_size() {
+tests/client_tests.rs	1415	async fn client_statistics() {
+tests/client_tests.rs	1479	async fn client_timeout() {
+tests/client_tests.rs	1503	async fn drain_subscription_basic() {
+tests/client_tests.rs	1538	async fn drain_subscription_unsub_after() {
+tests/client_tests.rs	1563	async fn drain_subscription_active() {
+tests/client_tests.rs	1604	async fn drain_client_basic() {
+tests/client_tests.rs	1641	async fn subject_validation_rejects_bad_subjects() {
+tests/client_tests.rs	1682	async fn request_validates_subject() {
+tests/client_tests.rs	1702	async fn queue_subscribe_validates_queue_group() {
+tests/client_tests.rs	1738	async fn skip_subject_validation_allows_bad_publish_subjects() {
+tests/client_tests.rs	1754	async fn skip_subject_validation_still_validates_subscribe() {
+tests/client_tests.rs	1770	async fn drain_subscription_deadlock() {
+tests/client_tests.rs	1795	async fn local_address() {
+tests/client_tests.rs	1810	async fn local_address_with_port() {
+tests/client_tests.rs	1831	async fn handshake_timeout_no_info() {
+tests/client_tests.rs	1866	async fn handshake_timeout_no_pong() {
+tests/client_tests.rs	1914	async fn ping_not_starved_by_frequent_publishes() {
+tests/client_tests.rs	2006	fn drop_subscriber_outside_runtime() {
+tests/compatibility.rs	33	async fn kv() {
+tests/compatibility.rs	38	async fn object_store() {
+tests/compatibility.rs	97	fn try_from(message: &async_nats::Message) -> Result<Self, Self::Error> {
+tests/compatibility.rs	120	async fn default_bucket(&self, mut test_commands: PinnedSubscriber<'_>) {
+tests/compatibility.rs	149	async fn custom_bucket(&self, mut commands: PinnedSubscriber<'_>) {
+tests/compatibility.rs	175	async fn put_object(&self, mut commands: PinnedSubscriber<'_>) {
+tests/compatibility.rs	214	async fn get_object(&self, mut commands: PinnedSubscriber<'_>) {
+tests/compatibility.rs	251	async fn put_link(&self, mut commands: PinnedSubscriber<'_>) {
+tests/compatibility.rs	283	async fn get_link(&self, mut commands: PinnedSubscriber<'_>) {
+tests/compatibility.rs	320	async fn update_metadata(&self, mut commands: PinnedSubscriber<'_>) {
+tests/compatibility.rs	355	async fn watch_updates(&self, mut commands: PinnedSubscriber<'_>) {
+tests/compatibility.rs	387	async fn watch(&self, mut commands: PinnedSubscriber<'_>) {
+tests/compatibility.rs	424	async fn service_core() {
+tests/discovered_servers.rs	36	fn certs(name: &str) -> PathBuf {
+tests/discovered_servers.rs	42	fn acceptor(cert: &str, key: &str) -> tokio_rustls::TlsAcceptor {
+tests/discovered_servers.rs	56	fn free_port() -> u16 {
+tests/discovered_servers.rs	68	fn config(contents: &str) -> String {
+tests/discovered_servers.rs	83	fn info_line(info: &Value) -> Vec<u8> {
+tests/discovered_servers.rs	87	fn server_info(port: u16, extra: Value) -> Value {
+tests/discovered_servers.rs	125	fn drop(&mut self) {
+tests/discovered_servers.rs	131	async fn plain(info: Value) -> FakeServer {
+tests/discovered_servers.rs	136	async fn tls(info: Value) -> FakeServer {
+tests/discovered_servers.rs	141	async fn tls_with(mut info: Value, cert: &'static str, key: &'static str) -> FakeServer {
+tests/discovered_servers.rs	152	async fn tls_first(mut info: Value) -> FakeServer {
+tests/discovered_servers.rs	162	async fn start(info: Value, tls: Option<Tls>) -> FakeServer {
+tests/discovered_servers.rs	193	fn url(&self) -> String {
+tests/discovered_servers.rs	198	async fn next_connect(&mut self) -> Option<Value> {
+tests/discovered_servers.rs	202	async fn connect_within(&mut self, wait: Duration) -> Option<Value> {
+tests/discovered_servers.rs	210	async fn serve_connection(
+tests/discovered_servers.rs	273	fn to(&self, port: u16) {
+tests/discovered_servers.rs	277	fn options(&self, options: ConnectOptions) -> ConnectOptions {
+tests/discovered_servers.rs	296	async fn canary(info: Value) -> (u16, mpsc::UnboundedReceiver<Vec<u8>>) {
+tests/discovered_servers.rs	320	async fn wait_for_server(client: &async_nats::Client, port: u16) {
+tests/discovered_servers.rs	337	async fn reconnected_to(client: &async_nats::Client, name: &str) {
+tests/discovered_servers.rs	351	async fn last_error(client: &async_nats::Client, port: u16) -> String {
+tests/discovered_servers.rs	365	fn test_ca() -> ConnectOptions {
+tests/discovered_servers.rs	369	async fn pool_urls(client: &async_nats::Client) -> Vec<String> {
+tests/discovered_servers.rs	382	async fn entries_with_a_scheme_are_skipped() {
+tests/discovered_servers.rs	408	async fn entries_that_are_not_host_port_are_skipped() {
+tests/discovered_servers.rs	433	async fn user_info_in_an_entry_is_dropped() {
+tests/discovered_servers.rs	462	async fn server_learned_over_tls_is_connected_to_with_tls() {
+tests/discovered_servers.rs	490	async fn listed_pool(client: &async_nats::Client) -> Vec<async_nats::ServerAddr> {
+tests/discovered_servers.rs	504	async fn a_pool_made_from_the_listed_pool_keeps_tls_under_tls_optional() {
+tests/discovered_servers.rs	549	async fn a_pool_made_from_the_listed_pool_of_a_wss_client_is_taken() {
+tests/discovered_servers.rs	585	async fn server_learned_on_a_websocket_is_connected_to_over_websocket() {
+tests/discovered_servers.rs	616	async fn discovered_ip_is_verified_against_the_name_of_its_reporter() {
+tests/discovered_servers.rs	641	async fn discovered_ip_is_verified_against_the_name_of_its_reporter_with_tls_first() {
+tests/discovered_servers.rs	664	async fn discovered_ip_learned_without_tls_is_verified_against_the_configured_name() {
+tests/discovered_servers.rs	685	async fn host_name_learned_without_tls_is_not_connected_to_over_tls() {
+tests/discovered_servers.rs	712	async fn discovered_ip_without_a_name_is_skipped() {
+tests/discovered_servers.rs	749	async fn discovered_server_with_a_certificate_for_another_name_is_not_connected_to() {
+tests/discovered_servers.rs	777	async fn discovered_server_with_a_certificate_from_another_ca_is_not_connected_to() {
+tests/discovered_servers.rs	801	async fn tls_server_name_is_verified_and_sent_for_every_server() {
+tests/discovered_servers.rs	822	async fn one_trailing_dot_is_stripped_from_the_name() {
+tests/discovered_servers.rs	837	async fn names_the_tls_server_name_that_is_neither_a_host_name_nor_an_ip_address() {
+tests/discovered_servers.rs	857	async fn verify_discovered_servers_by_ip_connects_to_a_discovered_ip_without_a_name() {
+tests/discovered_servers.rs	886	async fn a_failed_name_check_names_the_expected_and_presented_names() {
+tests/discovered_servers.rs	921	async fn a_failed_name_check_of_a_discovered_server_points_at_client_advertise() {
+tests/discovered_servers.rs	956	async fn discovered_ip_is_verified_against_the_name_of_its_reporter_over_wss() {
+tests/info_handling.rs	31	fn certs(name: &str) -> PathBuf {
+tests/info_handling.rs	38	fn acceptor() -> tokio_rustls::TlsAcceptor {
+tests/info_handling.rs	51	fn info_line(port: u16, extra: &Value) -> Vec<u8> {
+tests/info_handling.rs	107	fn drop(&mut self) {
+tests/info_handling.rs	113	async fn start(tls: Tls, info: Value, script: Vec<Step>) -> Server {
+tests/info_handling.rs	150	fn send_info(&self, extra: Value) {
+tests/info_handling.rs	154	fn url(&self) -> String {
+tests/info_handling.rs	159	async fn ran_script(&mut self) -> bool {
+tests/info_handling.rs	166	async fn serve(
+tests/info_handling.rs	244	fn test_ca() -> ConnectOptions {
+tests/info_handling.rs	249	fn listing(ports: &[u16]) -> Value {
+tests/info_handling.rs	259	fn listed(port: u16) -> String {
+tests/info_handling.rs	263	async fn pool_urls(client: &async_nats::Client) -> Vec<String> {
+tests/info_handling.rs	281	async fn waits_for_the_info_after_the_first_pong() {
+tests/info_handling.rs	297	async fn answers_ping_before_the_first_pong() {
+tests/info_handling.rs	313	async fn skips_ok_before_the_first_pong() {
+tests/info_handling.rs	334	async fn answers_ping_and_skips_ok_while_it_waits_for_the_info() {
+tests/info_handling.rs	356	async fn fails_the_attempt_on_an_error_while_it_waits() {
+tests/info_handling.rs	374	async fn fails_the_attempt_on_a_line_that_does_not_parse_while_it_waits() {
+tests/info_handling.rs	389	async fn fails_the_attempt_when_the_connection_closes_while_it_waits() {
+tests/info_handling.rs	405	async fn an_info_without_servers_ends_the_wait() {
+tests/info_handling.rs	428	async fn reports_lame_duck_mode(tls: Tls, options: ConnectOptions) -> bool {
+tests/info_handling.rs	457	async fn reports_lame_duck_mode_from_the_info_that_ends_the_wait() {
+tests/info_handling.rs	471	async fn reports_connected_when_no_info_follows_the_first_pong() {
+tests/info_handling.rs	493	async fn reports_connected_at_the_first_pong_where_it_does_not_wait() {
+tests/info_handling.rs	544	async fn does_not_use_the_servers_of_the_info_read_before_tls() {
+tests/info_handling.rs	561	async fn does_not_use_the_servers_of_the_info_read_before_tls_when_the_attempt_fails() {
+tests/info_handling.rs	614	async fn uses_the_servers_of_the_first_info_of_a_refused_attempt_without_tls_after_info() {
+tests/info_handling.rs	648	async fn wait_for_server_name(client: &async_nats::Client, name: &str) {
+tests/info_handling.rs	663	async fn the_info_inside_tls_replaces_the_info_read_before_tls() {
+tests/info_handling.rs	686	async fn an_info_on_the_established_connection_replaces_the_server_info() {
+tests/info_handling.rs	724	async fn wait_for_pool(client: &async_nats::Client, expected: &[String]) {
+tests/info_handling.rs	737	fn steered_to(options: ConnectOptions, port: u16) -> ConnectOptions {
+tests/info_handling.rs	755	async fn an_info_on_the_established_connection_replaces_the_discovered_servers() {
+tests/info_handling.rs	787	async fn keeps_the_server_it_is_connected_to() {
+tests/info_handling.rs	807	async fn the_info_after_the_first_pong_of_a_reconnect_replaces_the_discovered_servers() {
+tests/info_handling.rs	842	async fn a_server_listed_on_a_connection_with_tls_is_connected_to_with_tls() {
+tests/info_handling.rs	881	async fn takes_the_info_after_the_first_pong_when_it_comes_after_the_wait() {
+tests/info_handling.rs	905	async fn ignores_the_servers_of_later_infos_under_ignore_discovered_servers() {
+tests/info_handling.rs	925	async fn verifies_what_the_current_server_lists_after_a_pool_that_leaves_it_out() {
+tests/info_handling.rs	960	async fn verifies_what_a_server_lists_with_tls_after_a_connection_to_it_without_tls() {
+tests/jetstream_api_timeout_tests.rs	43	async fn proxy(client: async_nats::Client, delay: Duration) -> Proxy {
+tests/jetstream_api_timeout_tests.rs	83	async fn connect_without_request_timeout(server: &nats_server::Server) -> async_nats::Client {
+tests/jetstream_api_timeout_tests.rs	91	async fn setup() -> (nats_server::Server, async_nats::Client, jetstream::Context) {
+tests/jetstream_api_timeout_tests.rs	99	async fn seed_events_stream(server: &nats_server::Server) {
+tests/jetstream_api_timeout_tests.rs	120	async fn every_request_path_succeeds(context: jetstream::Context) {
+tests/jetstream_api_timeout_tests.rs	171	async fn set_context_timeout_bounds_requests_without_request_timeout() {
+tests/jetstream_api_timeout_tests.rs	189	async fn set_context_timeout_wins_over_lower_request_timeout() {
+tests/jetstream_api_timeout_tests.rs	209	async fn set_context_timeout_wins_over_higher_request_timeout() {
+tests/jetstream_api_timeout_tests.rs	234	async fn unset_context_timeout_times_out_at_request_timeout() {
+tests/jetstream_api_timeout_tests.rs	268	async fn unset_context_timeout_follows_request_timeout() {
+tests/jetstream_api_timeout_tests.rs	295	async fn unset_context_timeout_leaves_requests_unbounded_without_request_timeout() {
+tests/jetstream_api_timeout_tests.rs	305	async fn set_timeout_changes_the_bound_of_an_existing_context() {
+tests/jetstream_api_timeout_tests.rs	321	async fn raw_requester_honors_an_explicit_request_timeout() {
+tests/jetstream_api_timeout_tests.rs	348	async fn raw_requester_explicit_none_removes_the_bound() {
+tests/jetstream_api_timeout_tests.rs	368	async fn until_ok<T, E, F>(what: &str, timeout: Duration, mut op: impl FnMut() -> F) -> T
+tests/jetstream_api_timeout_tests.rs	395	async fn every_api_call_is_bounded() {
+tests/jetstream_api_timeout_tests.rs	524	async fn pull_ordered_consumer_with_lost_recreate(
+tests/jetstream_api_timeout_tests.rs	572	async fn ordered_recreate_retries_a_lost_create_after_the_context_timeout() {
+tests/jetstream_api_timeout_tests.rs	588	async fn ordered_recreate_honors_a_context_timeout_above_five_seconds() {
+tests/jetstream_api_timeout_tests.rs	610	async fn ordered_recreate_falls_back_to_ten_seconds_without_any_timeout() {
+tests/jetstream_api_timeout_tests.rs	632	async fn push_ordered_recreate_honors_a_context_timeout_above_five_seconds() {
+tests/jetstream_tests.rs	65	async fn query_account_requests() {
+tests/jetstream_tests.rs	78	async fn publish_with_headers() {
+tests/jetstream_tests.rs	107	async fn publish_payload_size() {
+tests/jetstream_tests.rs	142	async fn publish_async() {
+tests/jetstream_tests.rs	166	async fn send_publish() {
+tests/jetstream_tests.rs	318	async fn request() {
+tests/jetstream_tests.rs	346	async fn request_ok() {
+tests/jetstream_tests.rs	357	async fn request_err() {
+tests/jetstream_tests.rs	373	async fn request_no_responders() {
+tests/jetstream_tests.rs	385	async fn create_stream() {
+tests/jetstream_tests.rs	403	async fn create_stream_with_replicas() {
+tests/jetstream_tests.rs	462	async fn get_stream() {
+tests/jetstream_tests.rs	483	async fn purge_stream() {
+tests/jetstream_tests.rs	507	async fn purge_filter() {
+tests/jetstream_tests.rs	545	async fn purge() {
+tests/jetstream_tests.rs	576	async fn get_or_create_stream() {
+tests/jetstream_tests.rs	609	async fn delete_stream() {
+tests/jetstream_tests.rs	619	async fn update_stream() {
+tests/jetstream_tests.rs	640	async fn get_raw_message() {
+tests/jetstream_tests.rs	659	async fn get_last_raw_message_by_subject() {
+tests/jetstream_tests.rs	699	async fn direct_get_last_for_subject() {
+tests/jetstream_tests.rs	750	async fn direct_get_next_for_subject() {
+tests/jetstream_tests.rs	803	async fn direct_get_next_for_subject_after_sequence() {
+tests/jetstream_tests.rs	874	async fn direct_get_for_sequence() {
+tests/jetstream_tests.rs	929	async fn direct_get_no_stream() {
+tests/jetstream_tests.rs	946	async fn delete_message() {
+tests/jetstream_tests.rs	1015	async fn create_consumer() {
+tests/jetstream_tests.rs	1083	async fn delete_consumer() {
+tests/jetstream_tests.rs	1104	async fn get_consumer() {
+tests/jetstream_tests.rs	1135	async fn fetch() {
+tests/jetstream_tests.rs	1188	async fn get_consumer_from_stream() {
+tests/jetstream_tests.rs	1217	async fn delete_consumer_from_stream() {
+tests/jetstream_tests.rs	1250	async fn create_consumer_on_stream() {
+tests/jetstream_tests.rs	1278	async fn get_or_create_consumer() {
+tests/jetstream_tests.rs	1318	async fn pull_sequence() {
+tests/jetstream_tests.rs	1354	async fn pull_stream_by_one() {
+tests/jetstream_tests.rs	1397	async fn push_stream() {
+tests/jetstream_tests.rs	1435	async fn push_ordered() {
+tests/jetstream_tests.rs	1480	async fn pull_ordered() {
+tests/jetstream_tests.rs	1526	async fn next_ordered_request(requests: &mut async_nats::Subscriber) -> (String, String) {
+tests/jetstream_tests.rs	1548	async fn pull_ordered_recreate_deletes_previous_consumer() {
+tests/jetstream_tests.rs	1624	async fn push_ordered_recreate_deletes_previous_consumer() {
+tests/jetstream_tests.rs	1692	async fn push_ordered_recreate() {
+tests/jetstream_tests.rs	1759	async fn push_ordered_recreate_after_idle_restart() {
+tests/jetstream_tests.rs	1837	async fn push_ordered_buffered_messages_survive_idle() {
+tests/jetstream_tests.rs	1904	async fn push_ordered_delayed() {
+tests/jetstream_tests.rs	1949	async fn push_ordered_capped() {
+tests/jetstream_tests.rs	2006	async fn push_stream_flow_control() {
+tests/jetstream_tests.rs	2048	async fn push_stream_buffered_messages_survive_idle() {
+tests/jetstream_tests.rs	2093	async fn push_stream_heartbeat() {
+tests/jetstream_tests.rs	2165	async fn pull_stream_default() {
+tests/jetstream_tests.rs	2211	async fn pull_stream_with_timeout() {
+tests/jetstream_tests.rs	2261	async fn pull_stream_buffered_messages_survive_idle() {
+tests/jetstream_tests.rs	2309	async fn pull_stream_with_heartbeat() {
+tests/jetstream_tests.rs	2359	async fn update_consumer() {
+tests/jetstream_tests.rs	2398	async fn pull_stream_error() {
+tests/jetstream_tests.rs	2446	async fn pull_fetch() {
+tests/jetstream_tests.rs	2496	async fn pull_batch() {
+tests/jetstream_tests.rs	2570	async fn pull_consumer_stream_without_heartbeat() {
+tests/jetstream_tests.rs	2621	async fn pull_consumer_long_idle() {
+tests/jetstream_tests.rs	2675	async fn pull_consumer_stream_with_heartbeat() {
+tests/jetstream_tests.rs	2756	async fn pull_consumer_deleted() {
+tests/jetstream_tests.rs	2803	async fn stream_info() {
+tests/jetstream_tests.rs	2842	async fn consumer_info() {
+tests/jetstream_tests.rs	2878	async fn ack() {
+tests/jetstream_tests.rs	2986	async fn pull_consumer_with_reconnections() {
+tests/jetstream_tests.rs	3057	async fn consumer_configs_sample_frequency() {
+tests/jetstream_tests.rs	3138	async fn timeout_out_request() {
+tests/jetstream_tests.rs	3173	async fn republish() {
+tests/jetstream_tests.rs	3229	async fn discard_new_per_subject() {
+tests/jetstream_tests.rs	3269	async fn mirrors() {
+tests/jetstream_tests.rs	3323	async fn sources() {
+tests/jetstream_tests.rs	3412	async fn stream_subject_transforms() {
+tests/jetstream_tests.rs	3469	async fn pull_by_bytes() {
+tests/jetstream_tests.rs	3523	async fn stream_names_list() {
+tests/jetstream_tests.rs	3543	async fn streams_list() {
+tests/jetstream_tests.rs	3563	async fn consumer_names_list() {
+tests/jetstream_tests.rs	3606	async fn consumers() {
+tests/jetstream_tests.rs	3645	async fn queue_push_consumer() {
+tests/jetstream_tests.rs	3695	async fn publish_no_stream() {
+tests/jetstream_tests.rs	3713	async fn multiple_filters_consumer() {
+tests/jetstream_tests.rs	3772	async fn metadata() {
+tests/jetstream_tests.rs	3811	async fn backoff() {
+tests/jetstream_tests.rs	3843	async fn nak_with_delay() {
+tests/jetstream_tests.rs	3904	async fn subject_transform() {
+tests/jetstream_tests.rs	3975	async fn acker() {
+tests/jetstream_tests.rs	4019	async fn ordered_removed_consumer() {
+tests/jetstream_tests.rs	4078	async fn ordered_recreate() {
+tests/jetstream_tests.rs	4127	async fn limits() {
+tests/jetstream_tests.rs	4162	async fn consumer_create_strict() {
+tests/jetstream_tests.rs	4207	async fn consumer_update() {
+tests/jetstream_tests.rs	4249	async fn test_version_on_initial_connect() {
+tests/jetstream_tests.rs	4270	async fn test_stream_by_subject() {
+tests/jetstream_tests.rs	4293	async fn stream_subjects() {
+tests/jetstream_tests.rs	4352	async fn raw_messages() {
+tests/jetstream_tests.rs	4416	async fn consumer_overflow() {
+tests/jetstream_tests.rs	4556	async fn consumer_overflow_stream() {
+tests/jetstream_tests.rs	4633	async fn consumer_priority_timeout() {
+tests/jetstream_tests.rs	4666	async fn pause_consumer() {
+tests/jetstream_tests.rs	4727	async fn allow_batch_publish_round_trip() {
+tests/jetstream_tests.rs	4759	async fn source_consumer_round_trip() {
+tests/jetstream_tests.rs	4810	async fn consumer_reset() {
+tests/jetstream_tests.rs	4874	async fn message_with_ttl() {
+tests/jetstream_tests.rs	4942	async fn consumer_info_errors() {
+tests/jetstream_tests.rs	4965	async fn pull_messages_before_first_poll() {
+tests/jetstream_tests.rs	5023	async fn mirrors_remove() {
+tests/jetstream_tests.rs	5089	async fn prioritized_pull_consumer() {
+tests/jetstream_tests.rs	5162	async fn prioritized_fetch() {
+tests/jetstream_tests.rs	5228	async fn test_async_publish_max_ack_pending() {
+tests/jetstream_tests.rs	5264	async fn test_async_publish_backpressure() {
+tests/jwt_tests.rs	19	async fn jwt_auth() {
+tests/jwt_tests.rs	39	async fn jwt_auth_builder() {
+tests/jwt_tests.rs	58	async fn jwt_reconnect() {
+tests/kv_tests.rs	30	async fn create_bucket() {
+tests/kv_tests.rs	58	async fn create() {
+tests/kv_tests.rs	101	async fn create_with_failure() {
+tests/kv_tests.rs	137	async fn put() {
+tests/kv_tests.rs	169	async fn get() {
+tests/kv_tests.rs	203	async fn entry() {
+tests/kv_tests.rs	266	async fn update() {
+tests/kv_tests.rs	302	async fn delete() {
+tests/kv_tests.rs	341	async fn delete_expect_revision() {
+tests/kv_tests.rs	390	async fn purge() {
+tests/kv_tests.rs	430	async fn purge_expect_revision() {
+tests/kv_tests.rs	480	async fn history() {
+tests/kv_tests.rs	518	async fn watch_hearbeats_first() {
+tests/kv_tests.rs	579	async fn watch_no_messages() {
+tests/kv_tests.rs	610	async fn watch() {
+tests/kv_tests.rs	668	async fn watch_many() {
+tests/kv_tests.rs	743	async fn watch_seen_current() {
+tests/kv_tests.rs	806	async fn watch_with_history() {
+tests/kv_tests.rs	882	async fn watch_many_with_history() {
+tests/kv_tests.rs	968	async fn watch_all() {
+tests/kv_tests.rs	1022	async fn watch_from_revision() {
+tests/kv_tests.rs	1067	async fn keys() {
+tests/kv_tests.rs	1168	async fn history_of_missing_key_is_empty() {
+tests/kv_tests.rs	1199	async fn keys_entry_removed_before_delivery() {
+tests/kv_tests.rs	1219	async fn history_entry_removed_before_delivery() {
+tests/kv_tests.rs	1242	async fn pending_entry_removed_setup(
+tests/kv_tests.rs	1281	async fn start(server_port: u16, admin: async_nats::jetstream::Context) -> Self {
+tests/kv_tests.rs	1353	async fn remove_entries_before_delivery(self, stream: &str) {
+tests/kv_tests.rs	1370	async fn republish() {
+tests/kv_tests.rs	1409	async fn cross_account_mirrors() {
+tests/kv_tests.rs	1489	async fn republish_headers_handling() {
+tests/kv_tests.rs	1571	async fn limit_markers() {
+tests/kv_tests.rs	1620	async fn create_with_ttl() {
+tests/kv_tests.rs	1655	async fn purge_with_ttl() {
+tests/kv_tests.rs	1696	async fn watch_with_markers() {
+tests/kv_tests.rs	1736	async fn watch_with_limit_markers() {
+tests/kv_tests.rs	1794	async fn create_or_update_key_value() {
+tests/kv_tests.rs	1858	async fn test_direct_get_with_long_bucket_names() {
+tests/nkey_tests.rs	20	async fn nkey_auth() {
+tests/nkey_tests.rs	35	async fn nkey_auth_builder() {
+tests/nkey_tests.rs	51	async fn nkey_reconnect() {
+tests/object_store.rs	34	async fn get_and_put() {
+tests/object_store.rs	111	async fn purge_existing_object_on_put() {
+tests/object_store.rs	112	async fn at_least_one_message_contains_nuid_in_subject(
+tests/object_store.rs	168	async fn watch() {
+tests/object_store.rs	209	async fn watch_with_history() {
+tests/object_store.rs	269	async fn info() {
+tests/object_store.rs	322	async fn info_uses_direct_get_when_the_stream_allows_it() {
+tests/object_store.rs	373	async fn delete() {
+tests/object_store.rs	412	async fn seal() {
+tests/object_store.rs	446	async fn digest() {
+tests/object_store.rs	494	async fn list() {
+tests/object_store.rs	540	async fn stack_overflow() {
+tests/object_store.rs	576	async fn update_metadata() {
+tests/object_store.rs	632	async fn add_link() {
+tests/object_store.rs	700	async fn add_bucket_link() {
+tests/object_store.rs	748	async fn get_empty_object() {
+tests/object_store.rs	772	async fn read_after_a_failed_subscribe_is_an_error_not_a_panic() {
+tests/object_store.rs	803	async fn a_timed_out_read_keeps_its_kind() {
+tests/object_store.rs	847	async fn object_info_header_backward_compatibility() {
+tests/pinned_client_test.rs	30	async fn setup() -> (nats_server::Server, jetstream::Context, stream::Stream) {
+tests/pinned_client_test.rs	56	async fn publish_events(js: &jetstream::Context, count: usize) {
+tests/pinned_client_test.rs	66	async fn open_group_stream(consumer: &PullConsumer) -> pull::Stream {
+tests/pinned_client_test.rs	76	async fn take_messages(messages: &mut pull::Stream, count: usize) -> Vec<jetstream::Message> {
+tests/pinned_client_test.rs	86	fn read_pin_id(message: &jetstream::Message) -> String {
+tests/pinned_client_test.rs	96	async fn subscribe_to_pulls(js: &jetstream::Context, consumer: &str) -> async_nats::Subscriber {
+tests/pinned_client_test.rs	108	async fn read_first_pull_id(
+tests/pinned_client_test.rs	129	async fn poll_idle_for(messages: &mut pull::Stream, window: Duration) {
+tests/pinned_client_test.rs	136	async fn pinned_stream_keeps_its_pin_id_past_priority_timeout() {
+tests/pinned_client_test.rs	153	async fn standby_stream_receives_nothing_while_pinned_stream_pulls() {
+tests/pinned_client_test.rs	173	async fn standby_stream_takes_over_when_pinned_stream_is_dropped() {
+tests/pinned_client_test.rs	189	async fn pinned_stream_sends_its_pin_with_later_pulls() {
+tests/pinned_client_test.rs	203	async fn pinned_stream_sends_the_server_pin_over_a_stored_one() {
+tests/pinned_client_test.rs	227	async fn pinned_stream_receives_again_soon_after_unpin() {
+tests/pinned_client_test.rs	245	async fn pinned_stream_sends_its_new_pin_after_unpin() {
+tests/pinned_client_test.rs	262	async fn standby_stream_takes_over_after_unpin() {
+tests/pinned_client_test.rs	282	async fn stream_of_unpinned_consumer_ignores_stored_pin_id() {
+tests/pinned_client_test.rs	314	async fn fetch_rejects_pinned_client_consumer() {
+tests/pinned_client_test.rs	324	async fn batch_rejects_pinned_client_consumer() {
+tests/pinned_client_test.rs	334	async fn sequence_rejects_pinned_client_consumer() {
+tests/pinned_client_test.rs	344	async fn info_reports_the_pin_id_of_the_pinned_client() {
+tests/pinned_client_test.rs	361	async fn unpin_consumer_releases_the_pinned_client() {
+tests/pinned_client_test.rs	376	async fn unpin_consumer_fails_for_a_missing_consumer() {
+tests/pinned_client_test.rs	388	async fn unpin_consumer_rejects_an_invalid_consumer_name() {
+tests/pinned_client_test.rs	397	fn priority_group_state_maps_zero_pinned_ts_to_none() {
+tests/pinned_client_test.rs	405	fn priority_group_state_parses_pinned_ts() {
+tests/pinned_client_test.rs	418	fn priority_timeout_is_omitted_when_zero() {
+tests/pinned_client_test.rs	425	fn priority_timeout_serializes_as_nanos() {
+tests/pull_exceeded_max_request_test.rs	14	async fn setup(config: &str) -> (nats_server::Server, async_nats::Subscriber, stream::Stream) {
+tests/pull_exceeded_max_request_test.rs	40	async fn count_for(sub: &mut async_nats::Subscriber, window: Duration) -> usize {
+tests/pull_exceeded_max_request_test.rs	54	async fn next_pull(sub: &mut async_nats::Subscriber) -> serde_json::Value {
+tests/pull_exceeded_max_request_test.rs	62	async fn first_message<E: std::fmt::Debug>(
+tests/pull_exceeded_max_request_test.rs	72	async fn first_error<E>(
+tests/pull_exceeded_max_request_test.rs	82	fn nanos(value: &serde_json::Value) -> Duration {
+tests/pull_exceeded_max_request_test.rs	90	async fn pull_messages_caps_default_batch_at_consumer_limit() {
+tests/pull_exceeded_max_request_test.rs	114	async fn pull_stream_keeps_defaults_below_consumer_limits() {
+tests/pull_exceeded_max_request_test.rs	141	async fn pull_stream_caps_default_expires_and_lowers_heartbeat() {
+tests/pull_exceeded_max_request_test.rs	169	async fn pull_stream_explicit_batch_over_limit_ends_with_error() {
+tests/pull_exceeded_max_request_test.rs	201	async fn pull_stream_explicit_expires_over_limit_ends_with_error() {
+tests/pull_exceeded_max_request_test.rs	233	async fn ordered_pull_caps_batch_at_consumer_limit() {
+tests/pull_exceeded_max_request_test.rs	253	async fn ordered_config_limits_are_sent_to_server_and_respected() {
+tests/pull_exceeded_max_request_test.rs	280	async fn ordered_pull_caps_expires_of_existing_consumer() {
+tests/pull_exceeded_max_request_test.rs	308	async fn ordered_pull_recreate_caps_batch() {
+tests/root_certificates.rs	38	fn certs(name: &str) -> PathBuf {
+tests/root_certificates.rs	50	fn drop(&mut self) {
+tests/root_certificates.rs	58	async fn ssl_cert_file(file: Option<&Path>) -> CertFile {
+tests/root_certificates.rs	70	fn client() -> ConnectOptions {
+tests/root_certificates.rs	76	fn client_config() -> async_nats::rustls::ClientConfig {
+tests/root_certificates.rs	94	async fn round_trip(client: &async_nats::Client) {
+tests/root_certificates.rs	104	async fn root_certificates_are_trusted() {
+tests/root_certificates.rs	119	async fn client_config_is_trusted() {
+tests/root_certificates.rs	141	async fn platform_roots_are_trusted_when_no_roots_are_given() {
+tests/root_certificates.rs	153	async fn platform_roots_that_fail_to_load_fail_the_connect() {
+tests/root_certificates.rs	173	async fn client_config_does_not_load_platform_roots() {
+tests/root_certificates.rs	188	async fn root_certificates_do_not_load_platform_roots() {
+tests/root_certificates.rs	204	async fn tls_without_roots_is_not_refused() {
+tests/root_certificates.rs	229	fn refused(asked_by: &str) -> String {
+tests/root_certificates.rs	236	fn no_roots_for(server: &str) -> String {
+tests/root_certificates.rs	246	async fn tls_asked_for_without_roots_is_refused_before_any_attempt() {
+tests/root_certificates.rs	303	async fn retry_on_initial_connect_does_not_retry_it() {
+tests/root_certificates.rs	324	async fn server_requiring_tls_without_roots_names_the_server() {
+tests/root_certificates.rs	341	async fn tls_url_with_tls_optional_without_roots_names_the_server() {
+tests/root_certificates.rs	359	async fn set_server_pool_asking_for_tls_without_roots_is_refused() {
+tests/root_certificates.rs	387	async fn platform_roots_are_not_read() {
+tests/root_certificates.rs	403	async fn plaintext_needs_no_roots() {
+tests/server_pool_parity_tests.rs	25	async fn wait_for_reconnect(rx: &mut tokio::sync::mpsc::Receiver<Event>, timeout: Duration) {
+tests/server_pool_parity_tests.rs	46	async fn set_server_pool_rejects_empty() {
+tests/server_pool_parity_tests.rs	69	async fn callback_zero_delay_does_not_spin_tight() {
+tests/server_pool_parity_tests.rs	162	async fn set_server_pool_resets_max_reconnects_counter() {
+tests/server_pool_tests.rs	25	async fn wait_for_event(
+tests/server_pool_tests.rs	43	async fn wait_for_reconnect(rx: &mut tokio::sync::mpsc::Receiver<Event>, timeout: Duration) {
+tests/server_pool_tests.rs	63	fn event_channel() -> (EventCallback, tokio::sync::mpsc::Receiver<Event>) {
+tests/server_pool_tests.rs	79	async fn server_pool_returns_initial_servers() {
+tests/server_pool_tests.rs	93	async fn server_pool_initial_server_shows_did_connect() {
+tests/server_pool_tests.rs	115	async fn server_pool_contains_discovered_servers() {
+tests/server_pool_tests.rs	144	async fn set_server_pool_replaces_pool() {
+tests/server_pool_tests.rs	177	async fn set_server_pool_preserves_state_for_overlapping_servers() {
+tests/server_pool_tests.rs	206	async fn set_server_pool_marks_all_as_explicit() {
+tests/server_pool_tests.rs	236	async fn set_server_pool_rejects_empty_vec() {
+tests/server_pool_tests.rs	256	async fn set_server_pool_then_force_reconnect() {
+tests/server_pool_tests.rs	306	async fn reconnect_callback_selects_server() {
+tests/server_pool_tests.rs	378	async fn reconnect_callback_returning_none_uses_default() {
+tests/server_pool_tests.rs	417	async fn reconnect_callback_invalid_server_falls_back_to_default() {
+tests/server_pool_tests.rs	473	async fn reconnect_callback_receives_last_server_info() {
+tests/server_pool_tests.rs	511	async fn reconnect_callback_with_delay() {
+tests/server_pool_tests.rs	553	async fn server_pool_updates_did_connect_after_reconnect() {
+tests/server_pool_tests.rs	603	async fn set_server_pool_to_unreachable_with_max_reconnects() {
+tests/server_pool_tests.rs	652	async fn set_server_pool_can_be_called_multiple_times() {
+tests/server_pool_tests.rs	687	async fn reconnect_callback_called_on_every_attempt() {
+tests/server_pool_tests.rs	753	async fn reconnect_callback_receives_pool_with_metadata() {
+tests/service_tests.rs	26	async fn service_config_validations() {
+tests/service_tests.rs	87	async fn options() {
+tests/service_tests.rs	127	async fn ping() {
+tests/service_tests.rs	165	async fn groups() {
+tests/service_tests.rs	205	async fn requests() {
+tests/service_tests.rs	325	async fn respond_error_with_line_breaks() {
+tests/service_tests.rs	364	async fn custom_queue_groups() {
+tests/service_tests.rs	498	async fn info() {
+tests/service_tests.rs	509	fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+tests/service_tests.rs	557	async fn schemas() {
+tests/service_tests.rs	585	async fn validate(client: &async_nats::Client, endpoint: &str) {
+tests/service_tests.rs	611	fn schema_url(url: &str) -> String {
+tests/service_tests.rs	617	async fn stop() {
+tests/service_tests.rs	635	async fn stop_without_endpoints() {
+tests/service_tests.rs	654	async fn stop_after_endpoint_dropped() {
+tests/service_tests.rs	677	async fn cross_clients_tests() {
+tests/service_tests.rs	715	async fn missing_reply_subject() {
+tests/service_tests.rs	739	async fn verbs_missing_reply_subject() {
+tests/subject_validation_test.rs	18	fn test_const_validated_subjects() {
+tests/subject_validation_test.rs	27	fn test_valid_subjects() {
+tests/subject_validation_test.rs	37	fn test_invalid_subjects_with_space() {
+tests/subject_validation_test.rs	45	fn test_invalid_subjects_with_tab() {
+tests/subject_validation_test.rs	53	fn test_invalid_subjects_with_newline() {
+tests/subject_validation_test.rs	61	fn test_invalid_subjects_with_carriage_return() {
+tests/subject_validation_test.rs	69	fn test_invalid_subjects_starts_with_dot() {
+tests/subject_validation_test.rs	77	fn test_invalid_subjects_ends_with_dot() {
+tests/subject_validation_test.rs	85	fn test_invalid_subjects_with_consecutive_dots() {
+tests/subject_validation_test.rs	97	fn test_invalid_empty_subject() {
+tests/subject_validation_test.rs	105	fn test_validated_subject_clone() {
+tests/subject_validation_test.rs	113	fn test_validated_subject_display() {
+tests/subject_validation_test.rs	119	fn test_subject_is_valid() {
+tests/tls_options.rs	33	fn certs(name: &str) -> PathBuf {
+tests/tls_options.rs	40	fn free_port() -> u16 {
+tests/tls_options.rs	52	fn config(contents: &str) -> String {
+tests/tls_options.rs	63	fn info_line(info: &Value) -> Vec<u8> {
+tests/tls_options.rs	67	fn server_info(port: u16, extra: Value) -> Value {
+tests/tls_options.rs	84	fn acceptor() -> tokio_rustls::TlsAcceptor {
+tests/tls_options.rs	98	fn client_config() -> async_nats::rustls::ClientConfig {
+tests/tls_options.rs	120	fn drop(&mut self) {
+tests/tls_options.rs	126	async fn tls(mut info: Value) -> FakeServer {
+tests/tls_options.rs	154	async fn serve_tls_connection(
+tests/tls_options.rs	194	async fn canary() -> (u16, mpsc::UnboundedReceiver<Seen>) {
+tests/tls_options.rs	200	async fn canary_offering_tls() -> (u16, mpsc::UnboundedReceiver<Seen>) {
+tests/tls_options.rs	206	async fn canary_with(info: Value) -> (u16, mpsc::UnboundedReceiver<Seen>) {
+tests/tls_options.rs	255	async fn seen_during(rx: &mut mpsc::UnboundedReceiver<Seen>, wait: Duration) -> Vec<Seen> {
+tests/tls_options.rs	265	fn tls_options() -> ConnectOptions {
+tests/tls_options.rs	270	async fn pool_urls(client: &async_nats::Client) -> Vec<String> {
+tests/tls_options.rs	281	async fn wait_for_server(client: &async_nats::Client, url: String) {
+tests/tls_options.rs	297	fn steered_to(options: ConnectOptions, url: &str) -> ConnectOptions {
+tests/tls_options.rs	317	async fn tls_settings_use_tls_for_a_nats_url() {
+tests/tls_options.rs	354	async fn tls_url_uses_tls_for_the_whole_list() {
+tests/tls_options.rs	378	async fn tls_asked_for_at_connect_covers_discovered_servers() {
+tests/tls_options.rs	404	async fn tls_optional_connects_without_tls_when_the_server_has_none() {
+tests/tls_options.rs	419	async fn tls_optional_leaves_tls_to_each_url() {
+tests/tls_options.rs	443	async fn tls_optional_with_require_tls_is_a_configuration_error() {
+tests/tls_options.rs	461	async fn tls_optional_with_tls_first_is_a_configuration_error() {
+tests/tls_options.rs	482	async fn websocket_url_without_the_feature_is_a_configuration_error() {
+tests/tls_options.rs	500	async fn ws_url_is_refused(options: ConnectOptions, more: Vec<String>, asked_by: &str) {
+tests/tls_options.rs	530	async fn ws_url_under_require_tls_is_a_configuration_error() {
+tests/tls_options.rs	541	async fn ws_url_under_root_certificates_is_a_configuration_error() {
+tests/tls_options.rs	552	async fn ws_url_under_tls_first_is_a_configuration_error() {
+tests/tls_options.rs	560	async fn ws_url_next_to_a_wss_url_is_a_configuration_error() {
+tests/tls_options.rs	574	async fn tls_optional_keeps_each_websocket_url_its_own_scheme() {
+tests/tls_options.rs	604	async fn set_server_pool_refuses_a_ws_url_when_tls_is_asked_for() {
+tests/tls_options.rs	635	async fn set_server_pool_takes_a_ws_url_under_tls_optional() {
+tests/tls_options.rs	659	async fn set_server_pool_with_a_tls_url_uses_tls_for_the_whole_pool() {
+tests/tls_options.rs	689	async fn set_server_pool_without_a_tls_url_keeps_tls() {
+tests/tls_options.rs	715	async fn set_server_pool_under_tls_optional_leaves_tls_to_each_url() {
+tests/tls_options.rs	743	async fn set_server_pool_refused_for_a_ws_url_leaves_tls_as_it_was() {
+tests/tls_options.rs	780	async fn tls_optional_leaves_a_ws_url_in_plaintext() {
+tests/tls_options.rs	798	async fn websocket_tries_every_resolved_address() {
+tests/tls_options.rs	816	async fn server_without_tls_names_the_setting_that_asked_for_it() {
+tests/tls_options.rs	894	async fn mixed_list_names_the_server_the_tls_url_and_the_way_out() {
+tests/tls_options.rs	923	async fn failed_attempt_event_names_the_setting_and_the_way_out() {
+tests/tls_tests.rs	20	async fn basic_tls() {
+tests/tls_tests.rs	79	async fn ip_basic_tls() {
+tests/tls_tests.rs	92	async fn unknown_server_ca() {
+tests/tls_tests.rs	121	async fn basic_tls_all_certs_one_file() {
+tests/tls_tests.rs	143	async fn custom_tls_client() {
+tests/tls_tests.rs	166	async fn tls_with_native_certs() {
+tests/tls_tests.rs	187	async fn connect_attempts_load_the_platform_roots_off_the_runtime_thread() {
+tests/tls_tests.rs	244	async fn tls_first() {
+tests/tls_tests.rs	282	async fn tls_auto() {
+tests/tls_tests.rs	318	async fn discovered_ip_servers_keep_tls_name() {
+tests/websocket_test.rs	21	async fn core() {
+tests/websocket_test.rs	63	async fn tls() {

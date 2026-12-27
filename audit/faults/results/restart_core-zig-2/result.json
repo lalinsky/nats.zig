@@ -1,0 +1,23 @@
+{
+  "scenario": "restart_core",
+  "client": "zig",
+  "iteration": 2,
+  "revision": "163f8ab28d63da9767444f39f3b7cdcd98d4a2a7",
+  "server_version": "2.15.4",
+  "observations": [
+    "AUDIT CONNECTED",
+    "AUDIT READY",
+    "AUDIT FIRST before",
+    "AUDIT RESTORED",
+    "AUDIT SECOND after"
+  ],
+  "exit_code": 0,
+  "fault_events": [],
+  "server_config": "listen: 127.0.0.1:58694\nmax_payload: 2097152\njetstream { store_dir: \"/Users/nevendrean/code/zig/nats.zig/audit/faults/results/restart_core-zig-2/store\" }\n",
+  "elapsed_seconds": 0.427,
+  "cleanup": {
+    "worker_reaped": true,
+    "server_reaped": true
+  },
+  "verdict": "contract_met"
+}

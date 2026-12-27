@@ -1,0 +1,22 @@
+{
+  "scenario": "surplus",
+  "client": "zig",
+  "iteration": 1,
+  "revision": "163f8ab28d63da9767444f39f3b7cdcd98d4a2a7",
+  "server_version": "2.15.4",
+  "observations": [
+    "AUDIT CONNECTED",
+    "AUDIT READY",
+    "AUDIT MESSAGE 1 BYTES 1 HEADER - DATA x",
+    "AUDIT RECEIVE_ERROR Timeout",
+    "AUDIT RECEIVED 1 DROPPED 0 LOSS_ERRORS 0"
+  ],
+  "exit_code": 0,
+  "fault_events": [],
+  "elapsed_seconds": 0.254,
+  "cleanup": {
+    "worker_reaped": true,
+    "server_reaped": true
+  },
+  "verdict": "contract_not_met"
+}

@@ -1,0 +1,31 @@
+[54450] 2026/12/27 14:56:37.930901 [INF] Starting nats-server
+[54450] 2026/12/27 14:56:37.930993 [INF]   Version:  2.15.4
+[54450] 2026/12/27 14:56:37.931000 [INF]   Git:      [not set]
+[54450] 2026/12/27 14:56:37.931005 [INF]   Name:     NBR2TR2YAMZ42VU2CEVJ2DJ36UAXECQKSTT3IMFSUA2ULPXONTZILSQI
+[54450] 2026/12/27 14:56:37.931013 [INF]   Node:     6j7RrsuU
+[54450] 2026/12/27 14:56:37.931017 [INF]   ID:       NBR2TR2YAMZ42VU2CEVJ2DJ36UAXECQKSTT3IMFSUA2ULPXONTZILSQI
+[54450] 2026/12/27 14:56:37.931028 [INF] Using configuration file: /Users/nevendrean/code/zig/nats.zig/audit/faults/results/auth_wrong-rust-2/server.conf (sha256:3da6c287743e0b140fd616a9c5066fb3e9eb4f3548a72a328d49e894fbe0ea9f)
+[54450] 2026/12/27 14:56:37.931185 [INF] Starting JetStream
+[54450] 2026/12/27 14:56:37.931491 [INF]     _ ___ _____ ___ _____ ___ ___   _   __  __
+[54450] 2026/12/27 14:56:37.931497 [INF]  _ | | __|_   _/ __|_   _| _ \ __| /_\ |  \/  |
+[54450] 2026/12/27 14:56:37.931501 [INF] | || | _|  | | \__ \ | | |   / _| / _ \| |\/| |
+[54450] 2026/12/27 14:56:37.931505 [INF]  \__/|___| |_| |___/ |_| |_|_\___/_/ \_\_|  |_|
+[54450] 2026/12/27 14:56:37.931509 [INF] 
+[54450] 2026/12/27 14:56:37.931512 [INF]          https://docs.nats.io/jetstream
+[54450] 2026/12/27 14:56:37.931516 [INF] 
+[54450] 2026/12/27 14:56:37.931519 [INF] ---------------- JETSTREAM ----------------
+[54450] 2026/12/27 14:56:37.931523 [INF]   Strict:          true
+[54450] 2026/12/27 14:56:37.931528 [INF]   Max Memory:      12.00 GB
+[54450] 2026/12/27 14:56:37.931532 [INF]   Max Storage:     88.09 GB
+[54450] 2026/12/27 14:56:37.931536 [INF]   Store Directory: "/Users/nevendrean/code/zig/nats.zig/audit/faults/results/auth_wrong-rust-2/store/jetstream"
+[54450] 2026/12/27 14:56:37.931539 [INF]   API Level:       5
+[54450] 2026/12/27 14:56:37.931543 [INF] -------------------------------------------
+[54450] 2026/12/27 14:56:37.931794 [INF] Took 602.25µs to start JetStream
+[54450] 2026/12/27 14:56:37.931840 [INF] Listening for client connections on 127.0.0.1:58893
+[54450] 2026/12/27 14:56:37.931849 [INF] Server is ready
+[54450] 2026/12/27 14:56:38.001307 [ERR] 127.0.0.1:58896 - cid:6 - authentication error - Token "[REDACTED]"
+[54450] 2026/12/27 14:56:38.002872 [INF] Trapped "terminated" signal
+[54450] 2026/12/27 14:56:38.002942 [INF] Initiating Shutdown...
+[54450] 2026/12/27 14:56:38.002959 [INF] Initiating JetStream Shutdown...
+[54450] 2026/12/27 14:56:38.002967 [INF] JetStream Shutdown
+[54450] 2026/12/27 14:56:38.003024 [INF] Server Exiting..

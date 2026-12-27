@@ -1,0 +1,30 @@
+[53857] 2026/12/27 14:55:53.047752 [INF] Starting nats-server
+[53857] 2026/12/27 14:55:53.048063 [INF]   Version:  2.15.4
+[53857] 2026/12/27 14:55:53.048087 [INF]   Git:      [not set]
+[53857] 2026/12/27 14:55:53.048097 [INF]   Name:     NDJC3NFFF2I2LCFSINYS7MJ7RGYZKL4WN7YTG5CKT3VONO2L7STKNPPS
+[53857] 2026/12/27 14:55:53.048115 [INF]   Node:     YYoK1Nzk
+[53857] 2026/12/27 14:55:53.048124 [INF]   ID:       NDJC3NFFF2I2LCFSINYS7MJ7RGYZKL4WN7YTG5CKT3VONO2L7STKNPPS
+[53857] 2026/12/27 14:55:53.048160 [INF] Using configuration file: /Users/nevendrean/code/zig/nats.zig/audit/faults/results/concurrent-rust-1/server.conf (sha256:5b054165c66cab1211a677f6ff432187e6245fccc065e7149c8960c22ded29d8)
+[53857] 2026/12/27 14:55:53.048435 [INF] Starting JetStream
+[53857] 2026/12/27 14:55:53.049070 [INF]     _ ___ _____ ___ _____ ___ ___   _   __  __
+[53857] 2026/12/27 14:55:53.049083 [INF]  _ | | __|_   _/ __|_   _| _ \ __| /_\ |  \/  |
+[53857] 2026/12/27 14:55:53.049091 [INF] | || | _|  | | \__ \ | | |   / _| / _ \| |\/| |
+[53857] 2026/12/27 14:55:53.049098 [INF]  \__/|___| |_| |___/ |_| |_|_\___/_/ \_\_|  |_|
+[53857] 2026/12/27 14:55:53.049104 [INF] 
+[53857] 2026/12/27 14:55:53.049110 [INF]          https://docs.nats.io/jetstream
+[53857] 2026/12/27 14:55:53.049115 [INF] 
+[53857] 2026/12/27 14:55:53.049122 [INF] ---------------- JETSTREAM ----------------
+[53857] 2026/12/27 14:55:53.049127 [INF]   Strict:          true
+[53857] 2026/12/27 14:55:53.049135 [INF]   Max Memory:      12.00 GB
+[53857] 2026/12/27 14:55:53.049141 [INF]   Max Storage:     88.09 GB
+[53857] 2026/12/27 14:55:53.049147 [INF]   Store Directory: "/Users/nevendrean/code/zig/nats.zig/audit/faults/results/concurrent-rust-1/store/jetstream"
+[53857] 2026/12/27 14:55:53.049155 [INF]   API Level:       5
+[53857] 2026/12/27 14:55:53.049160 [INF] -------------------------------------------
+[53857] 2026/12/27 14:55:53.049553 [INF] Took 1.082ms to start JetStream
+[53857] 2026/12/27 14:55:53.049687 [INF] Listening for client connections on 127.0.0.1:58292
+[53857] 2026/12/27 14:55:53.049706 [INF] Server is ready
+[53857] 2026/12/27 14:55:53.322578 [INF] Trapped "terminated" signal
+[53857] 2026/12/27 14:55:53.323169 [INF] Initiating Shutdown...
+[53857] 2026/12/27 14:55:53.323295 [INF] Initiating JetStream Shutdown...
+[53857] 2026/12/27 14:55:53.323353 [INF] JetStream Shutdown
+[53857] 2026/12/27 14:55:53.323606 [INF] Server Exiting..
