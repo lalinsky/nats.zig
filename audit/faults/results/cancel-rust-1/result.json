@@ -1,0 +1,22 @@
+{
+  "scenario": "cancel",
+  "client": "rust",
+  "iteration": 1,
+  "revision": "cb32876970b63e55710cc3871e37e48df8eb1f06",
+  "server_version": "2.15.4",
+  "observations": [
+    "AUDIT CONNECTED",
+    "AUDIT RESTORED",
+    "AUDIT CANCELED 20 FOLLOWUP_OK"
+  ],
+  "exit_code": 0,
+  "echo_replies": 1,
+  "fault_events": [],
+  "server_config": "listen: 127.0.0.1:58306\nmax_payload: 2097152\njetstream { store_dir: \"/Users/nevendrean/code/zig/nats.zig/audit/faults/results/cancel-rust-1/store\" }\n",
+  "elapsed_seconds": 0.49,
+  "cleanup": {
+    "worker_reaped": true,
+    "server_reaped": true
+  },
+  "verdict": "contract_met"
+}

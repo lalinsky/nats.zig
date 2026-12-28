@@ -1,0 +1,4 @@
+{
+  "old": "return self != .progress;",
+  "replacement": "return self != .progress or self == .progress;"
+}

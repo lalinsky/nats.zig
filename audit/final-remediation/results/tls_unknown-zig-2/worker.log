@@ -1,0 +1,27 @@
+[0Kconnection.test.audit fault worker .. (nats/debug): Manager loop started
+(nats/debug): Connecting to server: localhost:57711 (1 retries)
+(nats/debug): Reader loop started
+(nats/debug): Read 420 bytes
+(nats/debug): Handshake state: .waiting_for_info
+(nats/debug): Received INFO (413 bytes)
+(nats/debug): Flusher loop started
+(nats/debug): Parsed server info: id=NB6Y6TOZNSKFX3KBV2S5GKNWPZNTABJXP2LXWG6O5XIIL4MUWCQYJJCI, version=2.15.4 (2.15.4), max_payload=2097152, headers=true
+(nats/debug): Sent CONNECT+PING during handshake
+(nats/debug): Handshake: sent CONNECT+PING, waiting for PONG
+(nats/debug): Handshake state: .waiting_for_pong
+(nats/debug): Starting TLS handshake with localhost
+(nats/debug): Reader loop exited
+(nats/debug): Flusher loop stopped
+(nats/info): Connection failed: error.CertificateIssuerNotFound
+(nats/debug): Manager loop exited
+(nats/debug): Closing connection
+(nats/debug): Closing connection
+AUDIT CONNECT_ERROR CertificateIssuerNotFound
+(nats/debug): Closing connection
+[32mOK[0m (17.47ms)
+[32m
+1 of 1 test passed
+[0m
+Slowest 1 test: 
+  17.47ms	connection.test.audit fault worker
+

@@ -1,0 +1,55 @@
+[0Kconnection.test.audit fault worker .. (nats/debug): Manager loop started
+(nats/debug): Connecting to server: 127.0.0.1:65431 (1 retries)
+(nats/debug): Reader loop started
+(nats/debug): Handshake state: .waiting_for_info
+(nats/debug): Flusher loop started
+(nats/debug): Read 401 bytes: INFO {"server_id":"NCZKDMSOTX42CRCS75TNLCMCFFMYYT4M3LHLICG2WEKYHSXAFGHD7DVZ","server_name":"NCZKDMSOTX42CRCS75TNLCMCFFMYYT4M3LHLICG2WEKYHSXAFGHD7DVZ","version":"2.15.4","proto":1,"go":"go1.27.5","host":"127.0.0.1","port":65427,"headers":true,"max_payload":2097152,"jetstream":true,"client_id":12,"client_ip":"127.0.0.1","api_lvl":5,"xkey":"XARQI2M434UVF4W4IPBRHC6AA57ADKOBTFS7C3OEC3MD7R2BNENVXUJ2"} 
+
+(nats/debug): Received INFO: {"server_id":"NCZKDMSOTX42CRCS75TNLCMCFFMYYT4M3LHLICG2WEKYHSXAFGHD7DVZ","server_name":"NCZKDMSOTX42CRCS75TNLCMCFFMYYT4M3LHLICG2WEKYHSXAFGHD7DVZ","version":"2.15.4","proto":1,"go":"go1.27.5","host":"127.0.0.1","port":65427,"headers":true,"max_payload":2097152,"jetstream":true,"client_id":12,"client_ip":"127.0.0.1","api_lvl":5,"xkey":"XARQI2M434UVF4W4IPBRHC6AA57ADKOBTFS7C3OEC3MD7R2BNENVXUJ2"} 
+(nats/debug): Parsed server info: id=NCZKDMSOTX42CRCS75TNLCMCFFMYYT4M3LHLICG2WEKYHSXAFGHD7DVZ, version=2.15.4 (2.15.4), max_payload=2097152, headers=true
+(nats/debug): Sent CONNECT+PING during handshake
+(nats/debug): Handshake: sent CONNECT+PING, waiting for PONG
+(nats/debug): Handshake state: .waiting_for_pong
+(nats/debug): Read 6 bytes: PONG
+
+(nats/debug): Read 443 bytes: INFO {"server_id":"NCZKDMSOTX42CRCS75TNLCMCFFMYYT4M3LHLICG2WEKYHSXAFGHD7DVZ","server_name":"NCZKDMSOTX42CRCS75TNLCMCFFMYYT4M3LHLICG2WEKYHSXAFGHD7DVZ","version":"2.15.4","proto":1,"go":"go1.27.5","host":"127.0.0.1","port":65427,"headers":true,"max_payload":2097152,"jetstream":true,"client_id":12,"client_ip":"127.0.0.1","connect_info":true,"remote_account":"$G","api_lvl":5,"xkey":"XARQI2M434UVF4W4IPBRHC6AA57ADKOBTFS7C3OEC3MD7R2BNENVXUJ2"} 
+
+(nats/debug): Re-establishing subscriptions
+(nats/debug): Connected successfully to nats://127.0.0.1:65431
+(nats/debug): Connected successfully
+AUDIT CONNECTED
+(nats/debug): Received INFO: {"server_id":"NCZKDMSOTX42CRCS75TNLCMCFFMYYT4M3LHLICG2WEKYHSXAFGHD7DVZ","server_name":"NCZKDMSOTX42CRCS75TNLCMCFFMYYT4M3LHLICG2WEKYHSXAFGHD7DVZ","version":"2.15.4","proto":1,"go":"go1.27.5","host":"127.0.0.1","port":65427,"headers":true,"max_payload":2097152,"jetstream":true,"client_id":12,"client_ip":"127.0.0.1","connect_info":true,"remote_account":"$G","api_lvl":5,"xkey":"XARQI2M434UVF4W4IPBRHC6AA57ADKOBTFS7C3OEC3MD7R2BNENVXUJ2"} 
+(nats/debug): Parsed server info: id=NCZKDMSOTX42CRCS75TNLCMCFFMYYT4M3LHLICG2WEKYHSXAFGHD7DVZ, version=2.15.4 (2.15.4), max_payload=2097152, headers=true
+(nats/debug): Subscribed to _INBOX.T7UALRARU67ZBVZSAK24GV.* with sid 1 (async)
+(nats/debug): Initialized response manager with prefix: _INBOX.T7UALRARU67ZBVZSAK24GV., wildcard: _INBOX.T7UALRARU67ZBVZSAK24GV.*
+(nats/debug): Handler fiber started for subscription 1
+(nats/debug): Published message to audit.data with reply _INBOX.T7UALRARU67ZBVZSAK24GV.0
+(nats/debug): Read 6 bytes: PONG
+
+(nats/debug): Read 6 bytes: PONG
+
+(nats/debug): Read 6 bytes: PONG
+
+AUDIT FIRST_ACK_ERROR Timeout
+(nats/debug): Published message to audit.data with reply _INBOX.T7UALRARU67ZBVZSAK24GV.1
+(nats/debug): Read 88 bytes: MSG _INBOX.T7UALRARU67ZBVZSAK24GV.1 1 44
+{"stream":"AUDIT","seq":1,"duplicate": true}
+
+(nats/debug): Delivering message to subscription 1: {"stream":"AUDIT","seq":1,"duplicate": true}
+AUDIT RETRY_SEQ 1 DUPLICATE true
+(nats/debug): Closing connection
+(nats/debug): Subscription 1 queue closed, stopping handler
+(nats/debug): Handler fiber stopped for subscription 1
+(nats/debug): Flusher loop stopped
+(nats/debug): Reader loop exited
+(nats/debug): Disconnected
+(nats/debug): Manager loop exited
+(nats/debug): connection already closed; UNSUB for sid 1 not sent (the server drops it anyway)
+(nats/debug): Unsubscribed from _INBOX.T7UALRARU67ZBVZSAK24GV.* with sid 1
+[32mOK[0m (405.33ms)
+[32m
+1 of 1 test passed
+[0m
+Slowest 1 test: 
+  405.33ms	connection.test.audit fault worker
+

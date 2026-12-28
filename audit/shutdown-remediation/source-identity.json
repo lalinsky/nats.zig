@@ -1,0 +1,5 @@
+{
+  "base_revision": "57d36e97c4bfaf199a9ae56d0afcec22ff383822",
+  "production_patch_sha256": "98c64c82bcd8fbaeda96101f942b2d7549dae3b5c9dc4148c132c6cdf8fbc97c",
+  "zig": "0.17.1"
+}

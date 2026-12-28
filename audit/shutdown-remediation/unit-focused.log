@@ -1,0 +1,77 @@
+[0K(nats/debug): Subscribed to _INBOX.audit.f10.* with sid 1 (sync)
+(nats/debug): Delivering message to subscription 1 (0 bytes)
+(nats/debug): Message: subject=_INBOX.audit.f10.1, reply=none, data=''
+(nats/warn): JetStream pull request ended: status=409, description="Server Shutdown"
+(nats/debug): Unsubscribed from _INBOX.audit.f10.* with sid 1
+(nats/debug): Closing connection
+(nats/debug): Subscribed to _INBOX.audit.f10.* with sid 1 (sync)
+(nats/debug): Delivering message to subscription 1 (0 bytes)
+(nats/debug): Message: subject=_INBOX.audit.f10.1, reply=none, data=''
+(nats/warn): JetStream pull request ended: status=409, description="Exceeded MaxWaiting"
+(nats/debug): Unsubscribed from _INBOX.audit.f10.* with sid 1
+(nats/debug): Closing connection
+(nats/debug): Subscribed to _INBOX.audit.f10.* with sid 1 (sync)
+(nats/debug): Delivering message to subscription 1 (0 bytes)
+(nats/debug): Message: subject=_INBOX.audit.f10.1, reply=none, data=''
+(nats/warn): JetStream pull request ended: status=409, description="Consumer Sequence Mismatch"
+(nats/debug): Unsubscribed from _INBOX.audit.f10.* with sid 1
+(nats/debug): Closing connection
+(nats/debug): Subscribed to _INBOX.audit.f10.* with sid 1 (sync)
+(nats/debug): Delivering message to subscription 1 (0 bytes)
+(nats/debug): Message: subject=_INBOX.audit.f10.1, reply=none, data=''
+(nats/warn): JetStream pull request ended: status=409, description="<missing>"
+(nats/debug): Unsubscribed from _INBOX.audit.f10.* with sid 1
+(nats/debug): Closing connection
+(nats/debug): Subscribed to _INBOX.audit.f10.* with sid 1 (sync)
+(nats/debug): Delivering message to subscription 1 (0 bytes)
+(nats/debug): Message: subject=_INBOX.audit.f10.1, reply=none, data=''
+(nats/debug): Unsubscribed from _INBOX.audit.f10.* with sid 1
+(nats/debug): Closing connection
+(nats/debug): Subscribed to _INBOX.audit.f10.* with sid 1 (sync)
+(nats/debug): Delivering message to subscription 1 (0 bytes)
+(nats/debug): Delivering message to subscription 1 (0 bytes)
+(nats/debug): Delivering message to subscription 1 (0 bytes)
+(nats/debug): Delivering message to subscription 1 (0 bytes)
+(nats/debug): Message: subject=_INBOX.audit.f10.1, reply=none, data=''
+(nats/debug): Published message to $JS.API.CONSUMER.MSG.NEXT.AUDIT.D with reply _INBOX.audit.f10.2
+(nats/debug): Message: subject=_INBOX.audit.f10.2, reply=none, data=''
+(nats/debug): Published message to $JS.API.CONSUMER.MSG.NEXT.AUDIT.D with reply _INBOX.audit.f10.3
+(nats/debug): Message: subject=_INBOX.audit.f10.3, reply=none, data=''
+(nats/debug): Published message to $JS.API.CONSUMER.MSG.NEXT.AUDIT.D with reply _INBOX.audit.f10.4
+(nats/debug): Message: subject=_INBOX.audit.f10.4, reply=none, data=''
+(nats/warn): JetStream pull request ended: status=409, description="Message Size Exceeds MaxBytes"
+(nats/debug): Unsubscribed from _INBOX.audit.f10.* with sid 1
+(nats/debug): Closing connection
+(nats/debug): Subscribed to _INBOX.audit.f10.* with sid 1 (sync)
+(nats/debug): Delivering message to subscription 1 (0 bytes)
+(nats/debug): Message: subject=_INBOX.audit.f10.1, reply=none, data=''
+(nats/debug): Unsubscribed from _INBOX.audit.f10.* with sid 1
+(nats/debug): Closing connection
+(nats/debug): Subscribed to _INBOX.audit.f10.* with sid 1 (sync)
+(nats/debug): Delivering message to subscription 1 (0 bytes)
+(nats/debug): Message: subject=_INBOX.audit.f10.1, reply=none, data=''
+(nats/debug): Unsubscribed from _INBOX.audit.f10.* with sid 1
+(nats/debug): Closing connection
+(nats/debug): Subscribed to _INBOX.audit.f10.* with sid 1 (sync)
+(nats/debug): Delivering message to subscription 1 (0 bytes)
+(nats/debug): Message: subject=_INBOX.audit.f10.1, reply=none, data=''
+(nats/debug): Unsubscribed from _INBOX.audit.f10.* with sid 1
+(nats/debug): Closing connection
+(nats/debug): Subscribed to _INBOX.audit.f10.* with sid 1 (sync)
+(nats/debug): Delivering message to subscription 1 (0 bytes)
+(nats/debug): Message: subject=_INBOX.audit.f10.1, reply=none, data=''
+(nats/warn): JetStream pull request ended: status=409, description="Server Shutdown\nFORGED\x1b[31m"
+(nats/debug): Unsubscribed from _INBOX.audit.f10.* with sid 1
+(nats/debug): Closing connection
+(nats/debug): Subscribed to _INBOX.audit.f10.* with sid 1 (sync)
+(nats/debug): Delivering message to subscription 1 (0 bytes)
+(nats/debug): Message: subject=_INBOX.audit.f10.1, reply=none, data=''
+(nats/warn): JetStream pull request ended: status=409, description="AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA" (truncated)
+(nats/debug): Unsubscribed from _INBOX.audit.f10.* with sid 1
+(nats/debug): Closing connection
+[32m
+1 of 1 test passed
+[0m
+Slowest 1 test: 
+  13.26ms	jetstream.test.F10 pull terminal statuses preserve legacy results
+

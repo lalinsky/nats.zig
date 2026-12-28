@@ -1,0 +1,23 @@
+{
+  "scenario": "restart_core",
+  "client": "zig",
+  "iteration": 1,
+  "revision": "50fd917a4a2805db03e005d411654f26f3879190+patch-sha256:68e99dcd7b47fb9254e15359379d825e57894b11758af1840e1227f05508ff5c",
+  "server_version": "2.15.4",
+  "observations": [
+    "AUDIT CONNECTED",
+    "AUDIT READY",
+    "AUDIT FIRST before",
+    "AUDIT RESTORED",
+    "AUDIT SECOND after"
+  ],
+  "exit_code": 0,
+  "fault_events": [],
+  "server_config": "listen: 127.0.0.1:59185\nmax_payload: 2097152\njetstream { store_dir: \"/Users/nevendrean/code/zig/nats.zig/audit/final-remediation/tsan-results/restart_core-zig-1/store\" }\n",
+  "elapsed_seconds": 0.794,
+  "cleanup": {
+    "worker_reaped": true,
+    "server_reaped": true
+  },
+  "verdict": "contract_met"
+}

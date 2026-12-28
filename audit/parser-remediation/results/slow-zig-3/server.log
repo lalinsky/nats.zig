@@ -1,0 +1,30 @@
+[80594] 2026/12/27 20:48:21.886830 [INF] Starting nats-server
+[80594] 2026/12/27 20:48:21.887031 [INF]   Version:  2.15.4
+[80594] 2026/12/27 20:48:21.887043 [INF]   Git:      [not set]
+[80594] 2026/12/27 20:48:21.887054 [INF]   Name:     NBCDFSY5GNHAABJA242SKSBHCOA7V4NKMUFUOCNAM5YAQV6TT45IZFHA
+[80594] 2026/12/27 20:48:21.887067 [INF]   Node:     uatUdLiX
+[80594] 2026/12/27 20:48:21.887074 [INF]   ID:       NBCDFSY5GNHAABJA242SKSBHCOA7V4NKMUFUOCNAM5YAQV6TT45IZFHA
+[80594] 2026/12/27 20:48:21.887101 [INF] Using configuration file: /Users/nevendrean/code/zig/nats.zig/audit/parser-remediation/results/slow-zig-3/server.conf (sha256:ba5f7f76654fc2dabf6b3ccfe3e367a0887858227e2c3094ce35db4f70a293bb)
+[80594] 2026/12/27 20:48:21.887341 [INF] Starting JetStream
+[80594] 2026/12/27 20:48:21.887879 [INF]     _ ___ _____ ___ _____ ___ ___   _   __  __
+[80594] 2026/12/27 20:48:21.887892 [INF]  _ | | __|_   _/ __|_   _| _ \ __| /_\ |  \/  |
+[80594] 2026/12/27 20:48:21.887897 [INF] | || | _|  | | \__ \ | | |   / _| / _ \| |\/| |
+[80594] 2026/12/27 20:48:21.887903 [INF]  \__/|___| |_| |___/ |_| |_|_\___/_/ \_\_|  |_|
+[80594] 2026/12/27 20:48:21.887908 [INF] 
+[80594] 2026/12/27 20:48:21.887914 [INF]          https://docs.nats.io/jetstream
+[80594] 2026/12/27 20:48:21.887919 [INF] 
+[80594] 2026/12/27 20:48:21.887924 [INF] ---------------- JETSTREAM ----------------
+[80594] 2026/12/27 20:48:21.887929 [INF]   Strict:          true
+[80594] 2026/12/27 20:48:21.887936 [INF]   Max Memory:      12.00 GB
+[80594] 2026/12/27 20:48:21.887941 [INF]   Max Storage:     88.75 GB
+[80594] 2026/12/27 20:48:21.887946 [INF]   Store Directory: "/Users/nevendrean/code/zig/nats.zig/audit/parser-remediation/results/slow-zig-3/store/jetstream"
+[80594] 2026/12/27 20:48:21.887952 [INF]   API Level:       5
+[80594] 2026/12/27 20:48:21.887958 [INF] -------------------------------------------
+[80594] 2026/12/27 20:48:21.888373 [INF] Took 1.020166ms to start JetStream
+[80594] 2026/12/27 20:48:21.888487 [INF] Listening for client connections on 127.0.0.1:50013
+[80594] 2026/12/27 20:48:21.888502 [INF] Server is ready
+[80594] 2026/12/27 20:48:22.837241 [INF] Trapped "terminated" signal
+[80594] 2026/12/27 20:48:22.838015 [INF] Initiating Shutdown...
+[80594] 2026/12/27 20:48:22.838181 [INF] Initiating JetStream Shutdown...
+[80594] 2026/12/27 20:48:22.838248 [INF] JetStream Shutdown
+[80594] 2026/12/27 20:48:22.838495 [INF] Server Exiting..

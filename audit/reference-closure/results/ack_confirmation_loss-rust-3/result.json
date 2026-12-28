@@ -1,0 +1,117 @@
+{
+  "scenario": "ack_confirmation_loss",
+  "client": "rust",
+  "iteration": 3,
+  "revision": "cb32876970b63e55710cc3871e37e48df8eb1f06",
+  "server_version": "2.15.4",
+  "observations": [
+    "AUDIT CONNECTED",
+    "AUDIT RESTORED",
+    "AUDIT READY",
+    "AUDIT FETCHED 1",
+    "AUDIT CONFIRM_RESULT Err(Custom { kind: TimedOut, error: \"double ack response timed out\" })"
+  ],
+  "exit_code": 0,
+  "consumer_final": {
+    "type": "io.nats.jetstream.api.v1.consumer_info_response",
+    "stream_name": "AUDIT",
+    "name": "D",
+    "created": "2026-12-28T12:59:37.698801Z",
+    "config": {
+      "durable_name": "D",
+      "name": "D",
+      "deliver_policy": "all",
+      "ack_policy": "explicit",
+      "ack_wait": 300000000,
+      "max_deliver": 5,
+      "replay_policy": "instant",
+      "max_waiting": 512,
+      "max_ack_pending": 1000,
+      "num_replicas": 0,
+      "metadata": {
+        "_nats.level": "5",
+        "_nats.req.level": "0",
+        "_nats.ver": "2.15.4"
+      }
+    },
+    "delivered": {
+      "consumer_seq": 1,
+      "stream_seq": 1,
+      "last_active": "2026-12-28T12:59:37.760452Z"
+    },
+    "ack_floor": {
+      "consumer_seq": 1,
+      "stream_seq": 1,
+      "last_active": "2026-12-28T12:59:37.760797Z"
+    },
+    "num_ack_pending": 0,
+    "num_redelivered": 0,
+    "num_waiting": 0,
+    "num_pending": 0,
+    "ts": "2026-12-28T12:59:38.268249Z"
+  },
+  "stream_final": {
+    "type": "io.nats.jetstream.api.v1.stream_info_response",
+    "total": 0,
+    "offset": 0,
+    "limit": 0,
+    "config": {
+      "name": "AUDIT",
+      "subjects": [
+        "audit.data"
+      ],
+      "retention": "limits",
+      "max_consumers": -1,
+      "max_msgs": -1,
+      "max_bytes": -1,
+      "max_age": 0,
+      "max_msgs_per_subject": -1,
+      "max_msg_size": -1,
+      "discard": "old",
+      "storage": "file",
+      "num_replicas": 1,
+      "duplicate_window": 60000000000,
+      "compression": "none",
+      "allow_direct": false,
+      "mirror_direct": false,
+      "sealed": false,
+      "deny_delete": false,
+      "deny_purge": false,
+      "allow_rollup_hdrs": false,
+      "consumer_limits": {},
+      "allow_msg_ttl": false,
+      "metadata": {
+        "_nats.level": "5",
+        "_nats.req.level": "0",
+        "_nats.ver": "2.15.4"
+      }
+    },
+    "created": "2026-12-28T12:59:37.697372Z",
+    "state": {
+      "messages": 1,
+      "bytes": 48,
+      "first_seq": 1,
+      "first_ts": "2026-12-28T12:59:37.699824Z",
+      "last_seq": 1,
+      "last_ts": "2026-12-28T12:59:37.699824Z",
+      "num_subjects": 1,
+      "consumer_count": 1
+    },
+    "cluster": {
+      "leader": "NBK6TP23WIX2YR3H4ZQR5PO742KFMS7SZDXTJ7ZFCW3NABZ7AOJF4GZB"
+    },
+    "ts": "2026-12-28T12:59:38.268456Z"
+  },
+  "fault_events": [
+    {
+      "fault": "drop_ack_confirmation"
+    }
+  ],
+  "server_config": "listen: 127.0.0.1:60105\nmax_payload: 2097152\njetstream { sync_interval: \"5s\", store_dir: \"/Users/nevendrean/code/zig/nats.zig/audit/reference-closure/results/ack_confirmation_loss-rust-3/store\" }\n",
+  "elapsed_seconds": 0.691,
+  "cleanup": {
+    "worker_reaped": true,
+    "server_reaped": true
+  },
+  "verdict": "contract_met"
+}

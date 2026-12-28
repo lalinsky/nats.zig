@@ -1,0 +1,22 @@
+{
+  "scenario": "tabs",
+  "client": "zig",
+  "iteration": 2,
+  "revision": "534a607e2ef10989051092540270b9585b9cf99d+patch-sha256:ca7e0e20f663b5902ee65888400d7c8dd040ce8fc7589691635d7bc225f9e029",
+  "server_version": "2.15.4",
+  "observations": [
+    "AUDIT CONNECTED",
+    "AUDIT READY",
+    "AUDIT MESSAGE 1 BYTES 1 HEADER - DATA x",
+    "AUDIT RECEIVE_ERROR Timeout",
+    "AUDIT RECEIVED 1 DROPPED 0 LOSS_ERRORS 0"
+  ],
+  "exit_code": 0,
+  "fault_events": [],
+  "elapsed_seconds": 0.251,
+  "cleanup": {
+    "worker_reaped": true,
+    "server_reaped": true
+  },
+  "verdict": "contract_met"
+}

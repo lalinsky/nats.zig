@@ -1,0 +1,27 @@
+{
+  "scenario": "malformed_trailer",
+  "client": "rust",
+  "iteration": 1,
+  "revision": "cb32876970b63e55710cc3871e37e48df8eb1f06",
+  "server_version": "2.15.4",
+  "observations": [
+    "AUDIT CONNECTED",
+    "AUDIT RESTORED",
+    "AUDIT READY",
+    "AUDIT MESSAGE 1 BYTES 1 HEADER - DATA x",
+    "AUDIT RECEIVE_ERROR Err(Elapsed(()))",
+    "AUDIT RECEIVED 1 DROPPED 0"
+  ],
+  "exit_code": 0,
+  "fault_events": [
+    {
+      "fault": "invalid_trailer"
+    }
+  ],
+  "elapsed_seconds": 0.267,
+  "cleanup": {
+    "worker_reaped": true,
+    "server_reaped": true
+  },
+  "verdict": "contract_not_met"
+}

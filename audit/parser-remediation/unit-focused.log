@@ -1,0 +1,10 @@
+[0K[32m
+5 of 5 tests passed
+[0m
+Slowest 5 tests: 
+  0.18ms	parser.test.parser regression callback owns the message even on error
+  0.45ms	parser.test.parser regression reset releases partial payload and trailer ownership
+  1.89ms	parser.test.parser regression fragmented headers clean up at every allocation failure
+  36.07ms	parser.test.parser regression malformed delimiters and surplus arguments never deliver
+  810.43ms	parser.test.parser regression valid MSG and HMSG at every pair of split points
+

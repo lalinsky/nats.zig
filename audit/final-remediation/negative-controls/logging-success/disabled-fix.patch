@@ -1,0 +1,11 @@
+--- src/connection.zig
++++ src/connection.zig
+@@ -1902,7 +1902,7 @@
+ 
+         // A caller-initiated connect is not an event; a RE-connect after a drop is,
+         // and the reconnect machinery announces that at warn on its own.
+-        log.debug("Connected successfully to {s}", .{server.key});
++        log.debug("Connected successfully to {s}", .{server.parsed_url.full_url});
+ 
+         // Invoke reconnected callback last, so it observes a connection with
+         // subscriptions restored and buffered publishes already queued ahead

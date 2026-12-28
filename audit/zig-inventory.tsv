@@ -1,0 +1,896 @@
+file	line	declaration
+src/atomic_u64.zig	9	pub const AtomicU64 = if (@bitSizeOf(usize) >= 64) std.atomic.Value(u64) else Locked;
+src/atomic_u64.zig	15	pub fn init(v: u64) Locked {
+src/atomic_u64.zig	27	pub fn load(self: *const Locked, comptime _: std.builtin.AtomicOrder) u64 {
+src/atomic_u64.zig	34	pub fn store(self: *Locked, v: u64, comptime _: std.builtin.AtomicOrder) void {
+src/atomic_u64.zig	40	pub fn fetchAdd(self: *Locked, v: u64, comptime _: std.builtin.AtomicOrder) u64 {
+src/atomic_u64.zig	48	pub fn fetchSub(self: *Locked, v: u64, comptime _: std.builtin.AtomicOrder) u64 {
+src/atomic_u64.zig	57	test "AtomicU64: the locked form behaves like the atomic one" {
+src/connection.zig	48	pub const ServerVersion = struct {
+src/connection.zig	53	pub fn isAtLeast(self: ServerVersion, major: u32, minor: u32, update: u32) bool {
+src/connection.zig	59	pub fn parse(version_str: ?[]const u8) ServerVersion {
+src/connection.zig	80	pub const ServerInfo = struct {
+src/connection.zig	101	pub const ConnectionClosedError = error{
+src/connection.zig	105	pub const PublishError = error{
+src/connection.zig	111	pub const ConnectionError = error{
+src/connection.zig	130	pub const ProtocolError = error{
+src/connection.zig	158	pub const ConnectionStatus = enum {
+src/connection.zig	168	pub const DrainState = enum(u8) {
+src/connection.zig	175	pub const HandshakeState = enum {
+src/connection.zig	183	pub fn isInProgress(self: HandshakeState) bool {
+src/connection.zig	191	pub fn isWaiting(self: HandshakeState) bool {
+src/connection.zig	199	pub fn isFinished(self: HandshakeState) bool {
+src/connection.zig	207	pub const ReconnectOptions = struct {
+src/connection.zig	217	pub const ConnectionCallbacks = struct {
+src/connection.zig	351	pub const CipherSuites = enum { default, secure, tls13 };
+src/connection.zig	353	pub const TlsOptions = struct {
+src/connection.zig	386	pub const ConnectionOptions = struct {
+src/connection.zig	462	pub const Connection = struct {
+src/connection.zig	574	pub fn init(allocator: Allocator, io: Io, options: ConnectionOptions) Self {
+src/connection.zig	598	pub fn deinit(self: *Self) void {
+src/connection.zig	678	pub fn newMsg(self: *Self) !*Message {
+src/connection.zig	682	pub fn connect(self: *Self, url: []const u8) !void {
+src/connection.zig	817	pub fn addServer(self: *Self, url: []const u8) !void {
+src/connection.zig	854	pub fn lastAuthError(self: *Self) ?anyerror {
+src/connection.zig	858	pub fn close(self: *Self) void {
+src/connection.zig	901	pub fn getStatus(self: *Self) ConnectionStatus {
+src/connection.zig	907	pub fn isConnected(self: *Self) bool {
+src/connection.zig	911	pub fn isConnecting(self: *Self) bool {
+src/connection.zig	928	pub fn setCredsContent(self: *Self, content: []const u8) !void {
+src/connection.zig	934	pub fn reconnect(self: *Self) !void {
+src/connection.zig	973	pub fn publish(self: *Self, subject: []const u8, data: []const u8) !void {
+src/connection.zig	986	pub fn publishMsg(self: *Self, msg: *Message) !void {
+src/connection.zig	992	pub fn publishRequest(self: *Self, subject: []const u8, reply: []const u8, data: []const u8) !void {
+src/connection.zig	1007	pub fn publishRequestMsg(self: *Self, msg: *Message, reply: []const u8) !void {
+src/connection.zig	1163	pub fn subscribe(self: *Self, subject: []const u8, comptime handlerFn: anytype, args: anytype) !*Subscription {
+src/connection.zig	1185	pub fn subscribeSync(self: *Self, subject: []const u8) !*Subscription {
+src/connection.zig	1198	pub fn queueSubscribe(self: *Self, subject: []const u8, queue: []const u8, comptime handlerFn: anytype, args: anytype) !*Subscription {
+src/connection.zig	1221	pub fn queueSubscribeSync(self: *Self, subject: []const u8, queue: []const u8) !*Subscription {
+src/connection.zig	1235	pub fn unsubscribeInternal(self: *Self, sid: u64, max: ?u64) !void {
+src/connection.zig	1259	pub fn unsubscribe(self: *Self, sub: *Subscription) void {
+src/connection.zig	1306	pub fn removeSubscriptionInternal(self: *Self, sid: u64) void {
+src/connection.zig	1325	pub fn flush(self: *Self) !void {
+src/connection.zig	1363	pub fn request(self: *Self, subject: []const u8, data: []const u8, timeout: Io.Timeout) !*Message {
+src/connection.zig	1377	pub fn newInbox(self: *Self, allocator: Allocator) ![]u8 {
+src/connection.zig	1381	pub fn requestMsg(self: *Self, msg: *Message, timeout: Io.Timeout) !*Message {
+src/connection.zig	1412	pub const RequestManyOptions = ResponseManager.WaitForMultiResponseOptions;
+src/connection.zig	1414	pub fn requestMany(self: *Self, subject: []const u8, data: []const u8, timeout: Io.Timeout, options: RequestManyOptions) !MessageList {
+src/connection.zig	1424	pub fn requestManyMsg(self: *Self, msg: *Message, timeout: Io.Timeout, options: RequestManyOptions) !MessageList {
+src/connection.zig	2232	pub fn processMsg(self: *Self, message: *Message) !void {
+src/connection.zig	2440	pub fn processInfo(self: *Self, info_json: []const u8) !void {
+src/connection.zig	2503	pub fn processOK(self: *Self) !void {
+src/connection.zig	2580	pub fn processErr(self: *Self, err_msg: []const u8) !void {
+src/connection.zig	2654	pub fn processPong(self: *Self) !void {
+src/connection.zig	2680	pub fn processPing(self: *Self) !void {
+src/connection.zig	2825	pub fn jetstream(self: *Self, options: JetStreamOptions) JetStream {
+src/connection.zig	2830	pub fn drain(self: *Self) !void {
+src/connection.zig	2878	pub fn isDraining(self: *Self) bool {
+src/connection.zig	2886	pub fn isDrainComplete(self: *Self) bool {
+src/connection.zig	2895	pub fn waitForDrainCompletion(self: *Self, timeout: Io.Timeout) !void {
+src/connection.zig	2920	pub fn notifySubscriptionDrainComplete(self: *Self) void {
+src/connection.zig	2974	test "connection can only be connected from its initialized state" {
+src/connection.zig	3002	test "terminal connection failure wakes all operation waiters exactly once" {
+src/connection.zig	3110	test "detaching a subscription wakes its drain waiter" {
+src/connection.zig	3129	test "close is reentrant from manager callbacks" {
+src/connection.zig	3207	test "close is safe from a reader error callback" {
+src/connection.zig	3258	test "close interrupts reconnect delay" {
+src/connection.zig	3280	test "resolveTlsOptions: tls is sticky across the whole pool" {
+src/connection.zig	3304	test "connect resolves tls from a duplicate tls:// URL in the list" {
+src/connection.zig	3329	test "addServer with a tls:// duplicate of a pooled server upgrades the pool" {
+src/connection.zig	3345	test "addServer with a tls:// URL fails without pool changes when TLS is compiled out" {
+src/connection.zig	3357	test "connect with TLS options fails when TLS is compiled out" {
+src/creds.zig	21	pub const Error = error{
+src/creds.zig	32	pub const Credentials = struct {
+src/creds.zig	37	pub fn parse(content: []const u8) Error!Credentials {
+src/creds.zig	63	test "parse a well-formed creds file" {
+src/creds.zig	81	test "parse tolerates CRLF line endings" {
+src/creds.zig	95	test "missing blocks are reported" {
+src/inbox.zig	18	pub const default_prefix = "_INBOX";
+src/inbox.zig	23	pub const max_prefix_len = 64;
+src/inbox.zig	32	pub fn validatePrefix(prefix: []const u8) error{InvalidInboxPrefix}!void {
+src/inbox.zig	43	pub fn newInbox(allocator: std.mem.Allocator) ![]u8 {
+src/inbox.zig	51	pub fn newInboxWithPrefix(allocator: std.mem.Allocator, prefix: []const u8) ![]u8 {
+src/inbox.zig	57	test "a custom prefix replaces the default, and the default is unchanged" {
+src/inbox.zig	71	test "a prefix has to be usable as a subject" {
+src/inbox.zig	85	test "inbox generation" {
+src/io_util.zig	18	pub fn ensureAwakeClock(io: Io) Io.Clock.ResolutionError!void {
+src/io_util.zig	25	pub fn ensureRealClock(io: Io) Io.Clock.ResolutionError!void {
+src/io_util.zig	31	pub fn deadline(io: Io, timeout: Io.Timeout) Io.Timeout {
+src/io_util.zig	38	pub fn expired(io: Io, t: Io.Timeout) bool {
+src/io_util.zig	48	pub fn remaining(io: Io, t: Io.Timeout) ?Io.Duration {
+src/io_util.zig	61	pub fn earlierDeadline(a: Io.Timeout, b: Io.Timeout) Io.Timeout {
+src/io_util.zig	68	pub fn now(io: Io) Io.Timestamp {
+src/jetstream.zig	61	pub const JetStreamMessage = jetstream_message.JetStreamMessage;
+src/jetstream.zig	62	pub const MsgMetadata = jetstream_message.MsgMetadata;
+src/jetstream.zig	63	pub const SequencePair = jetstream_message.SequencePair;
+src/jetstream.zig	102	pub const StreamConfig = struct {
+src/jetstream.zig	190	pub const StreamInfo = struct {
+src/jetstream.zig	196	pub const ConsumerConfig = struct {
+src/jetstream.zig	268	pub const ConsumerInfo = struct {
+src/jetstream.zig	300	pub const StreamPurgeRequest = struct {
+src/jetstream.zig	318	pub const GetMsgRequest = struct {
+src/jetstream.zig	342	pub const GetMsgOptions = struct {
+src/jetstream.zig	354	pub const DeleteMsgRequest = struct {
+src/jetstream.zig	373	pub const StoredMessage = struct {
+src/jetstream.zig	382	pub const FetchRequest = struct {
+src/jetstream.zig	396	pub const GetMsgsOptions = struct {
+src/jetstream.zig	401	pub const PubAck = struct {
+src/jetstream.zig	413	pub const PublishOptions = struct {
+src/jetstream.zig	435	pub const MessageBatch = struct {
+src/jetstream.zig	449	pub fn deinit(self: *MessageBatch) void {
+src/jetstream.zig	488	pub const PullSubscription = struct {
+src/jetstream.zig	538	pub fn deinit(self: *PullSubscription) void {
+src/jetstream.zig	562	pub fn nextDelivered(self: *PullSubscription, timeout: Io.Timeout) !?*JetStreamMessage {
+src/jetstream.zig	694	pub fn fetch(self: *PullSubscription, batch: usize, timeout: Io.Timeout) !MessageBatch {
+src/jetstream.zig	890	pub const MultiBatch = struct {
+src/jetstream.zig	896	pub fn deinit(self: *MultiBatch) void {
+src/jetstream.zig	920	pub const PullInbox = struct {
+src/jetstream.zig	938	pub fn deinit(self: *PullInbox) void {
+src/jetstream.zig	949	pub fn fetch(self: *PullInbox, subs: []const *PullSubscription, batch: usize, timeout: Io.Timeout) !MultiBatch {
+src/jetstream.zig	1065	pub const JetStreamSubscription = struct {
+src/jetstream.zig	1075	pub fn deinit(self: *JetStreamSubscription) void {
+src/jetstream.zig	1085	pub fn nextMsg(self: *JetStreamSubscription) !*JetStreamMessage {
+src/jetstream.zig	1093	pub fn nextMsgTimeout(self: *JetStreamSubscription, timeout: Io.Timeout) !*JetStreamMessage {
+src/jetstream.zig	1104	pub const SubscribeOptions = struct {
+src/jetstream.zig	1119	pub const PullSubscribeOptions = struct {
+src/jetstream.zig	1133	pub const JetStreamOptions = struct {
+src/jetstream.zig	1141	pub const JetStream = struct {
+src/jetstream.zig	1145	pub fn init(nc: *Connection, options: JetStreamOptions) JetStream {
+src/jetstream.zig	1155	pub fn apiSubject(self: JetStream, a: std.mem.Allocator, comptime tail_fmt: []const u8, args: anytype) ![]u8 {
+src/jetstream.zig	1497	pub fn getAccountInfo(self: JetStream) !Result(AccountInfoResponse) {
+src/jetstream.zig	1505	pub fn listStreamNames(self: JetStream) !Result([]const []const u8) {
+src/jetstream.zig	1524	pub fn listStreams(self: JetStream) !Result([]const StreamInfo) {
+src/jetstream.zig	1543	pub fn addStream(self: JetStream, config: StreamConfig) !Result(StreamInfo) {
+src/jetstream.zig	1564	pub fn updateStream(self: JetStream, config: StreamConfig) !Result(StreamInfo) {
+src/jetstream.zig	1585	pub fn deleteStream(self: JetStream, stream_name: []const u8) !void {
+src/jetstream.zig	1600	pub fn getStreamInfo(self: JetStream, stream_name: []const u8) !Result(StreamInfo) {
+src/jetstream.zig	1614	pub fn listConsumerNames(self: JetStream, stream_name: []const u8) !Result([]const []const u8) {
+src/jetstream.zig	1638	pub fn listConsumers(self: JetStream, stream_name: []const u8) !Result([]const ConsumerInfo) {
+src/jetstream.zig	1663	pub fn addConsumer(self: JetStream, stream_name: []const u8, config: ConsumerConfig) !Result(ConsumerInfo) {
+src/jetstream.zig	1710	pub fn getConsumerInfo(self: JetStream, stream_name: []const u8, consumer_name: []const u8) !Result(ConsumerInfo) {
+src/jetstream.zig	1724	pub fn deleteConsumer(self: JetStream, stream_name: []const u8, consumer_name: []const u8) !void {
+src/jetstream.zig	1739	pub fn purgeStream(self: JetStream, stream_name: []const u8, request: StreamPurgeRequest) !Result(StreamPurgeResponse) {
+src/jetstream.zig	1822	pub fn getMsg(self: JetStream, stream_name: []const u8, options: GetMsgOptions) !*Message {
+src/jetstream.zig	1850	pub fn getMsgs(self: JetStream, stream_name: []const u8, options: GetMsgsOptions) !MessageList {
+src/jetstream.zig	1956	pub fn deleteMsg(self: JetStream, stream_name: []const u8, seq: u64) !bool {
+src/jetstream.zig	1961	pub fn eraseMsg(self: JetStream, stream_name: []const u8, seq: u64) !bool {
+src/jetstream.zig	2089	pub fn subscribe(self: JetStream, subject: ?[]const u8, comptime handlerFn: anytype, handler_args: anytype, options: SubscribeOptions) !*JetStreamSubscription {
+src/jetstream.zig	2149	pub fn subscribeSync(self: JetStream, subject: ?[]const u8, options: SubscribeOptions) !*JetStreamSubscription {
+src/jetstream.zig	2206	pub fn queueSubscribe(self: JetStream, subject: ?[]const u8, queue: []const u8, comptime handlerFn: anytype, handler_args: anytype, options: SubscribeOptions) !*JetStreamSubscription {
+src/jetstream.zig	2269	pub fn queueSubscribeSync(self: JetStream, subject: ?[]const u8, queue: []const u8, options: SubscribeOptions) !*JetStreamSubscription {
+src/jetstream.zig	2329	pub fn pullInbox(self: JetStream) !*PullInbox {
+src/jetstream.zig	2343	pub fn pullSubscribe(self: JetStream, subject: ?[]const u8, durable: []const u8, options: PullSubscribeOptions) !*PullSubscription {
+src/jetstream.zig	2407	pub fn publish(self: JetStream, subject: []const u8, data: []const u8, options: PublishOptions) !Result(PubAck) {
+src/jetstream.zig	2424	pub fn publishMsg(self: JetStream, msg: *Message, options: PublishOptions) !Result(PubAck) {
+src/jetstream.zig	2497	pub fn kvManager(self: JetStream) @import("jetstream_kv.zig").KVManager {
+src/jetstream.zig	2503	pub fn kvBucket(self: JetStream, bucket_name: []const u8) !@import("jetstream_kv.zig").KV {
+src/jetstream.zig	2510	pub fn kvBind(self: JetStream, bucket_name: []const u8) !@import("jetstream_kv.zig").KV {
+src/jetstream.zig	2516	pub fn objectStoreManager(self: JetStream) @import("jetstream_objstore.zig").ObjectStoreManager {
+src/jetstream.zig	2522	test "apiSubject: no domain is $JS.API., a domain is $JS.<domain>.API." {
+src/jetstream_errors.zig	7	pub const JetStreamError = error{
+src/jetstream_errors.zig	405	pub fn mapErrorCode(error_code: u32) JetStreamError {
+src/jetstream_kv.zig	43	pub const KVOperation = enum {
+src/jetstream_kv.zig	48	pub fn toString(self: KVOperation) []const u8 {
+src/jetstream_kv.zig	56	pub fn fromString(str: []const u8) !KVOperation {
+src/jetstream_kv.zig	65	pub const MarkerReason = enum {
+src/jetstream_kv.zig	70	pub fn toString(self: MarkerReason) []const u8 {
+src/jetstream_kv.zig	78	pub fn fromString(str: []const u8) ?MarkerReason {
+src/jetstream_kv.zig	87	pub const KVError = error{
+src/jetstream_kv.zig	98	pub const KVEntry = struct {
+src/jetstream_kv.zig	116	pub fn deinit(self: *KVEntry) void {
+src/jetstream_kv.zig	120	pub fn isDeleted(self: KVEntry) bool {
+src/jetstream_kv.zig	129	pub const KVStatus = struct {
+src/jetstream_kv.zig	149	pub const KVConfig = struct {
+src/jetstream_kv.zig	173	pub const PutOptions = struct {
+src/jetstream_kv.zig	179	pub const WatchOptions = struct {
+src/jetstream_kv.zig	191	pub const KVWatcher = struct {
+src/jetstream_kv.zig	202	pub fn init(kv: *KV, subjects: []const []const u8, options: WatchOptions) !Self {
+src/jetstream_kv.zig	238	pub fn deinit(self: *KVWatcher) void {
+src/jetstream_kv.zig	243	pub fn next(self: *KVWatcher, timeout: Io.Timeout) !?KVEntry {
+src/jetstream_kv.zig	285	pub const KV = struct {
+src/jetstream_kv.zig	298	pub fn init(js: JetStream, bucket_name: []const u8) !KV {
+src/jetstream_kv.zig	319	pub fn deinit(self: *KV) void {
+src/jetstream_kv.zig	345	pub fn put(self: *KV, key: []const u8, value: []const u8, options: PutOptions) !u64 {
+src/jetstream_kv.zig	361	pub fn create(self: *KV, key: []const u8, value: []const u8, options: PutOptions) !u64 {
+src/jetstream_kv.zig	400	pub fn update(self: *KV, key: []const u8, value: []const u8, expected_revision: u64) !u64 {
+src/jetstream_kv.zig	417	pub fn get(self: *KV, key: []const u8) !KVEntry {
+src/jetstream_kv.zig	428	pub fn delete(self: *KV, key: []const u8) !void {
+src/jetstream_kv.zig	444	pub fn purge(self: *KV, key: []const u8, options: PutOptions) !void {
+src/jetstream_kv.zig	466	pub fn status(self: *KV) !Result(KVStatus) {
+src/jetstream_kv.zig	491	pub fn watch(self: *KV, key: []const u8, options: WatchOptions) !KVWatcher {
+src/jetstream_kv.zig	501	pub fn watchMulti(self: *KV, key_patterns: []const []const u8, options: WatchOptions) !KVWatcher {
+src/jetstream_kv.zig	525	pub fn watchAll(self: *KV, options: WatchOptions) !KVWatcher {
+src/jetstream_kv.zig	602	pub fn history(self: *KV, key: []const u8) !Result([]KVEntry) {
+src/jetstream_kv.zig	642	pub fn keys(self: *KV) !Result([][]const u8) {
+src/jetstream_kv.zig	695	pub fn keysWithFilters(self: *KV, filters: []const []const u8) !Result([][]const u8) {
+src/jetstream_kv.zig	767	pub const KVManager = struct {
+src/jetstream_kv.zig	772	pub fn init(js: JetStream) KVManager {
+src/jetstream_kv.zig	777	pub fn createBucket(self: KVManager, config: KVConfig) !KV {
+src/jetstream_kv.zig	833	pub fn openBucket(self: KVManager, bucket_name: []const u8) !KV {
+src/jetstream_kv.zig	852	pub fn bindBucket(self: KVManager, bucket_name: []const u8) !KV {
+src/jetstream_kv.zig	857	pub fn deleteBucket(self: KVManager, bucket_name: []const u8) !void {
+src/jetstream_kv.zig	867	test "server delete markers read as purge or delete" {
+src/jetstream_message.zig	6	pub const AckError = error{
+src/jetstream_message.zig	17	pub fn isFinal(self: AckType) bool {
+src/jetstream_message.zig	21	pub fn toString(self: AckType) []const u8 {
+src/jetstream_message.zig	32	pub const SequencePair = struct {
+src/jetstream_message.zig	38	pub const MsgMetadata = struct {
+src/jetstream_message.zig	48	pub const JetStreamMessage = struct {
+src/jetstream_message.zig	64	pub const Lifetime = enum(u8) { owned, in_handler, free_requested };
+src/jetstream_message.zig	66	pub fn deinit(self: *JetStreamMessage) void {
+src/jetstream_message.zig	74	pub fn endHandler(self: *JetStreamMessage) void {
+src/jetstream_message.zig	80	pub fn ack(self: *JetStreamMessage) !void {
+src/jetstream_message.zig	85	pub fn nak(self: *JetStreamMessage) !void {
+src/jetstream_message.zig	90	pub fn nakWithDelay(self: *JetStreamMessage, delay: Io.Duration) !void {
+src/jetstream_message.zig	95	pub fn term(self: *JetStreamMessage) !void {
+src/jetstream_message.zig	101	pub fn inProgress(self: *JetStreamMessage) !void {
+src/jetstream_message.zig	106	pub fn isAcked(self: *JetStreamMessage) bool {
+src/jetstream_message.zig	194	pub fn parseAckSubject(subject: []const u8, metadata: *MsgMetadata) !void {
+src/jetstream_message.zig	206	test "parseAckSubject invalid" {
+src/jetstream_message.zig	214	test "parseAckSubject v1" {
+src/jetstream_message.zig	230	test "parseAckSubject v2" {
+src/jetstream_message.zig	247	pub fn createJetStreamMessage(nc: *Connection, msg: *Message) !*JetStreamMessage {
+src/jetstream_message.zig	263	test "a push handler's deinit waits for the subscription's ack, then the message is freed once" {
+src/jetstream_objstore.zig	43	pub const SliceReader = struct {
+src/jetstream_objstore.zig	47	pub fn read(self: *SliceReader, buffer: []u8) error{}!usize {
+src/jetstream_objstore.zig	80	pub const ObjectStoreError = error{
+src/jetstream_objstore.zig	89	pub const ObjectMetaOptions = struct {
+src/jetstream_objstore.zig	95	pub const ObjectMeta = struct {
+src/jetstream_objstore.zig	105	pub const ObjectInfo = struct {
+src/jetstream_objstore.zig	154	pub const ObjectStoreConfig = struct {
+src/jetstream_objstore.zig	178	pub const ObjectResult = struct {
+src/jetstream_objstore.zig	190	pub fn init(allocator: std.mem.Allocator, info: ObjectInfo, subscription: ?*JetStreamSubscription, arena: *std.heap.ArenaAllocator) ObjectResult {
+src/jetstream_objstore.zig	204	pub fn deinit(self: *ObjectResult) void {
+src/jetstream_objstore.zig	217	pub fn read(self: *ObjectResult, dest: []u8) !usize {
+src/jetstream_objstore.zig	276	pub fn verify(self: *ObjectResult) !void {
+src/jetstream_objstore.zig	287	pub const ObjectStore = struct {
+src/jetstream_objstore.zig	306	pub fn init(allocator: std.mem.Allocator, js: JetStream, store_name: []const u8, chunk_size: u32) !ObjectStore {
+src/jetstream_objstore.zig	333	pub fn deinit(self: *ObjectStore) void {
+src/jetstream_objstore.zig	377	pub fn put(self: *ObjectStore, meta: ObjectMeta, reader: anytype) !Result(ObjectInfo) {
+src/jetstream_objstore.zig	499	pub fn putBytes(self: *ObjectStore, object_name: []const u8, data: []const u8) !Result(ObjectInfo) {
+src/jetstream_objstore.zig	517	pub fn get(self: *ObjectStore, object_name: []const u8) !ObjectResult {
+src/jetstream_objstore.zig	602	pub fn getBytes(self: *ObjectStore, object_name: []const u8) !Result([]u8) {
+src/jetstream_objstore.zig	641	pub fn info(self: *ObjectStore, object_name: []const u8) !Result(ObjectInfo) {
+src/jetstream_objstore.zig	705	pub fn delete(self: *ObjectStore, object_name: []const u8) !void {
+src/jetstream_objstore.zig	740	pub fn list(self: *ObjectStore) !Result([]ObjectInfo) {
+src/jetstream_objstore.zig	835	pub const ObjectStoreManager = struct {
+src/jetstream_objstore.zig	840	pub fn init(js: JetStream) ObjectStoreManager {
+src/jetstream_objstore.zig	847	pub fn createStore(self: *ObjectStoreManager, config: ObjectStoreConfig) !ObjectStore {
+src/jetstream_objstore.zig	884	pub fn openStore(self: *ObjectStoreManager, store_name: []const u8) !ObjectStore {
+src/jetstream_objstore.zig	898	pub fn deleteStore(self: *ObjectStoreManager, store_name: []const u8) !void {
+src/jetstream_objstore.zig	908	test "validation delegates to validation.zig" {
+src/log.zig	3	pub const log = std.log.scoped(.nats);
+src/message.zig	27	pub const STATUS_CONTROL: u16 = 100;
+src/message.zig	28	pub const STATUS_BAD_REQUEST: u16 = 400;
+src/message.zig	29	pub const STATUS_NOT_FOUND: u16 = 404;
+src/message.zig	30	pub const STATUS_TIMEOUT: u16 = 408;
+src/message.zig	31	pub const STATUS_MAX_BYTES: u16 = 409;
+src/message.zig	32	pub const STATUS_NO_RESPONSE: u16 = 503;
+src/message.zig	34	pub const MessageList = struct {
+src/message.zig	39	pub fn push(self: *MessageList, msg: *Message) void {
+src/message.zig	51	pub fn pop(self: *MessageList) ?*Message {
+src/message.zig	63	pub const Message = struct {
+src/message.zig	91	pub fn init(allocator: std.mem.Allocator) Self {
+src/message.zig	99	pub fn deinit(self: *Self) void {
+src/message.zig	107	pub fn setSubject(self: *Self, subject: []const u8, copy: bool) !void {
+src/message.zig	115	pub fn setReply(self: *Self, reply: []const u8, copy: bool) !void {
+src/message.zig	123	pub fn setPayload(self: *Self, payload: []const u8, copy: bool) !void {
+src/message.zig	131	pub fn setRawHeaders(self: *Self, headers: []const u8, copy: bool) !void {
+src/message.zig	144	pub fn parseHeaders(self: *Self) !void {
+src/message.zig	217	pub fn headerSet(self: *Self, key: []const u8, value: []const u8) !void {
+src/message.zig	233	pub fn headerGet(self: *Self, key: []const u8) ?[]const u8 {
+src/message.zig	243	pub fn headerGetAll(self: *Self, key: []const u8) ?[]const []const u8 {
+src/message.zig	251	pub fn headerDelete(self: *Self, key: []const u8) void {
+src/message.zig	257	pub fn isNoResponders(self: *Self) bool {
+src/message.zig	264	pub fn encodeHeaders(self: *Self, writer: anytype) !void {
+src/message.zig	302	pub fn reset(self: *Self) void {
+src/message.zig	318	pub const MessagePool = struct {
+src/message.zig	326	pub const Self = @This();
+src/message.zig	328	pub fn init(allocator: std.mem.Allocator, io: Io) MessagePool {
+src/message.zig	335	pub fn deinit(self: *Self) void {
+src/message.zig	346	pub fn acquire(self: *Self) !*Message {
+src/message.zig	362	pub fn release(self: *Self, msg: *Message) void {
+src/message_test.zig	20	test "Message owned data lifecycle" {
+src/message_test.zig	37	test "Message with headers" {
+src/message_test.zig	61	test "Message header management" {
+src/message_test.zig	90	test "Message header parsing" {
+src/message_test.zig	114	test "Message no responders detection" {
+src/message_test.zig	139	test "Message header encoding" {
+src/message_test.zig	166	test "Message status field and header parsing" {
+src/message_test.zig	215	test "Message memory patterns" {
+src/message_test.zig	231	test "Message error handling" {
+src/net_util.zig	19	pub const ConnectError = net.HostName.ValidateError || net.HostName.ConnectError || Io.ConcurrentError;
+src/net_util.zig	20	pub const SetKeepAliveError = std.posix.SetSockOptError;
+src/net_util.zig	43	pub fn tcpConnectToHost(io: Io, host: []const u8, port: u16) ConnectError!net.Stream {
+src/net_util.zig	211	test "interleaveFamilies alternates, starting with the resolver's first family" {
+src/net_util.zig	229	test "tcpConnectToHost: a host name with one dead address still connects through another" {
+src/net_util.zig	245	pub fn writeVec(io: Io, stream: net.Stream, data: []const []const u8) net.Stream.Writer.Error!usize {
+src/net_util.zig	254	pub fn writeAll(io: Io, stream: net.Stream, bytes: []const u8) net.Stream.Writer.Error!void {
+src/net_util.zig	263	pub fn setKeepAlive(socket: net.Socket, enabled: bool) SetKeepAliveError!void {
+src/net_util.zig	275	pub fn setNoDelay(socket: net.Socket, enabled: bool) SetKeepAliveError!void {
+src/net_util.zig	282	test "tcpConnectToHost with an IP literal" {
+src/net_util.zig	296	test "tcpConnectToHost with a host name" {
+src/net_util.zig	307	test "tcpConnectToHost with an invalid host name" {
+src/net_util.zig	313	test "tcpConnectToHost with nothing listening" {
+src/nkeys.zig	28	pub const Error = error{
+src/nkeys.zig	36	pub const KeyType = enum(u8) {
+src/nkeys.zig	62	pub const seed_text_len = base32EncodedLen(raw_seed_len); // 58
+src/nkeys.zig	64	pub const public_key_text_len = base32EncodedLen(raw_public_key_len); // 56
+src/nkeys.zig	67	pub const SeedKeyPair = struct {
+src/nkeys.zig	72	pub fn fromSeed(encoded: []const u8) Error!SeedKeyPair {
+src/nkeys.zig	92	pub fn publicKeyText(self: *const SeedKeyPair, out: *[public_key_text_len]u8) []const u8 {
+src/nkeys.zig	101	pub fn sign(self: *const SeedKeyPair, msg: []const u8) Error![64]u8 {
+src/nkeys.zig	107	pub fn wipe(self: *SeedKeyPair) void {
+src/nkeys.zig	115	pub fn verify(expected: KeyType, public_text: []const u8, msg: []const u8, signature: [64]u8) Error!bool {
+src/nkeys.zig	130	pub fn encodeSeed(key_type: KeyType, seed: *const [32]u8, out: *[seed_text_len]u8) []const u8 {
+src/nkeys.zig	225	test "decode seed and derive public key" {
+src/nkeys.zig	239	test "seed round trip" {
+src/nkeys.zig	257	test "signature verifies against derived public key" {
+src/nkeys.zig	271	test "corrupted seed is rejected" {
+src/nkeys.zig	286	test "public key seed is rejected as a prefix error" {
+src/nkeys.zig	300	test "verify: what a seed signs, its public key accepts — and only that" {
+src/nuid.zig	26	pub const NUID_TOTAL_LEN = NUID_PREFIX_LEN + NUID_SEQUENCE_LEN;
+src/nuid.zig	120	pub fn next(buffer: *[NUID_TOTAL_LEN]u8) void {
+src/nuid.zig	125	pub fn nextString(allocator: std.mem.Allocator) ![]u8 {
+src/nuid.zig	132	pub fn reset() void {
+src/nuid.zig	136	test "nuid generation" {
+src/nuid.zig	159	test "nuid string generation" {
+src/nuid.zig	169	test "nuid uniqueness" {
+src/nuid.zig	174	pub fn hash(self: @This(), key: [NUID_TOTAL_LEN]u8) u64 {
+src/nuid.zig	179	pub fn eql(self: @This(), a: [NUID_TOTAL_LEN]u8, b: [NUID_TOTAL_LEN]u8) bool {
+src/nuid.zig	194	test "base36 encoding" {
+src/nuid.zig	211	test "thread safety" {
+src/nuid.zig	256	pub fn hash(self: @This(), key: [NUID_TOTAL_LEN]u8) u64 {
+src/nuid.zig	261	pub fn eql(self: @This(), a: [NUID_TOTAL_LEN]u8, b: [NUID_TOTAL_LEN]u8) bool {
+src/nuid.zig	278	test "nuid overflow safety" {
+src/parser.zig	21	pub const MAX_CONTROL_LINE_SIZE = 4096;
+src/parser.zig	23	pub const ParserState = enum {
+src/parser.zig	57	pub const MsgArg = struct {
+src/parser.zig	64	pub const Connection = @import("connection.zig").Connection;
+src/parser.zig	66	pub const Parser = struct {
+src/parser.zig	79	pub fn init(allocator: std.mem.Allocator, io: std.Io) Self {
+src/parser.zig	87	pub fn deinit(self: *Self) void {
+src/parser.zig	95	pub fn reset(self: *Self) void {
+src/parser.zig	108	pub fn parse(self: *Self, conn: anytype, buf: []const u8) !void {
+src/parser.zig	591	pub fn processPing(self: *Self) !void {
+src/parser.zig	595	pub fn processPong(self: *Self) !void {
+src/parser.zig	599	pub fn processMsg(self: *Self, message: *Message) !void {
+src/parser.zig	605	pub fn processOK(self: *Self) !void {
+src/parser.zig	609	pub fn processErr(self: *Self, err_msg: []const u8) !void {
+src/parser.zig	614	pub fn processInfo(self: *Self, info_json: []const u8) !void {
+src/parser.zig	619	pub fn deinit(self: *Self) void {
+src/parser.zig	626	test "parser ping pong" {
+src/parser.zig	644	test "parser ok" {
+src/parser.zig	657	test "parser err" {
+src/parser.zig	671	test "parser info" {
+src/parser.zig	687	test "parser msg" {
+src/parser.zig	703	test "parser msg with reply" {
+src/parser.zig	717	test "parser hmsg" {
+src/parser.zig	740	test "parser split msg" {
+src/parser.zig	759	test "parser split hmsg" {
+src/parser.zig	783	test "parser split err" {
+src/parser.zig	801	test "parser split info" {
+src/parser.zig	819	test "parser multiple lines" {
+src/queue.zig	21	pub const PopError = Io.Timeout.Error || error{
+src/queue.zig	25	pub const PushError = error{
+src/queue.zig	106	pub fn ReadView(comptime T: type, comptime chunk_size: usize) type {
+src/queue.zig	118	pub fn consume(self: *@This(), items_consumed: usize) void {
+src/queue.zig	168	pub fn ConcurrentQueue(comptime T: type, comptime chunk_size: usize) type {
+src/queue.zig	214	pub const View = ReadView(T, chunk_size);
+src/queue.zig	217	pub const Config = struct {
+src/queue.zig	229	pub fn init(allocator: Allocator, io: Io, config: Config) Self {
+src/queue.zig	253	pub fn wake(self: *Self) void {
+src/queue.zig	260	pub fn deinit(self: *Self) void {
+src/queue.zig	299	pub fn waitForSpace(self: *Self, needed: usize) (Io.Cancelable || error{Closed})!void {
+src/queue.zig	318	pub fn push(self: *Self, item: T) (Io.Cancelable || PushError)!void {
+src/queue.zig	341	pub fn pushSlice(self: *Self, items: []const T) (Io.Cancelable || PushError)!void {
+src/queue.zig	349	pub fn pushSliceUnmetered(self: *Self, items: []const T) (Io.Cancelable || PushError)!void {
+src/queue.zig	432	pub fn pop(self: *Self, timeout: Io.Timeout) (Io.Cancelable || PopError)!T {
+src/queue.zig	472	pub fn tryPop(self: *Self) ?T {
+src/queue.zig	480	pub fn getSlice(self: *Self, timeout: Io.Timeout) (Io.Cancelable || PopError)!View {
+src/queue.zig	507	pub fn tryGetSlice(self: *Self) ?View {
+src/queue.zig	515	pub fn consumeItems(self: *Self, chunk: *Chunk, items_consumed: usize) void {
+src/queue.zig	538	pub fn getItemsAvailable(self: *Self) usize {
+src/queue.zig	546	pub fn hasData(self: *Self) bool {
+src/queue.zig	554	pub fn close(self: *Self) void {
+src/queue.zig	564	pub fn isClosed(self: *Self) bool {
+src/queue.zig	572	pub fn reset(self: *Self) void {
+src/queue.zig	641	pub fn VectorGather(comptime T: type, comptime chunk_size: usize) type {
+src/queue.zig	654	pub fn consume(self: Self, bytes_consumed: usize) (Io.Cancelable || error{ BufferReset, ConcurrentConsumer })!void {
+src/queue.zig	683	pub fn ConcurrentWriteBuffer(comptime chunk_size: usize) type {
+src/queue.zig	689	pub const Config = Queue.Config;
+src/queue.zig	690	pub const Gather = VectorGather(u8, chunk_size);
+src/queue.zig	692	pub fn init(allocator: Allocator, io: Io, config: Config) Self {
+src/queue.zig	698	pub fn deinit(self: *Self) void {
+src/queue.zig	703	pub fn append(self: *Self, data: []const u8) (Io.Cancelable || PushError)!void {
+src/queue.zig	709	pub fn appendMany(self: *Self, slices: []const []const u8) (Io.Cancelable || PushError)!void {
+src/queue.zig	751	pub fn close(self: *Self) void {
+src/queue.zig	756	pub fn isClosed(self: *Self) bool {
+src/queue.zig	761	pub fn tryGetSlice(self: *Self) ?Queue.View {
+src/queue.zig	769	pub fn appendUnmetered(self: *Self, data: []const u8) (Io.Cancelable || PushError)!void {
+src/queue.zig	774	pub fn getSlice(self: *Self, timeout: Io.Timeout) (Io.Cancelable || PopError)!Queue.View {
+src/queue.zig	779	pub fn getBytesAvailable(self: *Self) usize {
+src/queue.zig	784	pub fn hasData(self: *Self) bool {
+src/queue.zig	789	pub fn reset(self: *Self) void {
+src/queue.zig	794	pub fn gatherReadSlices(self: *Self, slices: [][]const u8, timeout: Io.Timeout) (Io.Cancelable || PopError)!Gather {
+src/queue.zig	872	pub fn moveToBuffer(self: *Self, dest: *Self) (Io.Cancelable || PushError)!void {
+src/queue.zig	939	pub fn waitForData(self: *Self, timeout: Io.Timeout) (Io.Cancelable || PopError)!void {
+src/queue.zig	947	pub fn waitForMoreData(self: *Self, timeout: Io.Timeout) (Io.Cancelable || PopError)!void {
+src/queue.zig	982	test "generic queue with integers" {
+src/queue.zig	1001	test "generic queue with structs" {
+src/queue.zig	1030	test "byte buffer specialization" {
+src/queue.zig	1046	test "concurrent push and pop" {
+src/queue.zig	1082	test "queue close functionality" {
+src/queue.zig	1108	test "blocking pop handles queue closure" {
+src/queue.zig	1142	test "getSlice handles queue closure with indefinite wait" {
+src/queue.zig	1176	test "buffer close functionality" {
+src/queue.zig	1203	test "buffer moveToBuffer functionality" {
+src/queue.zig	1237	test "buffer moveToBuffer into partially consumed destination" {
+src/queue.zig	1274	test "buffer moveToBuffer with multiple chunks" {
+src/queue.zig	1319	test "buffer moveToBuffer empty source" {
+src/queue.zig	1345	test "buffer max_size limit" {
+src/queue.zig	1371	test "queue close wakes readers" {
+src/queue.zig	1384	test "ConcurrentWriteBuffer waitForData smoke test" {
+src/queue.zig	1402	test "ConcurrentWriteBuffer waitForData with closed buffer" {
+src/queue.zig	1416	test "ConcurrentWriteBuffer waitForMoreData smoke test" {
+src/queue.zig	1434	test "ConcurrentWriteBuffer waitForMoreData with closed buffer" {
+src/queue.zig	1448	test "VectorGather thread safety validation" {
+src/queue.zig	1471	test "VectorGather blocking behavior" {
+src/queue.zig	1492	test "VectorGather detects buffer reset between gather and consume" {
+src/queue.zig	1512	test "VectorGather detects concurrent consumer advancing buffer" {
+src/queue.zig	1534	test "soft limit meters bulk appends with NoSpace" {
+src/queue.zig	1562	test "waitForSpace returns when space is freed" {
+src/queue.zig	1588	test "close wakes waitForSpace" {
+src/queue.zig	1610	test "non-blocking append still fails when full" {
+src/queue.zig	1621	test "moveToBuffer ignores the destination size limit" {
+src/queue.zig	1639	test "wake ends a reader's wait early, and does not hide queued data" {
+src/ref_counter.zig	35	pub fn RefCounter(comptime T: type) type {
+src/ref_counter.zig	39	pub const Self = @This();
+src/ref_counter.zig	41	pub fn init() Self {
+src/ref_counter.zig	50	pub fn incr(self: *Self) void {
+src/ref_counter.zig	58	pub fn decr(self: *Self) bool {
+src/ref_counter.zig	71	pub fn count(self: *const Self) T {
+src/ref_counter.zig	78	test "RefCounter basic operations" {
+src/ref_counter.zig	97	test "RefCounter thread safety simulation" {
+src/response_manager.zig	43	pub const RequestHandle = struct {
+src/response_manager.zig	52	pub const ResponseManager = struct {
+src/response_manager.zig	80	pub fn init(allocator: Allocator, io: Io, inbox_prefix: []const u8) ResponseManager {
+src/response_manager.zig	88	pub fn deinit(self: *ResponseManager) void {
+src/response_manager.zig	134	pub fn close(self: *ResponseManager) void {
+src/response_manager.zig	143	pub fn ensureInitialized(self: *ResponseManager, connection: *Connection) !void {
+src/response_manager.zig	170	pub fn createRequest(self: *ResponseManager) !RequestHandle {
+src/response_manager.zig	184	pub fn createMultiRequest(self: *ResponseManager) !RequestHandle {
+src/response_manager.zig	198	pub fn getReplySubject(self: *ResponseManager, allocator: std.mem.Allocator, handle: RequestHandle) ![]u8 {
+src/response_manager.zig	202	pub fn cleanupRequestInternal(self: *ResponseManager, entry: std.AutoHashMapUnmanaged(u64, ResponseResult).Entry) void {
+src/response_manager.zig	221	pub fn cleanupRequest(self: *ResponseManager, handle: RequestHandle) void {
+src/response_manager.zig	231	pub fn waitForResponse(self: *ResponseManager, handle: RequestHandle, timeout: Io.Timeout) !*Message {
+src/response_manager.zig	279	pub const WaitForMultiResponseOptions = struct {
+src/response_manager.zig	293	pub fn waitForMultiResponse(self: *ResponseManager, handle: RequestHandle, timeout: Io.Timeout, options: WaitForMultiResponseOptions) !MessageList {
+src/response_manager.zig	450	pub fn getSubscription(self: *ResponseManager) ?*Subscription {
+src/response_manager.zig	455	test "response manager basic functionality" {
+src/response_manager.zig	474	test "request handle timeout functionality" {
+src/response_manager.zig	494	test "multi-response request creation and timeout" {
+src/response_manager.zig	511	test "multi-response returns collected messages when manager closes" {
+src/result.zig	17	pub fn Result(comptime T: type) type {
+src/result.zig	27	pub fn init(allocator: std.mem.Allocator, value: T) std.mem.Allocator.Error!Self {
+src/result.zig	39	pub fn deinit(self: Self) void {
+src/result.zig	47	test "Result init and deinit" {
+src/result.zig	63	test "Result arena allocator usage" {
+src/root.zig	17	pub const Connection = @import("connection.zig").Connection;
+src/root.zig	18	pub const ConnectionOptions = @import("connection.zig").ConnectionOptions;
+src/root.zig	19	pub const TlsOptions = @import("connection.zig").TlsOptions;
+src/root.zig	20	pub const ConnectionStatus = @import("connection.zig").ConnectionStatus;
+src/root.zig	21	pub const ConnectionError = @import("connection.zig").ConnectionError;
+src/root.zig	22	pub const ProtocolError = @import("connection.zig").ProtocolError;
+src/root.zig	23	pub const PublishError = @import("connection.zig").PublishError;
+src/root.zig	24	pub const Message = @import("message.zig").Message;
+src/root.zig	25	pub const Subscription = @import("subscription.zig").Subscription;
+src/root.zig	26	pub const MsgHandler = @import("subscription.zig").MsgHandler;
+src/root.zig	27	pub const createMsgHandler = @import("subscription.zig").createMsgHandler;
+src/root.zig	28	pub const ServerPool = @import("server_pool.zig").ServerPool;
+src/root.zig	29	pub const Server = @import("server_pool.zig").Server;
+src/root.zig	30	pub const inbox = @import("inbox.zig");
+src/root.zig	31	pub const nuid = @import("nuid.zig");
+src/root.zig	34	pub const JetStream = @import("jetstream.zig").JetStream;
+src/root.zig	35	pub const JetStreamOptions = @import("jetstream.zig").JetStreamOptions;
+src/root.zig	36	pub const JetStreamError = @import("jetstream_errors.zig").JetStreamError;
+src/root.zig	37	pub const PublishOptions = @import("jetstream.zig").PublishOptions;
+src/root.zig	38	pub const StreamConfig = @import("jetstream.zig").StreamConfig;
+src/root.zig	39	pub const StreamInfo = @import("jetstream.zig").StreamInfo;
+src/root.zig	40	pub const StreamPurgeRequest = @import("jetstream.zig").StreamPurgeRequest;
+src/root.zig	41	pub const ConsumerConfig = @import("jetstream.zig").ConsumerConfig;
+src/root.zig	42	pub const ConsumerInfo = @import("jetstream.zig").ConsumerInfo;
+src/root.zig	43	pub const AckError = @import("jetstream_message.zig").AckError;
+src/root.zig	46	pub const JetStreamMessage = @import("jetstream.zig").JetStreamMessage;
+src/root.zig	47	pub const MsgMetadata = @import("jetstream.zig").MsgMetadata;
+src/root.zig	48	pub const SequencePair = @import("jetstream.zig").SequencePair;
+src/root.zig	49	pub const JetStreamSubscription = @import("jetstream.zig").JetStreamSubscription;
+src/root.zig	52	pub const PullSubscription = @import("jetstream.zig").PullSubscription;
+src/root.zig	53	pub const FetchRequest = @import("jetstream.zig").FetchRequest;
+src/root.zig	54	pub const MessageBatch = @import("jetstream.zig").MessageBatch;
+src/root.zig	55	pub const PullInbox = @import("jetstream.zig").PullInbox;
+src/root.zig	56	pub const MultiBatch = @import("jetstream.zig").MultiBatch;
+src/root.zig	59	pub const KV = @import("jetstream_kv.zig").KV;
+src/root.zig	60	pub const KVManager = @import("jetstream_kv.zig").KVManager;
+src/root.zig	61	pub const KVEntry = @import("jetstream_kv.zig").KVEntry;
+src/root.zig	62	pub const KVWatcher = @import("jetstream_kv.zig").KVWatcher;
+src/root.zig	63	pub const WatchOptions = @import("jetstream_kv.zig").WatchOptions;
+src/root.zig	64	pub const KVStatus = @import("jetstream_kv.zig").KVStatus;
+src/root.zig	65	pub const KVConfig = @import("jetstream_kv.zig").KVConfig;
+src/root.zig	66	pub const PutOptions = @import("jetstream_kv.zig").PutOptions;
+src/root.zig	67	pub const KVOperation = @import("jetstream_kv.zig").KVOperation;
+src/root.zig	68	pub const KVError = @import("jetstream_kv.zig").KVError;
+src/root.zig	70	pub const validateStreamName = @import("validation.zig").validateStreamName;
+src/root.zig	71	pub const validateConsumerName = @import("validation.zig").validateConsumerName;
+src/root.zig	72	pub const validateSubject = @import("validation.zig").validateSubject;
+src/root.zig	73	pub const max_subject_len = @import("validation.zig").max_subject_len;
+src/root.zig	74	pub const validateQueueName = @import("validation.zig").validateQueueName;
+src/root.zig	75	pub const validateKVBucketName = @import("validation.zig").validateKVBucketName;
+src/root.zig	76	pub const validateKVKeyName = @import("validation.zig").validateKVKeyName;
+src/root.zig	77	pub const validateOSBucketName = @import("validation.zig").validateOSBucketName;
+src/root.zig	78	pub const validateOSObjectName = @import("validation.zig").validateOSObjectName;
+src/root.zig	81	pub const Result = @import("result.zig").Result;
+src/root.zig	84	pub const ObjectStore = @import("jetstream_objstore.zig").ObjectStore;
+src/root.zig	85	pub const ObjectStoreManager = @import("jetstream_objstore.zig").ObjectStoreManager;
+src/root.zig	86	pub const ObjectMeta = @import("jetstream_objstore.zig").ObjectMeta;
+src/root.zig	87	pub const SliceReader = @import("jetstream_objstore.zig").SliceReader;
+src/root.zig	88	pub const ObjectInfo = @import("jetstream_objstore.zig").ObjectInfo;
+src/root.zig	89	pub const ObjectStoreConfig = @import("jetstream_objstore.zig").ObjectStoreConfig;
+src/root.zig	90	pub const ObjectStoreError = @import("jetstream_objstore.zig").ObjectStoreError;
+src/root.zig	91	pub const ObjectResult = @import("jetstream_objstore.zig").ObjectResult;
+src/root.zig	93	pub const nkeys = @import("nkeys.zig");
+src/root.zig	94	pub const creds = @import("creds.zig");
+src/root.zig	139	test "public declarations type-check" {
+src/server_pool.zig	20	pub const ConnectionError = error{
+src/server_pool.zig	26	pub const Server = struct {
+src/server_pool.zig	36	pub fn init(allocator: Allocator, url_str: []const u8, is_implicit: bool) !Server {
+src/server_pool.zig	54	pub fn deinit(self: *Server, allocator: Allocator) void {
+src/server_pool.zig	61	pub fn wantsTls(self: *const Server) bool {
+src/server_pool.zig	67	pub const ServerPool = struct {
+src/server_pool.zig	73	pub fn init(allocator: Allocator) ServerPool {
+src/server_pool.zig	80	pub fn deinit(self: *ServerPool) void {
+src/server_pool.zig	93	pub fn addServer(self: *ServerPool, url_str: []const u8, is_implicit: bool) !bool {
+src/server_pool.zig	127	pub fn getNextServer(self: *ServerPool, max_reconnect: u32, current_server: ?*const Server) !?*Server {
+src/server_pool.zig	156	pub fn getSize(self: *ServerPool) usize {
+src/server_pool.zig	163	pub fn anyExplicitTls(self: *ServerPool) bool {
+src/server_pool.zig	170	pub fn getFirstServer(self: *ServerPool) ?*Server {
+src/server_pool.zig	176	test "server selection preserves configured order across failures and retries" {
+src/server_pool.zig	189	test "exhausting a server does not reorder remaining endpoints" {
+src/server_pool.zig	202	test "server pool basic operations" {
+src/server_pool.zig	229	test "server pool duplicate prevention" {
+src/server_pool.zig	256	test "server removal on max reconnects" {
+src/subscription.zig	30	pub const MsgHandler = struct {
+src/subscription.zig	35	pub fn call(self: *const MsgHandler, msg: *Message) anyerror!void {
+src/subscription.zig	39	pub fn cleanup(self: *const MsgHandler, allocator: Allocator) void {
+src/subscription.zig	44	pub const Subscription = struct {
+src/subscription.zig	91	pub const MessageQueue = ConcurrentQueue(*Message, 1024); // 1K chunk size
+src/subscription.zig	94	pub const default_pending_msgs_limit: u32 = 500_000;
+src/subscription.zig	95	pub const default_pending_bytes_limit: u64 = 64 * 1024 * 1024;
+src/subscription.zig	101	pub fn create(nc: *Connection, sid: u64, subject: []const u8, queue_group: ?[]const u8, handler: ?MsgHandler) !*Subscription {
+src/subscription.zig	134	pub fn startHandler(self: *Subscription) !void {
+src/subscription.zig	203	pub fn deinit(self: *Subscription) void {
+src/subscription.zig	250	pub fn closeFromConnection(self: *Subscription) void {
+src/subscription.zig	260	pub fn setPendingLimits(self: *Subscription, msgs_limit: u32, bytes_limit: u64) void {
+src/subscription.zig	267	pub fn dropped(self: *const Subscription) u64 {
+src/subscription.zig	271	pub fn retain(self: *Subscription) void {
+src/subscription.zig	275	pub fn release(self: *Subscription) void {
+src/subscription.zig	282	pub fn drain(self: *Subscription) void {
+src/subscription.zig	305	pub fn isDraining(self: *Subscription) bool {
+src/subscription.zig	309	pub fn isDrainComplete(self: *Subscription) bool {
+src/subscription.zig	314	pub fn waitForDrainCompletion(self: *Subscription, timeout: Io.Timeout) !void {
+src/subscription.zig	332	pub const AutoUnsubscribeError = error{
+src/subscription.zig	341	pub fn autoUnsubscribe(self: *Subscription, max: u64) (Io.Cancelable || AutoUnsubscribeError)!void {
+src/subscription.zig	359	pub const ReceiveError = Io.Cancelable || error{
+src/subscription.zig	368	pub const ReceiveTimeoutError = ReceiveError || Io.Timeout.Error;
+src/subscription.zig	371	pub fn nextMsg(self: *Subscription) ReceiveError!*Message {
+src/subscription.zig	380	pub fn nextMsgTimeout(self: *Subscription, timeout: Io.Timeout) ReceiveTimeoutError!*Message {
+src/subscription.zig	412	pub fn tryNextMsg(self: *Subscription) ?*Message {
+src/subscription.zig	422	pub fn nextMsgBatch(self: *Subscription, output: []*Message) ReceiveError!usize {
+src/subscription.zig	431	pub fn nextMsgBatchTimeout(self: *Subscription, output: []*Message, timeout: Io.Timeout) ReceiveTimeoutError!usize {
+src/subscription.zig	449	pub fn tryNextMsgBatch(self: *Subscription, output: []*Message) usize {
+src/subscription.zig	479	pub fn createMsgHandler(allocator: Allocator, comptime handlerFn: anytype, args: anytype) !MsgHandler {
+src/subscription.zig	484	pub fn call(ctx: *anyopaque, msg: *Message) anyerror!void {
+src/subscription.zig	498	pub fn cleanup(ctx: *anyopaque, alloc: Allocator) void {
+src/subscription.zig	516	pub fn incrementPending(sub: *Subscription, msg_size: usize) void {
+src/subscription.zig	521	pub fn decrementPending(sub: *Subscription, msg_size: usize) void {
+src/subscription_test.zig	19	test "subscription basic setup" {
+src/timestamp.zig	19	pub fn parseTimestamp(timestamp_str: []const u8) !Io.Timestamp {
+src/timestamp.zig	116	test "parseTimestamp basic format" {
+src/timestamp.zig	128	test "parseTimestamp with nanoseconds" {
+src/timestamp.zig	139	test "parseTimestamp with partial nanoseconds" {
+src/timestamp.zig	148	test "parseTimestamp Unix epoch" {
+src/timestamp.zig	154	test "parseTimestamp Unix epoch plus one day" {
+src/timestamp.zig	161	test "parseTimestamp leap year handling" {
+src/timestamp.zig	175	test "parseTimestamp error cases" {
+src/timestamp.zig	191	test "isLeapYear" {
+src/timestamp.zig	205	test "daysSinceEpoch" {
+src/tls_stub.zig	23	pub const input_buffer_len: usize = 0;
+src/tls_stub.zig	24	pub const output_buffer_len: usize = 0;
+src/tls_stub.zig	26	pub const Cipher = struct {};
+src/tls_stub.zig	28	pub const config = struct {
+src/tls_stub.zig	29	pub const CipherSuite = enum(u16) { _ };
+src/tls_stub.zig	31	pub const cipher_suites = struct {
+src/tls_stub.zig	32	pub const all: []const CipherSuite = &.{};
+src/tls_stub.zig	33	pub const secure: []const CipherSuite = &.{};
+src/tls_stub.zig	34	pub const tls13: []const CipherSuite = &.{};
+src/tls_stub.zig	37	pub const Client = struct {
+src/tls_stub.zig	47	pub const CertKeyPair = struct {
+src/tls_stub.zig	48	pub fn fromFilePath(
+src/tls_stub.zig	63	pub fn deinit(self: *CertKeyPair, allocator: std.mem.Allocator) void {
+src/tls_stub.zig	70	pub const nonblock = struct {
+src/tls_stub.zig	71	pub const Client = struct {
+src/tls_stub.zig	72	pub fn init(opt: config.Client) Client {
+src/tls_stub.zig	77	pub fn done(self: Client) bool {
+src/tls_stub.zig	82	pub fn cipher(self: Client) ?Cipher {
+src/tls_stub.zig	87	pub fn run(self: *Client, recv_buf: []const u8, send_buf: []u8) !struct {
+src/tls_stub.zig	100	pub const Connection = struct {
+src/tls_stub.zig	103	pub const Inner = struct {
+src/tls_stub.zig	107	pub fn init(c: Cipher) Connection {
+src/tls_stub.zig	112	pub fn encrypt(self: *Connection, cleartext: []const u8, ciphertext: []u8) !struct {
+src/tls_stub.zig	123	pub fn decrypt(self: *Connection, ciphertext: []const u8, cleartext: []u8) !struct {
+src/tls_stub.zig	135	pub fn close(self: *Connection, ciphertext: []u8) ![]const u8 {
+src/tls_test.zig	335	test "tls: connect, subscribe, publish round-trip" {
+src/tls_test.zig	339	test "tls: server key updates are handled and answered" {
+src/tls_test.zig	343	test "tls: handshake-first mode" {
+src/tls_test.zig	347	test "tls: mtls client certificate round-trip" {
+src/tls_test.zig	355	test "tls: mtls server rejects a client without a certificate" {
+src/tls_test.zig	381	test "tls: server_name overrides the URL host for verification" {
+src/tls_test.zig	393	test "tls: server_name mismatch fails verification" {
+src/tls_test.zig	420	test "tls: reconnect to a discovered server stays on tls" {
+src/tls_test.zig	486	test "tls: a first line that is not an INFO is rejected before the upgrade" {
+src/tls_test.zig	508	test "tls: an oversized handshake flight fails cleanly" {
+src/tls_test.zig	537	test "tls: a client certificate without its key is rejected upfront" {
+src/tls_test.zig	548	test "tls: close during a stalled handshake does not hang" {
+src/tls_test.zig	591	test "tls: handshake failure reports the real error, not a timeout" {
+src/tls_test.zig	618	test "tls: plaintext client fails against a tls-required server" {
+src/url.zig	19	pub const UrlError = error{
+src/url.zig	34	pub const Url = struct {
+src/url.zig	124	pub fn parse(allocator: Allocator, url_str: []const u8) !Url {
+src/url.zig	162	pub fn deinit(self: *Url) void {
+src/url.zig	168	test "url parsing without scheme" {
+src/url.zig	182	test "url parsing with scheme" {
+src/url.zig	195	test "url parsing with tls scheme" {
+src/url.zig	208	test "url parsing with user info" {
+src/url.zig	223	test "url parsing discovered servers" {
+src/validation.zig	6	pub fn isFilenameSafe(c: u8) bool {
+src/validation.zig	17	pub fn isRestrictedTermChar(c: u8) bool {
+src/validation.zig	22	pub fn isLimitedTermChar(c: u8) bool {
+src/validation.zig	28	pub fn isTermChar(c: u8) bool {
+src/validation.zig	39	pub fn validateStreamName(name: []const u8) !void {
+src/validation.zig	56	pub fn validateConsumerName(name: []const u8) !void {
+src/validation.zig	73	pub fn validateAccountName(name: []const u8) !void {
+src/validation.zig	90	pub fn validateQueueName(name: []const u8) !void {
+src/validation.zig	119	pub const max_subject_len: usize = 1024;
+src/validation.zig	122	pub fn validateSubject(subject: []const u8) !void {
+src/validation.zig	166	pub fn validateKVBucketName(name: []const u8) !void {
+src/validation.zig	184	pub fn validateKVKeyName(key: []const u8) !void {
+src/validation.zig	222	pub fn validateOSBucketName(name: []const u8) !void {
+src/validation.zig	239	pub fn validateOSObjectName(name: []const u8) !void {
+src/validation.zig	249	test "filename-safe characters" {
+src/validation.zig	278	test "restricted-term characters" {
+src/validation.zig	297	test "limited-term characters" {
+src/validation.zig	316	test "validateStreamName" {
+src/validation.zig	343	test "validateConsumerName" {
+src/validation.zig	350	test "validateSubject" {
+src/validation.zig	372	test "validateSubject: a subject is not a name, so 255 bytes is not its limit" {
+src/validation.zig	389	test "validateKVBucketName" {
+src/validation.zig	403	test "validateKVKeyName" {
+src/validation.zig	421	test "validateOSBucketName" {
+src/validation.zig	435	test "validateOSObjectName" {
+tests/all_tests.zig	43	test "tests:beforeEach" {
+tests/all_tests.zig	51	test "tests:beforeAll" {
+tests/all_tests.zig	59	test "tests:afterAll" {
+tests/auth_test.zig	7	test "token authentication success" {
+tests/auth_test.zig	24	test "token handler authentication" {
+tests/auth_test.zig	46	test "token handler takes precedence over static token" {
+tests/auth_test.zig	70	test "token authentication failure" {
+tests/auth_test.zig	94	test "user password authentication success" {
+tests/auth_test.zig	109	test "user password authentication failure" {
+tests/auth_test.zig	128	test "url credentials authentication" {
+tests/auth_test.zig	142	test "url credentials take precedence over options" {
+tests/auth_test.zig	163	test "url token authentication" {
+tests/auth_test.zig	183	test "nkey authentication success" {
+tests/auth_test.zig	197	test "nkey authentication failure with unauthorized key" {
+tests/auth_test.zig	215	test "invalid nkey seed fails before connecting" {
+tests/auth_test.zig	229	test "jwt credentials file authentication" {
+tests/auth_test.zig	243	test "jwt credentials content authentication" {
+tests/auth_test.zig	261	test "malformed credentials content fails before connecting" {
+tests/auth_test.zig	273	test "jwt inline with nkey seed authentication" {
+tests/auth_test.zig	294	test "jwt with mismatched signing key fails" {
+tests/auth_test.zig	318	test "missing credentials file fails before connecting" {
+tests/auth_test.zig	329	test "jwt without signing seed fails before connecting" {
+tests/auth_test.zig	351	test "nkey sign callback authentication" {
+tests/auth_test.zig	366	test "sign callback without public key fails before connecting" {
+tests/auth_test.zig	386	test "reconnection gives up after repeated auth errors" {
+tests/auth_test.zig	419	test "no authentication options against auth server" {
+tests/autounsubscribe_test.zig	7	test "autounsubscribe sync basic functionality" {
+tests/autounsubscribe_test.zig	42	test "autounsubscribe async basic functionality" {
+tests/autounsubscribe_test.zig	61	pub fn handleMessage(msg: *Message, self: *@This()) !void {
+tests/autounsubscribe_test.zig	99	test "autounsubscribe error conditions" {
+tests/autounsubscribe_test.zig	122	test "autounsubscribe delivered message counter" {
+tests/autounsubscribe_test.zig	170	test "autounsubscribe with reconnection" {
+tests/callbacks_test.zig	10	pub fn reset(self: *Counters) void {
+tests/callbacks_test.zig	17	test "close callback" {
+tests/core_request_reply_test.zig	33	test "basic request reply" {
+tests/core_request_reply_test.zig	53	test "simple request reply functionality" {
+tests/core_request_reply_test.zig	73	test "concurrent request reply" {
+tests/core_request_reply_test.zig	105	test "request with no responders" {
+tests/core_request_reply_test.zig	118	test "request timeout with no responder" {
+tests/core_request_reply_test.zig	137	test "request with different subjects" {
+tests/core_request_reply_test.zig	162	test "requestMsg basic functionality" {
+tests/core_request_reply_test.zig	188	test "requestMsg with headers" {
+tests/core_request_reply_test.zig	218	test "requestMsg validation errors" {
+tests/core_request_reply_test.zig	248	test "requestMany with max_messages" {
+tests/core_request_reply_test.zig	271	test "requestMany with timeout collecting all" {
+tests/core_request_reply_test.zig	310	test "requestMany with sentinel function" {
+tests/core_request_reply_test.zig	345	test "requestMany with no responders" {
+tests/core_request_reply_test.zig	355	test "requestMany with stall timeout" {
+tests/core_request_reply_test.zig	405	test "close connection with responses in flight" {
+tests/drain_race_test.zig	40	test "connection drain concurrent with subscribe does not deadlock" {
+tests/drain_test.zig	6	test "subscription drain sync - immediate completion" {
+tests/drain_test.zig	31	test "subscription drain sync - with pending messages" {
+tests/drain_test.zig	88	test "subscription drain async - with callback processing" {
+tests/drain_test.zig	156	test "subscription drain blocks new messages" {
+tests/drain_test.zig	199	test "subscription drain timeout" {
+tests/drain_test.zig	223	test "subscription drain not draining error" {
+tests/drain_test.zig	237	test "connection drain - no subscriptions" {
+tests/drain_test.zig	253	test "connection drain - single subscription" {
+tests/drain_test.zig	293	test "connection drain - multiple subscriptions" {
+tests/drain_test.zig	343	test "connection drain - already draining" {
+tests/drain_test.zig	358	test "connection drain not draining error" {
+tests/headers_test.zig	7	test "publish and receive message with headers" {
+tests/headers_test.zig	49	test "publish message without headers using publishMsg" {
+tests/headers_test.zig	80	test "header manipulation API" {
+tests/headers_test.zig	115	test "message with reply and headers" {
+tests/headers_test.zig	159	test "no responders header detection" {
+tests/jetstream_delete_msg_test.zig	6	test "delete message" {
+tests/jetstream_delete_msg_test.zig	56	test "erase message" {
+tests/jetstream_delete_msg_test.zig	106	test "delete vs erase message behavior" {
+tests/jetstream_delete_msg_test.zig	159	test "delete message error cases" {
+tests/jetstream_delete_msg_test.zig	197	test "erase message error cases" {
+tests/jetstream_duplicate_ack_test.zig	9	test "ack should succeed on first call" {
+tests/jetstream_duplicate_ack_test.zig	88	test "ack should fail on second call" {
+tests/jetstream_duplicate_ack_test.zig	176	test "nak should fail after ack" {
+tests/jetstream_duplicate_ack_test.zig	264	test "inProgress can be called multiple times" {
+tests/jetstream_get_msg_direct_test.zig	6	test "get message by sequence with direct API" {
+tests/jetstream_get_msg_direct_test.zig	47	test "get last message by subject with direct API" {
+tests/jetstream_get_msg_direct_test.zig	102	test "get next message by subject with direct API" {
+tests/jetstream_get_msg_direct_test.zig	156	test "get message with headers using direct API" {
+tests/jetstream_get_msg_direct_test.zig	222	test "direct API without allow_direct should fail" {
+tests/jetstream_get_msg_direct_test.zig	253	test "direct API error cases" {
+tests/jetstream_get_msg_test.zig	6	test "get message by sequence" {
+tests/jetstream_get_msg_test.zig	49	test "get last message by subject" {
+tests/jetstream_get_msg_test.zig	105	test "get next message by subject" {
+tests/jetstream_get_msg_test.zig	170	test "get message with headers" {
+tests/jetstream_get_msg_test.zig	223	test "message operations error cases" {
+tests/jetstream_get_msg_test.zig	261	test "invalid option combinations" {
+tests/jetstream_get_msg_test.zig	294	test "getMsgs stub returns not implemented" {
+tests/jetstream_kv_history_test.zig	19	test "KV history retrieval" {
+tests/jetstream_kv_history_test.zig	64	test "KV keys listing" {
+tests/jetstream_kv_history_test.zig	112	test "KV keys with filters" {
+tests/jetstream_kv_history_test.zig	159	test "KV watch basic functionality" {
+tests/jetstream_kv_simple_test.zig	6	test "KV simple put and get" {
+tests/jetstream_kv_test.zig	8	test "KV basic create bucket" {
+tests/jetstream_kv_test.zig	37	test "KV put and get operations" {
+tests/jetstream_kv_test.zig	77	test "KV create and update operations" {
+tests/jetstream_kv_test.zig	122	test "KV delete operation" {
+tests/jetstream_kv_test.zig	164	test "KV purge operation" {
+tests/jetstream_kv_test.zig	203	test "KV status operation" {
+tests/jetstream_kv_test.zig	242	test "KV key expired by its TTL reads as purged" {
+tests/jetstream_large_list_test.zig	8	test "create many streams and list them" {
+tests/jetstream_large_list_test.zig	72	test "stress test: create 20 streams and list them" {
+tests/jetstream_nak_test.zig	9	test "NAK redelivery with delivery count verification" {
+tests/jetstream_nak_test.zig	150	test "NAK with max delivery limit" {
+tests/jetstream_nak_test.zig	249	test "JetStream message metadata parsing" {
+tests/jetstream_nak_test.zig	343	test "NAK with delay redelivery timing" {
+tests/jetstream_nak_test.zig	466	test "NAK with zero delay behaves like regular NAK" {
+tests/jetstream_objstore_streaming_test.zig	6	test "ObjectStore streaming put and get" {
+tests/jetstream_objstore_streaming_test.zig	78	test "ObjectStore streaming empty object" {
+tests/jetstream_objstore_test.zig	8	test "ObjectStore basic create store" {
+tests/jetstream_objstore_test.zig	36	test "ObjectStore put and get operations" {
+tests/jetstream_objstore_test.zig	86	test "ObjectStore chunked operations" {
+tests/jetstream_objstore_test.zig	136	test "ObjectStore delete operations" {
+tests/jetstream_objstore_test.zig	187	test "ObjectStore list operations" {
+tests/jetstream_objstore_test.zig	257	test "ObjectStore validation" {
+tests/jetstream_objstore_test.zig	277	test "ObjectStore error handling" {
+tests/jetstream_objstore_test.zig	308	test "ObjectStore wire format matches ADR-20" {
+tests/jetstream_objstore_test.zig	411	test "ObjectStore put with zero chunk size uses the default" {
+tests/jetstream_pull_test.zig	13	test "JetStream pull consumer basic fetch" {
+tests/jetstream_pull_test.zig	83	test "JetStream pull subscribe resolves the stream from the subject" {
+tests/jetstream_pull_test.zig	112	test "JetStream pull fetch ignores a status left over from an earlier request" {
+tests/jetstream_pull_test.zig	156	test "JetStream pull fetch with nothing queued returns Timeout as an error" {
+tests/jetstream_pull_test.zig	180	test "JetStream pull fetch returns on the first message, not at expiry" {
+tests/jetstream_pull_test.zig	216	test "JetStream pull fetch on a deleted consumer answers NoResponders, not Timeout" {
+tests/jetstream_pull_test.zig	253	test "JetStream shared pull inbox: one wait over two streams, partial failure per consumer" {
+tests/jetstream_pull_test.zig	311	test "JetStream shared pull inbox: a long request expiry parks one request, and it still delivers" {
+tests/jetstream_pull_test.zig	351	test "JetStream pull subscribe creates its consumer without asking CONSUMER.INFO first" {
+tests/jetstream_push_test.zig	9	test "basic push subscription" {
+tests/jetstream_push_test.zig	72	test "push subscription with flow control" {
+tests/jetstream_push_test.zig	139	test "push subscription error handling" {
+tests/jetstream_stream_purge_test.zig	6	test "purge stream" {
+tests/jetstream_stream_purge_test.zig	38	test "purge stream with filter" {
+tests/jetstream_stream_purge_test.zig	72	test "purge stream with sequence limit" {
+tests/jetstream_stream_purge_test.zig	106	test "purge stream with keep parameter" {
+tests/jetstream_stream_test.zig	8	test "list stream names" {
+tests/jetstream_stream_test.zig	49	test "add stream" {
+tests/jetstream_stream_test.zig	86	test "list streams" {
+tests/jetstream_stream_test.zig	133	test "update stream" {
+tests/jetstream_stream_test.zig	176	test "delete stream" {
+tests/jetstream_stream_test.zig	229	test "get stream info" {
+tests/jetstream_sync_test.zig	8	test "JetStream synchronous subscription basic functionality" {
+tests/jetstream_sync_test.zig	49	test "JetStream synchronous subscription timeout" {
+tests/jetstream_sync_test.zig	84	test "JetStream synchronous subscription multiple messages" {
+tests/jetstream_sync_test.zig	128	test "JetStream synchronous queue subscription basic functionality" {
+tests/jetstream_sync_test.zig	164	test "JetStream pending limits remain bounded and track large ack windows" {
+tests/jetstream_sync_test.zig	218	test "JetStream subscribe attaches to an existing consumer named in the config" {
+tests/jetstream_sync_test.zig	266	test "JetStream subscribe rejects an existing consumer that does not match" {
+tests/jetstream_sync_test.zig	357	test "JetStream consumer config leaves unset fields to the server" {
+tests/jetstream_test.zig	8	test "connect" {
+tests/jetstream_test.zig	18	test "get account info" {
+tests/jetstream_test.zig	33	test "add consumer" {
+tests/jetstream_test.zig	72	test "list consumer names" {
+tests/jetstream_test.zig	122	test "list consumers" {
+tests/jetstream_test.zig	175	test "get consumer info" {
+tests/jetstream_test.zig	219	test "delete consumer" {
+tests/jetstream_test.zig	669	test "JetStream publish basic message" {
+tests/jetstream_test.zig	702	test "JetStream publish retries while a stream is becoming available" {
+tests/jetstream_test.zig	757	test "JetStream publish retries respect the overall request timeout" {
+tests/jetstream_test.zig	783	test "JetStream publish with message deduplication" {
+tests/jetstream_test.zig	827	test "JetStream publish with expected sequence" {
+tests/jetstream_test.zig	864	test "JetStream publish with expected last subject sequence" {
+tests/jetstream_test.zig	902	test "JetStream publishMsg with pre-constructed message" {
+tests/keepalive_test.zig	56	test "stale connection detected on unresponsive server" {
+tests/keepalive_test.zig	84	test "idle connection sends keep-alive pings" {
+tests/minimal_test.zig	8	test "connect" {
+tests/minimal_test.zig	15	test "connect wrong port" {
+tests/minimal_test.zig	24	test "basic publish and subscribe" {
+tests/minimal_test.zig	46	test "async subscribe" {
+tests/minimal_test.zig	67	pub fn deinit(self: @This()) void {
+tests/pending_msgs_test.zig	5	test "pending_msgs counter sync subscription" {
+tests/pending_msgs_test.zig	69	test "pending_msgs counter async subscription" {
+tests/pending_msgs_test.zig	155	test "slow consumer drops messages over the pending message limit" {
+tests/pending_msgs_test.zig	223	test "slow consumer drops messages over the pending bytes limit" {
+tests/pending_msgs_test.zig	244	test "publish larger than the write buffer limit succeeds" {
+tests/reconnect_limits_test.zig	83	test "handshake failures count against max_reconnect" {
+tests/reconnection_test.zig	86	test "basic reconnection when server stops" {
+tests/reconnection_test.zig	127	test "manual reconnection with nc.reconnect()" {
+tests/reconnection_test.zig	224	test "publishes buffered during reconnect are flushed after restoration" {
+tests/reconnection_test.zig	272	test "reconnect() errors when disabled" {
+tests/reconnection_test.zig	286	test "reconnect() errors when connection closed" {
+tests/reconnection_test.zig	297	test "no automatic reconnection when disabled" {
+tests/reconnection_test.zig	351	test "initial connect iterates the server pool" {
+tests/reconnection_test.zig	368	test "a long pull request parked before a cluster crash is asked again after the reconnect" {
+tests/subscribe_test.zig	9	test "subscribeSync smoke test" {
+tests/subscribe_test.zig	26	test "queueSubscribeSync smoke test" {
+tests/subscribe_test.zig	43	test "sync receive API" {
+tests/subscribe_test.zig	65	test "sync batch receive API" {
+tests/subscribe_test.zig	101	pub fn deinit(self: *@This()) void {
+tests/subscribe_test.zig	105	pub fn processMsg(msg: *Message, self: *@This()) !void {
+tests/subscribe_test.zig	114	pub fn timedWait(self: *@This(), io: std.Io, timeout: std.Io.Duration) !*Message {
+tests/subscribe_test.zig	129	test "subscribe smoke test" {
+tests/subscribe_test.zig	147	test "queueSubscribe smoke test" {
+tests/subscribe_test.zig	171	test "subscribing on a closed connection unwinds completely" {
+tests/subscribe_test.zig	185	test "subscribing with a handler on a closed connection unwinds completely" {
+tests/tls_test.zig	48	test "tls e2e: verified connect with CA file" {
+tests/tls_test.zig	62	test "tls e2e: certificate verification failure without the CA" {
+tests/tls_test.zig	83	test "tls e2e: insecure skip verify" {
+tests/tls_test.zig	97	test "tls e2e: handshake-first server" {
+tests/tls_test.zig	111	test "tls e2e: mtls with verify_and_map is the authentication" {
+tests/tls_test.zig	131	test "tls e2e: mtls server rejects a client without a certificate" {
+tests/tls_test.zig	149	test "tls e2e: mtls with an unmapped certificate is rejected as authorization" {
+tests/tls_test.zig	184	test "tls e2e: reconnect over tls" {
+tests/utils.zig	7	pub fn ioTimeout(duration: std.Io.Duration) std.Io.Timeout {
+tests/utils.zig	23	pub const Node = enum(u16) {
+tests/utils.zig	37	pub fn createConnection(io: std.Io, node: Node, opts: nats.ConnectionOptions) !*nats.Connection {
+tests/utils.zig	45	pub fn createConnectionWithUrl(io: std.Io, url: []const u8, opts: nats.ConnectionOptions) !*nats.Connection {
+tests/utils.zig	57	pub fn createDefaultConnection(io: std.Io) !*nats.Connection {
+tests/utils.zig	61	pub fn createConnectionWrongPort(io: std.Io) !*nats.Connection {
+tests/utils.zig	65	pub fn closeConnection(conn: *nats.Connection) void {
+tests/utils.zig	70	pub fn runDockerComposeCapture(allocator: std.mem.Allocator, compose_args: []const []const u8) !std.process.RunResult {
+tests/utils.zig	82	pub fn runDockerCompose(allocator: std.mem.Allocator, compose_args: []const []const u8) !void {
+tests/utils.zig	88	pub fn waitForHealthyServices(allocator: std.mem.Allocator, timeout: std.Io.Duration) !void {
+tests/utils.zig	140	pub fn jsPublish(js: *nats.JetStream, subject: []const u8, data: []const u8) !void {
+tests/utils.zig	147	pub fn generateUniqueName(allocator: std.mem.Allocator, prefix: []const u8) ![]u8 {
+tests/utils.zig	154	pub fn generateUniqueStreamName(allocator: std.mem.Allocator) ![]u8 {
+tests/utils.zig	158	pub fn generateUniqueConsumerName(allocator: std.mem.Allocator) ![]u8 {
+tests/utils.zig	162	pub fn generateSubjectFromStreamName(allocator: std.mem.Allocator, stream_name: []const u8) ![]u8 {

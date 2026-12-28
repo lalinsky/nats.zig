@@ -1,0 +1,48 @@
+[0Kconnection.test.audit fault worker .. (nats/debug): Manager loop started
+(nats/debug): Connecting to server: 127.0.0.1:58899 (1 retries)
+(nats/debug): Reader loop started
+(nats/debug): Handshake state: .waiting_for_info
+(nats/debug): Flusher loop started
+(nats/debug): Read 401 bytes
+(nats/debug): Received INFO (394 bytes)
+(nats/debug): Parsed server info: id=NBSKN4BH5DJTSSZYT7O7PPS5GLC26UG3SSCVKCBSJ2QG32DWBOXU6WG5, version=2.15.4 (2.15.4), max_payload=2097152, headers=true
+(nats/debug): Sent CONNECT+PING during handshake
+(nats/debug): Handshake: sent CONNECT+PING, waiting for PONG
+(nats/debug): Handshake state: .waiting_for_pong
+(nats/debug): Read 6 bytes
+(nats/debug): Read 443 bytes
+(nats/debug): Re-establishing subscriptions
+(nats/debug): Received INFO (436 bytes)
+(nats/debug): Connected successfully
+(nats/debug): Connected successfully to 127.0.0.1:58899
+(nats/debug): Parsed server info: id=NBSKN4BH5DJTSSZYT7O7PPS5GLC26UG3SSCVKCBSJ2QG32DWBOXU6WG5, version=2.15.4 (2.15.4), max_payload=2097152, headers=true
+AUDIT CONNECTED
+(nats/debug): Subscribed to _INBOX.0RBRMIRM853IDLIAA7JB2N.* with sid 1 (async)
+(nats/debug): Initialized response manager with prefix: _INBOX.0RBRMIRM853IDLIAA7JB2N., wildcard: _INBOX.0RBRMIRM853IDLIAA7JB2N.*
+(nats/debug): Handler fiber started for subscription 1
+(nats/debug): Published message to audit.data with reply _INBOX.0RBRMIRM853IDLIAA7JB2N.0
+(nats/debug): Read 6 bytes
+(nats/debug): Read 6 bytes
+(nats/debug): Read 6 bytes
+AUDIT FIRST_ACK_ERROR Timeout
+(nats/debug): Published message to audit.data with reply _INBOX.0RBRMIRM853IDLIAA7JB2N.1
+(nats/debug): Read 88 bytes
+(nats/debug): Delivering message to subscription 1 (44 bytes)
+(nats/debug): Read 6 bytes
+AUDIT RETRY_SEQ 1 DUPLICATE true
+(nats/debug): Closing connection
+(nats/debug): Flusher loop stopped
+(nats/debug): Subscription 1 queue closed, stopping handler
+(nats/debug): Handler fiber stopped for subscription 1
+(nats/debug): Reader loop exited
+(nats/debug): Disconnected
+(nats/debug): Manager loop exited
+(nats/debug): connection already closed; UNSUB for sid 1 not sent (the server drops it anyway)
+(nats/debug): Unsubscribed from _INBOX.0RBRMIRM853IDLIAA7JB2N.* with sid 1
+[32mOK[0m (408.78ms)
+[32m
+1 of 1 test passed
+[0m
+Slowest 1 test: 
+  408.78ms	connection.test.audit fault worker
+

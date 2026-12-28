@@ -1,0 +1,399 @@
+{
+  "additions": 3204,
+  "author": {
+    "login": "ndrean"
+  },
+  "baseRefName": "main",
+  "baseRefOid": "b8ffdd9285a30b0251123122a4fa9e3a12a74fb9",
+  "body": "",
+  "changedFiles": 32,
+  "closedAt": "2026-11-11T09:29:17Z",
+  "commits": [
+    {
+      "oid": "43eff863bc3bd982776973861c1ba869b2d800a8",
+      "messageHeadline": "zebridge 01: direct get subject form"
+    },
+    {
+      "oid": "d1141d131a5746a2650466b6e40dab29c610fc86",
+      "messageHeadline": "zebridge 02: consumer create named"
+    },
+    {
+      "oid": "057a2b36f9d12884e0f98cde5c061c4bc84c78fa",
+      "messageHeadline": "zebridge 04: connection"
+    },
+    {
+      "oid": "b4d4f29a8f5b4565fddf7df84935121b0e6eb4e5",
+      "messageHeadline": "zebridge 05: fetch early return 503"
+    },
+    {
+      "oid": "33a8a1153ae0ff7168f89fd5ce82eed665fa6383",
+      "messageHeadline": "zebridge 06: consumer inactive threshold"
+    },
+    {
+      "oid": "68e19d28290ed099da6b0f120458f208bc1b0aea",
+      "messageHeadline": "zebridge 07: shared pull inbox"
+    },
+    {
+      "oid": "925c041cde593a56283992d29b397468dbc9f013",
+      "messageHeadline": "zebridge 08: quiet deliberate close"
+    },
+    {
+      "oid": "846854aad5a926245a88ae504368cf590d74c665",
+      "messageHeadline": "zebridge 09: auth verdict"
+    },
+    {
+      "oid": "cb42fedca1ddececc3ef1e49d07feaf1d0dbd3f3",
+      "messageHeadline": "zebridge 10: objstore double release"
+    },
+    {
+      "oid": "7ec2c1ad842f9e46ef5f481a8b86615661318bea",
+      "messageHeadline": "zebridge 11: quiet routine connect"
+    },
+    {
+      "oid": "0de3c064c9a6061d27e4901b1238c883a04a73d3",
+      "messageHeadline": "zebridge 12: jetstream error level"
+    },
+    {
+      "oid": "ab5dddcebd383fc4093ef35b92a9ff30e1581d0f",
+      "messageHeadline": "zebridge 13: pull next delivered"
+    },
+    {
+      "oid": "1c5d732485f9bc740208c51da25dc3c63301dc46",
+      "messageHeadline": "zebridge 14: tls13 ciphers"
+    },
+    {
+      "oid": "93655fbcace75be640637ddb830618a7aaf1a207",
+      "messageHeadline": "zebridge 15: inbox prefix"
+    },
+    {
+      "oid": "9cbb4bbb14fad7f0dc71e690cdafb51ed64cb5f0",
+      "messageHeadline": "zebridge 16: objstore max age"
+    },
+    {
+      "oid": "690b03412e64306553a0ada3228703ca152eeee2",
+      "messageHeadline": "zebridge 17: jetstream domain"
+    },
+    {
+      "oid": "2db03329e1e26530d66f89658c96055adbc6fb29",
+      "messageHeadline": "zebridge 18: fetch idle after first"
+    },
+    {
+      "oid": "dd043bb62f7ae08d8cd8e98f95afd4f0e81b7eaa",
+      "messageHeadline": "zebridge 19: creds content"
+    },
+    {
+      "oid": "38cabb7dd6f76f1d66d481bc354f821bad512fae",
+      "messageHeadline": "zebridge 20: pull deficit"
+    },
+    {
+      "oid": "c92800e81099092d86e7c8f8dadd1ca22a8b58ee",
+      "messageHeadline": "zebridge 21: pull max bytes"
+    },
+    {
+      "oid": "9a4df35cf678a438d7d873c19803bd7be1019117",
+      "messageHeadline": "zebridge 22: pull one request"
+    },
+    {
+      "oid": "89a59699143ebaa22a3e7a57552eb2eb517bcc86",
+      "messageHeadline": "zebridge 23: pull depth"
+    },
+    {
+      "oid": "04c9eb7ecc43029d8cf0464a50cbd7a982136397",
+      "messageHeadline": "zebridge 24: pull grace"
+    },
+    {
+      "oid": "20b7c55d6fa7e8a9af6badf8381f197bf486f240",
+      "messageHeadline": "zebridge 25: arm32"
+    },
+    {
+      "oid": "46df1a758e13769e4fba1347eadd81e5a4992e21",
+      "messageHeadline": "zebridge 26: max bytes end"
+    },
+    {
+      "oid": "8dbfedfdcef1e75e138526198ddaeae3f512bd57",
+      "messageHeadline": "zebridge 27: kv bind"
+    },
+    {
+      "oid": "e58e998aa576b33331d685484a1949fe7ba5eed5",
+      "messageHeadline": "zebridge 28: nkeys verify"
+    },
+    {
+      "oid": "d0c3827728391ceb2f2ab9bee13f2df65c86a044",
+      "messageHeadline": "zebridge 29: creds swap"
+    },
+    {
+      "oid": "43194bf0a3bcba03c7128da2cbfa1d0ffda3b8d1",
+      "messageHeadline": "zebridge 30: discard new per subject"
+    },
+    {
+      "oid": "0fb6cb18fbd06f8254d3c2dcfa68d5beac6e4e56",
+      "messageHeadline": "zebridge 31: wake reader"
+    },
+    {
+      "oid": "25168792c85f85facdbb2d0198df90c57600cdc0",
+      "messageHeadline": "zebridge 32: tcp nodelay"
+    },
+    {
+      "oid": "6925373d9057346bfc1ecaca178d5ffb75cc4d9c",
+      "messageHeadline": "zebridge 33: consumer deleted 409"
+    },
+    {
+      "oid": "0a648aae8a9907e8ec8db63f451a3f436805fdc3",
+      "messageHeadline": "zebridge 34: happy eyeballs"
+    },
+    {
+      "oid": "b0a4bcd7abfc30657fea07cb85cc98ad52c39cd2",
+      "messageHeadline": "zebridge 35: tls zig 017"
+    },
+    {
+      "oid": "f1d5fd5a50d31a1294224c32020fb4f96fad3a4c",
+      "messageHeadline": "zebridge 36: long pull requests"
+    },
+    {
+      "oid": "dfbb88fdf69b6afee3c720591dea00f3a69307a8",
+      "messageHeadline": "zebridge 37: create before info"
+    },
+    {
+      "oid": "33de27fa143d3bd085bb72a97a8fe0d90bb54261",
+      "messageHeadline": "zebridge 38: ordered server pool"
+    },
+    {
+      "oid": "368c75f5d3e19e4c7156ca42d9646d426d91a773",
+      "messageHeadline": "zebridge 39: xsync 1.0.1"
+    },
+    {
+      "oid": "b9164af5a1c44a07e8d1918d37115fecc35014bf",
+      "messageHeadline": "zebridge 40: epoch u32"
+    },
+    {
+      "oid": "c7f45d267713ff7487d0179468fa47513f3f1ca7",
+      "messageHeadline": "zebridge 41: zig 017"
+    },
+    {
+      "oid": "da738dccf3b2e1044a87ceef2aaa2641d1e49383",
+      "messageHeadline": "NATS_ZIG_NOTES.md: the ledger of the series"
+    },
+    {
+      "oid": "315fb298608864041b34ee225221211214d8ef9e",
+      "messageHeadline": "zebridge 42: a subject may be longer than 255 bytes"
+    },
+    {
+      "oid": "c3357fa0c4ba1857ea89ca021536d98470109a5f",
+      "messageHeadline": "zebridge 43: Zig 0.17.1 in CI, the floor at 0.17.0, @backingInt"
+    },
+    {
+      "oid": "4fa1fb0985d6b593ec441715e2e3f2b157e87ce7",
+      "messageHeadline": "zebridge 44: a push handler's deinit no longer frees the message befo\u2026"
+    },
+    {
+      "oid": "ce084ac1cd2da17e6c38cd358f03f0bd53362299",
+      "messageHeadline": "zebridge 45: the benchmarks run on std.Io.Threaded, without zio"
+    }
+  ],
+  "createdAt": "2026-11-11T09:12:34Z",
+  "deletions": 180,
+  "files": [
+    {
+      "path": ".github/workflows/ci.yml",
+      "additions": 1,
+      "deletions": 1,
+      "changeType": "MODIFIED"
+    },
+    {
+      "path": "NATS_ZIG_NOTES.md",
+      "additions": 1370,
+      "deletions": 0,
+      "changeType": "ADDED"
+    },
+    {
+      "path": "benchmarks/bench_util.zig",
+      "additions": 7,
+      "deletions": 4,
+      "changeType": "MODIFIED"
+    },
+    {
+      "path": "benchmarks/build.zig",
+      "additions": 0,
+      "deletions": 6,
+      "changeType": "MODIFIED"
+    },
+    {
+      "path": "benchmarks/build.zig.zon",
+      "additions": 1,
+      "deletions": 5,
+      "changeType": "MODIFIED"
+    },
+    {
+      "path": "benchmarks/echo_client.zig",
+      "additions": 0,
+      "deletions": 1,
+      "changeType": "MODIFIED"
+    },
+    {
+      "path": "build.zig",
+      "additions": 8,
+      "deletions": 10,
+      "changeType": "MODIFIED"
+    },
+    {
+      "path": "build.zig.zon",
+      "additions": 5,
+      "deletions": 5,
+      "changeType": "MODIFIED"
+    },
+    {
+      "path": "src/atomic_u64.zig",
+      "additions": 63,
+      "deletions": 0,
+      "changeType": "ADDED"
+    },
+    {
+      "path": "src/connection.zig",
+      "additions": 138,
+      "deletions": 15,
+      "changeType": "MODIFIED"
+    },
+    {
+      "path": "src/inbox.zig",
+      "additions": 59,
+      "deletions": 2,
+      "changeType": "MODIFIED"
+    },
+    {
+      "path": "src/jetstream.zig",
+      "additions": 683,
+      "deletions": 55,
+      "changeType": "MODIFIED"
+    },
+    {
+      "path": "src/jetstream_kv.zig",
+      "additions": 11,
+      "deletions": 2,
+      "changeType": "MODIFIED"
+    },
+    {
+      "path": "src/jetstream_message.zig",
+      "additions": 36,
+      "deletions": 0,
+      "changeType": "MODIFIED"
+    },
+    {
+      "path": "src/jetstream_objstore.zig",
+      "additions": 27,
+      "deletions": 5,
+      "changeType": "MODIFIED"
+    },
+    {
+      "path": "src/net_util.zig",
+      "additions": 201,
+      "deletions": 18,
+      "changeType": "MODIFIED"
+    },
+    {
+      "path": "src/nkeys.zig",
+      "additions": 42,
+      "deletions": 8,
+      "changeType": "MODIFIED"
+    },
+    {
+      "path": "src/nuid.zig",
+      "additions": 4,
+      "deletions": 4,
+      "changeType": "MODIFIED"
+    },
+    {
+      "path": "src/queue.zig",
+      "additions": 53,
+      "deletions": 1,
+      "changeType": "MODIFIED"
+    },
+    {
+      "path": "src/response_manager.zig",
+      "additions": 18,
+      "deletions": 10,
+      "changeType": "MODIFIED"
+    },
+    {
+      "path": "src/root.zig",
+      "additions": 11,
+      "deletions": 5,
+      "changeType": "MODIFIED"
+    },
+    {
+      "path": "src/server_pool.zig",
+      "additions": 30,
+      "deletions": 2,
+      "changeType": "MODIFIED"
+    },
+    {
+      "path": "src/subscription.zig",
+      "additions": 11,
+      "deletions": 5,
+      "changeType": "MODIFIED"
+    },
+    {
+      "path": "src/timestamp.zig",
+      "additions": 1,
+      "deletions": 1,
+      "changeType": "MODIFIED"
+    },
+    {
+      "path": "src/tls_stub.zig",
+      "additions": 9,
+      "deletions": 0,
+      "changeType": "MODIFIED"
+    },
+    {
+      "path": "src/validation.zig",
+      "additions": 37,
+      "deletions": 5,
+      "changeType": "MODIFIED"
+    },
+    {
+      "path": "test_runner.zig",
+      "additions": 3,
+      "deletions": 3,
+      "changeType": "MODIFIED"
+    },
+    {
+      "path": "tests/auth_test.zig",
+      "additions": 30,
+      "deletions": 0,
+      "changeType": "MODIFIED"
+    },
+    {
+      "path": "tests/jetstream_pull_test.zig",
+      "additions": 245,
+      "deletions": 4,
+      "changeType": "MODIFIED"
+    },
+    {
+      "path": "tests/reconnection_test.zig",
+      "additions": 97,
+      "deletions": 0,
+      "changeType": "MODIFIED"
+    },
+    {
+      "path": "tests/tls_test.zig",
+      "additions": 1,
+      "deletions": 1,
+      "changeType": "MODIFIED"
+    },
+    {
+      "path": "tests/utils.zig",
+      "additions": 2,
+      "deletions": 2,
+      "changeType": "MODIFIED"
+    }
+  ],
+  "headRefName": "zebridge",
+  "headRefOid": "ce084ac1cd2da17e6c38cd358f03f0bd53362299",
+  "mergeCommit": {
+    "oid": "135c0da6d69c5e8dfe041217718d455319d2fdae"
+  },
+  "mergedAt": "2026-11-11T09:29:16Z",
+  "number": 1,
+  "state": "MERGED",
+  "title": "Zebridge",
+  "url": "https://github.com/ndrean/nats.zig/pull/1"
+}

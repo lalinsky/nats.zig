@@ -1,0 +1,437 @@
+[0Kconnection.test.audit fault worker .. (nats/debug): Manager loop started
+(nats/debug): Connecting to server: 127.0.0.1:57494 (1 retries)
+(nats/debug): Reader loop started
+(nats/debug): Handshake state: .waiting_for_info
+(nats/debug): Flusher loop started
+(nats/debug): Read 400 bytes
+(nats/debug): Received INFO (393 bytes)
+(nats/debug): Parsed server info: id=NBTHX3LISAKYMPV4YSVKPMZGPH23UABVAKYSBKEHP3B3OMROU546BUO7, version=2.15.4 (2.15.4), max_payload=2097152, headers=true
+(nats/debug): Sent CONNECT+PING during handshake
+(nats/debug): Handshake: sent CONNECT+PING, waiting for PONG
+(nats/debug): Handshake state: .waiting_for_pong
+(nats/debug): Read 6 bytes
+(nats/debug): Read 442 bytes
+(nats/debug): Re-establishing subscriptions
+(nats/debug): Received INFO (435 bytes)
+(nats/debug): Connected successfully
+(nats/debug): Connected successfully to 127.0.0.1:57494
+(nats/debug): Parsed server info: id=NBTHX3LISAKYMPV4YSVKPMZGPH23UABVAKYSBKEHP3B3OMROU546BUO7, version=2.15.4 (2.15.4), max_payload=2097152, headers=true
+AUDIT CONNECTED
+(nats/debug): Subscribed to audit.churn with sid 4 (sync)
+(nats/debug): Subscribed to audit.churn with sid 2 (sync)
+(nats/debug): Subscribed to audit.churn with sid 1 (sync)
+(nats/debug): Subscribed to audit.churn with sid 3 (sync)
+(nats/debug): Subscribed to _INBOX.SP3BKBECOFZ1R1KAXCWGX2.* with sid 5 (async)
+(nats/debug): Initialized response manager with prefix: _INBOX.SP3BKBECOFZ1R1KAXCWGX2., wildcard: _INBOX.SP3BKBECOFZ1R1KAXCWGX2.*
+(nats/debug): Handler fiber started for subscription 5
+(nats/debug): Published message to audit.echo with reply _INBOX.SP3BKBECOFZ1R1KAXCWGX2.1
+(nats/debug): Published message to audit.echo with reply _INBOX.SP3BKBECOFZ1R1KAXCWGX2.3
+(nats/debug): Published message to audit.echo with reply _INBOX.SP3BKBECOFZ1R1KAXCWGX2.2
+(nats/debug): Published message to audit.echo with reply _INBOX.SP3BKBECOFZ1R1KAXCWGX2.0
+(nats/debug): Read 47 bytes
+(nats/debug): Delivering message to subscription 5 (4 bytes)
+(nats/debug): Read 141 bytes
+(nats/debug): Unsubscribed from audit.churn with sid 2
+(nats/debug): Delivering message to subscription 5 (4 bytes)
+(nats/debug): Delivering message to subscription 5 (4 bytes)
+(nats/debug): Unsubscribed from audit.churn with sid 3
+(nats/debug): Unsubscribed from audit.churn with sid 1
+(nats/debug): Delivering message to subscription 5 (4 bytes)
+(nats/debug): Unsubscribed from audit.churn with sid 4
+(nats/debug): Subscribed to audit.churn with sid 7 (sync)
+(nats/debug): Subscribed to audit.churn with sid 6 (sync)
+(nats/debug): Subscribed to audit.churn with sid 8 (sync)
+(nats/debug): Subscribed to audit.churn with sid 9 (sync)
+(nats/debug): Published message to audit.echo with reply _INBOX.SP3BKBECOFZ1R1KAXCWGX2.4
+(nats/debug): Published message to audit.echo with reply _INBOX.SP3BKBECOFZ1R1KAXCWGX2.5
+(nats/debug): Read 47 bytes
+(nats/debug): Delivering message to subscription 5 (4 bytes)
+(nats/debug): Unsubscribed from audit.churn with sid 6
+(nats/debug): Read 47 bytes
+(nats/debug): Delivering message to subscription 5 (4 bytes)
+(nats/debug): Published message to audit.echo with reply _INBOX.SP3BKBECOFZ1R1KAXCWGX2.7
+(nats/debug): Unsubscribed from audit.churn with sid 7
+(nats/debug): Published message to audit.echo with reply _INBOX.SP3BKBECOFZ1R1KAXCWGX2.6
+(nats/debug): Read 47 bytes
+(nats/debug): Delivering message to subscription 5 (4 bytes)
+(nats/debug): Read 47 bytes
+(nats/debug): Delivering message to subscription 5 (4 bytes)
+(nats/debug): Subscribed to audit.churn with sid 11 (sync)
+(nats/debug): Subscribed to audit.churn with sid 10 (sync)
+(nats/debug): Unsubscribed from audit.churn with sid 8
+(nats/debug): Unsubscribed from audit.churn with sid 9
+(nats/debug): Subscribed to audit.churn with sid 12 (sync)
+(nats/debug): Published message to audit.echo with reply _INBOX.SP3BKBECOFZ1R1KAXCWGX2.9
+(nats/debug): Published message to audit.echo with reply _INBOX.SP3BKBECOFZ1R1KAXCWGX2.8
+(nats/debug): Subscribed to audit.churn with sid 13 (sync)
+(nats/debug): Read 47 bytes
+(nats/debug): Delivering message to subscription 5 (4 bytes)
+(nats/debug): Read 47 bytes
+(nats/debug): Delivering message to subscription 5 (4 bytes)
+(nats/debug): Unsubscribed from audit.churn with sid 10
+(nats/debug): Published message to audit.echo with reply _INBOX.SP3BKBECOFZ1R1KAXCWGX2.10
+(nats/debug): Published message to audit.echo with reply _INBOX.SP3BKBECOFZ1R1KAXCWGX2.11
+(nats/debug): Unsubscribed from audit.churn with sid 11
+(nats/debug): Read 48 bytes
+(nats/debug): Delivering message to subscription 5 (4 bytes)
+(nats/debug): Read 48 bytes
+(nats/debug): Delivering message to subscription 5 (4 bytes)
+(nats/debug): Unsubscribed from audit.churn with sid 12
+(nats/debug): Subscribed to audit.churn with sid 14 (sync)
+(nats/debug): Subscribed to audit.churn with sid 16 (sync)
+(nats/debug): Subscribed to audit.churn with sid 15 (sync)
+(nats/debug): Unsubscribed from audit.churn with sid 13
+(nats/debug): Subscribed to audit.churn with sid 17 (sync)
+(nats/debug): Published message to audit.echo with reply _INBOX.SP3BKBECOFZ1R1KAXCWGX2.13
+(nats/debug): Published message to audit.echo with reply _INBOX.SP3BKBECOFZ1R1KAXCWGX2.14
+(nats/debug): Published message to audit.echo with reply _INBOX.SP3BKBECOFZ1R1KAXCWGX2.12
+(nats/debug): Read 48 bytes
+(nats/debug): Delivering message to subscription 5 (4 bytes)
+(nats/debug): Unsubscribed from audit.churn with sid 15
+(nats/debug): Read 48 bytes
+(nats/debug): Delivering message to subscription 5 (4 bytes)
+(nats/debug): Read 48 bytes
+(nats/debug): Delivering message to subscription 5 (4 bytes)
+(nats/debug): Published message to audit.echo with reply _INBOX.SP3BKBECOFZ1R1KAXCWGX2.15
+(nats/debug): Subscribed to audit.churn with sid 18 (sync)
+(nats/debug): Unsubscribed from audit.churn with sid 14
+(nats/debug): Read 48 bytes
+(nats/debug): Delivering message to subscription 5 (4 bytes)
+(nats/debug): Unsubscribed from audit.churn with sid 16
+(nats/debug): Subscribed to audit.churn with sid 20 (sync)
+(nats/debug): Unsubscribed from audit.churn with sid 17
+(nats/debug): Subscribed to audit.churn with sid 21 (sync)
+(nats/debug): Subscribed to audit.churn with sid 19 (sync)
+(nats/debug): Published message to audit.echo with reply _INBOX.SP3BKBECOFZ1R1KAXCWGX2.17
+(nats/debug): Published message to audit.echo with reply _INBOX.SP3BKBECOFZ1R1KAXCWGX2.16
+(nats/debug): Published message to audit.echo with reply _INBOX.SP3BKBECOFZ1R1KAXCWGX2.18
+(nats/debug): Read 48 bytes
+(nats/debug): Delivering message to subscription 5 (4 bytes)
+(nats/debug): Read 48 bytes
+(nats/debug): Delivering message to subscription 5 (4 bytes)
+(nats/debug): Published message to audit.echo with reply _INBOX.SP3BKBECOFZ1R1KAXCWGX2.19
+(nats/debug): Unsubscribed from audit.churn with sid 20
+(nats/debug): Unsubscribed from audit.churn with sid 18
+(nats/debug): Read 48 bytes
+(nats/debug): Delivering message to subscription 5 (4 bytes)
+(nats/debug): Read 48 bytes
+(nats/debug): Delivering message to subscription 5 (4 bytes)
+(nats/debug): Unsubscribed from audit.churn with sid 21
+(nats/debug): Subscribed to audit.churn with sid 23 (sync)
+(nats/debug): Subscribed to audit.churn with sid 22 (sync)
+(nats/debug): Unsubscribed from audit.churn with sid 19
+(nats/debug): Subscribed to audit.churn with sid 24 (sync)
+(nats/debug): Subscribed to audit.churn with sid 25 (sync)
+(nats/debug): Published message to audit.echo with reply _INBOX.SP3BKBECOFZ1R1KAXCWGX2.20
+(nats/debug): Published message to audit.echo with reply _INBOX.SP3BKBECOFZ1R1KAXCWGX2.22
+(nats/debug): Published message to audit.echo with reply _INBOX.SP3BKBECOFZ1R1KAXCWGX2.21
+(nats/debug): Published message to audit.echo with reply _INBOX.SP3BKBECOFZ1R1KAXCWGX2.23
+(nats/debug): Read 48 bytes
+(nats/debug): Delivering message to subscription 5 (4 bytes)
+(nats/debug): Read 48 bytes
+(nats/debug): Delivering message to subscription 5 (4 bytes)
+(nats/debug): Unsubscribed from audit.churn with sid 23
+(nats/debug): Read 48 bytes
+(nats/debug): Delivering message to subscription 5 (4 bytes)
+(nats/debug): Unsubscribed from audit.churn with sid 25
+(nats/debug): Read 48 bytes
+(nats/debug): Delivering message to subscription 5 (4 bytes)
+(nats/debug): Unsubscribed from audit.churn with sid 22
+(nats/debug): Subscribed to audit.churn with sid 26 (sync)
+(nats/debug): Subscribed to audit.churn with sid 27 (sync)
+(nats/debug): Unsubscribed from audit.churn with sid 24
+(nats/debug): Subscribed to audit.churn with sid 28 (sync)
+(nats/debug): Subscribed to audit.churn with sid 29 (sync)
+(nats/debug): Published message to audit.echo with reply _INBOX.SP3BKBECOFZ1R1KAXCWGX2.25
+(nats/debug): Published message to audit.echo with reply _INBOX.SP3BKBECOFZ1R1KAXCWGX2.24
+(nats/debug): Published message to audit.echo with reply _INBOX.SP3BKBECOFZ1R1KAXCWGX2.26
+(nats/debug): Read 48 bytes
+(nats/debug): Delivering message to subscription 5 (4 bytes)
+(nats/debug): Published message to audit.echo with reply _INBOX.SP3BKBECOFZ1R1KAXCWGX2.27
+(nats/debug): Unsubscribed from audit.churn with sid 27
+(nats/debug): Read 48 bytes
+(nats/debug): Delivering message to subscription 5 (4 bytes)
+(nats/debug): Subscribed to audit.churn with sid 30 (sync)
+(nats/debug): Read 48 bytes
+(nats/debug): Delivering message to subscription 5 (4 bytes)
+(nats/debug): Unsubscribed from audit.churn with sid 26
+(nats/debug): Read 48 bytes
+(nats/debug): Delivering message to subscription 5 (4 bytes)
+(nats/debug): Unsubscribed from audit.churn with sid 29
+(nats/debug): Unsubscribed from audit.churn with sid 28
+(nats/debug): Published message to audit.echo with reply _INBOX.SP3BKBECOFZ1R1KAXCWGX2.28
+(nats/debug): Read 48 bytes
+(nats/debug): Delivering message to subscription 5 (4 bytes)
+(nats/debug): Subscribed to audit.churn with sid 32 (sync)
+(nats/debug): Subscribed to audit.churn with sid 31 (sync)
+(nats/debug): Unsubscribed from audit.churn with sid 30
+(nats/debug): Subscribed to audit.churn with sid 33 (sync)
+(nats/debug): Subscribed to audit.churn with sid 34 (sync)
+(nats/debug): Published message to audit.echo with reply _INBOX.SP3BKBECOFZ1R1KAXCWGX2.29
+(nats/debug): Published message to audit.echo with reply _INBOX.SP3BKBECOFZ1R1KAXCWGX2.30
+(nats/debug): Published message to audit.echo with reply _INBOX.SP3BKBECOFZ1R1KAXCWGX2.31
+(nats/debug): Read 48 bytes
+(nats/debug): Delivering message to subscription 5 (4 bytes)
+(nats/debug): Published message to audit.echo with reply _INBOX.SP3BKBECOFZ1R1KAXCWGX2.32
+(nats/debug): Unsubscribed from audit.churn with sid 32
+(nats/debug): Read 48 bytes
+(nats/debug): Delivering message to subscription 5 (4 bytes)
+(nats/debug): Read 48 bytes
+(nats/debug): Delivering message to subscription 5 (4 bytes)
+(nats/debug): Unsubscribed from audit.churn with sid 31
+(nats/debug): Read 48 bytes
+(nats/debug): Delivering message to subscription 5 (4 bytes)
+(nats/debug): Unsubscribed from audit.churn with sid 33
+(nats/debug): Subscribed to audit.churn with sid 35 (sync)
+(nats/debug): Unsubscribed from audit.churn with sid 34
+(nats/debug): Subscribed to audit.churn with sid 36 (sync)
+(nats/debug): Published message to audit.echo with reply _INBOX.SP3BKBECOFZ1R1KAXCWGX2.33
+(nats/debug): Subscribed to audit.churn with sid 38 (sync)
+(nats/debug): Read 48 bytes
+(nats/debug): Delivering message to subscription 5 (4 bytes)
+(nats/debug): Subscribed to audit.churn with sid 37 (sync)
+(nats/debug): Unsubscribed from audit.churn with sid 35
+(nats/debug): Subscribed to audit.churn with sid 39 (sync)
+(nats/debug): Published message to audit.echo with reply _INBOX.SP3BKBECOFZ1R1KAXCWGX2.34
+(nats/debug): Read 48 bytes
+(nats/debug): Delivering message to subscription 5 (4 bytes)
+(nats/debug): Unsubscribed from audit.churn with sid 36
+(nats/debug): Published message to audit.echo with reply _INBOX.SP3BKBECOFZ1R1KAXCWGX2.36
+(nats/debug): Published message to audit.echo with reply _INBOX.SP3BKBECOFZ1R1KAXCWGX2.35
+(nats/debug): Read 48 bytes
+(nats/debug): Delivering message to subscription 5 (4 bytes)
+(nats/debug): Published message to audit.echo with reply _INBOX.SP3BKBECOFZ1R1KAXCWGX2.37
+(nats/debug): Unsubscribed from audit.churn with sid 38
+(nats/debug): Read 48 bytes
+(nats/debug): Delivering message to subscription 5 (4 bytes)
+(nats/debug): Unsubscribed from audit.churn with sid 37
+(nats/debug): Read 48 bytes
+(nats/debug): Delivering message to subscription 5 (4 bytes)
+(nats/debug): Unsubscribed from audit.churn with sid 39
+(nats/debug): Subscribed to audit.churn with sid 40 (sync)
+(nats/debug): Subscribed to audit.churn with sid 41 (sync)
+(nats/debug): Subscribed to audit.churn with sid 42 (sync)
+(nats/debug): Published message to audit.echo with reply _INBOX.SP3BKBECOFZ1R1KAXCWGX2.38
+(nats/debug): Subscribed to audit.churn with sid 43 (sync)
+(nats/debug): Read 48 bytes
+(nats/debug): Delivering message to subscription 5 (4 bytes)
+(nats/debug): Unsubscribed from audit.churn with sid 40
+(nats/debug): Published message to audit.echo with reply _INBOX.SP3BKBECOFZ1R1KAXCWGX2.39
+(nats/debug): Published message to audit.echo with reply _INBOX.SP3BKBECOFZ1R1KAXCWGX2.40
+(nats/debug): Read 48 bytes
+(nats/debug): Delivering message to subscription 5 (4 bytes)
+(nats/debug): Published message to audit.echo with reply _INBOX.SP3BKBECOFZ1R1KAXCWGX2.41
+(nats/debug): Read 48 bytes
+(nats/debug): Delivering message to subscription 5 (4 bytes)
+(nats/debug): Unsubscribed from audit.churn with sid 41
+(nats/debug): Unsubscribed from audit.churn with sid 42
+(nats/debug): Read 48 bytes
+(nats/debug): Delivering message to subscription 5 (4 bytes)
+(nats/debug): Subscribed to audit.churn with sid 44 (sync)
+(nats/debug): Subscribed to audit.churn with sid 45 (sync)
+(nats/debug): Unsubscribed from audit.churn with sid 43
+(nats/debug): Subscribed to audit.churn with sid 46 (sync)
+(nats/debug): Subscribed to audit.churn with sid 47 (sync)
+(nats/debug): Published message to audit.echo with reply _INBOX.SP3BKBECOFZ1R1KAXCWGX2.43
+(nats/debug): Read 48 bytes
+(nats/debug): Delivering message to subscription 5 (4 bytes)
+(nats/debug): Published message to audit.echo with reply _INBOX.SP3BKBECOFZ1R1KAXCWGX2.44
+(nats/debug): Published message to audit.echo with reply _INBOX.SP3BKBECOFZ1R1KAXCWGX2.42
+(nats/debug): Published message to audit.echo with reply _INBOX.SP3BKBECOFZ1R1KAXCWGX2.45
+(nats/debug): Unsubscribed from audit.churn with sid 45
+(nats/debug): Read 48 bytes
+(nats/debug): Delivering message to subscription 5 (4 bytes)
+(nats/debug): Subscribed to audit.churn with sid 48 (sync)
+(nats/debug): Read 48 bytes
+(nats/debug): Delivering message to subscription 5 (4 bytes)
+(nats/debug): Read 48 bytes
+(nats/debug): Delivering message to subscription 5 (4 bytes)
+(nats/debug): Unsubscribed from audit.churn with sid 47
+(nats/debug): Unsubscribed from audit.churn with sid 44
+(nats/debug): Unsubscribed from audit.churn with sid 46
+(nats/debug): Published message to audit.echo with reply _INBOX.SP3BKBECOFZ1R1KAXCWGX2.46
+(nats/debug): Read 48 bytes
+(nats/debug): Delivering message to subscription 5 (4 bytes)
+(nats/debug): Subscribed to audit.churn with sid 50 (sync)
+(nats/debug): Subscribed to audit.churn with sid 49 (sync)
+(nats/debug): Unsubscribed from audit.churn with sid 48
+(nats/debug): Subscribed to audit.churn with sid 52 (sync)
+(nats/debug): Published message to audit.echo with reply _INBOX.SP3BKBECOFZ1R1KAXCWGX2.47
+(nats/debug): Subscribed to audit.churn with sid 51 (sync)
+(nats/debug): Read 48 bytes
+(nats/debug): Delivering message to subscription 5 (4 bytes)
+(nats/debug): Published message to audit.echo with reply _INBOX.SP3BKBECOFZ1R1KAXCWGX2.49
+(nats/debug): Unsubscribed from audit.churn with sid 50
+(nats/debug): Read 48 bytes
+(nats/debug): Delivering message to subscription 5 (4 bytes)
+(nats/debug): Published message to audit.echo with reply _INBOX.SP3BKBECOFZ1R1KAXCWGX2.48
+(nats/debug): Read 48 bytes
+(nats/debug): Delivering message to subscription 5 (4 bytes)
+(nats/debug): Unsubscribed from audit.churn with sid 52
+(nats/debug): Published message to audit.echo with reply _INBOX.SP3BKBECOFZ1R1KAXCWGX2.50
+(nats/debug): Unsubscribed from audit.churn with sid 49
+(nats/debug): Subscribed to audit.churn with sid 53 (sync)
+(nats/debug): Read 48 bytes
+(nats/debug): Delivering message to subscription 5 (4 bytes)
+(nats/debug): Unsubscribed from audit.churn with sid 51
+(nats/debug): Subscribed to audit.churn with sid 55 (sync)
+(nats/debug): Published message to audit.echo with reply _INBOX.SP3BKBECOFZ1R1KAXCWGX2.51
+(nats/debug): Subscribed to audit.churn with sid 54 (sync)
+(nats/debug): Read 48 bytes
+(nats/debug): Delivering message to subscription 5 (4 bytes)
+(nats/debug): Subscribed to audit.churn with sid 56 (sync)
+(nats/debug): Published message to audit.echo with reply _INBOX.SP3BKBECOFZ1R1KAXCWGX2.52
+(nats/debug): Unsubscribed from audit.churn with sid 53
+(nats/debug): Read 48 bytes
+(nats/debug): Delivering message to subscription 5 (4 bytes)
+(nats/debug): Unsubscribed from audit.churn with sid 55
+(nats/debug): Subscribed to audit.churn with sid 57 (sync)
+(nats/debug): Published message to audit.echo with reply _INBOX.SP3BKBECOFZ1R1KAXCWGX2.53
+(nats/debug): Published message to audit.echo with reply _INBOX.SP3BKBECOFZ1R1KAXCWGX2.54
+(nats/debug): Read 48 bytes
+(nats/debug): Delivering message to subscription 5 (4 bytes)
+(nats/debug): Read 48 bytes
+(nats/debug): Delivering message to subscription 5 (4 bytes)
+(nats/debug): Unsubscribed from audit.churn with sid 54
+(nats/debug): Unsubscribed from audit.churn with sid 56
+(nats/debug): Subscribed to audit.churn with sid 60 (sync)
+(nats/debug): Subscribed to audit.churn with sid 58 (sync)
+(nats/debug): Subscribed to audit.churn with sid 59 (sync)
+(nats/debug): Published message to audit.echo with reply _INBOX.SP3BKBECOFZ1R1KAXCWGX2.55
+(nats/debug): Read 48 bytes
+(nats/debug): Delivering message to subscription 5 (4 bytes)
+(nats/debug): Published message to audit.echo with reply _INBOX.SP3BKBECOFZ1R1KAXCWGX2.56
+(nats/debug): Published message to audit.echo with reply _INBOX.SP3BKBECOFZ1R1KAXCWGX2.57
+(nats/debug): Published message to audit.echo with reply _INBOX.SP3BKBECOFZ1R1KAXCWGX2.58
+(nats/debug): Unsubscribed from audit.churn with sid 57
+(nats/debug): Read 48 bytes
+(nats/debug): Delivering message to subscription 5 (4 bytes)
+(nats/debug): Subscribed to audit.churn with sid 61 (sync)
+(nats/debug): Read 48 bytes
+(nats/debug): Delivering message to subscription 5 (4 bytes)
+(nats/debug): Unsubscribed from audit.churn with sid 60
+(nats/debug): Read 48 bytes
+(nats/debug): Delivering message to subscription 5 (4 bytes)
+(nats/debug): Unsubscribed from audit.churn with sid 59
+(nats/debug): Unsubscribed from audit.churn with sid 58
+(nats/debug): Subscribed to audit.churn with sid 62 (sync)
+(nats/debug): Subscribed to audit.churn with sid 64 (sync)
+(nats/debug): Subscribed to audit.churn with sid 63 (sync)
+(nats/debug): Published message to audit.echo with reply _INBOX.SP3BKBECOFZ1R1KAXCWGX2.60
+(nats/debug): Published message to audit.echo with reply _INBOX.SP3BKBECOFZ1R1KAXCWGX2.61
+(nats/debug): Published message to audit.echo with reply _INBOX.SP3BKBECOFZ1R1KAXCWGX2.59
+(nats/debug): Read 48 bytes
+(nats/debug): Delivering message to subscription 5 (4 bytes)
+(nats/debug): Read 48 bytes
+(nats/debug): Delivering message to subscription 5 (4 bytes)
+(nats/debug): Unsubscribed from audit.churn with sid 62
+(nats/debug): Read 48 bytes
+(nats/debug): Delivering message to subscription 5 (4 bytes)
+(nats/debug): Unsubscribed from audit.churn with sid 64
+(nats/debug): Published message to audit.echo with reply _INBOX.SP3BKBECOFZ1R1KAXCWGX2.62
+(nats/debug): Subscribed to audit.churn with sid 65 (sync)
+(nats/debug): Read 48 bytes
+(nats/debug): Delivering message to subscription 5 (4 bytes)
+(nats/debug): Unsubscribed from audit.churn with sid 61
+(nats/debug): Unsubscribed from audit.churn with sid 63
+(nats/debug): Subscribed to audit.churn with sid 67 (sync)
+(nats/debug): Subscribed to audit.churn with sid 68 (sync)
+(nats/debug): Subscribed to audit.churn with sid 66 (sync)
+(nats/debug): Published message to audit.echo with reply _INBOX.SP3BKBECOFZ1R1KAXCWGX2.63
+(nats/debug): Read 48 bytes
+(nats/debug): Delivering message to subscription 5 (4 bytes)
+(nats/debug): Unsubscribed from audit.churn with sid 67
+(nats/debug): Published message to audit.echo with reply _INBOX.SP3BKBECOFZ1R1KAXCWGX2.65
+(nats/debug): Published message to audit.echo with reply _INBOX.SP3BKBECOFZ1R1KAXCWGX2.64
+(nats/debug): Read 48 bytes
+(nats/debug): Delivering message to subscription 5 (4 bytes)
+(nats/debug): Published message to audit.echo with reply _INBOX.SP3BKBECOFZ1R1KAXCWGX2.66
+(nats/debug): Read 48 bytes
+(nats/debug): Delivering message to subscription 5 (4 bytes)
+(nats/debug): Unsubscribed from audit.churn with sid 66
+(nats/debug): Subscribed to audit.churn with sid 69 (sync)
+(nats/debug): Read 48 bytes
+(nats/debug): Delivering message to subscription 5 (4 bytes)
+(nats/debug): Unsubscribed from audit.churn with sid 65
+(nats/debug): Published message to audit.echo with reply _INBOX.SP3BKBECOFZ1R1KAXCWGX2.67
+(nats/debug): Unsubscribed from audit.churn with sid 68
+(nats/debug): Subscribed to audit.churn with sid 70 (sync)
+(nats/debug): Read 48 bytes
+(nats/debug): Subscribed to audit.churn with sid 71 (sync)
+(nats/debug): Delivering message to subscription 5 (4 bytes)
+(nats/debug): Unsubscribed from audit.churn with sid 69
+(nats/debug): Subscribed to audit.churn with sid 73 (sync)
+(nats/debug): Subscribed to audit.churn with sid 72 (sync)
+(nats/debug): Published message to audit.echo with reply _INBOX.SP3BKBECOFZ1R1KAXCWGX2.68
+(nats/debug): Published message to audit.echo with reply _INBOX.SP3BKBECOFZ1R1KAXCWGX2.70
+(nats/debug): Read 48 bytes
+(nats/debug): Delivering message to subscription 5 (4 bytes)
+(nats/debug): Published message to audit.echo with reply _INBOX.SP3BKBECOFZ1R1KAXCWGX2.71
+(nats/debug): Unsubscribed from audit.churn with sid 70
+(nats/debug): Read 48 bytes
+(nats/debug): Delivering message to subscription 5 (4 bytes)
+(nats/debug): Published message to audit.echo with reply _INBOX.SP3BKBECOFZ1R1KAXCWGX2.69
+(nats/debug): Read 48 bytes
+(nats/debug): Delivering message to subscription 5 (4 bytes)
+(nats/debug): Unsubscribed from audit.churn with sid 72
+(nats/debug): Read 48 bytes
+(nats/debug): Delivering message to subscription 5 (4 bytes)
+(nats/debug): Subscribed to audit.churn with sid 74 (sync)
+(nats/debug): Unsubscribed from audit.churn with sid 73
+(nats/debug): Unsubscribed from audit.churn with sid 71
+(nats/debug): Subscribed to audit.churn with sid 76 (sync)
+(nats/debug): Subscribed to audit.churn with sid 75 (sync)
+(nats/debug): Subscribed to audit.churn with sid 77 (sync)
+(nats/debug): Published message to audit.echo with reply _INBOX.SP3BKBECOFZ1R1KAXCWGX2.72
+(nats/debug): Published message to audit.echo with reply _INBOX.SP3BKBECOFZ1R1KAXCWGX2.73
+(nats/debug): Published message to audit.echo with reply _INBOX.SP3BKBECOFZ1R1KAXCWGX2.74
+(nats/debug): Read 48 bytes
+(nats/debug): Delivering message to subscription 5 (4 bytes)
+(nats/debug): Published message to audit.echo with reply _INBOX.SP3BKBECOFZ1R1KAXCWGX2.75
+(nats/debug): Read 48 bytes
+(nats/debug): Delivering message to subscription 5 (4 bytes)
+(nats/debug): Unsubscribed from audit.churn with sid 74
+(nats/debug): Unsubscribed from audit.churn with sid 75
+(nats/debug): Read 48 bytes
+(nats/debug): Delivering message to subscription 5 (4 bytes)
+(nats/debug): Read 48 bytes
+(nats/debug): Delivering message to subscription 5 (4 bytes)
+(nats/debug): Unsubscribed from audit.churn with sid 76
+(nats/debug): Unsubscribed from audit.churn with sid 77
+(nats/debug): Subscribed to audit.churn with sid 78 (sync)
+(nats/debug): Subscribed to audit.churn with sid 80 (sync)
+(nats/debug): Subscribed to audit.churn with sid 81 (sync)
+(nats/debug): Subscribed to audit.churn with sid 79 (sync)
+(nats/debug): Published message to audit.echo with reply _INBOX.SP3BKBECOFZ1R1KAXCWGX2.76
+(nats/debug): Read 48 bytes
+(nats/debug): Delivering message to subscription 5 (4 bytes)
+(nats/debug): Published message to audit.echo with reply _INBOX.SP3BKBECOFZ1R1KAXCWGX2.78
+(nats/debug): Unsubscribed from audit.churn with sid 78
+(nats/debug): Published message to audit.echo with reply _INBOX.SP3BKBECOFZ1R1KAXCWGX2.77
+(nats/debug): Read 48 bytes
+(nats/debug): Delivering message to subscription 5 (4 bytes)
+(nats/debug): Published message to audit.echo with reply _INBOX.SP3BKBECOFZ1R1KAXCWGX2.79
+(nats/debug): Read 48 bytes
+(nats/debug): Delivering message to subscription 5 (4 bytes)
+(nats/debug): Unsubscribed from audit.churn with sid 79
+(nats/debug): Unsubscribed from audit.churn with sid 80
+(nats/debug): Read 48 bytes
+(nats/debug): Delivering message to subscription 5 (4 bytes)
+(nats/debug): Unsubscribed from audit.churn with sid 81
+AUDIT COMPLETED 80
+(nats/debug): Closing connection
+(nats/debug): Flusher loop stopped
+(nats/debug): Subscription 5 queue closed, stopping handler
+(nats/debug): Handler fiber stopped for subscription 5
+(nats/debug): Reader loop exited
+(nats/debug): Disconnected
+(nats/debug): Manager loop exited
+(nats/debug): connection already closed; UNSUB for sid 5 not sent (the server drops it anyway)
+(nats/debug): Unsubscribed from _INBOX.SP3BKBECOFZ1R1KAXCWGX2.* with sid 5
+[32mOK[0m (51.48ms)
+[32m
+1 of 1 test passed
+[0m
+Slowest 1 test: 
+  51.48ms	connection.test.audit fault worker
+

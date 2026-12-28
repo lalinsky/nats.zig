@@ -1,0 +1,31 @@
+[0Kjetstream_message.test.F09 final ACK state is local and duplicate admission is rejected .. [32mOK[0m (1.15ms)
+jetstream_message.test.F09 failed final ACK admission restores retry eligibility .. [32mOK[0m (0.50ms)
+jetstream_message.test.F09 progress remains repeatable without reserving the final ACK .. [31mFAIL[0m (0.17ms)
+================================================================================
+[31m"jetstream_message.test.F09 progress remains repeatable without reserving the final ACK" - AlreadyAcked
+[0mTest output:
+(nats/debug): Published message to $JS.ACK.AUDIT.D.1.1.1.123.0
+(nats/debug): Closing connection
+================================================================================
+/private/tmp/nats-ack-contract-progress-made-final/src/jetstream_message.zig:123:21: 0x104baa35f in sendAck (test)
+                    return AckError.AlreadyAcked;
+                    ^
+/private/tmp/nats-ack-contract-progress-made-final/src/jetstream_message.zig:106:9: 0x104baa6b7 in inProgress (test)
+        try self.sendAck(.progress, null);
+        ^
+/private/tmp/nats-ack-contract-progress-made-final/src/jetstream_message.zig:336:5: 0x104bf8837 in test.F09 progress remains repeatable without reserving the final ACK (test)
+    try msg.inProgress();
+    ^
+jetstream_message.test.F09 absent reply preserves the existing no op acknowledgement .. [32mOK[0m (0.05ms)
+[31m
+3 of 4 tests passed
+[0m
+Failed tests:
+  jetstream_message.test.F09 progress remains repeatable without reserving the final ACK
+
+Slowest 4 tests: 
+  0.05ms	jetstream_message.test.F09 absent reply preserves the existing no op acknowledgement
+  0.17ms	jetstream_message.test.F09 progress remains repeatable without reserving the final ACK
+  0.50ms	jetstream_message.test.F09 failed final ACK admission restores retry eligibility
+  1.15ms	jetstream_message.test.F09 final ACK state is local and duplicate admission is rejected
+

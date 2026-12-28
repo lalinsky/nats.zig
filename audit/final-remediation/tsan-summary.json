@@ -1,0 +1,181 @@
+{
+  "unit_exit_code": 0,
+  "faults": [
+    {
+      "scenario": "concurrent",
+      "client": "zig",
+      "iteration": 1,
+      "revision": "50fd917a4a2805db03e005d411654f26f3879190+patch-sha256:68e99dcd7b47fb9254e15359379d825e57894b11758af1840e1227f05508ff5c",
+      "server_version": "2.15.4",
+      "observations": [
+        "AUDIT CONNECTED",
+        "AUDIT COMPLETED 80"
+      ],
+      "exit_code": 0,
+      "echo_replies": 80,
+      "fault_events": [],
+      "server_config": "listen: 127.0.0.1:59165\nmax_payload: 2097152\njetstream { store_dir: \"/Users/nevendrean/code/zig/nats.zig/audit/final-remediation/tsan-results/concurrent-zig-1/store\" }\n",
+      "elapsed_seconds": 0.711,
+      "cleanup": {
+        "worker_reaped": true,
+        "server_reaped": true
+      },
+      "verdict": "contract_met"
+    },
+    {
+      "scenario": "cancel",
+      "client": "zig",
+      "iteration": 1,
+      "revision": "50fd917a4a2805db03e005d411654f26f3879190+patch-sha256:68e99dcd7b47fb9254e15359379d825e57894b11758af1840e1227f05508ff5c",
+      "server_version": "2.15.4",
+      "observations": [
+        "AUDIT CONNECTED",
+        "AUDIT CANCELED 20 PENDING 0"
+      ],
+      "exit_code": 0,
+      "echo_replies": 1,
+      "fault_events": [],
+      "server_config": "listen: 127.0.0.1:59174\nmax_payload: 2097152\njetstream { store_dir: \"/Users/nevendrean/code/zig/nats.zig/audit/final-remediation/tsan-results/cancel-zig-1/store\" }\n",
+      "elapsed_seconds": 0.694,
+      "cleanup": {
+        "worker_reaped": true,
+        "server_reaped": true
+      },
+      "verdict": "contract_met"
+    },
+    {
+      "scenario": "drain",
+      "client": "zig",
+      "iteration": 1,
+      "revision": "50fd917a4a2805db03e005d411654f26f3879190+patch-sha256:68e99dcd7b47fb9254e15359379d825e57894b11758af1840e1227f05508ff5c",
+      "server_version": "2.15.4",
+      "observations": [
+        "AUDIT CONNECTED",
+        "AUDIT READY",
+        "AUDIT MESSAGE 1 BYTES 1 HEADER - DATA x",
+        "AUDIT RECEIVE_ERROR ConnectionClosed",
+        "AUDIT RECEIVED 1 DROPPED 0 LOSS_ERRORS 0"
+      ],
+      "exit_code": 0,
+      "fault_events": [
+        {
+          "fault": "late_delivery_scheduled_after_unsub",
+          "delay_ms": 150
+        },
+        {
+          "fault": "delayed_pre_unsub_delivery",
+          "delay_ms": 150
+        }
+      ],
+      "elapsed_seconds": 0.726,
+      "cleanup": {
+        "worker_reaped": true,
+        "server_reaped": true
+      },
+      "verdict": "contract_met"
+    },
+    {
+      "scenario": "backpressure",
+      "client": "zig",
+      "iteration": 1,
+      "revision": "50fd917a4a2805db03e005d411654f26f3879190+patch-sha256:68e99dcd7b47fb9254e15359379d825e57894b11758af1840e1227f05508ff5c",
+      "server_version": "2.15.4",
+      "observations": [
+        "AUDIT CONNECTED",
+        "AUDIT PRESSURE_ACCEPTED 3",
+        "AUDIT CLOSED_UNDER_PRESSURE"
+      ],
+      "exit_code": 0,
+      "fault_events": [],
+      "elapsed_seconds": 0.908,
+      "cleanup": {
+        "worker_reaped": true,
+        "server_reaped": true
+      },
+      "verdict": "contract_met"
+    },
+    {
+      "scenario": "restart_core",
+      "client": "zig",
+      "iteration": 1,
+      "revision": "50fd917a4a2805db03e005d411654f26f3879190+patch-sha256:68e99dcd7b47fb9254e15359379d825e57894b11758af1840e1227f05508ff5c",
+      "server_version": "2.15.4",
+      "observations": [
+        "AUDIT CONNECTED",
+        "AUDIT READY",
+        "AUDIT FIRST before",
+        "AUDIT RESTORED",
+        "AUDIT SECOND after"
+      ],
+      "exit_code": 0,
+      "fault_events": [],
+      "server_config": "listen: 127.0.0.1:59185\nmax_payload: 2097152\njetstream { store_dir: \"/Users/nevendrean/code/zig/nats.zig/audit/final-remediation/tsan-results/restart_core-zig-1/store\" }\n",
+      "elapsed_seconds": 0.794,
+      "cleanup": {
+        "worker_reaped": true,
+        "server_reaped": true
+      },
+      "verdict": "contract_met"
+    },
+    {
+      "scenario": "restart_proxy",
+      "client": "zig",
+      "iteration": 1,
+      "revision": "50fd917a4a2805db03e005d411654f26f3879190+patch-sha256:68e99dcd7b47fb9254e15359379d825e57894b11758af1840e1227f05508ff5c",
+      "server_version": "2.15.4",
+      "observations": [
+        "AUDIT CONNECTED",
+        "AUDIT READY",
+        "AUDIT FIRST before",
+        "AUDIT RESTORED",
+        "AUDIT SECOND after"
+      ],
+      "exit_code": 0,
+      "fault_events": [
+        {
+          "fault": "reset_connections"
+        }
+      ],
+      "server_config": "listen: 127.0.0.1:59203\nmax_payload: 2097152\njetstream { store_dir: \"/Users/nevendrean/code/zig/nats.zig/audit/final-remediation/tsan-results/restart_proxy-zig-1/store\" }\n",
+      "elapsed_seconds": 0.537,
+      "cleanup": {
+        "worker_reaped": true,
+        "server_reaped": true
+      },
+      "verdict": "contract_met"
+    },
+    {
+      "scenario": "slow",
+      "client": "zig",
+      "iteration": 1,
+      "revision": "50fd917a4a2805db03e005d411654f26f3879190+patch-sha256:68e99dcd7b47fb9254e15359379d825e57894b11758af1840e1227f05508ff5c",
+      "server_version": "2.15.4",
+      "observations": [
+        "AUDIT CONNECTED",
+        "AUDIT READY",
+        "AUDIT RECEIVE_ERROR SlowConsumer",
+        "AUDIT MESSAGE 1 BYTES 1 HEADER - DATA x",
+        "AUDIT MESSAGE 2 BYTES 1 HEADER - DATA x",
+        "AUDIT MESSAGE 3 BYTES 1 HEADER - DATA x",
+        "AUDIT MESSAGE 4 BYTES 1 HEADER - DATA x",
+        "AUDIT MESSAGE 5 BYTES 1 HEADER - DATA x",
+        "AUDIT MESSAGE 6 BYTES 1 HEADER - DATA x",
+        "AUDIT MESSAGE 7 BYTES 1 HEADER - DATA x",
+        "AUDIT MESSAGE 8 BYTES 1 HEADER - DATA x",
+        "AUDIT RECEIVE_ERROR Timeout",
+        "AUDIT RECEIVED 8 DROPPED 56 LOSS_ERRORS 1"
+      ],
+      "exit_code": 0,
+      "fault_events": [],
+      "server_config": "listen: 127.0.0.1:59213\nmax_payload: 2097152\njetstream { store_dir: \"/Users/nevendrean/code/zig/nats.zig/audit/final-remediation/tsan-results/slow-zig-1/store\" }\n",
+      "elapsed_seconds": 1.199,
+      "cleanup": {
+        "worker_reaped": true,
+        "server_reaped": true
+      },
+      "verdict": "contract_met"
+    }
+  ],
+  "revision": "50fd917a4a2805db03e005d411654f26f3879190+patch-sha256:68e99dcd7b47fb9254e15359379d825e57894b11758af1840e1227f05508ff5c",
+  "scope": "Debug LLVM ThreadSanitizer on the client root module and xsync; TLS dependency not explicitly instrumented"
+}

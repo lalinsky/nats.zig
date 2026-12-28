@@ -1,0 +1,11 @@
+{
+  "validation_date": "2026-12-28",
+  "platform": "macOS-27.2.1-arm64-arm-64bit-Mach-O",
+  "zig": "0.17.1",
+  "nats_server": "nats-server: v2.15.4",
+  "audit_branch": "codex/nats-differential-audit",
+  "source_base": "50fd917a4a2805db03e005d411654f26f3879190",
+  "zebridge_head": "82ac3e98b7bd1af99e1596d62ae3a8790a536d33",
+  "zebridge_nats_submodule": "163f8ab28d63da9767444f39f3b7cdcd98d4a2a7 nats.zig (zebridge/b8ffdd9-1-6-g163f8ab)",
+  "compiler_dependency_pins_changed": false
+}

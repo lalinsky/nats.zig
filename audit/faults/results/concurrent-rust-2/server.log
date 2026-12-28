@@ -1,0 +1,30 @@
+[54289] 2026/12/27 14:56:25.601391 [INF] Starting nats-server
+[54289] 2026/12/27 14:56:25.601528 [INF]   Version:  2.15.4
+[54289] 2026/12/27 14:56:25.601540 [INF]   Git:      [not set]
+[54289] 2026/12/27 14:56:25.601547 [INF]   Name:     ND5LTENVJNXKYRWBWMNBPUXXF5737YNX56SJFAFH47OHIFP53WYE72IJ
+[54289] 2026/12/27 14:56:25.601558 [INF]   Node:     Zo1GdXXc
+[54289] 2026/12/27 14:56:25.601564 [INF]   ID:       ND5LTENVJNXKYRWBWMNBPUXXF5737YNX56SJFAFH47OHIFP53WYE72IJ
+[54289] 2026/12/27 14:56:25.601584 [INF] Using configuration file: /Users/nevendrean/code/zig/nats.zig/audit/faults/results/concurrent-rust-2/server.conf (sha256:0fa60c9cbe24d9bdc865532ac1c6e7b17e8f117bffe8f9eafe904f7948e9261e)
+[54289] 2026/12/27 14:56:25.601801 [INF] Starting JetStream
+[54289] 2026/12/27 14:56:25.602249 [INF]     _ ___ _____ ___ _____ ___ ___   _   __  __
+[54289] 2026/12/27 14:56:25.602258 [INF]  _ | | __|_   _/ __|_   _| _ \ __| /_\ |  \/  |
+[54289] 2026/12/27 14:56:25.602264 [INF] | || | _|  | | \__ \ | | |   / _| / _ \| |\/| |
+[54289] 2026/12/27 14:56:25.602269 [INF]  \__/|___| |_| |___/ |_| |_|_\___/_/ \_\_|  |_|
+[54289] 2026/12/27 14:56:25.602274 [INF] 
+[54289] 2026/12/27 14:56:25.602279 [INF]          https://docs.nats.io/jetstream
+[54289] 2026/12/27 14:56:25.602285 [INF] 
+[54289] 2026/12/27 14:56:25.602289 [INF] ---------------- JETSTREAM ----------------
+[54289] 2026/12/27 14:56:25.602294 [INF]   Strict:          true
+[54289] 2026/12/27 14:56:25.602301 [INF]   Max Memory:      12.00 GB
+[54289] 2026/12/27 14:56:25.602306 [INF]   Max Storage:     88.09 GB
+[54289] 2026/12/27 14:56:25.602311 [INF]   Store Directory: "/Users/nevendrean/code/zig/nats.zig/audit/faults/results/concurrent-rust-2/store/jetstream"
+[54289] 2026/12/27 14:56:25.602317 [INF]   API Level:       5
+[54289] 2026/12/27 14:56:25.602322 [INF] -------------------------------------------
+[54289] 2026/12/27 14:56:25.602657 [INF] Took 846.417µs to start JetStream
+[54289] 2026/12/27 14:56:25.602728 [INF] Listening for client connections on 127.0.0.1:58659
+[54289] 2026/12/27 14:56:25.602743 [INF] Server is ready
+[54289] 2026/12/27 14:56:25.867161 [INF] Trapped "terminated" signal
+[54289] 2026/12/27 14:56:25.867632 [INF] Initiating Shutdown...
+[54289] 2026/12/27 14:56:25.867705 [INF] Initiating JetStream Shutdown...
+[54289] 2026/12/27 14:56:25.867736 [INF] JetStream Shutdown
+[54289] 2026/12/27 14:56:25.867895 [INF] Server Exiting..

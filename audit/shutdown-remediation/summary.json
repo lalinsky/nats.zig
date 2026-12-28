@@ -1,0 +1,27 @@
+{
+  "scope": [
+    "F-10 diagnostics",
+    "F-09 / supplied Jepsen interpretation"
+  ],
+  "production_patch_sha256": "98c64c82bcd8fbaeda96101f942b2d7549dae3b5c9dc4148c132c6cdf8fbc97c",
+  "unchanged_error_identity": "ConsumerSequenceMismatch",
+  "identical_regression_fixture": true,
+  "baseline_regression_exit_code": 1,
+  "fixed_regression_exit_code": 0,
+  "status_cases": 11,
+  "expected_diagnostics": 7,
+  "unit_debug_passed": 170,
+  "unit_release_safe_passed": 170,
+  "unit_skipped": 2,
+  "integration_debug_passed": 194,
+  "leaks_reported": 0,
+  "fault_executions": 15,
+  "fault_counts": {
+    "contract_met": 12,
+    "configuration_effect": 3
+  },
+  "shutdown_diagnostic_cases": 6,
+  "server_version": "2.15.4",
+  "server_sync_interval": "5s",
+  "jepsen_power_failure_campaign_executed": false
+}

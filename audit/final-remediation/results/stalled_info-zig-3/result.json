@@ -1,0 +1,18 @@
+{
+  "scenario": "stalled_info",
+  "client": "zig",
+  "iteration": 3,
+  "revision": "50fd917a4a2805db03e005d411654f26f3879190+patch-sha256:68e99dcd7b47fb9254e15359379d825e57894b11758af1840e1227f05508ff5c",
+  "server_version": "2.15.4",
+  "observations": [
+    "AUDIT CONNECT_ERROR Timeout"
+  ],
+  "exit_code": 0,
+  "fault_events": [],
+  "elapsed_seconds": 0.421,
+  "cleanup": {
+    "worker_reaped": true,
+    "server_reaped": true
+  },
+  "verdict": "contract_met"
+}

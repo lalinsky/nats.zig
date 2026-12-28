@@ -1,0 +1,6 @@
+{
+  "url": "nats://127.0.0.1:58795",
+  "scenario": "mem_restart",
+  "ca": null,
+  "token": null
+}

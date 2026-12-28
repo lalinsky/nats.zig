@@ -1,0 +1,81 @@
+{
+  "review_date": "2026-12-28",
+  "audit_source_commit": "51664be3c1b860a0ceb51536bd5df55a1c02484f",
+  "audit_branch": "codex/nats-differential-audit",
+  "zebridge_commit": "82ac3e98b7bd1af99e1596d62ae3a8790a536d33",
+  "object_repair_commit": "4bcf605e8c072bfbc932b4a88d729573d228add4",
+  "repair_is_ancestor_of_reviewed_head": true,
+  "zebridge_nats_submodule": "163f8ab28d63da9767444f39f3b7cdcd98d4a2a7 nats.zig (zebridge/b8ffdd9-1-6-g163f8ab)",
+  "source_files": [
+    {
+      "path": "src/confirm_gate.zig",
+      "sha256": "6bb7bc3a8a6b042110480dedce721380022119a90d4b8c4d355962bfc77c5c4e",
+      "matches_recorded_commit": true
+    },
+    {
+      "path": "src/config.zig",
+      "sha256": "465dfb2c8afbb50917b630540910e37b73308a098b8d0afc2bda0b5bc69f1077",
+      "matches_recorded_commit": true
+    },
+    {
+      "path": "src/args.zig",
+      "sha256": "f10226bcfd8da1f6adbc5845d014902083eaf79c5516fb3d4a1d7dd894d74de7",
+      "matches_recorded_commit": true
+    },
+    {
+      "path": "src/bridge.zig",
+      "sha256": "308faf69b1d97f6e2d2d4412b4a46acc585c154f276ad93c58da1388396ff337",
+      "matches_recorded_commit": true
+    },
+    {
+      "path": "src/batch_publisher.zig",
+      "sha256": "df264b40787412221a0965a59bc9246304717753ff422cc009fcb9e6c614a22d",
+      "matches_recorded_commit": true
+    },
+    {
+      "path": "src/generation_producer.zig",
+      "sha256": "dd4071026c59d1ec2ef75f2f978e0bc51940deef564ccb2b0127a15f9c4d1fe7",
+      "matches_recorded_commit": true
+    },
+    {
+      "path": "src/utils.zig",
+      "sha256": "7147233268b407137a29021aad9ca590eb97f66c28e59fcc79f9e7aaf07bbfda",
+      "matches_recorded_commit": true
+    },
+    {
+      "path": "OPERATIONS.md",
+      "sha256": "e55427488a734b080dcc4f491458397003058a7b996027da99c796366353e27a",
+      "matches_recorded_commit": true
+    },
+    {
+      "path": "scripts/scenarios/nats_power_loss.py",
+      "sha256": "aeab3d043431f1d6ec1a7d75a16d642d7eb89b86abb5c9d9479da22c2879cf8f",
+      "matches_recorded_commit": true
+    },
+    {
+      "path": "nats-server.conf.template",
+      "sha256": "6756181d1a60b0db3cb71f599d05b81f6e657c2c4ab7cfac264970443c4db8ca",
+      "matches_recorded_commit": true
+    },
+    {
+      "path": "deploy/ansible/roles/nats/tasks/main.yml",
+      "sha256": "96c6c0143cc416c9084e1a4cb8f38cf40a0dee866508e962b7167412fa484bec",
+      "matches_recorded_commit": true
+    }
+  ],
+  "evidence": {
+    "source_review": "read-only inspection of the named committed files",
+    "reported_live_hub_sync": "5s, user reports line 36; live host not accessed",
+    "reported_hub_hold": "6000ms default; environment file not read",
+    "reported_crash_date": "2026-12-20",
+    "reported_initial_hold_crashes": 9,
+    "reported_peak_lost_acknowledged_messages_in_one_event": 24,
+    "reported_zero_hold_permanently_missing_rows": 19,
+    "reported_final_passes_after_object_repair": "14/14",
+    "raw_vps_logs_reviewed": false,
+    "kernel_crash_experiment_executed_in_this_update": false,
+    "application_integration_with_audit_branch_executed": false,
+    "throughput_change": "user reports none from hold; not remeasured"
+  },
+  "changes_in_this_update": "audit documentation only; no source/config/submodule changes"
+}

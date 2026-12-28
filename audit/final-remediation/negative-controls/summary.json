@@ -1,0 +1,79 @@
+{
+  "scope": "current source with only the named enforcement disabled; not an exact historical checkout",
+  "production_patch_sha256": "68e99dcd7b47fb9254e15359379d825e57894b11758af1840e1227f05508ff5c",
+  "results": [
+    {
+      "control": "payload-budget",
+      "expected_failure": true,
+      "exit_code": 1,
+      "failed_regressions": [
+        "budget rejects advertised payload"
+      ],
+      "worker_reaped": true
+    },
+    {
+      "control": "header-budget",
+      "expected_failure": true,
+      "exit_code": 1,
+      "failed_regressions": [
+        "budget rejects advertised payload"
+      ],
+      "worker_reaped": true
+    },
+    {
+      "control": "control-budget",
+      "expected_failure": true,
+      "exit_code": 1,
+      "failed_regressions": [
+        "budget fragmented control limits"
+      ],
+      "worker_reaped": true
+    },
+    {
+      "control": "deadlines",
+      "expected_failure": true,
+      "exit_code": 1,
+      "failed_regressions": [
+        "deadline initial connect",
+        "deadline request and requestMany",
+        "deadline flush"
+      ],
+      "worker_reaped": true
+    },
+    {
+      "control": "deadlines-dns-many",
+      "expected_failure": true,
+      "exit_code": 1,
+      "failed_regressions": [
+        "deadline initial connect",
+        "deadline request and requestMany",
+        "deadline flush"
+      ],
+      "worker_reaped": true
+    },
+    {
+      "control": "logging-success-password",
+      "expected_failure": true,
+      "reason": "dummy secret appeared in diagnostic output: AUDIT_USER",
+      "worker_reaped": true
+    },
+    {
+      "control": "logging-success-token",
+      "expected_failure": true,
+      "reason": "dummy secret appeared in diagnostic output: AUDIT_TOKEN",
+      "worker_reaped": true
+    },
+    {
+      "control": "logging-auth-password",
+      "expected_failure": true,
+      "reason": "dummy secret appeared in diagnostic output: AUDIT_DISC_USER",
+      "worker_reaped": true
+    },
+    {
+      "control": "logging-auth-token",
+      "expected_failure": true,
+      "reason": "dummy secret appeared in diagnostic output: AUDIT_DISC_USER",
+      "worker_reaped": true
+    }
+  ]
+}

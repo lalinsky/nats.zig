@@ -1,0 +1,18 @@
+{
+  "scenario": "auth_wrong",
+  "client": "zig",
+  "iteration": 2,
+  "revision": "163f8ab28d63da9767444f39f3b7cdcd98d4a2a7",
+  "server_version": "2.15.4",
+  "observations": [
+    "AUDIT CONNECT_ERROR AuthorizationViolation"
+  ],
+  "exit_code": 0,
+  "server_config": "listen: 127.0.0.1:58889\nmax_payload: 2097152\njetstream { store_dir: \"/Users/nevendrean/code/zig/nats.zig/audit/faults/results/auth_wrong-zig-2/store\" }\nauthorization { token: \"audit-good-token\" }\n",
+  "elapsed_seconds": 0.048,
+  "cleanup": {
+    "worker_reaped": true,
+    "server_reaped": true
+  },
+  "verdict": "contract_met"
+}

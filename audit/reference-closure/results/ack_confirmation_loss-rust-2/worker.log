@@ -1,0 +1,5 @@
+AUDIT CONNECTED
+AUDIT RESTORED
+AUDIT READY
+AUDIT FETCHED 1
+AUDIT CONFIRM_RESULT Err(Custom { kind: TimedOut, error: "double ack response timed out" })

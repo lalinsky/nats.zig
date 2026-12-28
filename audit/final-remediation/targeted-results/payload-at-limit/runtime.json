@@ -1,0 +1,9 @@
+{
+  "url": "nats://127.0.0.1:58852",
+  "scenario": "empty",
+  "read_limits": {
+    "max_control_line": 256,
+    "max_payload": 32,
+    "max_headers": 16
+  }
+}

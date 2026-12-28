@@ -1,0 +1,27 @@
+[0Kjetstream_message.test.F09 final ACK state is local and duplicate admission is rejected .. [32mOK[0m (0.92ms)
+jetstream_message.test.F09 failed final ACK admission restores retry eligibility .. [31mFAIL[0m (0.12ms)
+================================================================================
+[31m"jetstream_message.test.F09 failed final ACK admission restores retry eligibility" - TestUnexpectedResult
+[0mTest output:
+(nats/debug): Closing connection
+================================================================================
+/Users/nevendrean/.zvm/0.17.1/lib/std/testing.zig:584:14: 0x1026191d7 in expect (test)
+    if (!ok) return error.TestUnexpectedResult;
+             ^
+/private/tmp/nats-ack-contract-rollback-disabled/src/jetstream_message.zig:318:9: 0x10264123f in test.F09 failed final ACK admission restores retry eligibility (test)
+        try std.testing.expect(!msg.isAcked());
+        ^
+jetstream_message.test.F09 progress remains repeatable without reserving the final ACK .. [32mOK[0m (0.23ms)
+jetstream_message.test.F09 absent reply preserves the existing no op acknowledgement .. [32mOK[0m (0.05ms)
+[31m
+3 of 4 tests passed
+[0m
+Failed tests:
+  jetstream_message.test.F09 failed final ACK admission restores retry eligibility
+
+Slowest 4 tests: 
+  0.05ms	jetstream_message.test.F09 absent reply preserves the existing no op acknowledgement
+  0.12ms	jetstream_message.test.F09 failed final ACK admission restores retry eligibility
+  0.23ms	jetstream_message.test.F09 progress remains repeatable without reserving the final ACK
+  0.92ms	jetstream_message.test.F09 final ACK state is local and duplicate admission is rejected
+

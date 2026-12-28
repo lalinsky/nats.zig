@@ -1368,3 +1368,11 @@ green over 37.
 **Verified:** `zig build -Dc_benchmarks=false` (the CI step) on 0.17.1 and 0.17.0, fresh caches, all four executables. A 3 s run against a local nats-server 2.15.2: the publisher sent 1.69 M messages (626 k/s), the subscriber received them (about 290 k/s), both exit 0 on SIGINT with no leak report from their `DebugAllocator`.
 
 **Seen, not investigated:** after SIGINT the subscriber logs `Failed to send UNSUB for unknown sid 1: error.Closed` (three times) from `sub.deinit()`: the connection had already dropped the subscription and closed. The swap supplies only the `Io`, so this is the library's shutdown under a signal on `std.Io.Threaded`, not zio's absence; CI builds the benchmarks without running them.
+
+## 47. Patch 46: `ConsumerConfig.mem_storage` (2026-12-17)
+
+**How it appeared.** 5,000 simulated devices following file streams, explicit acks: half of nats-server's CPU was `consumerFileStore.flushLoop`, rewriting one small state file per acknowledging consumer. libzb keeps its own position, so that file serves nothing, and the library had no field to ask for memory.
+
+**Change** (`src/jetstream.zig`): `mem_storage: ?bool = null` on `ConsumerConfig`, sent only when set. An upstream candidate.
+
+**Verified:** the ZeBridge libzb builds against it, and its scenario sees the server report the consumer as `mem_storage`.

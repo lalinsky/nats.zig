@@ -1,0 +1,4 @@
+{
+  "old": "errdefer if (ack_type.isFinal()) self.acked.store(false, .release);",
+  "replacement": "// Negative control: disable immediate-failure rollback."
+}

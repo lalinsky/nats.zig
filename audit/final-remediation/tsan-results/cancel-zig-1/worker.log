@@ -1,0 +1,83 @@
+[0Kconnection.test.audit fault worker .. (nats/debug): Manager loop started
+(nats/debug): Connecting to server: 127.0.0.1:59178 (1 retries)
+(nats/debug): Reader loop started
+(nats/debug): Read 400 bytes
+(nats/debug): Received INFO (393 bytes)
+(nats/debug): Flusher loop started
+(nats/debug): Parsed server info: id=NCFFTNMSEOSTWCTU6RVVWMF5T53U4N5RHA76B624XMVNLFYJOJOCHYXX, version=2.15.4 (2.15.4), max_payload=2097152, headers=true
+(nats/debug): Sent CONNECT+PING during handshake
+(nats/debug): Handshake: sent CONNECT+PING, waiting for PONG
+(nats/debug): Handshake state: .waiting_for_pong
+(nats/debug): Read 6 bytes
+(nats/debug): Read 442 bytes
+(nats/debug): Re-establishing subscriptions
+(nats/debug): Received INFO (435 bytes)
+(nats/debug): Connected successfully to 127.0.0.1:59178
+(nats/debug): Parsed server info: id=NCFFTNMSEOSTWCTU6RVVWMF5T53U4N5RHA76B624XMVNLFYJOJOCHYXX, version=2.15.4 (2.15.4), max_payload=2097152, headers=true
+(nats/debug): Connected successfully
+AUDIT CONNECTED
+(nats/debug): Subscribed to _INBOX.F15NI2VFPUMEYEG0MU0WD0.* with sid 1 (async)
+(nats/debug): Initialized response manager with prefix: _INBOX.F15NI2VFPUMEYEG0MU0WD0., wildcard: _INBOX.F15NI2VFPUMEYEG0MU0WD0.*
+(nats/debug): Handler fiber started for subscription 1
+(nats/debug): Published message to audit.silent with reply _INBOX.F15NI2VFPUMEYEG0MU0WD0.0
+(nats/debug): Cleaned up request map entry with rid: 0
+(nats/debug): Published message to audit.silent with reply _INBOX.F15NI2VFPUMEYEG0MU0WD0.1
+(nats/debug): Cleaned up request map entry with rid: 1
+(nats/debug): Published message to audit.silent with reply _INBOX.F15NI2VFPUMEYEG0MU0WD0.2
+(nats/debug): Cleaned up request map entry with rid: 2
+(nats/debug): Published message to audit.silent with reply _INBOX.F15NI2VFPUMEYEG0MU0WD0.3
+(nats/debug): Cleaned up request map entry with rid: 3
+(nats/debug): Published message to audit.silent with reply _INBOX.F15NI2VFPUMEYEG0MU0WD0.4
+(nats/debug): Cleaned up request map entry with rid: 4
+(nats/debug): Published message to audit.silent with reply _INBOX.F15NI2VFPUMEYEG0MU0WD0.5
+(nats/debug): Cleaned up request map entry with rid: 5
+(nats/debug): Published message to audit.silent with reply _INBOX.F15NI2VFPUMEYEG0MU0WD0.6
+(nats/debug): Cleaned up request map entry with rid: 6
+(nats/debug): Published message to audit.silent with reply _INBOX.F15NI2VFPUMEYEG0MU0WD0.7
+(nats/debug): Read 6 bytes
+(nats/debug): Cleaned up request map entry with rid: 7
+(nats/debug): Published message to audit.silent with reply _INBOX.F15NI2VFPUMEYEG0MU0WD0.8
+(nats/debug): Cleaned up request map entry with rid: 8
+(nats/debug): Published message to audit.silent with reply _INBOX.F15NI2VFPUMEYEG0MU0WD0.9
+(nats/debug): Cleaned up request map entry with rid: 9
+(nats/debug): Published message to audit.silent with reply _INBOX.F15NI2VFPUMEYEG0MU0WD0.10
+(nats/debug): Cleaned up request map entry with rid: 10
+(nats/debug): Published message to audit.silent with reply _INBOX.F15NI2VFPUMEYEG0MU0WD0.11
+(nats/debug): Cleaned up request map entry with rid: 11
+(nats/debug): Published message to audit.silent with reply _INBOX.F15NI2VFPUMEYEG0MU0WD0.12
+(nats/debug): Cleaned up request map entry with rid: 12
+(nats/debug): Published message to audit.silent with reply _INBOX.F15NI2VFPUMEYEG0MU0WD0.13
+(nats/debug): Cleaned up request map entry with rid: 13
+(nats/debug): Published message to audit.silent with reply _INBOX.F15NI2VFPUMEYEG0MU0WD0.14
+(nats/debug): Cleaned up request map entry with rid: 14
+(nats/debug): Read 6 bytes
+(nats/debug): Published message to audit.silent with reply _INBOX.F15NI2VFPUMEYEG0MU0WD0.15
+(nats/debug): Cleaned up request map entry with rid: 15
+(nats/debug): Published message to audit.silent with reply _INBOX.F15NI2VFPUMEYEG0MU0WD0.16
+(nats/debug): Cleaned up request map entry with rid: 16
+(nats/debug): Published message to audit.silent with reply _INBOX.F15NI2VFPUMEYEG0MU0WD0.17
+(nats/debug): Cleaned up request map entry with rid: 17
+(nats/debug): Published message to audit.silent with reply _INBOX.F15NI2VFPUMEYEG0MU0WD0.18
+(nats/debug): Cleaned up request map entry with rid: 18
+(nats/debug): Published message to audit.silent with reply _INBOX.F15NI2VFPUMEYEG0MU0WD0.19
+(nats/debug): Cleaned up request map entry with rid: 19
+(nats/debug): Published message to audit.echo with reply _INBOX.F15NI2VFPUMEYEG0MU0WD0.20
+(nats/debug): Read 48 bytes
+(nats/debug): Delivering message to subscription 1 (4 bytes)
+AUDIT CANCELED 20 PENDING 0
+(nats/debug): Closing connection
+(nats/debug): Subscription 1 queue closed, stopping handler
+(nats/debug): Handler fiber stopped for subscription 1
+(nats/debug): Flusher loop stopped
+(nats/debug): Reader loop exited
+(nats/debug): Disconnected
+(nats/debug): Manager loop exited
+(nats/debug): connection already closed; UNSUB for sid 1 not sent (the server drops it anyway)
+(nats/debug): Unsubscribed from _INBOX.F15NI2VFPUMEYEG0MU0WD0.* with sid 1
+[32mOK[0m (283.81ms)
+[32m
+1 of 1 test passed
+[0m
+Slowest 1 test: 
+  283.81ms	connection.test.audit fault worker
+

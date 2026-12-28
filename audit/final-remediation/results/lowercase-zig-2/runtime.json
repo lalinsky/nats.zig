@@ -1,0 +1,6 @@
+{
+  "url": "nats://127.0.0.1:57224",
+  "scenario": "lowercase",
+  "ca": null,
+  "token": null
+}

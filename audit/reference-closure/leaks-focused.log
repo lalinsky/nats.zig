@@ -1,0 +1,40 @@
+leaks(70490) MallocStackLogging: could not tag MSL-related memory as no_footprint, so those pages will be included in process footprint - No such file or directory (2)
+leaks(70490) MallocStackLogging: recording malloc (and VM allocation) stacks using lite mode
+[0Kjetstream_message.test.F09 final ACK state is local and duplicate admission is rejected .. [32mOK[0m (0.57ms)
+jetstream_message.test.F09 failed final ACK admission restores retry eligibility .. [32mOK[0m (0.55ms)
+jetstream_message.test.F09 progress remains repeatable without reserving the final ACK .. [32mOK[0m (0.15ms)
+jetstream_message.test.F09 absent reply preserves the existing no op acknowledgement .. [32mOK[0m (0.03ms)
+[32m
+4 of 4 tests passed
+[0m
+Slowest 4 tests: 
+  0.03ms	jetstream_message.test.F09 absent reply preserves the existing no op acknowledgement
+  0.15ms	jetstream_message.test.F09 progress remains repeatable without reserving the final ACK
+  0.55ms	jetstream_message.test.F09 failed final ACK admission restores retry eligibility
+  0.57ms	jetstream_message.test.F09 final ACK state is local and duplicate admission is rejected
+
+Process:         test [70491]
+Path:            /private/tmp/*/test
+Load Address:    0x100570000
+Identifier:      test
+Version:         0
+Code Type:       ARM64
+Platform:        macOS
+Parent Process:  leaks [70490]
+Target Type:     live task
+
+Date/Time:       2026-12-28 13:59:54.629 +0100
+Launch Time:     2026-12-28 13:59:54.607 +0100
+OS Version:      macOS 27.2.1 (26B131)
+Report Version:  7
+Analysis Tool:   /usr/bin/leaks
+
+Physical footprint:         3008K
+Physical footprint (peak):  3120K
+Idle exit:                  untracked
+----
+
+leaks Report Version: 4.0, multi-line stacks
+Process 70491: 186 nodes malloced for 283 KB
+Process 70491: 0 leaks for 0 total leaked bytes.
+

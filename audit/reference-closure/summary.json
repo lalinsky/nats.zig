@@ -1,0 +1,25 @@
+{
+  "f09": "documented/tested existing contract; no confirmed-ACK API added",
+  "r01": "triage complete; pinned-reference parser findings remain reproduced",
+  "r02": "triage complete; pinned-reference drain finding remains reproduced",
+  "production_patch_sha256": "ca7e0e20f663b5902ee65888400d7c8dd040ce8fc7589691635d7bc225f9e029",
+  "ack_runtime_unchanged": true,
+  "ack_contracts_passed": 4,
+  "negative_controls_detected": 3,
+  "leaks_reported": 0,
+  "unit_debug_passed": 174,
+  "unit_release_safe_passed": 174,
+  "unit_skipped": 2,
+  "integration_debug_passed": 194,
+  "fault_executions": 57,
+  "fault_counts": {
+    "contract_met": 45,
+    "contract_not_met": 12
+  },
+  "zig_faults_met": 27,
+  "reference_expected_contract_failures": 12,
+  "rust_parser_controls_passed": 2,
+  "rust_parser_contract_failures": 3,
+  "external_issue_submissions": 0,
+  "real_zebridge_integration_executed": false
+}

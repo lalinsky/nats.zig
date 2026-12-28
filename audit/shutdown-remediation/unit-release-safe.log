@@ -1,0 +1,11 @@
+[0K[32m
+170 of 170 tests passed
+[0m[33m2 tests skipped
+[0m
+Slowest 5 tests: 
+  35.21ms	io_util.test.deadline cancellation cleans a resource returned by a losing operation
+  82.87ms	connection.test.deadline flush includes reconnect wait before sending its ping
+  166.06ms	connection.test.deadline request and requestMany include full write admission
+  170.04ms	connection.test.deadline initial connect cancels stalled DNS and IP dialing
+  205.97ms	tls_test.test.tls: close during a stalled handshake does not hang
+

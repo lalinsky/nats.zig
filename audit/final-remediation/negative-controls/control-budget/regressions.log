@@ -1,0 +1,28 @@
+[0Kconnection.test.budget connection options reach the inbound parser .. [32mOK[0m (0.31ms)
+parser.test.budget rejects advertised payload and header sizes before any allocation .. [32mOK[0m (0.20ms)
+parser.test.budget fragmented control limits cover every control operation .. expected error.ControlLineTooLong, found void
+[31mFAIL[0m (0.68ms)
+================================================================================
+[31m"parser.test.budget fragmented control limits cover every control operation" - TestExpectedError
+[0m================================================================================
+/Users/nevendrean/.zvm/0.17.1/lib/std/testing.zig:634:9: 0x100a4385f in expectError__func_3417 (test)
+        return error.TestExpectedError;
+        ^
+/private/tmp/nats-final-negative-control-budget/src/parser.zig:1040:13: 0x100a43db7 in test.budget fragmented control limits cover every control operation (test)
+            try std.testing.expectError(error.ControlLineTooLong, parser.parse(&capture, data[32..]));
+            ^
+parser.test.budget exact control boundary and independent payload boundaries .. [32mOK[0m (0.25ms)
+parser.test.budget explicit zero limits preserve opt out .. [32mOK[0m (0.17ms)
+[31m
+4 of 5 tests passed
+[0m
+Failed tests:
+  parser.test.budget fragmented control limits cover every control operation
+
+Slowest 5 tests: 
+  0.17ms	parser.test.budget explicit zero limits preserve opt out
+  0.20ms	parser.test.budget rejects advertised payload and header sizes before any allocation
+  0.25ms	parser.test.budget exact control boundary and independent payload boundaries
+  0.31ms	connection.test.budget connection options reach the inbound parser
+  0.68ms	parser.test.budget fragmented control limits cover every control operation
+

@@ -1,0 +1,20 @@
+--- build.zig
++++ build.zig
+@@ -78,6 +78,9 @@
+ 
+     // Add build options to the module; the same module instance is shared
+     // with the integration tests below.
++    lib_mod.sanitize_thread = true;
++    lib_mod.link_libc = true;
++    xsync.module("xsync").sanitize_thread = true;
+     const options_mod = options.createModule();
+     lib_mod.addImport("build_options", options_mod);
+ 
+@@ -98,6 +101,7 @@
+     // Creates a step for unit testing. This only builds the test executable
+     // but does not run it.
+     const lib_unit_tests = b.addTest(.{
++        .use_llvm = true,
+         .root_module = lib_mod,
+         .test_runner = .{ .path = b.path("test_runner.zig"), .mode = .simple },
+     });

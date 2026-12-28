@@ -1,0 +1,6 @@
+[0K[32m
+1 of 1 test passed
+[0m
+Slowest 1 test: 
+  8.98ms	connection.test.audit differential core guarantees
+

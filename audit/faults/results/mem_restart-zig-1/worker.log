@@ -1,0 +1,134 @@
+[0Kconnection.test.audit fault worker .. (nats/debug): Manager loop started
+(nats/debug): Connecting to server: 127.0.0.1:58428 (1 retries)
+(nats/debug): Reader loop started
+(nats/debug): Handshake state: .waiting_for_info
+(nats/debug): Flusher loop started
+(nats/debug): Read 401 bytes: INFO {"server_id":"NBT44RGP365IZSRJM3LMIFIG4K3SHCYH2MVXXHJ7MFD67OWH3XIE3PNW","server_name":"NBT44RGP365IZSRJM3LMIFIG4K3SHCYH2MVXXHJ7MFD67OWH3XIE3PNW","version":"2.15.4","proto":1,"go":"go1.27.5","host":"127.0.0.1","port":58423,"headers":true,"max_payload":2097152,"jetstream":true,"client_id":12,"client_ip":"127.0.0.1","api_lvl":5,"xkey":"XCAUX2HP4FJW5VWN3F432UR3Y7OHDED4GHQUHSX2ZSOIWYCLF5EBKM75"} 
+
+(nats/debug): Received INFO: {"server_id":"NBT44RGP365IZSRJM3LMIFIG4K3SHCYH2MVXXHJ7MFD67OWH3XIE3PNW","server_name":"NBT44RGP365IZSRJM3LMIFIG4K3SHCYH2MVXXHJ7MFD67OWH3XIE3PNW","version":"2.15.4","proto":1,"go":"go1.27.5","host":"127.0.0.1","port":58423,"headers":true,"max_payload":2097152,"jetstream":true,"client_id":12,"client_ip":"127.0.0.1","api_lvl":5,"xkey":"XCAUX2HP4FJW5VWN3F432UR3Y7OHDED4GHQUHSX2ZSOIWYCLF5EBKM75"} 
+(nats/debug): Parsed server info: id=NBT44RGP365IZSRJM3LMIFIG4K3SHCYH2MVXXHJ7MFD67OWH3XIE3PNW, version=2.15.4 (2.15.4), max_payload=2097152, headers=true
+(nats/debug): Sent CONNECT+PING during handshake
+(nats/debug): Handshake: sent CONNECT+PING, waiting for PONG
+(nats/debug): Handshake state: .waiting_for_pong
+(nats/debug): Read 6 bytes: PONG
+
+(nats/debug): Handshake completed successfully
+(nats/debug): Re-establishing subscriptions
+(nats/debug): Connected successfully to nats://127.0.0.1:58428
+(nats/debug): Connected successfully
+AUDIT CONNECTED
+(nats/debug): Read 443 bytes: INFO {"server_id":"NBT44RGP365IZSRJM3LMIFIG4K3SHCYH2MVXXHJ7MFD67OWH3XIE3PNW","server_name":"NBT44RGP365IZSRJM3LMIFIG4K3SHCYH2MVXXHJ7MFD67OWH3XIE3PNW","version":"2.15.4","proto":1,"go":"go1.27.5","host":"127.0.0.1","port":58423,"headers":true,"max_payload":2097152,"jetstream":true,"client_id":12,"client_ip":"127.0.0.1","connect_info":true,"remote_account":"$G","api_lvl":5,"xkey":"XCAUX2HP4FJW5VWN3F432UR3Y7OHDED4GHQUHSX2ZSOIWYCLF5EBKM75"} 
+
+(nats/debug): Received INFO: {"server_id":"NBT44RGP365IZSRJM3LMIFIG4K3SHCYH2MVXXHJ7MFD67OWH3XIE3PNW","server_name":"NBT44RGP365IZSRJM3LMIFIG4K3SHCYH2MVXXHJ7MFD67OWH3XIE3PNW","version":"2.15.4","proto":1,"go":"go1.27.5","host":"127.0.0.1","port":58423,"headers":true,"max_payload":2097152,"jetstream":true,"client_id":12,"client_ip":"127.0.0.1","connect_info":true,"remote_account":"$G","api_lvl":5,"xkey":"XCAUX2HP4FJW5VWN3F432UR3Y7OHDED4GHQUHSX2ZSOIWYCLF5EBKM75"} 
+(nats/debug): Parsed server info: id=NBT44RGP365IZSRJM3LMIFIG4K3SHCYH2MVXXHJ7MFD67OWH3XIE3PNW, version=2.15.4 (2.15.4), max_payload=2097152, headers=true
+(nats/debug): Subscribed to _INBOX.PPROO24V8WVTJN60FA8HXX.* with sid 1 (sync)
+(nats/debug): adding consumer
+(nats/debug): Subscribed to _INBOX.PPROO24V8WVTJN60FA8I5N.* with sid 2 (async)
+(nats/debug): Initialized response manager with prefix: _INBOX.PPROO24V8WVTJN60FA8I5N., wildcard: _INBOX.PPROO24V8WVTJN60FA8I5N.*
+(nats/debug): Handler fiber started for subscription 2
+(nats/debug): Published message to $JS.API.CONSUMER.CREATE.AUDIT.D.audit.data with reply _INBOX.PPROO24V8WVTJN60FA8I5N.0
+(nats/debug): Read 183 bytes: MSG _INBOX.PPROO24V8WVTJN60FA8I5N.0 2 138
+{"type":"io.nats.jetstream.api.v1.consumer_create_response","error":{"code":400,"err_code":10148,"description":"consumer already exists"}}
+
+(nats/debug): Delivering message to subscription 2: {"type":"io.nats.jetstream.api.v1.consumer_create_response","error":{"code":400,"err_code":10148,"description":"consumer already exists"}}
+(nats/debug): JetStream error: code=400 err_code=10148 description=consumer already exists
+(nats/debug): Full response: {"type":"io.nats.jetstream.api.v1.consumer_create_response","error":{"code":400,"err_code":10148,"description":"consumer already exists"}}
+(nats/debug): Published message to $JS.API.CONSUMER.INFO.AUDIT.D with reply _INBOX.PPROO24V8WVTJN60FA8I5N.1
+(nats/debug): Read 677 bytes: MSG _INBOX.PPROO24V8WVTJN60FA8I5N.1 2 632
+{"type":"io.nats.jetstream.api.v1.consumer_info_response","stream_name":"AUDIT","name":"D","created":"2026-12-27T13:55:58.875617Z","config":{"durable_name":"D","name":"D","deliver_policy":"all","ack_policy":"explicit","ack_wait":300000000,"max_deliver":5,"replay_policy":"instant","max_waiting":512,"max_ack_pending":1000,"num_replicas":0,"mem_storage":true,"metadata":{"_nats.level":"5","_nats.req.level":"0","_nats.ver":"2.15.4"}},"delivered":{"consumer_seq":0,"stream_seq":0},"ack_floor":{"consumer_seq":0,"stream_seq":0},"num_ack_pending":0,"num_redelivered":0,"num_waiting":0,"num_pending":0,"ts":"2026-12-27T13:55:58.901658Z"}
+
+(nats/debug): Delivering message to subscription 2: {"type":"io.nats.jetstream.api.v1.consumer_info_response","stream_name":"AUDIT","name":"D","created":"2026-12-27T13:55:58.875617Z","config":{"durable_name":"D","name":"D","deliver_policy":"all","ack_policy":"explicit","ack_wait":300000000,"max_deliver":5,"replay_policy":"instant","max_waiting":512,"max_ack_pending":1000,"num_replicas":0,"mem_storage":true,"metadata":{"_nats.level":"5","_nats.req.level":"0","_nats.ver":"2.15.4"}},"delivered":{"consumer_seq":0,"stream_seq":0},"ack_floor":{"consumer_seq":0,"stream_seq":0},"num_ack_pending":0,"num_redelivered":0,"num_waiting":0,"num_pending":0,"ts":"2026-12-27T13:55:58.901658Z"}
+(nats/debug): Found existing consumer: D
+AUDIT READY
+(nats/debug): Published message to $JS.API.CONSUMER.MSG.NEXT.AUDIT.D with reply _INBOX.PPROO24V8WVTJN60FA8HXX.1
+(nats/debug): Read 129 bytes: HMSG _INBOX.PPROO24V8WVTJN60FA8HXX.1 1 81 81
+NATS/1.0 409 Server Shutdown
+Nats-Pending-Messages: 1
+Nats-Pending-Bytes: 0
+
+
+
+(nats/debug): Delivering message to subscription 1: 
+(nats/debug): Message: subject=_INBOX.PPROO24V8WVTJN60FA8HXX.1, reply=none, data=''
+AUDIT FETCH_ERROR ConsumerSequenceMismatch
+(nats/debug): Connection closed by server (EOF)
+(nats/debug): Reader loop exited
+(nats/debug): Flusher loop stopped
+(nats/debug): Disconnected
+(nats/debug): Connecting to server: 127.0.0.1:58428 (1 retries)
+(nats/debug): Reader loop started
+(nats/debug): Handshake state: .waiting_for_info
+(nats/debug): Flusher loop started
+(nats/debug): Connection closed by server (EOF)
+(nats/debug): Reader loop exited
+(nats/debug): Flusher loop stopped
+(nats/info): Connection failed: error.ConnectionFailed
+(nats/debug): Waiting 50ms before reconnection attempt 2
+(nats/debug): Connecting to server: 127.0.0.1:58428 (2 retries)
+(nats/debug): Reader loop started
+(nats/debug): Handshake state: .waiting_for_info
+(nats/debug): Flusher loop started
+(nats/debug): Connection closed by server (EOF)
+(nats/debug): Reader loop exited
+(nats/debug): Flusher loop stopped
+(nats/info): Connection failed: error.ConnectionFailed
+(nats/debug): Waiting 50ms before reconnection attempt 3
+(nats/debug): Connecting to server: 127.0.0.1:58428 (3 retries)
+(nats/debug): Reader loop started
+(nats/debug): Handshake state: .waiting_for_info
+(nats/debug): Flusher loop started
+(nats/debug): Connection closed by server (EOF)
+(nats/debug): Reader loop exited
+(nats/debug): Flusher loop stopped
+(nats/info): Connection failed: error.ConnectionFailed
+(nats/debug): Waiting 50ms before reconnection attempt 4
+(nats/debug): Connecting to server: 127.0.0.1:58428 (4 retries)
+(nats/debug): Reader loop started
+(nats/debug): Handshake state: .waiting_for_info
+(nats/debug): Flusher loop started
+(nats/debug): Read 400 bytes: INFO {"server_id":"NBAIQ2VBRHO53WVXXFHVI5D47DFLVP4XBVT6P3R6B3B3OQ2B7GSHZLH4","server_name":"NBAIQ2VBRHO53WVXXFHVI5D47DFLVP4XBVT6P3R6B3B3OQ2B7GSHZLH4","version":"2.15.4","proto":1,"go":"go1.27.5","host":"127.0.0.1","port":58423,"headers":true,"max_payload":2097152,"jetstream":true,"client_id":8,"client_ip":"127.0.0.1","api_lvl":5,"xkey":"XADHOPGYQPCXBG7EBDDE4ORQ7LXWQ5XZY4QAYF5UFR2Q6S6W5J4GSQYR"} 
+
+(nats/debug): Received INFO: {"server_id":"NBAIQ2VBRHO53WVXXFHVI5D47DFLVP4XBVT6P3R6B3B3OQ2B7GSHZLH4","server_name":"NBAIQ2VBRHO53WVXXFHVI5D47DFLVP4XBVT6P3R6B3B3OQ2B7GSHZLH4","version":"2.15.4","proto":1,"go":"go1.27.5","host":"127.0.0.1","port":58423,"headers":true,"max_payload":2097152,"jetstream":true,"client_id":8,"client_ip":"127.0.0.1","api_lvl":5,"xkey":"XADHOPGYQPCXBG7EBDDE4ORQ7LXWQ5XZY4QAYF5UFR2Q6S6W5J4GSQYR"} 
+(nats/debug): Parsed server info: id=NBAIQ2VBRHO53WVXXFHVI5D47DFLVP4XBVT6P3R6B3B3OQ2B7GSHZLH4, version=2.15.4 (2.15.4), max_payload=2097152, headers=true
+(nats/debug): Sent CONNECT+PING during handshake
+(nats/debug): Handshake: sent CONNECT+PING, waiting for PONG
+(nats/debug): Handshake state: .waiting_for_pong
+(nats/debug): Read 448 bytes: PONG
+INFO {"server_id":"NBAIQ2VBRHO53WVXXFHVI5D47DFLVP4XBVT6P3R6B3B3OQ2B7GSHZLH4","server_name":"NBAIQ2VBRHO53WVXXFHVI5D47DFLVP4XBVT6P3R6B3B3OQ2B7GSHZLH4","version":"2.15.4","proto":1,"go":"go1.27.5","host":"127.0.0.1","port":58423,"headers":true,"max_payload":2097152,"jetstream":true,"client_id":8,"client_ip":"127.0.0.1","connect_info":true,"remote_account":"$G","api_lvl":5,"xkey":"XADHOPGYQPCXBG7EBDDE4ORQ7LXWQ5XZY4QAYF5UFR2Q6S6W5J4GSQYR"} 
+
+(nats/debug): Handshake completed successfully
+(nats/debug): Re-establishing subscriptions
+(nats/debug): Received INFO: {"server_id":"NBAIQ2VBRHO53WVXXFHVI5D47DFLVP4XBVT6P3R6B3B3OQ2B7GSHZLH4","server_name":"NBAIQ2VBRHO53WVXXFHVI5D47DFLVP4XBVT6P3R6B3B3OQ2B7GSHZLH4","version":"2.15.4","proto":1,"go":"go1.27.5","host":"127.0.0.1","port":58423,"headers":true,"max_payload":2097152,"jetstream":true,"client_id":8,"client_ip":"127.0.0.1","connect_info":true,"remote_account":"$G","api_lvl":5,"xkey":"XADHOPGYQPCXBG7EBDDE4ORQ7LXWQ5XZY4QAYF5UFR2Q6S6W5J4GSQYR"} 
+(nats/debug): Parsed server info: id=NBAIQ2VBRHO53WVXXFHVI5D47DFLVP4XBVT6P3R6B3B3OQ2B7GSHZLH4, version=2.15.4 (2.15.4), max_payload=2097152, headers=true
+(nats/debug): Re-subscribed to _INBOX.PPROO24V8WVTJN60FA8HXX.* with sid 1
+(nats/debug): Re-subscribed to _INBOX.PPROO24V8WVTJN60FA8I5N.* with sid 2
+(nats/debug): Connected successfully to nats://127.0.0.1:58428
+AUDIT RESTORED
+AUDIT REISSUING
+(nats/debug): Published message to $JS.API.CONSUMER.MSG.NEXT.AUDIT.D with reply _INBOX.PPROO24V8WVTJN60FA8HXX.2
+(nats/debug): Read 113 bytes: HMSG _INBOX.PPROO24V8WVTJN60FA8HXX.2 1 65 65
+NATS/1.0 503
+Nats-Subject: $JS.API.CONSUMER.MSG.NEXT.AUDIT.D
+
+
+
+(nats/debug): Delivering message to subscription 1: 
+(nats/debug): Message: subject=_INBOX.PPROO24V8WVTJN60FA8HXX.2, reply=none, data=''
+AUDIT RETRY_FETCH_ERROR NoResponders
+(nats/debug): Unsubscribed from _INBOX.PPROO24V8WVTJN60FA8HXX.* with sid 1
+(nats/debug): Closing connection
+(nats/debug): Flusher loop stopped
+(nats/debug): Subscription 2 queue closed, stopping handler
+(nats/debug): Handler fiber stopped for subscription 2
+(nats/debug): Reader loop exited
+(nats/debug): Disconnected
+(nats/debug): Manager loop exited
+(nats/debug): connection already closed; UNSUB for sid 2 not sent (the server drops it anyway)
+(nats/debug): Unsubscribed from _INBOX.PPROO24V8WVTJN60FA8I5N.* with sid 2
+[32mOK[0m (268.12ms)
+[32m
+1 of 1 test passed
+[0m
+Slowest 1 test: 
+  268.12ms	connection.test.audit fault worker
+

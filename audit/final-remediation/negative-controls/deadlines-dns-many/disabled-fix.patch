@@ -1,0 +1,65 @@
+--- src/connection.zig
++++ src/connection.zig
+@@ -697,7 +697,7 @@
+         };
+         const deadline = io_util.deadline(self.io, self.options.timeout);
+         var manager_started = false;
+-        return io_util.runWithDeadline(self.io, deadline, connectInternal, .{ self, url, &manager_started }, io_util.discardVoid, false) catch |err| {
++        return connectInternal(self, url, &manager_started) catch |err| {
+             self.close();
+             if (manager_started) self.manager_task.cancel(self.io);
+             // An attempt timer can report generic pool failure while the
+@@ -1355,7 +1355,7 @@
+ 
+     pub fn flush(self: *Self) !void {
+         const deadline = io_util.deadline(self.io, self.options.timeout);
+-        return io_util.runWithDeadline(self.io, deadline, flushInternal, .{ self, deadline }, io_util.discardVoid, false);
++        return flushInternal(self, deadline);
+     }
+ 
+     fn flushInternal(self: *Self, deadline: Io.Timeout) !void {
+@@ -1415,7 +1415,7 @@
+     /// The budget includes reply-mux setup, write admission and response wait.
+     pub fn requestMsg(self: *Self, msg: *Message, timeout: Io.Timeout) !*Message {
+         const deadline = io_util.deadline(self.io, timeout);
+-        return io_util.runWithDeadline(self.io, deadline, requestMsgInternal, .{ self, msg, deadline }, discardReply, false);
++        return requestMsgInternal(self, msg, deadline);
+     }
+ 
+     fn discardReply(_: Io, result: anyerror!*Message) void {
+@@ -1474,7 +1474,7 @@
+         const deadline = io_util.deadline(self.io, timeout);
+         // Unlike a single reply, a multi-response receive returns its already
+         // collected partial batch at expiry, including a timer/cancel race.
+-        return io_util.runWithDeadline(self.io, deadline, requestManyMsgInternal, .{ self, msg, deadline, options }, discardReplies, true);
++        return requestManyMsgInternal(self, msg, deadline, options);
+     }
+ 
+     fn requestManyMsgInternal(self: *Self, msg: *Message, timeout: Io.Timeout, options: RequestManyOptions) !MessageList {
+@@ -1811,7 +1811,7 @@
+             tls_rt = &tls_rt_storage;
+         }
+ 
+-        var stream = try io_util.runWithDeadline(self.io, deadline, establishConnection, .{ self, server }, discardStream, false);
++        var stream = try establishConnection(self, server);
+         defer stream.close(self.io);
+ 
+         var exit_signal: ExitSignal = .{};
+@@ -3666,7 +3666,7 @@
+         }
+     };
+     const base = std.testing.io;
+-    for ([_]bool{ false, true }) |dns| {
++    for ([_]bool{true}) |dns| {
+         var vtable = base.vtable.*;
+         if (dns) vtable.netLookup = Backend.lookup else vtable.netConnectIp = Backend.dial;
+         const io: Io = .{ .userdata = base.userdata, .vtable = &vtable };
+@@ -3687,7 +3687,7 @@
+         }
+     };
+     const io = std.testing.io;
+-    for ([_]bool{ false, true }) |many| {
++    for ([_]bool{true}) |many| {
+         var nc = Connection.init(std.testing.allocator, io, .{ .write_buffer_limit = 8 });
+         defer nc.deinit();
+         nc.status = .connected;

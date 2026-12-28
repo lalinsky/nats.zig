@@ -1,0 +1,31 @@
+[0Kconnection.test.audit fault worker .. (nats/debug): Manager loop started
+(nats/debug): Connecting to server: 127.0.0.1:61928 (1 retries)
+(nats/debug): Reader loop started
+(nats/debug): Handshake state: .waiting_for_info
+(nats/debug): Flusher loop started
+(nats/debug): Read 421 bytes: INFO {"server_id":"NDTMOW2XIJ4V6CROYC5S77TDRRTQTXHM2TFG3KLIKBE77EB4WX7T2KFB","server_name":"NDTMOW2XIJ4V6CROYC5S77TDRRTQTXHM2TFG3KLIKBE77EB4WX7T2KFB","version":"2.15.4","proto":1,"go":"go1.27.5","host":"127.0.0.1","port":61928,"headers":true,"auth_required":true,"max_payload":2097152,"jetstream":true,"client_id":6,"client_ip":"127.0.0.1","api_lvl":5,"xkey":"XDE3TTRADUJDWYOPC2KEU6W6MDZ4DVV37QE6EC6TPNBN22BGFJRQWGE6"} 
+
+(nats/debug): Received INFO: {"server_id":"NDTMOW2XIJ4V6CROYC5S77TDRRTQTXHM2TFG3KLIKBE77EB4WX7T2KFB","server_name":"NDTMOW2XIJ4V6CROYC5S77TDRRTQTXHM2TFG3KLIKBE77EB4WX7T2KFB","version":"2.15.4","proto":1,"go":"go1.27.5","host":"127.0.0.1","port":61928,"headers":true,"auth_required":true,"max_payload":2097152,"jetstream":true,"client_id":6,"client_ip":"127.0.0.1","api_lvl":5,"xkey":"XDE3TTRADUJDWYOPC2KEU6W6MDZ4DVV37QE6EC6TPNBN22BGFJRQWGE6"} 
+(nats/debug): Parsed server info: id=NDTMOW2XIJ4V6CROYC5S77TDRRTQTXHM2TFG3KLIKBE77EB4WX7T2KFB, version=2.15.4 (2.15.4), max_payload=2097152, headers=true
+(nats/debug): Sent CONNECT+PING during handshake
+(nats/debug): Handshake: sent CONNECT+PING, waiting for PONG
+(nats/debug): Handshake state: .waiting_for_pong
+(nats/debug): Read 32 bytes: -ERR 'Authorization Violation'
+
+(nats/err): Server protocol error: error.AuthorizationViolation - 'Authorization Violation'
+(nats/debug): Handshake failed: error.AuthorizationViolation
+(nats/debug): Connection closed by server (EOF)
+(nats/debug): Reader loop exited
+(nats/debug): Flusher loop stopped
+(nats/info): Connection failed: error.AuthorizationViolation
+(nats/debug): Manager loop exited
+(nats/debug): Closing connection
+AUDIT CONNECT_ERROR AuthorizationViolation
+(nats/debug): Closing connection
+[32mOK[0m (2.64ms)
+[32m
+1 of 1 test passed
+[0m
+Slowest 1 test: 
+  2.64ms	connection.test.audit fault worker
+

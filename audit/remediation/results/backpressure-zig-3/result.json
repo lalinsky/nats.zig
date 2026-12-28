@@ -1,0 +1,20 @@
+{
+  "scenario": "backpressure",
+  "client": "zig",
+  "iteration": 3,
+  "revision": "170ac12628bcc86c19e615342e005d414780d6a0+patch-sha256:af065a14698777fdce0b5a54a8fdad8916e058f8f747845ade6b88f92fe8c974",
+  "server_version": "2.15.4",
+  "observations": [
+    "AUDIT CONNECTED",
+    "AUDIT PRESSURE_ACCEPTED 3",
+    "AUDIT CLOSED_UNDER_PRESSURE"
+  ],
+  "exit_code": 0,
+  "fault_events": [],
+  "elapsed_seconds": 0.544,
+  "cleanup": {
+    "worker_reaped": true,
+    "server_reaped": true
+  },
+  "verdict": "contract_met"
+}

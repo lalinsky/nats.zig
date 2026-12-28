@@ -1,0 +1,216 @@
+[0Kconnection.test.audit fault worker .. (nats/debug): Manager loop started
+(nats/debug): Connecting to server: 127.0.0.1:58683 (1 retries)
+(nats/debug): Reader loop started
+(nats/debug): Handshake state: .waiting_for_info
+(nats/debug): Flusher loop started
+(nats/debug): Read 400 bytes: INFO {"server_id":"NCXGXLPD6LCXXUMMJJEKPG7FSC3EKGNQGEA4EBUVIEUOXSFYZELQLNY2","server_name":"NCXGXLPD6LCXXUMMJJEKPG7FSC3EKGNQGEA4EBUVIEUOXSFYZELQLNY2","version":"2.15.4","proto":1,"go":"go1.27.5","host":"127.0.0.1","port":58680,"headers":true,"max_payload":2097152,"jetstream":true,"client_id":6,"client_ip":"127.0.0.1","api_lvl":5,"xkey":"XDVRIZYTN2YN4TY6XDEW7Y5M3LTLUTD6D757CA2WKZAWFGOMOOKFCHPJ"} 
+
+(nats/debug): Received INFO: {"server_id":"NCXGXLPD6LCXXUMMJJEKPG7FSC3EKGNQGEA4EBUVIEUOXSFYZELQLNY2","server_name":"NCXGXLPD6LCXXUMMJJEKPG7FSC3EKGNQGEA4EBUVIEUOXSFYZELQLNY2","version":"2.15.4","proto":1,"go":"go1.27.5","host":"127.0.0.1","port":58680,"headers":true,"max_payload":2097152,"jetstream":true,"client_id":6,"client_ip":"127.0.0.1","api_lvl":5,"xkey":"XDVRIZYTN2YN4TY6XDEW7Y5M3LTLUTD6D757CA2WKZAWFGOMOOKFCHPJ"} 
+(nats/debug): Parsed server info: id=NCXGXLPD6LCXXUMMJJEKPG7FSC3EKGNQGEA4EBUVIEUOXSFYZELQLNY2, version=2.15.4 (2.15.4), max_payload=2097152, headers=true
+(nats/debug): Sent CONNECT+PING during handshake
+(nats/debug): Handshake: sent CONNECT+PING, waiting for PONG
+(nats/debug): Handshake state: .waiting_for_pong
+(nats/debug): Read 6 bytes: PONG
+
+(nats/debug): Handshake completed successfully
+(nats/debug): Re-establishing subscriptions
+(nats/debug): Read 442 bytes: INFO {"server_id":"NCXGXLPD6LCXXUMMJJEKPG7FSC3EKGNQGEA4EBUVIEUOXSFYZELQLNY2","server_name":"NCXGXLPD6LCXXUMMJJEKPG7FSC3EKGNQGEA4EBUVIEUOXSFYZELQLNY2","version":"2.15.4","proto":1,"go":"go1.27.5","host":"127.0.0.1","port":58680,"headers":true,"max_payload":2097152,"jetstream":true,"client_id":6,"client_ip":"127.0.0.1","connect_info":true,"remote_account":"$G","api_lvl":5,"xkey":"XDVRIZYTN2YN4TY6XDEW7Y5M3LTLUTD6D757CA2WKZAWFGOMOOKFCHPJ"} 
+
+(nats/debug): Received INFO: {"server_id":"NCXGXLPD6LCXXUMMJJEKPG7FSC3EKGNQGEA4EBUVIEUOXSFYZELQLNY2","server_name":"NCXGXLPD6LCXXUMMJJEKPG7FSC3EKGNQGEA4EBUVIEUOXSFYZELQLNY2","version":"2.15.4","proto":1,"go":"go1.27.5","host":"127.0.0.1","port":58680,"headers":true,"max_payload":2097152,"jetstream":true,"client_id":6,"client_ip":"127.0.0.1","connect_info":true,"remote_account":"$G","api_lvl":5,"xkey":"XDVRIZYTN2YN4TY6XDEW7Y5M3LTLUTD6D757CA2WKZAWFGOMOOKFCHPJ"} 
+(nats/debug): Connected successfully
+(nats/debug): Connected successfully to nats://127.0.0.1:58683
+AUDIT CONNECTED
+(nats/debug): Parsed server info: id=NCXGXLPD6LCXXUMMJJEKPG7FSC3EKGNQGEA4EBUVIEUOXSFYZELQLNY2, version=2.15.4 (2.15.4), max_payload=2097152, headers=true
+(nats/debug): Subscribed to audit.data with sid 1 (sync)
+(nats/debug): Sent PING with ping_id=1, waiting for PONG
+(nats/debug): Read 6 bytes: PONG
+
+(nats/debug): Received PONG for ping_id=1
+(nats/debug): Flush completed, received PONG for ping_id=1
+AUDIT READY
+(nats/debug): Read 23 bytes: MSG audit.data 1 1
+x
+
+(nats/debug): Delivering message to subscription 1: x
+(nats/debug): Read 391 bytes: MSG audit.data 1 1
+x
+MSG audit.data 1 1
+x
+MSG audit.data 1 1
+x
+MSG audit.data 1 1
+x
+MSG audit.data 1 1
+x
+MSG audit.data 1 1
+x
+MSG audit.data 1 1
+x
+MSG audit.data 1 1
+x
+MSG audit.data 1 1
+x
+MSG audit.data 1 1
+x
+MSG audit.data 1 1
+x
+MSG audit.data 1 1
+x
+MSG audit.data 1 1
+x
+MSG audit.data 1 1
+x
+MSG audit.data 1 1
+x
+MSG audit.data 1 1
+x
+MSG audit.data 1 1
+x
+
+(nats/debug): Delivering message to subscription 1: x
+(nats/debug): Delivering message to subscription 1: x
+(nats/debug): Delivering message to subscription 1: x
+(nats/debug): Delivering message to subscription 1: x
+(nats/debug): Delivering message to subscription 1: x
+(nats/debug): Delivering message to subscription 1: x
+(nats/debug): Delivering message to subscription 1: x
+(nats/warn): Slow consumer, messages dropped for subscription 1 (audit.data)
+(nats/debug): Read 322 bytes: MSG audit.data 1 1
+x
+MSG audit.data 1 1
+x
+MSG audit.data 1 1
+x
+MSG audit.data 1 1
+x
+MSG audit.data 1 1
+x
+MSG audit.data 1 1
+x
+MSG audit.data 1 1
+x
+MSG audit.data 1 1
+x
+MSG audit.data 1 1
+x
+MSG audit.data 1 1
+x
+MSG audit.data 1 1
+x
+MSG audit.data 1 1
+x
+MSG audit.data 1 1
+x
+MSG audit.data 1 1
+x
+
+(nats/debug): Read 736 bytes: MSG audit.data 1 1
+x
+MSG audit.data 1 1
+x
+MSG audit.data 1 1
+x
+MSG audit.data 1 1
+x
+MSG audit.data 1 1
+x
+MSG audit.data 1 1
+x
+MSG audit.data 1 1
+x
+MSG audit.data 1 1
+x
+MSG audit.data 1 1
+x
+MSG audit.data 1 1
+x
+MSG audit.data 1 1
+x
+MSG audit.data 1 1
+x
+MSG audit.data 1 1
+x
+MSG audit.data 1 1
+x
+MSG audit.data 1 1
+x
+MSG audit.data 1 1
+x
+MSG audit.data 1 1
+x
+MSG audit.data 1 1
+x
+MSG audit.data 1 1
+x
+MSG audit.data 1 1
+x
+MSG audit.data 1 1
+x
+MSG audit.data 1 1
+x
+MSG audit.data 1 1
+x
+MSG audit.data 1 1
+x
+MSG audit.data 1 1
+x
+MSG audit.data 1 1
+x
+MSG audit.data 1 1
+x
+MSG audit.data 1 1
+x
+MSG audit.data 1 1
+x
+MSG audit.data 1 1
+x
+MSG audit.data 1 1
+x
+MSG audit.data 1 1
+x
+
+(nats/debug): Read 6 bytes: PONG
+
+(nats/debug): Received PONG for ping_id=2
+(nats/debug): Read 6 bytes: PONG
+
+(nats/debug): Received PONG for ping_id=3
+(nats/debug): Read 6 bytes: PONG
+
+(nats/debug): Received PONG for ping_id=4
+(nats/debug): Read 6 bytes: PONG
+
+(nats/debug): Received PONG for ping_id=5
+(nats/debug): Read 6 bytes: PONG
+
+(nats/debug): Received PONG for ping_id=6
+AUDIT RECEIVE_ERROR SlowConsumer
+AUDIT MESSAGE 1 BYTES 1 HEADER - DATA x
+AUDIT MESSAGE 2 BYTES 1 HEADER - DATA x
+AUDIT MESSAGE 3 BYTES 1 HEADER - DATA x
+AUDIT MESSAGE 4 BYTES 1 HEADER - DATA x
+AUDIT MESSAGE 5 BYTES 1 HEADER - DATA x
+AUDIT MESSAGE 6 BYTES 1 HEADER - DATA x
+AUDIT MESSAGE 7 BYTES 1 HEADER - DATA x
+(nats/debug): Read 6 bytes: PONG
+
+(nats/debug): Received PONG for ping_id=7
+AUDIT MESSAGE 8 BYTES 1 HEADER - DATA x
+(nats/debug): Read 6 bytes: PONG
+
+(nats/debug): Received PONG for ping_id=8
+AUDIT RECEIVE_ERROR Timeout
+AUDIT RECEIVED 8 DROPPED 56 LOSS_ERRORS 1
+(nats/debug): Unsubscribed from audit.data with sid 1
+(nats/debug): Closing connection
+(nats/debug): Flusher loop stopped
+(nats/debug): Reader loop exited
+(nats/debug): Disconnected
+(nats/debug): Manager loop exited
+[32mOK[0m (812.24ms)
+[32m
+1 of 1 test passed
+[0m
+Slowest 1 test: 
+  812.24ms	connection.test.audit fault worker
+

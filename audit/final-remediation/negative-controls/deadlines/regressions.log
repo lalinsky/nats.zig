@@ -1,0 +1,72 @@
+[0Kconnection.test.deadline initial connect cancels stalled DNS and IP dialing .. [31mFAIL[0m (3001.31ms)
+================================================================================
+[31m"connection.test.deadline initial connect cancels stalled DNS and IP dialing" - TestUnexpectedResult
+[0mTest output:
+(nats/debug): Manager loop started
+(nats/debug): Connecting to server: 127.0.0.1:4222 (1 retries)
+(nats/info): Connection failed: error.ConnectionRefused
+(nats/debug): Manager loop exited
+(nats/debug): Closing connection
+(nats/debug): Closing connection
+(nats/debug): Closing connection
+================================================================================
+/Users/nevendrean/.zvm/0.17.1/lib/std/testing.zig:584:14: 0x104edaafb in expect (test)
+    if (!ok) return error.TestUnexpectedResult;
+             ^
+/private/tmp/nats-final-negative-deadlines/src/connection.zig:3677:9: 0x104f94b3f in test.deadline initial connect cancels stalled DNS and IP dialing (test)
+        try std.testing.expect(start.untilNow(io, .awake).nanoseconds < Io.Duration.fromSeconds(1).nanoseconds);
+        ^
+connection.test.deadline request and requestMany include full write admission .. [31mFAIL[0m (2003.31ms)
+================================================================================
+[31m"connection.test.deadline request and requestMany include full write admission" - TestUnexpectedResult
+[0mTest output:
+(nats/debug): Subscribed to _INBOX.9LG1QITS7SYCLALFWL1FOB.* with sid 1 (async)
+(nats/debug): Initialized response manager with prefix: _INBOX.9LG1QITS7SYCLALFWL1FOB., wildcard: _INBOX.9LG1QITS7SYCLALFWL1FOB.*
+(nats/debug): Handler fiber started for subscription 1
+(nats/debug): Published message to blocked with reply _INBOX.9LG1QITS7SYCLALFWL1FOB.0
+(nats/debug): Closing connection
+(nats/debug): Subscription 1 queue closed, stopping handler
+(nats/debug): Handler fiber stopped for subscription 1
+(nats/debug): connection already closed; UNSUB for sid 1 not sent (the server drops it anyway)
+(nats/debug): Unsubscribed from _INBOX.9LG1QITS7SYCLALFWL1FOB.* with sid 1
+================================================================================
+/Users/nevendrean/.zvm/0.17.1/lib/std/testing.zig:584:14: 0x104edaafb in expect (test)
+    if (!ok) return error.TestUnexpectedResult;
+             ^
+/private/tmp/nats-final-negative-deadlines/src/connection.zig:3703:9: 0x104f9427f in test.deadline request and requestMany include full write admission (test)
+        try std.testing.expect(start.untilNow(io, .awake).nanoseconds < Io.Duration.fromSeconds(1).nanoseconds);
+        ^
+connection.test.deadline flush includes reconnect wait before sending its ping .. expected error.Timeout, found error.ConnectionClosed
+[31mFAIL[0m (2000.61ms)
+================================================================================
+[31m"connection.test.deadline flush includes reconnect wait before sending its ping" - TestUnexpectedError
+[0mTest output:
+(nats/debug): Closing connection
+(nats/debug): Flush skipped, no longer connected
+(nats/debug): Closing connection
+================================================================================
+/private/tmp/nats-final-negative-deadlines/src/connection.zig:1368:17: 0x104cd653b in flushInternal (test)
+                return error.ConnectionClosed;
+                ^
+/private/tmp/nats-final-negative-deadlines/src/connection.zig:1358:9: 0x104cd69eb in flush (test)
+        return flushInternal(self, deadline);
+        ^
+/Users/nevendrean/.zvm/0.17.1/lib/std/testing.zig:641:13: 0x104f92f77 in expectError__func_3757 (test)
+            return error.TestUnexpectedError;
+            ^
+/private/tmp/nats-final-negative-deadlines/src/connection.zig:3725:5: 0x104f932fb in test.deadline flush includes reconnect wait before sending its ping (test)
+    try std.testing.expectError(error.Timeout, nc.flush());
+    ^
+[31m
+0 of 3 tests passed
+[0m
+Failed tests:
+  connection.test.deadline initial connect cancels stalled DNS and IP dialing
+  connection.test.deadline request and requestMany include full write admission
+  connection.test.deadline flush includes reconnect wait before sending its ping
+
+Slowest 3 tests: 
+  2000.61ms	connection.test.deadline flush includes reconnect wait before sending its ping
+  2003.31ms	connection.test.deadline request and requestMany include full write admission
+  3001.31ms	connection.test.deadline initial connect cancels stalled DNS and IP dialing
+

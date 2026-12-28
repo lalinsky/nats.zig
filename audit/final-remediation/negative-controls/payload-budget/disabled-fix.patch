@@ -1,0 +1,11 @@
+--- src/parser.zig
++++ src/parser.zig
+@@ -568,7 +568,7 @@
+ 
+         // Reject hostile lengths before acquiring a message, duplicating
+         // subjects/replies or allocating the advertised payload.
+-        if (self.limits.max_payload != 0 and total_len > self.limits.max_payload) return error.InboundPayloadTooLarge;
++        if (false) return error.InboundPayloadTooLarge;
+         if (self.limits.max_headers != 0 and hdr_len > self.limits.max_headers) return error.InboundHeadersTooLarge;
+ 
+         var msg = try self.msg_pool.acquire();

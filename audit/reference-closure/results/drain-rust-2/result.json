@@ -1,0 +1,31 @@
+{
+  "scenario": "drain",
+  "client": "rust",
+  "iteration": 2,
+  "revision": "cb32876970b63e55710cc3871e37e48df8eb1f06",
+  "server_version": "2.15.4",
+  "observations": [
+    "AUDIT CONNECTED",
+    "AUDIT RESTORED",
+    "AUDIT READY",
+    "AUDIT RECEIVE_ERROR Ok(None)",
+    "AUDIT RECEIVED 0 DROPPED 0"
+  ],
+  "exit_code": 0,
+  "fault_events": [
+    {
+      "fault": "late_delivery_scheduled_after_unsub",
+      "delay_ms": 150
+    },
+    {
+      "fault": "delayed_pre_unsub_delivery",
+      "delay_ms": 150
+    }
+  ],
+  "elapsed_seconds": 0.285,
+  "cleanup": {
+    "worker_reaped": true,
+    "server_reaped": true
+  },
+  "verdict": "contract_not_met"
+}

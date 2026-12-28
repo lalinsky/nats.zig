@@ -1,0 +1,30 @@
+[54434] 2026/12/27 14:56:36.476790 [INF] Starting nats-server
+[54434] 2026/12/27 14:56:36.476953 [INF]   Version:  2.15.4
+[54434] 2026/12/27 14:56:36.476967 [INF]   Git:      [not set]
+[54434] 2026/12/27 14:56:36.476975 [INF]   Name:     ND2PZ5V2LOSL4MCCA2FXWFXFILLHPXLGWQYLLUZAXDAVMVSKLZ4CGMLD
+[54434] 2026/12/27 14:56:36.476982 [INF]   Node:     Sf7vPdmX
+[54434] 2026/12/27 14:56:36.476988 [INF]   ID:       ND2PZ5V2LOSL4MCCA2FXWFXFILLHPXLGWQYLLUZAXDAVMVSKLZ4CGMLD
+[54434] 2026/12/27 14:56:36.477005 [INF] Using configuration file: /Users/nevendrean/code/zig/nats.zig/audit/faults/results/publish_ack_loss-rust-2/server.conf (sha256:b15dd5becb8f3ee0039c044dbbc3018ece0923461f8ffd2bda776e5bc00674e3)
+[54434] 2026/12/27 14:56:36.477266 [INF] Starting JetStream
+[54434] 2026/12/27 14:56:36.477741 [INF]     _ ___ _____ ___ _____ ___ ___   _   __  __
+[54434] 2026/12/27 14:56:36.477750 [INF]  _ | | __|_   _/ __|_   _| _ \ __| /_\ |  \/  |
+[54434] 2026/12/27 14:56:36.477756 [INF] | || | _|  | | \__ \ | | |   / _| / _ \| |\/| |
+[54434] 2026/12/27 14:56:36.477761 [INF]  \__/|___| |_| |___/ |_| |_|_\___/_/ \_\_|  |_|
+[54434] 2026/12/27 14:56:36.477767 [INF] 
+[54434] 2026/12/27 14:56:36.477772 [INF]          https://docs.nats.io/jetstream
+[54434] 2026/12/27 14:56:36.477777 [INF] 
+[54434] 2026/12/27 14:56:36.477783 [INF] ---------------- JETSTREAM ----------------
+[54434] 2026/12/27 14:56:36.477788 [INF]   Strict:          true
+[54434] 2026/12/27 14:56:36.477794 [INF]   Max Memory:      12.00 GB
+[54434] 2026/12/27 14:56:36.477800 [INF]   Max Storage:     88.09 GB
+[54434] 2026/12/27 14:56:36.477805 [INF]   Store Directory: "/Users/nevendrean/code/zig/nats.zig/audit/faults/results/publish_ack_loss-rust-2/store/jetstream"
+[54434] 2026/12/27 14:56:36.477810 [INF]   API Level:       5
+[54434] 2026/12/27 14:56:36.477816 [INF] -------------------------------------------
+[54434] 2026/12/27 14:56:36.478296 [INF] Took 1.017166ms to start JetStream
+[54434] 2026/12/27 14:56:36.478412 [INF] Listening for client connections on 127.0.0.1:58873
+[54434] 2026/12/27 14:56:36.478442 [INF] Server is ready
+[54434] 2026/12/27 14:56:37.152274 [INF] Trapped "terminated" signal
+[54434] 2026/12/27 14:56:37.153749 [INF] Initiating Shutdown...
+[54434] 2026/12/27 14:56:37.153789 [INF] Initiating JetStream Shutdown...
+[54434] 2026/12/27 14:56:37.154615 [INF] JetStream Shutdown
+[54434] 2026/12/27 14:56:37.154744 [INF] Server Exiting..

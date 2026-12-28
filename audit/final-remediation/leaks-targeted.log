@@ -1,0 +1,57 @@
+[
+  {
+    "case": "payload-declaration",
+    "passed": true,
+    "received": 0,
+    "expected_error": "InboundPayloadTooLarge",
+    "worker_reaped": true
+  },
+  {
+    "case": "headers-declaration",
+    "passed": true,
+    "received": 0,
+    "expected_error": "InboundHeadersTooLarge",
+    "worker_reaped": true
+  },
+  {
+    "case": "fragmented-control",
+    "passed": true,
+    "received": 0,
+    "expected_error": "ControlLineTooLong",
+    "worker_reaped": true
+  },
+  {
+    "case": "payload-at-limit",
+    "passed": true,
+    "received": 1,
+    "expected_error": null,
+    "worker_reaped": true
+  },
+  {
+    "case": "headers-at-limit",
+    "passed": true,
+    "received": 1,
+    "expected_error": null,
+    "worker_reaped": true
+  },
+  {
+    "case": "logging-password",
+    "passed": true,
+    "dummy_secrets_absent": 10,
+    "connection_attempts": [
+      2,
+      2
+    ],
+    "worker_reaped": true
+  },
+  {
+    "case": "logging-token",
+    "passed": true,
+    "dummy_secrets_absent": 10,
+    "connection_attempts": [
+      2,
+      2
+    ],
+    "worker_reaped": true
+  }
+]

@@ -1,0 +1,11 @@
+--- src/connection.zig
++++ src/connection.zig
+@@ -1862,7 +1862,7 @@
+                         // expired — re-enroll") instead of a generic ConnectionClosed.
+                         self.final_auth_error = err;
+                         self.mutex.unlock(self.io);
+-                        log.err("Same authentication error twice from {s}, giving up: {}", .{ server.key, err });
++                        log.err("Same authentication error twice from {s}, giving up: {}", .{ server.parsed_url.full_url, err });
+                         return error.ShouldClose;
+                     }
+                 }

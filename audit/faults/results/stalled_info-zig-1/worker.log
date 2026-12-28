@@ -1,0 +1,21 @@
+[0Kconnection.test.audit fault worker .. (nats/debug): Manager loop started
+(nats/debug): Connecting to server: 127.0.0.1:58275 (1 retries)
+(nats/debug): Reader loop started
+(nats/debug): Handshake state: .waiting_for_info
+(nats/debug): Flusher loop started
+(nats/debug): Handshake state: .waiting_for_info
+(nats/err): Handshake timeout
+(nats/debug): Flusher loop stopped
+(nats/debug): Reader loop exited
+(nats/info): Connection failed: error.Timeout
+(nats/debug): Manager loop exited
+(nats/debug): Closing connection
+AUDIT CONNECT_ERROR Timeout
+(nats/debug): Closing connection
+[32mOK[0m (404.19ms)
+[32m
+1 of 1 test passed
+[0m
+Slowest 1 test: 
+  404.19ms	connection.test.audit fault worker
+

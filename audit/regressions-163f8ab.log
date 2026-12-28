@@ -1,0 +1,114 @@
+[0Kconnection.test.audit publishMsg rejects a reply containing a protocol delimiter .. expected error.InvalidSubject, found void
+[31mFAIL[0m (1.05ms)
+================================================================================
+[31m"connection.test.audit publishMsg rejects a reply containing a protocol delimiter" - TestExpectedError
+[0mTest output:
+(nats/debug): Published message to audit.subject with reply reply
+PING
+(nats/debug): Closing connection
+================================================================================
+/Users/nevendrean/.zvm/0.17.1/lib/std/testing.zig:634:9: 0x1051eef07 in expectError__func_3667 (test)
+        return error.TestExpectedError;
+        ^
+/private/var/folders/dl/cw8t549954s2pb5y8v1x89fc0000gn/T/nats-parser-audit-vvj8hmu6/repo/src/connection.zig:3379:5: 0x1051ef1d7 in test.audit publishMsg rejects a reply containing a protocol delimiter (test)
+    try std.testing.expectError(error.InvalidSubject, connection.publishMsg(&message));
+    ^
+connection.test.audit observation wildcard publish is delegated to server .. [32mOK[0m (0.19ms)
+connection.test.audit drain retains inbound messages before server barrier .. expected 2, found 1
+[31mFAIL[0m (0.56ms)
+================================================================================
+[31m"connection.test.audit drain retains inbound messages before server barrier" - TestExpectedEqual
+[0mTest output:
+(nats/debug): Subscribed to audit.drain with sid 1 (sync)
+(nats/debug): Dropping message for draining subscription 1
+(nats/debug): Subscription 1 drain completed
+(nats/debug): Unsubscribed from audit.drain with sid 1
+(nats/debug): Closing connection
+================================================================================
+/Users/nevendrean/.zvm/0.17.1/lib/std/testing.zig:93:17: 0x10516f513 in expectEqualInner__func_3287 (test)
+                return error.TestExpectedEqual;
+                ^
+/Users/nevendrean/.zvm/0.17.1/lib/std/testing.zig:57:5: 0x1051eec33 in expectEqual (test)
+    return expectEqualInner(T, expected, actual);
+    ^
+/private/var/folders/dl/cw8t549954s2pb5y8v1x89fc0000gn/T/nats-parser-audit-vvj8hmu6/repo/src/connection.zig:3405:5: 0x1051eed0f in test.audit drain retains inbound messages before server barrier (test)
+    try std.testing.expectEqual(@as(u32, 2), sub.pending_msgs.load(.acquire));
+    ^
+parser.test.audit parser waits for complete frame before delivery .. expected 0, found 1
+[31mFAIL[0m (0.22ms)
+================================================================================
+[31m"parser.test.audit parser waits for complete frame before delivery" - TestExpectedEqual
+[0m================================================================================
+/Users/nevendrean/.zvm/0.17.1/lib/std/testing.zig:93:17: 0x10516f513 in expectEqualInner__func_3287 (test)
+                return error.TestExpectedEqual;
+                ^
+/Users/nevendrean/.zvm/0.17.1/lib/std/testing.zig:57:5: 0x10518d94f in expectEqual (test)
+    return expectEqualInner(T, expected, actual);
+    ^
+/private/var/folders/dl/cw8t549954s2pb5y8v1x89fc0000gn/T/nats-parser-audit-vvj8hmu6/repo/src/parser.zig:863:5: 0x10518d9e7 in test.audit parser waits for complete frame before delivery (test)
+    try std.testing.expectEqual(@as(u32, 0), capture.msg_count);
+    ^
+parser.test.audit parser rejects malformed payload trailer .. expected error.InvalidProtocol, found void
+[31mFAIL[0m (0.18ms)
+================================================================================
+[31m"parser.test.audit parser rejects malformed payload trailer" - TestExpectedError
+[0m================================================================================
+/Users/nevendrean/.zvm/0.17.1/lib/std/testing.zig:634:9: 0x10518d1d7 in expectError__func_3393 (test)
+        return error.TestExpectedError;
+        ^
+/private/var/folders/dl/cw8t549954s2pb5y8v1x89fc0000gn/T/nats-parser-audit-vvj8hmu6/repo/src/parser.zig:873:5: 0x10518d7eb in test.audit parser rejects malformed payload trailer (test)
+    try std.testing.expectError(error.InvalidProtocol, parser.parse(&capture, "MSG foo 1 1\r\nxZZ\r\n"));
+    ^
+parser.test.audit parser accepts tab separated arguments .. [31mFAIL[0m (0.02ms)
+================================================================================
+[31m"parser.test.audit parser accepts tab separated arguments" - InvalidProtocol
+[0m================================================================================
+/private/var/folders/dl/cw8t549954s2pb5y8v1x89fc0000gn/T/nats-parser-audit-vvj8hmu6/repo/src/parser.zig:502:45: 0x104f69ef7 in processMsgArgs (test)
+        const sid_str = parts.next() orelse return error.InvalidProtocol;
+                                            ^
+/private/var/folders/dl/cw8t549954s2pb5y8v1x89fc0000gn/T/nats-parser-audit-vvj8hmu6/repo/src/parser.zig:184:29: 0x10518b857 in parse__func_3392 (test)
+                            try self.processMsgArgs(arg_start);
+                            ^
+/private/var/folders/dl/cw8t549954s2pb5y8v1x89fc0000gn/T/nats-parser-audit-vvj8hmu6/repo/src/parser.zig:881:5: 0x10518d573 in test.audit parser accepts tab separated arguments (test)
+    try parser.parse(&capture, "MSG foo\t1\t1\r\nx\r\n");
+    ^
+parser.test.audit parser rejects surplus arguments .. expected error.InvalidProtocol, found void
+[31mFAIL[0m (0.17ms)
+================================================================================
+[31m"parser.test.audit parser rejects surplus arguments" - TestExpectedError
+[0m================================================================================
+/Users/nevendrean/.zvm/0.17.1/lib/std/testing.zig:634:9: 0x10518d1d7 in expectError__func_3393 (test)
+        return error.TestExpectedError;
+        ^
+/private/var/folders/dl/cw8t549954s2pb5y8v1x89fc0000gn/T/nats-parser-audit-vvj8hmu6/repo/src/parser.zig:890:5: 0x10518d43f in test.audit parser rejects surplus arguments (test)
+    try std.testing.expectError(error.InvalidProtocol, parser.parse(&capture, "MSG foo 1 reply 1 surplus\r\nx\r\n"));
+    ^
+parser.test.audit parser preserves payload at every single split .. [32mOK[0m (5.18ms)
+parser.test.audit parser accepts lowercase ping .. [32mOK[0m (0.03ms)
+[31m
+3 of 9 tests passed
+[0m
+Failed tests:
+  connection.test.audit publishMsg rejects a reply containing a protocol delimiter
+  connection.test.audit drain retains inbound messages before server barrier
+  parser.test.audit parser waits for complete frame before delivery
+  parser.test.audit parser rejects malformed payload trailer
+  parser.test.audit parser accepts tab separated arguments
+  parser.test.audit parser rejects surplus arguments
+
+Slowest 5 tests: 
+  0.19ms	connection.test.audit observation wildcard publish is delegated to server
+  0.22ms	parser.test.audit parser waits for complete frame before delivery
+  0.56ms	connection.test.audit drain retains inbound messages before server barrier
+  1.05ms	connection.test.audit publishMsg rejects a reply containing a protocol delimiter
+  5.18ms	parser.test.audit parser preserves payload at every single split
+
+test-unit
++- run test failure
+error: process exited with code 1
+failed command: ./.zig-cache/o/6d7c61526a0a701b4477a5d2a6f55866/test
+
+Build Summary: 2/4 steps succeeded (1 failed)
+test-unit transitive failure
++- run test failure
+

@@ -1,0 +1,6 @@
+{
+  "url": "nats://127.0.0.1:57252",
+  "scenario": "unterminated",
+  "ca": null,
+  "token": null
+}

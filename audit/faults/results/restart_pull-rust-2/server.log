@@ -1,0 +1,63 @@
+[54356] 2026/12/27 14:56:30.927653 [INF] Starting nats-server
+[54356] 2026/12/27 14:56:30.927840 [INF]   Version:  2.15.4
+[54356] 2026/12/27 14:56:30.927854 [INF]   Git:      [not set]
+[54356] 2026/12/27 14:56:30.927861 [INF]   Name:     NCCXTK4NG34UKXNRG52LJIQ5QEUUTN3YWZDJHRSAXVSY5U4KXXQIYR5W
+[54356] 2026/12/27 14:56:30.927876 [INF]   Node:     VzHdbxNL
+[54356] 2026/12/27 14:56:30.927883 [INF]   ID:       NCCXTK4NG34UKXNRG52LJIQ5QEUUTN3YWZDJHRSAXVSY5U4KXXQIYR5W
+[54356] 2026/12/27 14:56:30.927903 [INF] Using configuration file: /Users/nevendrean/code/zig/nats.zig/audit/faults/results/restart_pull-rust-2/server.conf (sha256:dd276b2bf211af18e94a05d6fdfbf19a798b2f683e35a19c69680ae533f8e95f)
+[54356] 2026/12/27 14:56:30.928160 [INF] Starting JetStream
+[54356] 2026/12/27 14:56:30.928656 [INF]     _ ___ _____ ___ _____ ___ ___   _   __  __
+[54356] 2026/12/27 14:56:30.928670 [INF]  _ | | __|_   _/ __|_   _| _ \ __| /_\ |  \/  |
+[54356] 2026/12/27 14:56:30.928677 [INF] | || | _|  | | \__ \ | | |   / _| / _ \| |\/| |
+[54356] 2026/12/27 14:56:30.928683 [INF]  \__/|___| |_| |___/ |_| |_|_\___/_/ \_\_|  |_|
+[54356] 2026/12/27 14:56:30.928690 [INF] 
+[54356] 2026/12/27 14:56:30.928695 [INF]          https://docs.nats.io/jetstream
+[54356] 2026/12/27 14:56:30.928700 [INF] 
+[54356] 2026/12/27 14:56:30.928706 [INF] ---------------- JETSTREAM ----------------
+[54356] 2026/12/27 14:56:30.928711 [INF]   Strict:          true
+[54356] 2026/12/27 14:56:30.928718 [INF]   Max Memory:      12.00 GB
+[54356] 2026/12/27 14:56:30.928723 [INF]   Max Storage:     88.09 GB
+[54356] 2026/12/27 14:56:30.928729 [INF]   Store Directory: "/Users/nevendrean/code/zig/nats.zig/audit/faults/results/restart_pull-rust-2/store/jetstream"
+[54356] 2026/12/27 14:56:30.928739 [INF]   API Level:       5
+[54356] 2026/12/27 14:56:30.928745 [INF] -------------------------------------------
+[54356] 2026/12/27 14:56:30.929203 [INF] Took 1.02575ms to start JetStream
+[54356] 2026/12/27 14:56:30.929305 [INF] Listening for client connections on 127.0.0.1:58772
+[54356] 2026/12/27 14:56:30.929329 [INF] Server is ready
+[54356] 2026/12/27 14:56:31.017795 [INF] Trapped "terminated" signal
+[54356] 2026/12/27 14:56:31.068962 [INF] Initiating Shutdown...
+[54356] 2026/12/27 14:56:31.069008 [INF] Initiating JetStream Shutdown...
+[54356] 2026/12/27 14:56:31.069455 [INF] JetStream Shutdown
+[54356] 2026/12/27 14:56:31.069527 [INF] Server Exiting..
+[54374] 2026/12/27 14:56:31.206901 [INF] Starting nats-server
+[54374] 2026/12/27 14:56:31.207028 [INF]   Version:  2.15.4
+[54374] 2026/12/27 14:56:31.207036 [INF]   Git:      [not set]
+[54374] 2026/12/27 14:56:31.207041 [INF]   Name:     ND6V6O4WCGAPOJYERBQHETKV24FVLNNX6YTZYBE7OGEGCDFEON4VNXZV
+[54374] 2026/12/27 14:56:31.207054 [INF]   Node:     AUipM9cm
+[54374] 2026/12/27 14:56:31.207058 [INF]   ID:       ND6V6O4WCGAPOJYERBQHETKV24FVLNNX6YTZYBE7OGEGCDFEON4VNXZV
+[54374] 2026/12/27 14:56:31.207074 [INF] Using configuration file: /Users/nevendrean/code/zig/nats.zig/audit/faults/results/restart_pull-rust-2/server.conf (sha256:dd276b2bf211af18e94a05d6fdfbf19a798b2f683e35a19c69680ae533f8e95f)
+[54374] 2026/12/27 14:56:31.207282 [INF] Starting JetStream
+[54374] 2026/12/27 14:56:31.207530 [INF]     _ ___ _____ ___ _____ ___ ___   _   __  __
+[54374] 2026/12/27 14:56:31.207537 [INF]  _ | | __|_   _/ __|_   _| _ \ __| /_\ |  \/  |
+[54374] 2026/12/27 14:56:31.207542 [INF] | || | _|  | | \__ \ | | |   / _| / _ \| |\/| |
+[54374] 2026/12/27 14:56:31.207546 [INF]  \__/|___| |_| |___/ |_| |_|_\___/_/ \_\_|  |_|
+[54374] 2026/12/27 14:56:31.207550 [INF] 
+[54374] 2026/12/27 14:56:31.207554 [INF]          https://docs.nats.io/jetstream
+[54374] 2026/12/27 14:56:31.207557 [INF] 
+[54374] 2026/12/27 14:56:31.207561 [INF] ---------------- JETSTREAM ----------------
+[54374] 2026/12/27 14:56:31.207565 [INF]   Strict:          true
+[54374] 2026/12/27 14:56:31.207570 [INF]   Max Memory:      12.00 GB
+[54374] 2026/12/27 14:56:31.207574 [INF]   Max Storage:     88.09 GB
+[54374] 2026/12/27 14:56:31.207578 [INF]   Store Directory: "/Users/nevendrean/code/zig/nats.zig/audit/faults/results/restart_pull-rust-2/store/jetstream"
+[54374] 2026/12/27 14:56:31.207598 [INF]   API Level:       5
+[54374] 2026/12/27 14:56:31.207602 [INF] -------------------------------------------
+[54374] 2026/12/27 14:56:31.207991 [INF]   Starting restore for stream '$G > AUDIT'
+[54374] 2026/12/27 14:56:31.208358 [INF]   Restored 0 messages for stream '$G > AUDIT' in 0s
+[54374] 2026/12/27 14:56:31.208419 [INF]   Recovering 1 consumers for stream - '$G > AUDIT'
+[54374] 2026/12/27 14:56:31.208858 [INF] Took 1.565417ms to start JetStream
+[54374] 2026/12/27 14:56:31.208915 [INF] Listening for client connections on 127.0.0.1:58772
+[54374] 2026/12/27 14:56:31.208930 [INF] Server is ready
+[54374] 2026/12/27 14:56:31.426567 [INF] Trapped "terminated" signal
+[54374] 2026/12/27 14:56:31.426981 [INF] Initiating Shutdown...
+[54374] 2026/12/27 14:56:31.427086 [INF] Initiating JetStream Shutdown...
+[54374] 2026/12/27 14:56:31.428436 [INF] JetStream Shutdown
+[54374] 2026/12/27 14:56:31.428648 [INF] Server Exiting..

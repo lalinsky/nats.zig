@@ -1,0 +1,3536 @@
+[
+  {
+    "scenario": "fragmented",
+    "client": "zig",
+    "iteration": 1,
+    "revision": "693f9dd1949b0ed3e79e250489371c67ee6f03ab+patch-sha256:28959e03928c02f911517c23acc3de7b2c8b5bfc4f1484bf00660c5c7ed56330",
+    "server_version": "2.15.4",
+    "observations": [
+      "AUDIT CONNECTED",
+      "AUDIT READY",
+      "AUDIT MESSAGE 1 BYTES 1 HEADER - DATA 0",
+      "AUDIT MESSAGE 2 BYTES 1 HEADER yes DATA 1",
+      "AUDIT MESSAGE 3 BYTES 1 HEADER - DATA 2",
+      "AUDIT MESSAGE 4 BYTES 1 HEADER yes DATA 3",
+      "AUDIT MESSAGE 5 BYTES 1 HEADER - DATA 4",
+      "AUDIT MESSAGE 6 BYTES 1 HEADER yes DATA 5",
+      "AUDIT MESSAGE 7 BYTES 1 HEADER - DATA 6",
+      "AUDIT MESSAGE 8 BYTES 1 HEADER yes DATA 7",
+      "AUDIT MESSAGE 9 BYTES 1 HEADER - DATA 8",
+      "AUDIT MESSAGE 10 BYTES 1 HEADER yes DATA 9",
+      "AUDIT MESSAGE 11 BYTES 2 HEADER - DATA 10",
+      "AUDIT MESSAGE 12 BYTES 2 HEADER yes DATA 11",
+      "AUDIT MESSAGE 13 BYTES 2 HEADER - DATA 12",
+      "AUDIT MESSAGE 14 BYTES 2 HEADER yes DATA 13",
+      "AUDIT MESSAGE 15 BYTES 2 HEADER - DATA 14",
+      "AUDIT MESSAGE 16 BYTES 2 HEADER yes DATA 15",
+      "AUDIT MESSAGE 17 BYTES 2 HEADER - DATA 16",
+      "AUDIT MESSAGE 18 BYTES 2 HEADER yes DATA 17",
+      "AUDIT MESSAGE 19 BYTES 2 HEADER - DATA 18",
+      "AUDIT MESSAGE 20 BYTES 2 HEADER yes DATA 19",
+      "AUDIT RECEIVE_ERROR Timeout",
+      "AUDIT RECEIVED 20 DROPPED 0 LOSS_ERRORS 0"
+    ],
+    "exit_code": 0,
+    "fault_events": [
+      {
+        "fault": "seeded_fragmentation",
+        "seed": 163,
+        "messages": 20
+      }
+    ],
+    "elapsed_seconds": 0.253,
+    "cleanup": {
+      "worker_reaped": true,
+      "server_reaped": true
+    },
+    "verdict": "contract_met"
+  },
+  {
+    "scenario": "empty",
+    "client": "zig",
+    "iteration": 1,
+    "revision": "693f9dd1949b0ed3e79e250489371c67ee6f03ab+patch-sha256:28959e03928c02f911517c23acc3de7b2c8b5bfc4f1484bf00660c5c7ed56330",
+    "server_version": "2.15.4",
+    "observations": [
+      "AUDIT CONNECTED",
+      "AUDIT READY",
+      "AUDIT MESSAGE 1 BYTES 0 HEADER - DATA ",
+      "AUDIT RECEIVE_ERROR Timeout",
+      "AUDIT RECEIVED 1 DROPPED 0 LOSS_ERRORS 0"
+    ],
+    "exit_code": 0,
+    "fault_events": [],
+    "elapsed_seconds": 0.225,
+    "cleanup": {
+      "worker_reaped": true,
+      "server_reaped": true
+    },
+    "verdict": "contract_met"
+  },
+  {
+    "scenario": "early_delivery",
+    "client": "zig",
+    "iteration": 1,
+    "revision": "693f9dd1949b0ed3e79e250489371c67ee6f03ab+patch-sha256:28959e03928c02f911517c23acc3de7b2c8b5bfc4f1484bf00660c5c7ed56330",
+    "server_version": "2.15.4",
+    "observations": [
+      "AUDIT CONNECTED",
+      "AUDIT READY",
+      "AUDIT RECEIVE_ERROR ConnectionClosed",
+      "AUDIT RECEIVED 0 DROPPED 0 LOSS_ERRORS 0"
+    ],
+    "exit_code": 0,
+    "fault_events": [
+      {
+        "fault": "EOF_before_trailer"
+      }
+    ],
+    "elapsed_seconds": 0.175,
+    "cleanup": {
+      "worker_reaped": true,
+      "server_reaped": true
+    },
+    "verdict": "contract_met"
+  },
+  {
+    "scenario": "truncated",
+    "client": "zig",
+    "iteration": 1,
+    "revision": "693f9dd1949b0ed3e79e250489371c67ee6f03ab+patch-sha256:28959e03928c02f911517c23acc3de7b2c8b5bfc4f1484bf00660c5c7ed56330",
+    "server_version": "2.15.4",
+    "observations": [
+      "AUDIT CONNECTED",
+      "AUDIT READY",
+      "AUDIT RECEIVE_ERROR ConnectionClosed",
+      "AUDIT RECEIVED 0 DROPPED 0 LOSS_ERRORS 0"
+    ],
+    "exit_code": 0,
+    "fault_events": [
+      {
+        "fault": "EOF_in_body"
+      }
+    ],
+    "elapsed_seconds": 0.129,
+    "cleanup": {
+      "worker_reaped": true,
+      "server_reaped": true
+    },
+    "verdict": "contract_met"
+  },
+  {
+    "scenario": "malformed_trailer",
+    "client": "zig",
+    "iteration": 1,
+    "revision": "693f9dd1949b0ed3e79e250489371c67ee6f03ab+patch-sha256:28959e03928c02f911517c23acc3de7b2c8b5bfc4f1484bf00660c5c7ed56330",
+    "server_version": "2.15.4",
+    "observations": [
+      "AUDIT CONNECTED",
+      "AUDIT READY",
+      "AUDIT RECEIVE_ERROR ConnectionClosed",
+      "AUDIT RECEIVED 0 DROPPED 0 LOSS_ERRORS 0"
+    ],
+    "exit_code": 0,
+    "fault_events": [
+      {
+        "fault": "invalid_trailer"
+      }
+    ],
+    "elapsed_seconds": 0.022,
+    "cleanup": {
+      "worker_reaped": true,
+      "server_reaped": true
+    },
+    "verdict": "contract_met"
+  },
+  {
+    "scenario": "surplus",
+    "client": "zig",
+    "iteration": 1,
+    "revision": "693f9dd1949b0ed3e79e250489371c67ee6f03ab+patch-sha256:28959e03928c02f911517c23acc3de7b2c8b5bfc4f1484bf00660c5c7ed56330",
+    "server_version": "2.15.4",
+    "observations": [
+      "AUDIT CONNECTED",
+      "AUDIT READY",
+      "AUDIT RECEIVE_ERROR ConnectionClosed",
+      "AUDIT RECEIVED 0 DROPPED 0 LOSS_ERRORS 0"
+    ],
+    "exit_code": 0,
+    "fault_events": [],
+    "elapsed_seconds": 0.024,
+    "cleanup": {
+      "worker_reaped": true,
+      "server_reaped": true
+    },
+    "verdict": "contract_met"
+  },
+  {
+    "scenario": "tabs",
+    "client": "zig",
+    "iteration": 1,
+    "revision": "693f9dd1949b0ed3e79e250489371c67ee6f03ab+patch-sha256:28959e03928c02f911517c23acc3de7b2c8b5bfc4f1484bf00660c5c7ed56330",
+    "server_version": "2.15.4",
+    "observations": [
+      "AUDIT CONNECTED",
+      "AUDIT READY",
+      "AUDIT MESSAGE 1 BYTES 1 HEADER - DATA x",
+      "AUDIT RECEIVE_ERROR Timeout",
+      "AUDIT RECEIVED 1 DROPPED 0 LOSS_ERRORS 0"
+    ],
+    "exit_code": 0,
+    "fault_events": [],
+    "elapsed_seconds": 0.224,
+    "cleanup": {
+      "worker_reaped": true,
+      "server_reaped": true
+    },
+    "verdict": "contract_met"
+  },
+  {
+    "scenario": "lowercase",
+    "client": "zig",
+    "iteration": 1,
+    "revision": "693f9dd1949b0ed3e79e250489371c67ee6f03ab+patch-sha256:28959e03928c02f911517c23acc3de7b2c8b5bfc4f1484bf00660c5c7ed56330",
+    "server_version": "2.15.4",
+    "observations": [
+      "AUDIT CONNECTED",
+      "AUDIT READY",
+      "AUDIT MESSAGE 1 BYTES 1 HEADER - DATA x",
+      "AUDIT RECEIVE_ERROR Timeout",
+      "AUDIT RECEIVED 1 DROPPED 0 LOSS_ERRORS 0"
+    ],
+    "exit_code": 0,
+    "fault_events": [],
+    "elapsed_seconds": 0.266,
+    "cleanup": {
+      "worker_reaped": true,
+      "server_reaped": true
+    },
+    "verdict": "contract_met"
+  },
+  {
+    "scenario": "header_length",
+    "client": "zig",
+    "iteration": 1,
+    "revision": "693f9dd1949b0ed3e79e250489371c67ee6f03ab+patch-sha256:28959e03928c02f911517c23acc3de7b2c8b5bfc4f1484bf00660c5c7ed56330",
+    "server_version": "2.15.4",
+    "observations": [
+      "AUDIT CONNECTED",
+      "AUDIT READY",
+      "AUDIT RECEIVE_ERROR ConnectionClosed",
+      "AUDIT RECEIVED 0 DROPPED 0 LOSS_ERRORS 0"
+    ],
+    "exit_code": 0,
+    "fault_events": [],
+    "elapsed_seconds": 0.024,
+    "cleanup": {
+      "worker_reaped": true,
+      "server_reaped": true
+    },
+    "verdict": "contract_met"
+  },
+  {
+    "scenario": "overflow",
+    "client": "zig",
+    "iteration": 1,
+    "revision": "693f9dd1949b0ed3e79e250489371c67ee6f03ab+patch-sha256:28959e03928c02f911517c23acc3de7b2c8b5bfc4f1484bf00660c5c7ed56330",
+    "server_version": "2.15.4",
+    "observations": [
+      "AUDIT CONNECTED",
+      "AUDIT READY",
+      "AUDIT RECEIVE_ERROR ConnectionClosed",
+      "AUDIT RECEIVED 0 DROPPED 0 LOSS_ERRORS 0"
+    ],
+    "exit_code": 0,
+    "fault_events": [],
+    "elapsed_seconds": 0.023,
+    "cleanup": {
+      "worker_reaped": true,
+      "server_reaped": true
+    },
+    "verdict": "contract_met"
+  },
+  {
+    "scenario": "unterminated",
+    "client": "zig",
+    "iteration": 1,
+    "revision": "693f9dd1949b0ed3e79e250489371c67ee6f03ab+patch-sha256:28959e03928c02f911517c23acc3de7b2c8b5bfc4f1484bf00660c5c7ed56330",
+    "server_version": "2.15.4",
+    "observations": [
+      "AUDIT CONNECTED",
+      "AUDIT READY",
+      "AUDIT RECEIVE_ERROR ConnectionClosed",
+      "AUDIT RECEIVED 0 DROPPED 0 LOSS_ERRORS 0"
+    ],
+    "exit_code": 0,
+    "fault_events": [],
+    "elapsed_seconds": 0.124,
+    "cleanup": {
+      "worker_reaped": true,
+      "server_reaped": true
+    },
+    "verdict": "contract_met"
+  },
+  {
+    "scenario": "drain",
+    "client": "zig",
+    "iteration": 1,
+    "revision": "693f9dd1949b0ed3e79e250489371c67ee6f03ab+patch-sha256:28959e03928c02f911517c23acc3de7b2c8b5bfc4f1484bf00660c5c7ed56330",
+    "server_version": "2.15.4",
+    "observations": [
+      "AUDIT CONNECTED",
+      "AUDIT READY",
+      "AUDIT MESSAGE 1 BYTES 1 HEADER - DATA x",
+      "AUDIT RECEIVE_ERROR ConnectionClosed",
+      "AUDIT RECEIVED 1 DROPPED 0 LOSS_ERRORS 0"
+    ],
+    "exit_code": 0,
+    "fault_events": [
+      {
+        "fault": "late_delivery_scheduled_after_unsub",
+        "delay_ms": 150
+      },
+      {
+        "fault": "delayed_pre_unsub_delivery",
+        "delay_ms": 150
+      }
+    ],
+    "elapsed_seconds": 0.377,
+    "cleanup": {
+      "worker_reaped": true,
+      "server_reaped": true
+    },
+    "verdict": "contract_met"
+  },
+  {
+    "scenario": "blackhole",
+    "client": "zig",
+    "iteration": 1,
+    "revision": "693f9dd1949b0ed3e79e250489371c67ee6f03ab+patch-sha256:28959e03928c02f911517c23acc3de7b2c8b5bfc4f1484bf00660c5c7ed56330",
+    "server_version": "2.15.4",
+    "observations": [
+      "AUDIT CONNECTED",
+      "AUDIT READY",
+      "AUDIT STATUS connection_failed"
+    ],
+    "exit_code": 0,
+    "fault_events": [
+      {
+        "fault": "withheld_pong"
+      },
+      {
+        "fault": "withheld_pong"
+      }
+    ],
+    "elapsed_seconds": 0.818,
+    "cleanup": {
+      "worker_reaped": true,
+      "server_reaped": true
+    },
+    "verdict": "contract_met"
+  },
+  {
+    "scenario": "backpressure",
+    "client": "zig",
+    "iteration": 1,
+    "revision": "693f9dd1949b0ed3e79e250489371c67ee6f03ab+patch-sha256:28959e03928c02f911517c23acc3de7b2c8b5bfc4f1484bf00660c5c7ed56330",
+    "server_version": "2.15.4",
+    "observations": [
+      "AUDIT CONNECTED",
+      "AUDIT PRESSURE_ACCEPTED 4",
+      "AUDIT CLOSED_UNDER_PRESSURE"
+    ],
+    "exit_code": 0,
+    "fault_events": [],
+    "elapsed_seconds": 0.531,
+    "cleanup": {
+      "worker_reaped": true,
+      "server_reaped": true
+    },
+    "verdict": "contract_met"
+  },
+  {
+    "scenario": "stalled_info",
+    "client": "zig",
+    "iteration": 1,
+    "revision": "693f9dd1949b0ed3e79e250489371c67ee6f03ab+patch-sha256:28959e03928c02f911517c23acc3de7b2c8b5bfc4f1484bf00660c5c7ed56330",
+    "server_version": "2.15.4",
+    "observations": [
+      "AUDIT CONNECT_ERROR Timeout"
+    ],
+    "exit_code": 0,
+    "fault_events": [],
+    "elapsed_seconds": 0.417,
+    "cleanup": {
+      "worker_reaped": true,
+      "server_reaped": true
+    },
+    "verdict": "contract_met"
+  },
+  {
+    "scenario": "stalled_pong",
+    "client": "zig",
+    "iteration": 1,
+    "revision": "693f9dd1949b0ed3e79e250489371c67ee6f03ab+patch-sha256:28959e03928c02f911517c23acc3de7b2c8b5bfc4f1484bf00660c5c7ed56330",
+    "server_version": "2.15.4",
+    "observations": [
+      "AUDIT CONNECT_ERROR Timeout"
+    ],
+    "exit_code": 0,
+    "fault_events": [],
+    "elapsed_seconds": 0.417,
+    "cleanup": {
+      "worker_reaped": true,
+      "server_reaped": true
+    },
+    "verdict": "contract_met"
+  },
+  {
+    "scenario": "concurrent",
+    "client": "zig",
+    "iteration": 1,
+    "revision": "693f9dd1949b0ed3e79e250489371c67ee6f03ab+patch-sha256:28959e03928c02f911517c23acc3de7b2c8b5bfc4f1484bf00660c5c7ed56330",
+    "server_version": "2.15.4",
+    "observations": [
+      "AUDIT CONNECTED",
+      "AUDIT COMPLETED 80"
+    ],
+    "exit_code": 0,
+    "echo_replies": 80,
+    "fault_events": [],
+    "server_config": "listen: 127.0.0.1:64942\nmax_payload: 2097152\njetstream { store_dir: \"/Users/nevendrean/code/zig/nats.zig/audit/parser-remediation/results/concurrent-zig-1/store\" }\n",
+    "elapsed_seconds": 0.262,
+    "cleanup": {
+      "worker_reaped": true,
+      "server_reaped": true
+    },
+    "verdict": "contract_met"
+  },
+  {
+    "scenario": "cancel",
+    "client": "zig",
+    "iteration": 1,
+    "revision": "693f9dd1949b0ed3e79e250489371c67ee6f03ab+patch-sha256:28959e03928c02f911517c23acc3de7b2c8b5bfc4f1484bf00660c5c7ed56330",
+    "server_version": "2.15.4",
+    "observations": [
+      "AUDIT CONNECTED",
+      "AUDIT CANCELED 20 PENDING 0"
+    ],
+    "exit_code": 0,
+    "echo_replies": 1,
+    "fault_events": [],
+    "server_config": "listen: 127.0.0.1:64950\nmax_payload: 2097152\njetstream { store_dir: \"/Users/nevendrean/code/zig/nats.zig/audit/parser-remediation/results/cancel-zig-1/store\" }\n",
+    "elapsed_seconds": 0.439,
+    "cleanup": {
+      "worker_reaped": true,
+      "server_reaped": true
+    },
+    "verdict": "contract_met"
+  },
+  {
+    "scenario": "slow",
+    "client": "zig",
+    "iteration": 1,
+    "revision": "693f9dd1949b0ed3e79e250489371c67ee6f03ab+patch-sha256:28959e03928c02f911517c23acc3de7b2c8b5bfc4f1484bf00660c5c7ed56330",
+    "server_version": "2.15.4",
+    "observations": [
+      "AUDIT CONNECTED",
+      "AUDIT READY",
+      "AUDIT RECEIVE_ERROR SlowConsumer",
+      "AUDIT MESSAGE 1 BYTES 1 HEADER - DATA x",
+      "AUDIT MESSAGE 2 BYTES 1 HEADER - DATA x",
+      "AUDIT MESSAGE 3 BYTES 1 HEADER - DATA x",
+      "AUDIT MESSAGE 4 BYTES 1 HEADER - DATA x",
+      "AUDIT MESSAGE 5 BYTES 1 HEADER - DATA x",
+      "AUDIT MESSAGE 6 BYTES 1 HEADER - DATA x",
+      "AUDIT MESSAGE 7 BYTES 1 HEADER - DATA x",
+      "AUDIT MESSAGE 8 BYTES 1 HEADER - DATA x",
+      "AUDIT RECEIVE_ERROR Timeout",
+      "AUDIT RECEIVED 8 DROPPED 56 LOSS_ERRORS 1"
+    ],
+    "exit_code": 0,
+    "fault_events": [],
+    "server_config": "listen: 127.0.0.1:64957\nmax_payload: 2097152\njetstream { store_dir: \"/Users/nevendrean/code/zig/nats.zig/audit/parser-remediation/results/slow-zig-1/store\" }\n",
+    "elapsed_seconds": 0.845,
+    "cleanup": {
+      "worker_reaped": true,
+      "server_reaped": true
+    },
+    "verdict": "contract_met"
+  },
+  {
+    "scenario": "restart_core",
+    "client": "zig",
+    "iteration": 1,
+    "revision": "693f9dd1949b0ed3e79e250489371c67ee6f03ab+patch-sha256:28959e03928c02f911517c23acc3de7b2c8b5bfc4f1484bf00660c5c7ed56330",
+    "server_version": "2.15.4",
+    "observations": [
+      "AUDIT CONNECTED",
+      "AUDIT READY",
+      "AUDIT FIRST before",
+      "AUDIT RESTORED",
+      "AUDIT SECOND after"
+    ],
+    "exit_code": 0,
+    "fault_events": [],
+    "server_config": "listen: 127.0.0.1:64976\nmax_payload: 2097152\njetstream { store_dir: \"/Users/nevendrean/code/zig/nats.zig/audit/parser-remediation/results/restart_core-zig-1/store\" }\n",
+    "elapsed_seconds": 0.427,
+    "cleanup": {
+      "worker_reaped": true,
+      "server_reaped": true
+    },
+    "verdict": "contract_met"
+  },
+  {
+    "scenario": "restart_proxy",
+    "client": "zig",
+    "iteration": 1,
+    "revision": "693f9dd1949b0ed3e79e250489371c67ee6f03ab+patch-sha256:28959e03928c02f911517c23acc3de7b2c8b5bfc4f1484bf00660c5c7ed56330",
+    "server_version": "2.15.4",
+    "observations": [
+      "AUDIT CONNECTED",
+      "AUDIT READY",
+      "AUDIT FIRST before",
+      "AUDIT RESTORED",
+      "AUDIT SECOND after"
+    ],
+    "exit_code": 0,
+    "fault_events": [
+      {
+        "fault": "reset_connections"
+      }
+    ],
+    "server_config": "listen: 127.0.0.1:64994\nmax_payload: 2097152\njetstream { store_dir: \"/Users/nevendrean/code/zig/nats.zig/audit/parser-remediation/results/restart_proxy-zig-1/store\" }\n",
+    "elapsed_seconds": 0.263,
+    "cleanup": {
+      "worker_reaped": true,
+      "server_reaped": true
+    },
+    "verdict": "contract_met"
+  },
+  {
+    "scenario": "restart_pull",
+    "client": "zig",
+    "iteration": 1,
+    "revision": "693f9dd1949b0ed3e79e250489371c67ee6f03ab+patch-sha256:28959e03928c02f911517c23acc3de7b2c8b5bfc4f1484bf00660c5c7ed56330",
+    "server_version": "2.15.4",
+    "observations": [
+      "AUDIT CONNECTED",
+      "AUDIT READY",
+      "AUDIT FETCH_ERROR ConsumerSequenceMismatch",
+      "AUDIT RESTORED",
+      "AUDIT REISSUING",
+      "AUDIT FETCHED 1",
+      "AUDIT ACK_RETURNED SEQ 1"
+    ],
+    "consumer_after_restart": {
+      "type": "io.nats.jetstream.api.v1.consumer_info_response",
+      "stream_name": "AUDIT",
+      "name": "D",
+      "created": "2026-12-27T19:48:03.378451Z",
+      "config": {
+        "durable_name": "D",
+        "name": "D",
+        "deliver_policy": "all",
+        "ack_policy": "explicit",
+        "ack_wait": 300000000,
+        "max_deliver": 5,
+        "replay_policy": "instant",
+        "max_waiting": 512,
+        "max_ack_pending": 1000,
+        "num_replicas": 0,
+        "metadata": {
+          "_nats.level": "5",
+          "_nats.req.level": "0",
+          "_nats.ver": "2.15.4"
+        }
+      },
+      "delivered": {
+        "consumer_seq": 0,
+        "stream_seq": 0
+      },
+      "ack_floor": {
+        "consumer_seq": 0,
+        "stream_seq": 0
+      },
+      "num_ack_pending": 0,
+      "num_redelivered": 0,
+      "num_waiting": 0,
+      "num_pending": 0,
+      "ts": "2026-12-27T19:48:03.609417Z"
+    },
+    "published_after_restart": {
+      "stream": "AUDIT",
+      "seq": 1
+    },
+    "exit_code": 0,
+    "consumer_final": {
+      "type": "io.nats.jetstream.api.v1.consumer_info_response",
+      "stream_name": "AUDIT",
+      "name": "D",
+      "created": "2026-12-27T19:48:03.378451Z",
+      "config": {
+        "durable_name": "D",
+        "name": "D",
+        "deliver_policy": "all",
+        "ack_policy": "explicit",
+        "ack_wait": 300000000,
+        "max_deliver": 5,
+        "replay_policy": "instant",
+        "max_waiting": 512,
+        "max_ack_pending": 1000,
+        "num_replicas": 0,
+        "metadata": {
+          "_nats.level": "5",
+          "_nats.req.level": "0",
+          "_nats.ver": "2.15.4"
+        }
+      },
+      "delivered": {
+        "consumer_seq": 1,
+        "stream_seq": 1,
+        "last_active": "2026-12-27T19:48:03.648464Z"
+      },
+      "ack_floor": {
+        "consumer_seq": 1,
+        "stream_seq": 1,
+        "last_active": "2026-12-27T19:48:03.648918Z"
+      },
+      "num_ack_pending": 0,
+      "num_redelivered": 0,
+      "num_waiting": 0,
+      "num_pending": 0,
+      "ts": "2026-12-27T19:48:03.754735Z"
+    },
+    "stream_final": {
+      "type": "io.nats.jetstream.api.v1.stream_info_response",
+      "total": 0,
+      "offset": 0,
+      "limit": 0,
+      "config": {
+        "name": "AUDIT",
+        "subjects": [
+          "audit.data"
+        ],
+        "retention": "limits",
+        "max_consumers": -1,
+        "max_msgs": -1,
+        "max_bytes": -1,
+        "max_age": 0,
+        "max_msgs_per_subject": -1,
+        "max_msg_size": -1,
+        "discard": "old",
+        "storage": "file",
+        "num_replicas": 1,
+        "duplicate_window": 60000000000,
+        "compression": "none",
+        "allow_direct": false,
+        "mirror_direct": false,
+        "sealed": false,
+        "deny_delete": false,
+        "deny_purge": false,
+        "allow_rollup_hdrs": false,
+        "consumer_limits": {},
+        "allow_msg_ttl": false,
+        "metadata": {
+          "_nats.level": "5",
+          "_nats.req.level": "0",
+          "_nats.ver": "2.15.4"
+        }
+      },
+      "created": "2026-12-27T19:48:03.374912Z",
+      "state": {
+        "messages": 1,
+        "bytes": 45,
+        "first_seq": 1,
+        "first_ts": "2026-12-27T19:48:03.648191Z",
+        "last_seq": 1,
+        "last_ts": "2026-12-27T19:48:03.648191Z",
+        "num_subjects": 1,
+        "consumer_count": 1
+      },
+      "cluster": {
+        "leader": "NDV24ZAY6VQ5WP62Z2HI4I6DFWXWITCYIHHSZBXR4HICSKLT2JKCJVHH"
+      },
+      "ts": "2026-12-27T19:48:03.755455Z"
+    },
+    "fault_events": [],
+    "server_config": "listen: 127.0.0.1:65004\nmax_payload: 2097152\njetstream { store_dir: \"/Users/nevendrean/code/zig/nats.zig/audit/parser-remediation/results/restart_pull-zig-1/store\" }\n",
+    "elapsed_seconds": 0.472,
+    "cleanup": {
+      "worker_reaped": true,
+      "server_reaped": true
+    },
+    "verdict": "contract_met"
+  },
+  {
+    "scenario": "mem_restart",
+    "client": "zig",
+    "iteration": 1,
+    "revision": "693f9dd1949b0ed3e79e250489371c67ee6f03ab+patch-sha256:28959e03928c02f911517c23acc3de7b2c8b5bfc4f1484bf00660c5c7ed56330",
+    "server_version": "2.15.4",
+    "observations": [
+      "AUDIT CONNECTED",
+      "AUDIT READY",
+      "AUDIT FETCH_ERROR ConsumerSequenceMismatch",
+      "AUDIT RESTORED",
+      "AUDIT REISSUING",
+      "AUDIT RETRY_FETCH_ERROR NoResponders"
+    ],
+    "consumer_after_restart": {
+      "type": "io.nats.jetstream.api.v1.consumer_info_response",
+      "error": {
+        "code": 404,
+        "err_code": 10014,
+        "description": "consumer not found"
+      }
+    },
+    "published_after_restart": {
+      "stream": "AUDIT",
+      "seq": 1
+    },
+    "exit_code": 0,
+    "consumer_final": {
+      "type": "io.nats.jetstream.api.v1.consumer_info_response",
+      "error": {
+        "code": 404,
+        "err_code": 10014,
+        "description": "consumer not found"
+      }
+    },
+    "stream_final": {
+      "type": "io.nats.jetstream.api.v1.stream_info_response",
+      "total": 0,
+      "offset": 0,
+      "limit": 0,
+      "config": {
+        "name": "AUDIT",
+        "subjects": [
+          "audit.data"
+        ],
+        "retention": "limits",
+        "max_consumers": -1,
+        "max_msgs": -1,
+        "max_bytes": -1,
+        "max_age": 0,
+        "max_msgs_per_subject": -1,
+        "max_msg_size": -1,
+        "discard": "old",
+        "storage": "file",
+        "num_replicas": 1,
+        "duplicate_window": 60000000000,
+        "compression": "none",
+        "allow_direct": false,
+        "mirror_direct": false,
+        "sealed": false,
+        "deny_delete": false,
+        "deny_purge": false,
+        "allow_rollup_hdrs": false,
+        "consumer_limits": {},
+        "allow_msg_ttl": false,
+        "metadata": {
+          "_nats.level": "5",
+          "_nats.req.level": "0",
+          "_nats.ver": "2.15.4"
+        }
+      },
+      "created": "2026-12-27T19:48:03.846855Z",
+      "state": {
+        "messages": 1,
+        "bytes": 45,
+        "first_seq": 1,
+        "first_ts": "2026-12-27T19:48:04.115284Z",
+        "last_seq": 1,
+        "last_ts": "2026-12-27T19:48:04.115284Z",
+        "num_subjects": 1,
+        "consumer_count": 0
+      },
+      "cluster": {
+        "leader": "NDDQHYM3DYE2FD3VESUMVR547ZYSKCOKHJV7Q7WOFNSV3FDQX6EVCQBA"
+      },
+      "ts": "2026-12-27T19:48:04.219754Z"
+    },
+    "fault_events": [],
+    "server_config": "listen: 127.0.0.1:65090\nmax_payload: 2097152\njetstream { store_dir: \"/Users/nevendrean/code/zig/nats.zig/audit/parser-remediation/results/mem_restart-zig-1/store\" }\n",
+    "elapsed_seconds": 0.47,
+    "cleanup": {
+      "worker_reaped": true,
+      "server_reaped": true
+    },
+    "verdict": "configuration_effect"
+  },
+  {
+    "scenario": "ack_control",
+    "client": "zig",
+    "iteration": 1,
+    "revision": "693f9dd1949b0ed3e79e250489371c67ee6f03ab+patch-sha256:28959e03928c02f911517c23acc3de7b2c8b5bfc4f1484bf00660c5c7ed56330",
+    "server_version": "2.15.4",
+    "observations": [
+      "AUDIT CONNECTED",
+      "AUDIT READY",
+      "AUDIT FETCHED 1",
+      "AUDIT ACK_RETURNED SEQ 1",
+      "AUDIT SECOND_ERROR Timeout"
+    ],
+    "exit_code": 0,
+    "consumer_final": {
+      "type": "io.nats.jetstream.api.v1.consumer_info_response",
+      "stream_name": "AUDIT",
+      "name": "D",
+      "created": "2026-12-27T19:48:04.317354Z",
+      "config": {
+        "durable_name": "D",
+        "name": "D",
+        "deliver_policy": "all",
+        "ack_policy": "explicit",
+        "ack_wait": 300000000,
+        "max_deliver": 5,
+        "replay_policy": "instant",
+        "max_waiting": 512,
+        "max_ack_pending": 1000,
+        "num_replicas": 0,
+        "metadata": {
+          "_nats.level": "5",
+          "_nats.req.level": "0",
+          "_nats.ver": "2.15.4"
+        }
+      },
+      "delivered": {
+        "consumer_seq": 1,
+        "stream_seq": 1,
+        "last_active": "2026-12-27T19:48:04.337365Z"
+      },
+      "ack_floor": {
+        "consumer_seq": 1,
+        "stream_seq": 1,
+        "last_active": "2026-12-27T19:48:04.337824Z"
+      },
+      "num_ack_pending": 0,
+      "num_redelivered": 0,
+      "num_waiting": 0,
+      "num_pending": 0,
+      "ts": "2026-12-27T19:48:05.247714Z"
+    },
+    "stream_final": {
+      "type": "io.nats.jetstream.api.v1.stream_info_response",
+      "total": 0,
+      "offset": 0,
+      "limit": 0,
+      "config": {
+        "name": "AUDIT",
+        "subjects": [
+          "audit.data"
+        ],
+        "retention": "limits",
+        "max_consumers": -1,
+        "max_msgs": -1,
+        "max_bytes": -1,
+        "max_age": 0,
+        "max_msgs_per_subject": -1,
+        "max_msg_size": -1,
+        "discard": "old",
+        "storage": "file",
+        "num_replicas": 1,
+        "duplicate_window": 60000000000,
+        "compression": "none",
+        "allow_direct": false,
+        "mirror_direct": false,
+        "sealed": false,
+        "deny_delete": false,
+        "deny_purge": false,
+        "allow_rollup_hdrs": false,
+        "consumer_limits": {},
+        "allow_msg_ttl": false,
+        "metadata": {
+          "_nats.level": "5",
+          "_nats.req.level": "0",
+          "_nats.ver": "2.15.4"
+        }
+      },
+      "created": "2026-12-27T19:48:04.315856Z",
+      "state": {
+        "messages": 1,
+        "bytes": 48,
+        "first_seq": 1,
+        "first_ts": "2026-12-27T19:48:04.31886Z",
+        "last_seq": 1,
+        "last_ts": "2026-12-27T19:48:04.31886Z",
+        "num_subjects": 1,
+        "consumer_count": 1
+      },
+      "cluster": {
+        "leader": "NDY7C76DGUTIHDQ5TEFWDRI3HS6JIV77QU42LCILROFBGUVPZUWOOMQA"
+      },
+      "ts": "2026-12-27T19:48:05.247952Z"
+    },
+    "fault_events": [],
+    "server_config": "listen: 127.0.0.1:65188\nmax_payload: 2097152\njetstream { store_dir: \"/Users/nevendrean/code/zig/nats.zig/audit/parser-remediation/results/ack_control-zig-1/store\" }\n",
+    "elapsed_seconds": 1.049,
+    "cleanup": {
+      "worker_reaped": true,
+      "server_reaped": true
+    },
+    "verdict": "contract_met"
+  },
+  {
+    "scenario": "ack_loss",
+    "client": "zig",
+    "iteration": 1,
+    "revision": "693f9dd1949b0ed3e79e250489371c67ee6f03ab+patch-sha256:28959e03928c02f911517c23acc3de7b2c8b5bfc4f1484bf00660c5c7ed56330",
+    "server_version": "2.15.4",
+    "observations": [
+      "AUDIT CONNECTED",
+      "AUDIT READY",
+      "AUDIT FETCHED 1",
+      "AUDIT ACK_RETURNED SEQ 1",
+      "AUDIT REDELIVERED 1",
+      "AUDIT REDELIVERY_SEQ 1 DELIVERIES 2"
+    ],
+    "exit_code": 0,
+    "consumer_final": {
+      "type": "io.nats.jetstream.api.v1.consumer_info_response",
+      "stream_name": "AUDIT",
+      "name": "D",
+      "created": "2026-12-27T19:48:05.368796Z",
+      "config": {
+        "durable_name": "D",
+        "name": "D",
+        "deliver_policy": "all",
+        "ack_policy": "explicit",
+        "ack_wait": 300000000,
+        "max_deliver": 5,
+        "replay_policy": "instant",
+        "max_waiting": 512,
+        "max_ack_pending": 1000,
+        "num_replicas": 0,
+        "metadata": {
+          "_nats.level": "5",
+          "_nats.req.level": "0",
+          "_nats.ver": "2.15.4"
+        }
+      },
+      "delivered": {
+        "consumer_seq": 2,
+        "stream_seq": 1,
+        "last_active": "2026-12-27T19:48:05.690144Z"
+      },
+      "ack_floor": {
+        "consumer_seq": 2,
+        "stream_seq": 1,
+        "last_active": "2026-12-27T19:48:05.690957Z"
+      },
+      "num_ack_pending": 0,
+      "num_redelivered": 0,
+      "num_waiting": 0,
+      "num_pending": 0,
+      "ts": "2026-12-27T19:48:05.796855Z"
+    },
+    "stream_final": {
+      "type": "io.nats.jetstream.api.v1.stream_info_response",
+      "total": 0,
+      "offset": 0,
+      "limit": 0,
+      "config": {
+        "name": "AUDIT",
+        "subjects": [
+          "audit.data"
+        ],
+        "retention": "limits",
+        "max_consumers": -1,
+        "max_msgs": -1,
+        "max_bytes": -1,
+        "max_age": 0,
+        "max_msgs_per_subject": -1,
+        "max_msg_size": -1,
+        "discard": "old",
+        "storage": "file",
+        "num_replicas": 1,
+        "duplicate_window": 60000000000,
+        "compression": "none",
+        "allow_direct": false,
+        "mirror_direct": false,
+        "sealed": false,
+        "deny_delete": false,
+        "deny_purge": false,
+        "allow_rollup_hdrs": false,
+        "consumer_limits": {},
+        "allow_msg_ttl": false,
+        "metadata": {
+          "_nats.level": "5",
+          "_nats.req.level": "0",
+          "_nats.ver": "2.15.4"
+        }
+      },
+      "created": "2026-12-27T19:48:05.367281Z",
+      "state": {
+        "messages": 1,
+        "bytes": 48,
+        "first_seq": 1,
+        "first_ts": "2026-12-27T19:48:05.370012Z",
+        "last_seq": 1,
+        "last_ts": "2026-12-27T19:48:05.370012Z",
+        "num_subjects": 1,
+        "consumer_count": 1
+      },
+      "cluster": {
+        "leader": "NAMKJK4IYTD3O6LTWAQZOKHUCWTVZ6562KB6FCOIPFYIL6AXK2PZTE2N"
+      },
+      "ts": "2026-12-27T19:48:05.797084Z"
+    },
+    "fault_events": [
+      {
+        "fault": "drop_consumer_ack",
+        "subject": "$JS.ACK.AUDIT.D.1.1.1.1798400885370012000.0"
+      }
+    ],
+    "server_config": "listen: 127.0.0.1:65347\nmax_payload: 2097152\njetstream { store_dir: \"/Users/nevendrean/code/zig/nats.zig/audit/parser-remediation/results/ack_loss-zig-1/store\" }\n",
+    "elapsed_seconds": 0.545,
+    "cleanup": {
+      "worker_reaped": true,
+      "server_reaped": true
+    },
+    "verdict": "contract_met"
+  },
+  {
+    "scenario": "publish_ack_loss",
+    "client": "zig",
+    "iteration": 1,
+    "revision": "693f9dd1949b0ed3e79e250489371c67ee6f03ab+patch-sha256:28959e03928c02f911517c23acc3de7b2c8b5bfc4f1484bf00660c5c7ed56330",
+    "server_version": "2.15.4",
+    "observations": [
+      "AUDIT CONNECTED",
+      "AUDIT FIRST_ACK_ERROR Timeout",
+      "AUDIT RETRY_SEQ 1 DUPLICATE true"
+    ],
+    "exit_code": 0,
+    "consumer_final": {
+      "type": "io.nats.jetstream.api.v1.consumer_info_response",
+      "stream_name": "AUDIT",
+      "name": "D",
+      "created": "2026-12-27T19:48:05.913954Z",
+      "config": {
+        "durable_name": "D",
+        "name": "D",
+        "deliver_policy": "all",
+        "ack_policy": "explicit",
+        "ack_wait": 300000000,
+        "max_deliver": 5,
+        "replay_policy": "instant",
+        "max_waiting": 512,
+        "max_ack_pending": 1000,
+        "num_replicas": 0,
+        "metadata": {
+          "_nats.level": "5",
+          "_nats.req.level": "0",
+          "_nats.ver": "2.15.4"
+        }
+      },
+      "delivered": {
+        "consumer_seq": 0,
+        "stream_seq": 0
+      },
+      "ack_floor": {
+        "consumer_seq": 0,
+        "stream_seq": 0
+      },
+      "num_ack_pending": 0,
+      "num_redelivered": 0,
+      "num_waiting": 0,
+      "num_pending": 1,
+      "ts": "2026-12-27T19:48:06.43961Z"
+    },
+    "stream_final": {
+      "type": "io.nats.jetstream.api.v1.stream_info_response",
+      "total": 0,
+      "offset": 0,
+      "limit": 0,
+      "config": {
+        "name": "AUDIT",
+        "subjects": [
+          "audit.data"
+        ],
+        "retention": "limits",
+        "max_consumers": -1,
+        "max_msgs": -1,
+        "max_bytes": -1,
+        "max_age": 0,
+        "max_msgs_per_subject": -1,
+        "max_msg_size": -1,
+        "discard": "old",
+        "storage": "file",
+        "num_replicas": 1,
+        "duplicate_window": 60000000000,
+        "compression": "none",
+        "allow_direct": false,
+        "mirror_direct": false,
+        "sealed": false,
+        "deny_delete": false,
+        "deny_purge": false,
+        "allow_rollup_hdrs": false,
+        "consumer_limits": {},
+        "allow_msg_ttl": false,
+        "metadata": {
+          "_nats.level": "5",
+          "_nats.req.level": "0",
+          "_nats.ver": "2.15.4"
+        }
+      },
+      "created": "2026-12-27T19:48:05.912597Z",
+      "state": {
+        "messages": 1,
+        "bytes": 92,
+        "first_seq": 1,
+        "first_ts": "2026-12-27T19:48:05.93036Z",
+        "last_seq": 1,
+        "last_ts": "2026-12-27T19:48:05.93036Z",
+        "num_subjects": 1,
+        "consumer_count": 1
+      },
+      "cluster": {
+        "leader": "NCZKDMSOTX42CRCS75TNLCMCFFMYYT4M3LHLICG2WEKYHSXAFGHD7DVZ"
+      },
+      "ts": "2026-12-27T19:48:06.439949Z"
+    },
+    "fault_events": [
+      {
+        "fault": "drop_publish_ack",
+        "seq": 1
+      }
+    ],
+    "server_config": "listen: 127.0.0.1:65427\nmax_payload: 2097152\njetstream { store_dir: \"/Users/nevendrean/code/zig/nats.zig/audit/parser-remediation/results/publish_ack_loss-zig-1/store\" }\n",
+    "elapsed_seconds": 0.645,
+    "cleanup": {
+      "worker_reaped": true,
+      "server_reaped": true
+    },
+    "verdict": "contract_met"
+  },
+  {
+    "scenario": "auth_wrong",
+    "client": "zig",
+    "iteration": 1,
+    "revision": "693f9dd1949b0ed3e79e250489371c67ee6f03ab+patch-sha256:28959e03928c02f911517c23acc3de7b2c8b5bfc4f1484bf00660c5c7ed56330",
+    "server_version": "2.15.4",
+    "observations": [
+      "AUDIT CONNECT_ERROR AuthorizationViolation"
+    ],
+    "exit_code": 0,
+    "server_config": "listen: 127.0.0.1:65473\nmax_payload: 2097152\njetstream { store_dir: \"/Users/nevendrean/code/zig/nats.zig/audit/parser-remediation/results/auth_wrong-zig-1/store\" }\nauthorization { token: \"audit-good-token\" }\n",
+    "elapsed_seconds": 0.038,
+    "cleanup": {
+      "worker_reaped": true,
+      "server_reaped": true
+    },
+    "verdict": "contract_met"
+  },
+  {
+    "scenario": "tls_valid",
+    "client": "zig",
+    "iteration": 1,
+    "revision": "693f9dd1949b0ed3e79e250489371c67ee6f03ab+patch-sha256:28959e03928c02f911517c23acc3de7b2c8b5bfc4f1484bf00660c5c7ed56330",
+    "server_version": "2.15.4",
+    "observations": [
+      "AUDIT CONNECTED"
+    ],
+    "exit_code": 0,
+    "server_config": "listen: 127.0.0.1:65477\nmax_payload: 2097152\njetstream { store_dir: \"/Users/nevendrean/code/zig/nats.zig/audit/parser-remediation/results/tls_valid-zig-1/store\" }\ntls { cert_file: \"/Users/nevendrean/code/zig/nats.zig/audit/parser-remediation/results/tls_valid-zig-1/cert.pem\", key_file: \"/Users/nevendrean/code/zig/nats.zig/audit/parser-remediation/results/tls_valid-zig-1/key.pem\" }\n",
+    "elapsed_seconds": 0.179,
+    "cleanup": {
+      "worker_reaped": true,
+      "server_reaped": true
+    },
+    "verdict": "contract_met"
+  },
+  {
+    "scenario": "tls_unknown",
+    "client": "zig",
+    "iteration": 1,
+    "revision": "693f9dd1949b0ed3e79e250489371c67ee6f03ab+patch-sha256:28959e03928c02f911517c23acc3de7b2c8b5bfc4f1484bf00660c5c7ed56330",
+    "server_version": "2.15.4",
+    "observations": [
+      "AUDIT CONNECT_ERROR CertificateIssuerNotFound"
+    ],
+    "exit_code": 0,
+    "server_config": "listen: 127.0.0.1:65482\nmax_payload: 2097152\njetstream { store_dir: \"/Users/nevendrean/code/zig/nats.zig/audit/parser-remediation/results/tls_unknown-zig-1/store\" }\ntls { cert_file: \"/Users/nevendrean/code/zig/nats.zig/audit/parser-remediation/results/tls_unknown-zig-1/cert.pem\", key_file: \"/Users/nevendrean/code/zig/nats.zig/audit/parser-remediation/results/tls_unknown-zig-1/key.pem\" }\n",
+    "elapsed_seconds": 0.138,
+    "cleanup": {
+      "worker_reaped": true,
+      "server_reaped": true
+    },
+    "verdict": "contract_met"
+  },
+  {
+    "scenario": "tls_mismatch",
+    "client": "zig",
+    "iteration": 1,
+    "revision": "693f9dd1949b0ed3e79e250489371c67ee6f03ab+patch-sha256:28959e03928c02f911517c23acc3de7b2c8b5bfc4f1484bf00660c5c7ed56330",
+    "server_version": "2.15.4",
+    "observations": [
+      "AUDIT CONNECT_ERROR CertificateHostMismatch"
+    ],
+    "exit_code": 0,
+    "server_config": "listen: 127.0.0.1:65487\nmax_payload: 2097152\njetstream { store_dir: \"/Users/nevendrean/code/zig/nats.zig/audit/parser-remediation/results/tls_mismatch-zig-1/store\" }\ntls { cert_file: \"/Users/nevendrean/code/zig/nats.zig/audit/parser-remediation/results/tls_mismatch-zig-1/cert.pem\", key_file: \"/Users/nevendrean/code/zig/nats.zig/audit/parser-remediation/results/tls_mismatch-zig-1/key.pem\" }\n",
+    "elapsed_seconds": 0.126,
+    "cleanup": {
+      "worker_reaped": true,
+      "server_reaped": true
+    },
+    "verdict": "contract_met"
+  },
+  {
+    "scenario": "fragmented",
+    "client": "zig",
+    "iteration": 2,
+    "revision": "693f9dd1949b0ed3e79e250489371c67ee6f03ab+patch-sha256:28959e03928c02f911517c23acc3de7b2c8b5bfc4f1484bf00660c5c7ed56330",
+    "server_version": "2.15.4",
+    "observations": [
+      "AUDIT CONNECTED",
+      "AUDIT READY",
+      "AUDIT MESSAGE 1 BYTES 1 HEADER - DATA 0",
+      "AUDIT MESSAGE 2 BYTES 1 HEADER yes DATA 1",
+      "AUDIT MESSAGE 3 BYTES 1 HEADER - DATA 2",
+      "AUDIT MESSAGE 4 BYTES 1 HEADER yes DATA 3",
+      "AUDIT MESSAGE 5 BYTES 1 HEADER - DATA 4",
+      "AUDIT MESSAGE 6 BYTES 1 HEADER yes DATA 5",
+      "AUDIT MESSAGE 7 BYTES 1 HEADER - DATA 6",
+      "AUDIT MESSAGE 8 BYTES 1 HEADER yes DATA 7",
+      "AUDIT MESSAGE 9 BYTES 1 HEADER - DATA 8",
+      "AUDIT MESSAGE 10 BYTES 1 HEADER yes DATA 9",
+      "AUDIT MESSAGE 11 BYTES 2 HEADER - DATA 10",
+      "AUDIT MESSAGE 12 BYTES 2 HEADER yes DATA 11",
+      "AUDIT MESSAGE 13 BYTES 2 HEADER - DATA 12",
+      "AUDIT MESSAGE 14 BYTES 2 HEADER yes DATA 13",
+      "AUDIT MESSAGE 15 BYTES 2 HEADER - DATA 14",
+      "AUDIT MESSAGE 16 BYTES 2 HEADER yes DATA 15",
+      "AUDIT MESSAGE 17 BYTES 2 HEADER - DATA 16",
+      "AUDIT MESSAGE 18 BYTES 2 HEADER yes DATA 17",
+      "AUDIT MESSAGE 19 BYTES 2 HEADER - DATA 18",
+      "AUDIT MESSAGE 20 BYTES 2 HEADER yes DATA 19",
+      "AUDIT RECEIVE_ERROR Timeout",
+      "AUDIT RECEIVED 20 DROPPED 0 LOSS_ERRORS 0"
+    ],
+    "exit_code": 0,
+    "fault_events": [
+      {
+        "fault": "seeded_fragmentation",
+        "seed": 163,
+        "messages": 20
+      }
+    ],
+    "elapsed_seconds": 0.252,
+    "cleanup": {
+      "worker_reaped": true,
+      "server_reaped": true
+    },
+    "verdict": "contract_met"
+  },
+  {
+    "scenario": "empty",
+    "client": "zig",
+    "iteration": 2,
+    "revision": "693f9dd1949b0ed3e79e250489371c67ee6f03ab+patch-sha256:28959e03928c02f911517c23acc3de7b2c8b5bfc4f1484bf00660c5c7ed56330",
+    "server_version": "2.15.4",
+    "observations": [
+      "AUDIT CONNECTED",
+      "AUDIT READY",
+      "AUDIT MESSAGE 1 BYTES 0 HEADER - DATA ",
+      "AUDIT RECEIVE_ERROR Timeout",
+      "AUDIT RECEIVED 1 DROPPED 0 LOSS_ERRORS 0"
+    ],
+    "exit_code": 0,
+    "fault_events": [],
+    "elapsed_seconds": 0.224,
+    "cleanup": {
+      "worker_reaped": true,
+      "server_reaped": true
+    },
+    "verdict": "contract_met"
+  },
+  {
+    "scenario": "early_delivery",
+    "client": "zig",
+    "iteration": 2,
+    "revision": "693f9dd1949b0ed3e79e250489371c67ee6f03ab+patch-sha256:28959e03928c02f911517c23acc3de7b2c8b5bfc4f1484bf00660c5c7ed56330",
+    "server_version": "2.15.4",
+    "observations": [
+      "AUDIT CONNECTED",
+      "AUDIT READY",
+      "AUDIT RECEIVE_ERROR ConnectionClosed",
+      "AUDIT RECEIVED 0 DROPPED 0 LOSS_ERRORS 0"
+    ],
+    "exit_code": 0,
+    "fault_events": [
+      {
+        "fault": "EOF_before_trailer"
+      }
+    ],
+    "elapsed_seconds": 0.176,
+    "cleanup": {
+      "worker_reaped": true,
+      "server_reaped": true
+    },
+    "verdict": "contract_met"
+  },
+  {
+    "scenario": "truncated",
+    "client": "zig",
+    "iteration": 2,
+    "revision": "693f9dd1949b0ed3e79e250489371c67ee6f03ab+patch-sha256:28959e03928c02f911517c23acc3de7b2c8b5bfc4f1484bf00660c5c7ed56330",
+    "server_version": "2.15.4",
+    "observations": [
+      "AUDIT CONNECTED",
+      "AUDIT READY",
+      "AUDIT RECEIVE_ERROR ConnectionClosed",
+      "AUDIT RECEIVED 0 DROPPED 0 LOSS_ERRORS 0"
+    ],
+    "exit_code": 0,
+    "fault_events": [
+      {
+        "fault": "EOF_in_body"
+      }
+    ],
+    "elapsed_seconds": 0.128,
+    "cleanup": {
+      "worker_reaped": true,
+      "server_reaped": true
+    },
+    "verdict": "contract_met"
+  },
+  {
+    "scenario": "malformed_trailer",
+    "client": "zig",
+    "iteration": 2,
+    "revision": "693f9dd1949b0ed3e79e250489371c67ee6f03ab+patch-sha256:28959e03928c02f911517c23acc3de7b2c8b5bfc4f1484bf00660c5c7ed56330",
+    "server_version": "2.15.4",
+    "observations": [
+      "AUDIT CONNECTED",
+      "AUDIT READY",
+      "AUDIT RECEIVE_ERROR ConnectionClosed",
+      "AUDIT RECEIVED 0 DROPPED 0 LOSS_ERRORS 0"
+    ],
+    "exit_code": 0,
+    "fault_events": [
+      {
+        "fault": "invalid_trailer"
+      }
+    ],
+    "elapsed_seconds": 0.024,
+    "cleanup": {
+      "worker_reaped": true,
+      "server_reaped": true
+    },
+    "verdict": "contract_met"
+  },
+  {
+    "scenario": "surplus",
+    "client": "zig",
+    "iteration": 2,
+    "revision": "693f9dd1949b0ed3e79e250489371c67ee6f03ab+patch-sha256:28959e03928c02f911517c23acc3de7b2c8b5bfc4f1484bf00660c5c7ed56330",
+    "server_version": "2.15.4",
+    "observations": [
+      "AUDIT CONNECTED",
+      "AUDIT READY",
+      "AUDIT RECEIVE_ERROR ConnectionClosed",
+      "AUDIT RECEIVED 0 DROPPED 0 LOSS_ERRORS 0"
+    ],
+    "exit_code": 0,
+    "fault_events": [],
+    "elapsed_seconds": 0.023,
+    "cleanup": {
+      "worker_reaped": true,
+      "server_reaped": true
+    },
+    "verdict": "contract_met"
+  },
+  {
+    "scenario": "tabs",
+    "client": "zig",
+    "iteration": 2,
+    "revision": "693f9dd1949b0ed3e79e250489371c67ee6f03ab+patch-sha256:28959e03928c02f911517c23acc3de7b2c8b5bfc4f1484bf00660c5c7ed56330",
+    "server_version": "2.15.4",
+    "observations": [
+      "AUDIT CONNECTED",
+      "AUDIT READY",
+      "AUDIT MESSAGE 1 BYTES 1 HEADER - DATA x",
+      "AUDIT RECEIVE_ERROR Timeout",
+      "AUDIT RECEIVED 1 DROPPED 0 LOSS_ERRORS 0"
+    ],
+    "exit_code": 0,
+    "fault_events": [],
+    "elapsed_seconds": 0.225,
+    "cleanup": {
+      "worker_reaped": true,
+      "server_reaped": true
+    },
+    "verdict": "contract_met"
+  },
+  {
+    "scenario": "lowercase",
+    "client": "zig",
+    "iteration": 2,
+    "revision": "693f9dd1949b0ed3e79e250489371c67ee6f03ab+patch-sha256:28959e03928c02f911517c23acc3de7b2c8b5bfc4f1484bf00660c5c7ed56330",
+    "server_version": "2.15.4",
+    "observations": [
+      "AUDIT CONNECTED",
+      "AUDIT READY",
+      "AUDIT MESSAGE 1 BYTES 1 HEADER - DATA x",
+      "AUDIT RECEIVE_ERROR Timeout",
+      "AUDIT RECEIVED 1 DROPPED 0 LOSS_ERRORS 0"
+    ],
+    "exit_code": 0,
+    "fault_events": [],
+    "elapsed_seconds": 0.226,
+    "cleanup": {
+      "worker_reaped": true,
+      "server_reaped": true
+    },
+    "verdict": "contract_met"
+  },
+  {
+    "scenario": "header_length",
+    "client": "zig",
+    "iteration": 2,
+    "revision": "693f9dd1949b0ed3e79e250489371c67ee6f03ab+patch-sha256:28959e03928c02f911517c23acc3de7b2c8b5bfc4f1484bf00660c5c7ed56330",
+    "server_version": "2.15.4",
+    "observations": [
+      "AUDIT CONNECTED",
+      "AUDIT READY",
+      "AUDIT RECEIVE_ERROR ConnectionClosed",
+      "AUDIT RECEIVED 0 DROPPED 0 LOSS_ERRORS 0"
+    ],
+    "exit_code": 0,
+    "fault_events": [],
+    "elapsed_seconds": 0.021,
+    "cleanup": {
+      "worker_reaped": true,
+      "server_reaped": true
+    },
+    "verdict": "contract_met"
+  },
+  {
+    "scenario": "overflow",
+    "client": "zig",
+    "iteration": 2,
+    "revision": "693f9dd1949b0ed3e79e250489371c67ee6f03ab+patch-sha256:28959e03928c02f911517c23acc3de7b2c8b5bfc4f1484bf00660c5c7ed56330",
+    "server_version": "2.15.4",
+    "observations": [
+      "AUDIT CONNECTED",
+      "AUDIT READY",
+      "AUDIT RECEIVE_ERROR ConnectionClosed",
+      "AUDIT RECEIVED 0 DROPPED 0 LOSS_ERRORS 0"
+    ],
+    "exit_code": 0,
+    "fault_events": [],
+    "elapsed_seconds": 0.02,
+    "cleanup": {
+      "worker_reaped": true,
+      "server_reaped": true
+    },
+    "verdict": "contract_met"
+  },
+  {
+    "scenario": "unterminated",
+    "client": "zig",
+    "iteration": 2,
+    "revision": "693f9dd1949b0ed3e79e250489371c67ee6f03ab+patch-sha256:28959e03928c02f911517c23acc3de7b2c8b5bfc4f1484bf00660c5c7ed56330",
+    "server_version": "2.15.4",
+    "observations": [
+      "AUDIT CONNECTED",
+      "AUDIT READY",
+      "AUDIT RECEIVE_ERROR ConnectionClosed",
+      "AUDIT RECEIVED 0 DROPPED 0 LOSS_ERRORS 0"
+    ],
+    "exit_code": 0,
+    "fault_events": [],
+    "elapsed_seconds": 0.129,
+    "cleanup": {
+      "worker_reaped": true,
+      "server_reaped": true
+    },
+    "verdict": "contract_met"
+  },
+  {
+    "scenario": "drain",
+    "client": "zig",
+    "iteration": 2,
+    "revision": "693f9dd1949b0ed3e79e250489371c67ee6f03ab+patch-sha256:28959e03928c02f911517c23acc3de7b2c8b5bfc4f1484bf00660c5c7ed56330",
+    "server_version": "2.15.4",
+    "observations": [
+      "AUDIT CONNECTED",
+      "AUDIT READY",
+      "AUDIT MESSAGE 1 BYTES 1 HEADER - DATA x",
+      "AUDIT RECEIVE_ERROR ConnectionClosed",
+      "AUDIT RECEIVED 1 DROPPED 0 LOSS_ERRORS 0"
+    ],
+    "exit_code": 0,
+    "fault_events": [
+      {
+        "fault": "late_delivery_scheduled_after_unsub",
+        "delay_ms": 150
+      },
+      {
+        "fault": "delayed_pre_unsub_delivery",
+        "delay_ms": 150
+      }
+    ],
+    "elapsed_seconds": 0.377,
+    "cleanup": {
+      "worker_reaped": true,
+      "server_reaped": true
+    },
+    "verdict": "contract_met"
+  },
+  {
+    "scenario": "blackhole",
+    "client": "zig",
+    "iteration": 2,
+    "revision": "693f9dd1949b0ed3e79e250489371c67ee6f03ab+patch-sha256:28959e03928c02f911517c23acc3de7b2c8b5bfc4f1484bf00660c5c7ed56330",
+    "server_version": "2.15.4",
+    "observations": [
+      "AUDIT CONNECTED",
+      "AUDIT READY",
+      "AUDIT STATUS connection_failed"
+    ],
+    "exit_code": 0,
+    "fault_events": [
+      {
+        "fault": "withheld_pong"
+      },
+      {
+        "fault": "withheld_pong"
+      }
+    ],
+    "elapsed_seconds": 0.827,
+    "cleanup": {
+      "worker_reaped": true,
+      "server_reaped": true
+    },
+    "verdict": "contract_met"
+  },
+  {
+    "scenario": "backpressure",
+    "client": "zig",
+    "iteration": 2,
+    "revision": "693f9dd1949b0ed3e79e250489371c67ee6f03ab+patch-sha256:28959e03928c02f911517c23acc3de7b2c8b5bfc4f1484bf00660c5c7ed56330",
+    "server_version": "2.15.4",
+    "observations": [
+      "AUDIT CONNECTED",
+      "AUDIT PRESSURE_ACCEPTED 3",
+      "AUDIT CLOSED_UNDER_PRESSURE"
+    ],
+    "exit_code": 0,
+    "fault_events": [],
+    "elapsed_seconds": 0.529,
+    "cleanup": {
+      "worker_reaped": true,
+      "server_reaped": true
+    },
+    "verdict": "contract_met"
+  },
+  {
+    "scenario": "stalled_info",
+    "client": "zig",
+    "iteration": 2,
+    "revision": "693f9dd1949b0ed3e79e250489371c67ee6f03ab+patch-sha256:28959e03928c02f911517c23acc3de7b2c8b5bfc4f1484bf00660c5c7ed56330",
+    "server_version": "2.15.4",
+    "observations": [
+      "AUDIT CONNECT_ERROR Timeout"
+    ],
+    "exit_code": 0,
+    "fault_events": [],
+    "elapsed_seconds": 0.416,
+    "cleanup": {
+      "worker_reaped": true,
+      "server_reaped": true
+    },
+    "verdict": "contract_met"
+  },
+  {
+    "scenario": "stalled_pong",
+    "client": "zig",
+    "iteration": 2,
+    "revision": "693f9dd1949b0ed3e79e250489371c67ee6f03ab+patch-sha256:28959e03928c02f911517c23acc3de7b2c8b5bfc4f1484bf00660c5c7ed56330",
+    "server_version": "2.15.4",
+    "observations": [
+      "AUDIT CONNECT_ERROR Timeout"
+    ],
+    "exit_code": 0,
+    "fault_events": [],
+    "elapsed_seconds": 0.416,
+    "cleanup": {
+      "worker_reaped": true,
+      "server_reaped": true
+    },
+    "verdict": "contract_met"
+  },
+  {
+    "scenario": "concurrent",
+    "client": "zig",
+    "iteration": 2,
+    "revision": "693f9dd1949b0ed3e79e250489371c67ee6f03ab+patch-sha256:28959e03928c02f911517c23acc3de7b2c8b5bfc4f1484bf00660c5c7ed56330",
+    "server_version": "2.15.4",
+    "observations": [
+      "AUDIT CONNECTED",
+      "AUDIT COMPLETED 80"
+    ],
+    "exit_code": 0,
+    "echo_replies": 80,
+    "fault_events": [],
+    "server_config": "listen: 127.0.0.1:49526\nmax_payload: 2097152\njetstream { store_dir: \"/Users/nevendrean/code/zig/nats.zig/audit/parser-remediation/results/concurrent-zig-2/store\" }\n",
+    "elapsed_seconds": 0.239,
+    "cleanup": {
+      "worker_reaped": true,
+      "server_reaped": true
+    },
+    "verdict": "contract_met"
+  },
+  {
+    "scenario": "cancel",
+    "client": "zig",
+    "iteration": 2,
+    "revision": "693f9dd1949b0ed3e79e250489371c67ee6f03ab+patch-sha256:28959e03928c02f911517c23acc3de7b2c8b5bfc4f1484bf00660c5c7ed56330",
+    "server_version": "2.15.4",
+    "observations": [
+      "AUDIT CONNECTED",
+      "AUDIT CANCELED 20 PENDING 0"
+    ],
+    "exit_code": 0,
+    "echo_replies": 1,
+    "fault_events": [],
+    "server_config": "listen: 127.0.0.1:49566\nmax_payload: 2097152\njetstream { store_dir: \"/Users/nevendrean/code/zig/nats.zig/audit/parser-remediation/results/cancel-zig-2/store\" }\n",
+    "elapsed_seconds": 0.441,
+    "cleanup": {
+      "worker_reaped": true,
+      "server_reaped": true
+    },
+    "verdict": "contract_met"
+  },
+  {
+    "scenario": "slow",
+    "client": "zig",
+    "iteration": 2,
+    "revision": "693f9dd1949b0ed3e79e250489371c67ee6f03ab+patch-sha256:28959e03928c02f911517c23acc3de7b2c8b5bfc4f1484bf00660c5c7ed56330",
+    "server_version": "2.15.4",
+    "observations": [
+      "AUDIT CONNECTED",
+      "AUDIT READY",
+      "AUDIT RECEIVE_ERROR SlowConsumer",
+      "AUDIT MESSAGE 1 BYTES 1 HEADER - DATA x",
+      "AUDIT MESSAGE 2 BYTES 1 HEADER - DATA x",
+      "AUDIT MESSAGE 3 BYTES 1 HEADER - DATA x",
+      "AUDIT MESSAGE 4 BYTES 1 HEADER - DATA x",
+      "AUDIT MESSAGE 5 BYTES 1 HEADER - DATA x",
+      "AUDIT MESSAGE 6 BYTES 1 HEADER - DATA x",
+      "AUDIT MESSAGE 7 BYTES 1 HEADER - DATA x",
+      "AUDIT MESSAGE 8 BYTES 1 HEADER - DATA x",
+      "AUDIT RECEIVE_ERROR Timeout",
+      "AUDIT RECEIVED 8 DROPPED 56 LOSS_ERRORS 1"
+    ],
+    "exit_code": 0,
+    "fault_events": [],
+    "server_config": "listen: 127.0.0.1:49617\nmax_payload: 2097152\njetstream { store_dir: \"/Users/nevendrean/code/zig/nats.zig/audit/parser-remediation/results/slow-zig-2/store\" }\n",
+    "elapsed_seconds": 0.846,
+    "cleanup": {
+      "worker_reaped": true,
+      "server_reaped": true
+    },
+    "verdict": "contract_met"
+  },
+  {
+    "scenario": "restart_core",
+    "client": "zig",
+    "iteration": 2,
+    "revision": "693f9dd1949b0ed3e79e250489371c67ee6f03ab+patch-sha256:28959e03928c02f911517c23acc3de7b2c8b5bfc4f1484bf00660c5c7ed56330",
+    "server_version": "2.15.4",
+    "observations": [
+      "AUDIT CONNECTED",
+      "AUDIT READY",
+      "AUDIT FIRST before",
+      "AUDIT RESTORED",
+      "AUDIT SECOND after"
+    ],
+    "exit_code": 0,
+    "fault_events": [],
+    "server_config": "listen: 127.0.0.1:49705\nmax_payload: 2097152\njetstream { store_dir: \"/Users/nevendrean/code/zig/nats.zig/audit/parser-remediation/results/restart_core-zig-2/store\" }\n",
+    "elapsed_seconds": 0.431,
+    "cleanup": {
+      "worker_reaped": true,
+      "server_reaped": true
+    },
+    "verdict": "contract_met"
+  },
+  {
+    "scenario": "restart_proxy",
+    "client": "zig",
+    "iteration": 2,
+    "revision": "693f9dd1949b0ed3e79e250489371c67ee6f03ab+patch-sha256:28959e03928c02f911517c23acc3de7b2c8b5bfc4f1484bf00660c5c7ed56330",
+    "server_version": "2.15.4",
+    "observations": [
+      "AUDIT CONNECTED",
+      "AUDIT READY",
+      "AUDIT FIRST before",
+      "AUDIT RESTORED",
+      "AUDIT SECOND after"
+    ],
+    "exit_code": 0,
+    "fault_events": [
+      {
+        "fault": "reset_connections"
+      }
+    ],
+    "server_config": "listen: 127.0.0.1:49736\nmax_payload: 2097152\njetstream { store_dir: \"/Users/nevendrean/code/zig/nats.zig/audit/parser-remediation/results/restart_proxy-zig-2/store\" }\n",
+    "elapsed_seconds": 0.28,
+    "cleanup": {
+      "worker_reaped": true,
+      "server_reaped": true
+    },
+    "verdict": "contract_met"
+  },
+  {
+    "scenario": "restart_pull",
+    "client": "zig",
+    "iteration": 2,
+    "revision": "693f9dd1949b0ed3e79e250489371c67ee6f03ab+patch-sha256:28959e03928c02f911517c23acc3de7b2c8b5bfc4f1484bf00660c5c7ed56330",
+    "server_version": "2.15.4",
+    "observations": [
+      "AUDIT CONNECTED",
+      "AUDIT READY",
+      "AUDIT FETCH_ERROR ConsumerSequenceMismatch",
+      "AUDIT RESTORED",
+      "AUDIT REISSUING",
+      "AUDIT FETCHED 1",
+      "AUDIT ACK_RETURNED SEQ 1"
+    ],
+    "consumer_after_restart": {
+      "type": "io.nats.jetstream.api.v1.consumer_info_response",
+      "stream_name": "AUDIT",
+      "name": "D",
+      "created": "2026-12-27T19:48:13.308634Z",
+      "config": {
+        "durable_name": "D",
+        "name": "D",
+        "deliver_policy": "all",
+        "ack_policy": "explicit",
+        "ack_wait": 300000000,
+        "max_deliver": 5,
+        "replay_policy": "instant",
+        "max_waiting": 512,
+        "max_ack_pending": 1000,
+        "num_replicas": 0,
+        "metadata": {
+          "_nats.level": "5",
+          "_nats.req.level": "0",
+          "_nats.ver": "2.15.4"
+        }
+      },
+      "delivered": {
+        "consumer_seq": 0,
+        "stream_seq": 0
+      },
+      "ack_floor": {
+        "consumer_seq": 0,
+        "stream_seq": 0
+      },
+      "num_ack_pending": 0,
+      "num_redelivered": 0,
+      "num_waiting": 0,
+      "num_pending": 0,
+      "ts": "2026-12-27T19:48:13.525263Z"
+    },
+    "published_after_restart": {
+      "stream": "AUDIT",
+      "seq": 1
+    },
+    "exit_code": 0,
+    "consumer_final": {
+      "type": "io.nats.jetstream.api.v1.consumer_info_response",
+      "stream_name": "AUDIT",
+      "name": "D",
+      "created": "2026-12-27T19:48:13.308634Z",
+      "config": {
+        "durable_name": "D",
+        "name": "D",
+        "deliver_policy": "all",
+        "ack_policy": "explicit",
+        "ack_wait": 300000000,
+        "max_deliver": 5,
+        "replay_policy": "instant",
+        "max_waiting": 512,
+        "max_ack_pending": 1000,
+        "num_replicas": 0,
+        "metadata": {
+          "_nats.level": "5",
+          "_nats.req.level": "0",
+          "_nats.ver": "2.15.4"
+        }
+      },
+      "delivered": {
+        "consumer_seq": 1,
+        "stream_seq": 1,
+        "last_active": "2026-12-27T19:48:13.583204Z"
+      },
+      "ack_floor": {
+        "consumer_seq": 1,
+        "stream_seq": 1,
+        "last_active": "2026-12-27T19:48:13.583742Z"
+      },
+      "num_ack_pending": 0,
+      "num_redelivered": 0,
+      "num_waiting": 0,
+      "num_pending": 0,
+      "ts": "2026-12-27T19:48:13.687402Z"
+    },
+    "stream_final": {
+      "type": "io.nats.jetstream.api.v1.stream_info_response",
+      "total": 0,
+      "offset": 0,
+      "limit": 0,
+      "config": {
+        "name": "AUDIT",
+        "subjects": [
+          "audit.data"
+        ],
+        "retention": "limits",
+        "max_consumers": -1,
+        "max_msgs": -1,
+        "max_bytes": -1,
+        "max_age": 0,
+        "max_msgs_per_subject": -1,
+        "max_msg_size": -1,
+        "discard": "old",
+        "storage": "file",
+        "num_replicas": 1,
+        "duplicate_window": 60000000000,
+        "compression": "none",
+        "allow_direct": false,
+        "mirror_direct": false,
+        "sealed": false,
+        "deny_delete": false,
+        "deny_purge": false,
+        "allow_rollup_hdrs": false,
+        "consumer_limits": {},
+        "allow_msg_ttl": false,
+        "metadata": {
+          "_nats.level": "5",
+          "_nats.req.level": "0",
+          "_nats.ver": "2.15.4"
+        }
+      },
+      "created": "2026-12-27T19:48:13.307213Z",
+      "state": {
+        "messages": 1,
+        "bytes": 45,
+        "first_seq": 1,
+        "first_ts": "2026-12-27T19:48:13.582832Z",
+        "last_seq": 1,
+        "last_ts": "2026-12-27T19:48:13.582832Z",
+        "num_subjects": 1,
+        "consumer_count": 1
+      },
+      "cluster": {
+        "leader": "NCUXV3STM7EHES7U2C5K3UEDBRDPHMOPTDFBCWIX7LDKH5GJR4QVBJYE"
+      },
+      "ts": "2026-12-27T19:48:13.687623Z"
+    },
+    "fault_events": [],
+    "server_config": "listen: 127.0.0.1:49746\nmax_payload: 2097152\njetstream { store_dir: \"/Users/nevendrean/code/zig/nats.zig/audit/parser-remediation/results/restart_pull-zig-2/store\" }\n",
+    "elapsed_seconds": 0.456,
+    "cleanup": {
+      "worker_reaped": true,
+      "server_reaped": true
+    },
+    "verdict": "contract_met"
+  },
+  {
+    "scenario": "mem_restart",
+    "client": "zig",
+    "iteration": 2,
+    "revision": "693f9dd1949b0ed3e79e250489371c67ee6f03ab+patch-sha256:28959e03928c02f911517c23acc3de7b2c8b5bfc4f1484bf00660c5c7ed56330",
+    "server_version": "2.15.4",
+    "observations": [
+      "AUDIT CONNECTED",
+      "AUDIT READY",
+      "AUDIT FETCH_ERROR ConsumerSequenceMismatch",
+      "AUDIT RESTORED",
+      "AUDIT REISSUING",
+      "AUDIT RETRY_FETCH_ERROR NoResponders"
+    ],
+    "consumer_after_restart": {
+      "type": "io.nats.jetstream.api.v1.consumer_info_response",
+      "error": {
+        "code": 404,
+        "err_code": 10014,
+        "description": "consumer not found"
+      }
+    },
+    "published_after_restart": {
+      "stream": "AUDIT",
+      "seq": 1
+    },
+    "exit_code": 0,
+    "consumer_final": {
+      "type": "io.nats.jetstream.api.v1.consumer_info_response",
+      "error": {
+        "code": 404,
+        "err_code": 10014,
+        "description": "consumer not found"
+      }
+    },
+    "stream_final": {
+      "type": "io.nats.jetstream.api.v1.stream_info_response",
+      "total": 0,
+      "offset": 0,
+      "limit": 0,
+      "config": {
+        "name": "AUDIT",
+        "subjects": [
+          "audit.data"
+        ],
+        "retention": "limits",
+        "max_consumers": -1,
+        "max_msgs": -1,
+        "max_bytes": -1,
+        "max_age": 0,
+        "max_msgs_per_subject": -1,
+        "max_msg_size": -1,
+        "discard": "old",
+        "storage": "file",
+        "num_replicas": 1,
+        "duplicate_window": 60000000000,
+        "compression": "none",
+        "allow_direct": false,
+        "mirror_direct": false,
+        "sealed": false,
+        "deny_delete": false,
+        "deny_purge": false,
+        "allow_rollup_hdrs": false,
+        "consumer_limits": {},
+        "allow_msg_ttl": false,
+        "metadata": {
+          "_nats.level": "5",
+          "_nats.req.level": "0",
+          "_nats.ver": "2.15.4"
+        }
+      },
+      "created": "2026-12-27T19:48:13.76374Z",
+      "state": {
+        "messages": 1,
+        "bytes": 45,
+        "first_seq": 1,
+        "first_ts": "2026-12-27T19:48:14.018038Z",
+        "last_seq": 1,
+        "last_ts": "2026-12-27T19:48:14.018038Z",
+        "num_subjects": 1,
+        "consumer_count": 0
+      },
+      "cluster": {
+        "leader": "NBOLXA7VNLEFQJYTUI5CXYQF275DXFPPCYWW2XQ74QCNKIDDTGOIVFDN"
+      },
+      "ts": "2026-12-27T19:48:14.121526Z"
+    },
+    "fault_events": [],
+    "server_config": "listen: 127.0.0.1:49767\nmax_payload: 2097152\njetstream { store_dir: \"/Users/nevendrean/code/zig/nats.zig/audit/parser-remediation/results/mem_restart-zig-2/store\" }\n",
+    "elapsed_seconds": 0.456,
+    "cleanup": {
+      "worker_reaped": true,
+      "server_reaped": true
+    },
+    "verdict": "configuration_effect"
+  },
+  {
+    "scenario": "ack_control",
+    "client": "zig",
+    "iteration": 2,
+    "revision": "693f9dd1949b0ed3e79e250489371c67ee6f03ab+patch-sha256:28959e03928c02f911517c23acc3de7b2c8b5bfc4f1484bf00660c5c7ed56330",
+    "server_version": "2.15.4",
+    "observations": [
+      "AUDIT CONNECTED",
+      "AUDIT READY",
+      "AUDIT FETCHED 1",
+      "AUDIT ACK_RETURNED SEQ 1",
+      "AUDIT SECOND_ERROR Timeout"
+    ],
+    "exit_code": 0,
+    "consumer_final": {
+      "type": "io.nats.jetstream.api.v1.consumer_info_response",
+      "stream_name": "AUDIT",
+      "name": "D",
+      "created": "2026-12-27T19:48:14.220477Z",
+      "config": {
+        "durable_name": "D",
+        "name": "D",
+        "deliver_policy": "all",
+        "ack_policy": "explicit",
+        "ack_wait": 300000000,
+        "max_deliver": 5,
+        "replay_policy": "instant",
+        "max_waiting": 512,
+        "max_ack_pending": 1000,
+        "num_replicas": 0,
+        "metadata": {
+          "_nats.level": "5",
+          "_nats.req.level": "0",
+          "_nats.ver": "2.15.4"
+        }
+      },
+      "delivered": {
+        "consumer_seq": 1,
+        "stream_seq": 1,
+        "last_active": "2026-12-27T19:48:14.239911Z"
+      },
+      "ack_floor": {
+        "consumer_seq": 1,
+        "stream_seq": 1,
+        "last_active": "2026-12-27T19:48:14.240363Z"
+      },
+      "num_ack_pending": 0,
+      "num_redelivered": 0,
+      "num_waiting": 0,
+      "num_pending": 0,
+      "ts": "2026-12-27T19:48:15.150555Z"
+    },
+    "stream_final": {
+      "type": "io.nats.jetstream.api.v1.stream_info_response",
+      "total": 0,
+      "offset": 0,
+      "limit": 0,
+      "config": {
+        "name": "AUDIT",
+        "subjects": [
+          "audit.data"
+        ],
+        "retention": "limits",
+        "max_consumers": -1,
+        "max_msgs": -1,
+        "max_bytes": -1,
+        "max_age": 0,
+        "max_msgs_per_subject": -1,
+        "max_msg_size": -1,
+        "discard": "old",
+        "storage": "file",
+        "num_replicas": 1,
+        "duplicate_window": 60000000000,
+        "compression": "none",
+        "allow_direct": false,
+        "mirror_direct": false,
+        "sealed": false,
+        "deny_delete": false,
+        "deny_purge": false,
+        "allow_rollup_hdrs": false,
+        "consumer_limits": {},
+        "allow_msg_ttl": false,
+        "metadata": {
+          "_nats.level": "5",
+          "_nats.req.level": "0",
+          "_nats.ver": "2.15.4"
+        }
+      },
+      "created": "2026-12-27T19:48:14.219039Z",
+      "state": {
+        "messages": 1,
+        "bytes": 48,
+        "first_seq": 1,
+        "first_ts": "2026-12-27T19:48:14.221646Z",
+        "last_seq": 1,
+        "last_ts": "2026-12-27T19:48:14.221646Z",
+        "num_subjects": 1,
+        "consumer_count": 1
+      },
+      "cluster": {
+        "leader": "NCURIQROVBDARFMBRN3BWVMWKM6LVLFTRI7E3RTRWRFUC7OY2WRAWXAK"
+      },
+      "ts": "2026-12-27T19:48:15.150822Z"
+    },
+    "fault_events": [],
+    "server_config": "listen: 127.0.0.1:49812\nmax_payload: 2097152\njetstream { store_dir: \"/Users/nevendrean/code/zig/nats.zig/audit/parser-remediation/results/ack_control-zig-2/store\" }\n",
+    "elapsed_seconds": 1.048,
+    "cleanup": {
+      "worker_reaped": true,
+      "server_reaped": true
+    },
+    "verdict": "contract_met"
+  },
+  {
+    "scenario": "ack_loss",
+    "client": "zig",
+    "iteration": 2,
+    "revision": "693f9dd1949b0ed3e79e250489371c67ee6f03ab+patch-sha256:28959e03928c02f911517c23acc3de7b2c8b5bfc4f1484bf00660c5c7ed56330",
+    "server_version": "2.15.4",
+    "observations": [
+      "AUDIT CONNECTED",
+      "AUDIT READY",
+      "AUDIT FETCHED 1",
+      "AUDIT ACK_RETURNED SEQ 1",
+      "AUDIT REDELIVERED 1",
+      "AUDIT REDELIVERY_SEQ 1 DELIVERIES 2"
+    ],
+    "exit_code": 0,
+    "consumer_final": {
+      "type": "io.nats.jetstream.api.v1.consumer_info_response",
+      "stream_name": "AUDIT",
+      "name": "D",
+      "created": "2026-12-27T19:48:15.271503Z",
+      "config": {
+        "durable_name": "D",
+        "name": "D",
+        "deliver_policy": "all",
+        "ack_policy": "explicit",
+        "ack_wait": 300000000,
+        "max_deliver": 5,
+        "replay_policy": "instant",
+        "max_waiting": 512,
+        "max_ack_pending": 1000,
+        "num_replicas": 0,
+        "metadata": {
+          "_nats.level": "5",
+          "_nats.req.level": "0",
+          "_nats.ver": "2.15.4"
+        }
+      },
+      "delivered": {
+        "consumer_seq": 2,
+        "stream_seq": 1,
+        "last_active": "2026-12-27T19:48:15.59271Z"
+      },
+      "ack_floor": {
+        "consumer_seq": 2,
+        "stream_seq": 1,
+        "last_active": "2026-12-27T19:48:15.59353Z"
+      },
+      "num_ack_pending": 0,
+      "num_redelivered": 0,
+      "num_waiting": 0,
+      "num_pending": 0,
+      "ts": "2026-12-27T19:48:15.702132Z"
+    },
+    "stream_final": {
+      "type": "io.nats.jetstream.api.v1.stream_info_response",
+      "total": 0,
+      "offset": 0,
+      "limit": 0,
+      "config": {
+        "name": "AUDIT",
+        "subjects": [
+          "audit.data"
+        ],
+        "retention": "limits",
+        "max_consumers": -1,
+        "max_msgs": -1,
+        "max_bytes": -1,
+        "max_age": 0,
+        "max_msgs_per_subject": -1,
+        "max_msg_size": -1,
+        "discard": "old",
+        "storage": "file",
+        "num_replicas": 1,
+        "duplicate_window": 60000000000,
+        "compression": "none",
+        "allow_direct": false,
+        "mirror_direct": false,
+        "sealed": false,
+        "deny_delete": false,
+        "deny_purge": false,
+        "allow_rollup_hdrs": false,
+        "consumer_limits": {},
+        "allow_msg_ttl": false,
+        "metadata": {
+          "_nats.level": "5",
+          "_nats.req.level": "0",
+          "_nats.ver": "2.15.4"
+        }
+      },
+      "created": "2026-12-27T19:48:15.270054Z",
+      "state": {
+        "messages": 1,
+        "bytes": 48,
+        "first_seq": 1,
+        "first_ts": "2026-12-27T19:48:15.272533Z",
+        "last_seq": 1,
+        "last_ts": "2026-12-27T19:48:15.272533Z",
+        "num_subjects": 1,
+        "consumer_count": 1
+      },
+      "cluster": {
+        "leader": "NA62XIUK2LMBFWG7SWRCOM2LX2SIKLOWTYD57323QCEIXZUMVZVYAHYJ"
+      },
+      "ts": "2026-12-27T19:48:15.702386Z"
+    },
+    "fault_events": [
+      {
+        "fault": "drop_consumer_ack",
+        "subject": "$JS.ACK.AUDIT.D.1.1.1.1798400895272533000.0"
+      }
+    ],
+    "server_config": "listen: 127.0.0.1:49821\nmax_payload: 2097152\njetstream { store_dir: \"/Users/nevendrean/code/zig/nats.zig/audit/parser-remediation/results/ack_loss-zig-2/store\" }\n",
+    "elapsed_seconds": 0.546,
+    "cleanup": {
+      "worker_reaped": true,
+      "server_reaped": true
+    },
+    "verdict": "contract_met"
+  },
+  {
+    "scenario": "publish_ack_loss",
+    "client": "zig",
+    "iteration": 2,
+    "revision": "693f9dd1949b0ed3e79e250489371c67ee6f03ab+patch-sha256:28959e03928c02f911517c23acc3de7b2c8b5bfc4f1484bf00660c5c7ed56330",
+    "server_version": "2.15.4",
+    "observations": [
+      "AUDIT CONNECTED",
+      "AUDIT FIRST_ACK_ERROR Timeout",
+      "AUDIT RETRY_SEQ 1 DUPLICATE true"
+    ],
+    "exit_code": 0,
+    "consumer_final": {
+      "type": "io.nats.jetstream.api.v1.consumer_info_response",
+      "stream_name": "AUDIT",
+      "name": "D",
+      "created": "2026-12-27T19:48:15.81742Z",
+      "config": {
+        "durable_name": "D",
+        "name": "D",
+        "deliver_policy": "all",
+        "ack_policy": "explicit",
+        "ack_wait": 300000000,
+        "max_deliver": 5,
+        "replay_policy": "instant",
+        "max_waiting": 512,
+        "max_ack_pending": 1000,
+        "num_replicas": 0,
+        "metadata": {
+          "_nats.level": "5",
+          "_nats.req.level": "0",
+          "_nats.ver": "2.15.4"
+        }
+      },
+      "delivered": {
+        "consumer_seq": 0,
+        "stream_seq": 0
+      },
+      "ack_floor": {
+        "consumer_seq": 0,
+        "stream_seq": 0
+      },
+      "num_ack_pending": 0,
+      "num_redelivered": 0,
+      "num_waiting": 0,
+      "num_pending": 1,
+      "ts": "2026-12-27T19:48:16.342052Z"
+    },
+    "stream_final": {
+      "type": "io.nats.jetstream.api.v1.stream_info_response",
+      "total": 0,
+      "offset": 0,
+      "limit": 0,
+      "config": {
+        "name": "AUDIT",
+        "subjects": [
+          "audit.data"
+        ],
+        "retention": "limits",
+        "max_consumers": -1,
+        "max_msgs": -1,
+        "max_bytes": -1,
+        "max_age": 0,
+        "max_msgs_per_subject": -1,
+        "max_msg_size": -1,
+        "discard": "old",
+        "storage": "file",
+        "num_replicas": 1,
+        "duplicate_window": 60000000000,
+        "compression": "none",
+        "allow_direct": false,
+        "mirror_direct": false,
+        "sealed": false,
+        "deny_delete": false,
+        "deny_purge": false,
+        "allow_rollup_hdrs": false,
+        "consumer_limits": {},
+        "allow_msg_ttl": false,
+        "metadata": {
+          "_nats.level": "5",
+          "_nats.req.level": "0",
+          "_nats.ver": "2.15.4"
+        }
+      },
+      "created": "2026-12-27T19:48:15.816091Z",
+      "state": {
+        "messages": 1,
+        "bytes": 92,
+        "first_seq": 1,
+        "first_ts": "2026-12-27T19:48:15.832538Z",
+        "last_seq": 1,
+        "last_ts": "2026-12-27T19:48:15.832538Z",
+        "num_subjects": 1,
+        "consumer_count": 1
+      },
+      "cluster": {
+        "leader": "NA7X557OZLTSVCVQWXMAJMRUGJ7GTY4BSLTQEKBZQBJWXRJGEB7BY6LG"
+      },
+      "ts": "2026-12-27T19:48:16.342352Z"
+    },
+    "fault_events": [
+      {
+        "fault": "drop_publish_ack",
+        "seq": 1
+      }
+    ],
+    "server_config": "listen: 127.0.0.1:49862\nmax_payload: 2097152\njetstream { store_dir: \"/Users/nevendrean/code/zig/nats.zig/audit/parser-remediation/results/publish_ack_loss-zig-2/store\" }\n",
+    "elapsed_seconds": 0.647,
+    "cleanup": {
+      "worker_reaped": true,
+      "server_reaped": true
+    },
+    "verdict": "contract_met"
+  },
+  {
+    "scenario": "auth_wrong",
+    "client": "zig",
+    "iteration": 2,
+    "revision": "693f9dd1949b0ed3e79e250489371c67ee6f03ab+patch-sha256:28959e03928c02f911517c23acc3de7b2c8b5bfc4f1484bf00660c5c7ed56330",
+    "server_version": "2.15.4",
+    "observations": [
+      "AUDIT CONNECT_ERROR AuthorizationViolation"
+    ],
+    "exit_code": 0,
+    "server_config": "listen: 127.0.0.1:49870\nmax_payload: 2097152\njetstream { store_dir: \"/Users/nevendrean/code/zig/nats.zig/audit/parser-remediation/results/auth_wrong-zig-2/store\" }\nauthorization { token: \"audit-good-token\" }\n",
+    "elapsed_seconds": 0.038,
+    "cleanup": {
+      "worker_reaped": true,
+      "server_reaped": true
+    },
+    "verdict": "contract_met"
+  },
+  {
+    "scenario": "tls_valid",
+    "client": "zig",
+    "iteration": 2,
+    "revision": "693f9dd1949b0ed3e79e250489371c67ee6f03ab+patch-sha256:28959e03928c02f911517c23acc3de7b2c8b5bfc4f1484bf00660c5c7ed56330",
+    "server_version": "2.15.4",
+    "observations": [
+      "AUDIT CONNECTED"
+    ],
+    "exit_code": 0,
+    "server_config": "listen: 127.0.0.1:49874\nmax_payload: 2097152\njetstream { store_dir: \"/Users/nevendrean/code/zig/nats.zig/audit/parser-remediation/results/tls_valid-zig-2/store\" }\ntls { cert_file: \"/Users/nevendrean/code/zig/nats.zig/audit/parser-remediation/results/tls_valid-zig-2/cert.pem\", key_file: \"/Users/nevendrean/code/zig/nats.zig/audit/parser-remediation/results/tls_valid-zig-2/key.pem\" }\n",
+    "elapsed_seconds": 0.177,
+    "cleanup": {
+      "worker_reaped": true,
+      "server_reaped": true
+    },
+    "verdict": "contract_met"
+  },
+  {
+    "scenario": "tls_unknown",
+    "client": "zig",
+    "iteration": 2,
+    "revision": "693f9dd1949b0ed3e79e250489371c67ee6f03ab+patch-sha256:28959e03928c02f911517c23acc3de7b2c8b5bfc4f1484bf00660c5c7ed56330",
+    "server_version": "2.15.4",
+    "observations": [
+      "AUDIT CONNECT_ERROR CertificateIssuerNotFound"
+    ],
+    "exit_code": 0,
+    "server_config": "listen: 127.0.0.1:49889\nmax_payload: 2097152\njetstream { store_dir: \"/Users/nevendrean/code/zig/nats.zig/audit/parser-remediation/results/tls_unknown-zig-2/store\" }\ntls { cert_file: \"/Users/nevendrean/code/zig/nats.zig/audit/parser-remediation/results/tls_unknown-zig-2/cert.pem\", key_file: \"/Users/nevendrean/code/zig/nats.zig/audit/parser-remediation/results/tls_unknown-zig-2/key.pem\" }\n",
+    "elapsed_seconds": 0.151,
+    "cleanup": {
+      "worker_reaped": true,
+      "server_reaped": true
+    },
+    "verdict": "contract_met"
+  },
+  {
+    "scenario": "tls_mismatch",
+    "client": "zig",
+    "iteration": 2,
+    "revision": "693f9dd1949b0ed3e79e250489371c67ee6f03ab+patch-sha256:28959e03928c02f911517c23acc3de7b2c8b5bfc4f1484bf00660c5c7ed56330",
+    "server_version": "2.15.4",
+    "observations": [
+      "AUDIT CONNECT_ERROR CertificateHostMismatch"
+    ],
+    "exit_code": 0,
+    "server_config": "listen: 127.0.0.1:49908\nmax_payload: 2097152\njetstream { store_dir: \"/Users/nevendrean/code/zig/nats.zig/audit/parser-remediation/results/tls_mismatch-zig-2/store\" }\ntls { cert_file: \"/Users/nevendrean/code/zig/nats.zig/audit/parser-remediation/results/tls_mismatch-zig-2/cert.pem\", key_file: \"/Users/nevendrean/code/zig/nats.zig/audit/parser-remediation/results/tls_mismatch-zig-2/key.pem\" }\n",
+    "elapsed_seconds": 0.209,
+    "cleanup": {
+      "worker_reaped": true,
+      "server_reaped": true
+    },
+    "verdict": "contract_met"
+  },
+  {
+    "scenario": "fragmented",
+    "client": "zig",
+    "iteration": 3,
+    "revision": "693f9dd1949b0ed3e79e250489371c67ee6f03ab+patch-sha256:28959e03928c02f911517c23acc3de7b2c8b5bfc4f1484bf00660c5c7ed56330",
+    "server_version": "2.15.4",
+    "observations": [
+      "AUDIT CONNECTED",
+      "AUDIT READY",
+      "AUDIT MESSAGE 1 BYTES 1 HEADER - DATA 0",
+      "AUDIT MESSAGE 2 BYTES 1 HEADER yes DATA 1",
+      "AUDIT MESSAGE 3 BYTES 1 HEADER - DATA 2",
+      "AUDIT MESSAGE 4 BYTES 1 HEADER yes DATA 3",
+      "AUDIT MESSAGE 5 BYTES 1 HEADER - DATA 4",
+      "AUDIT MESSAGE 6 BYTES 1 HEADER yes DATA 5",
+      "AUDIT MESSAGE 7 BYTES 1 HEADER - DATA 6",
+      "AUDIT MESSAGE 8 BYTES 1 HEADER yes DATA 7",
+      "AUDIT MESSAGE 9 BYTES 1 HEADER - DATA 8",
+      "AUDIT MESSAGE 10 BYTES 1 HEADER yes DATA 9",
+      "AUDIT MESSAGE 11 BYTES 2 HEADER - DATA 10",
+      "AUDIT MESSAGE 12 BYTES 2 HEADER yes DATA 11",
+      "AUDIT MESSAGE 13 BYTES 2 HEADER - DATA 12",
+      "AUDIT MESSAGE 14 BYTES 2 HEADER yes DATA 13",
+      "AUDIT MESSAGE 15 BYTES 2 HEADER - DATA 14",
+      "AUDIT MESSAGE 16 BYTES 2 HEADER yes DATA 15",
+      "AUDIT MESSAGE 17 BYTES 2 HEADER - DATA 16",
+      "AUDIT MESSAGE 18 BYTES 2 HEADER yes DATA 17",
+      "AUDIT MESSAGE 19 BYTES 2 HEADER - DATA 18",
+      "AUDIT MESSAGE 20 BYTES 2 HEADER yes DATA 19",
+      "AUDIT RECEIVE_ERROR Timeout",
+      "AUDIT RECEIVED 20 DROPPED 0 LOSS_ERRORS 0"
+    ],
+    "exit_code": 0,
+    "fault_events": [
+      {
+        "fault": "seeded_fragmentation",
+        "seed": 163,
+        "messages": 20
+      }
+    ],
+    "elapsed_seconds": 0.25,
+    "cleanup": {
+      "worker_reaped": true,
+      "server_reaped": true
+    },
+    "verdict": "contract_met"
+  },
+  {
+    "scenario": "empty",
+    "client": "zig",
+    "iteration": 3,
+    "revision": "693f9dd1949b0ed3e79e250489371c67ee6f03ab+patch-sha256:28959e03928c02f911517c23acc3de7b2c8b5bfc4f1484bf00660c5c7ed56330",
+    "server_version": "2.15.4",
+    "observations": [
+      "AUDIT CONNECTED",
+      "AUDIT READY",
+      "AUDIT MESSAGE 1 BYTES 0 HEADER - DATA ",
+      "AUDIT RECEIVE_ERROR Timeout",
+      "AUDIT RECEIVED 1 DROPPED 0 LOSS_ERRORS 0"
+    ],
+    "exit_code": 0,
+    "fault_events": [],
+    "elapsed_seconds": 0.223,
+    "cleanup": {
+      "worker_reaped": true,
+      "server_reaped": true
+    },
+    "verdict": "contract_met"
+  },
+  {
+    "scenario": "early_delivery",
+    "client": "zig",
+    "iteration": 3,
+    "revision": "693f9dd1949b0ed3e79e250489371c67ee6f03ab+patch-sha256:28959e03928c02f911517c23acc3de7b2c8b5bfc4f1484bf00660c5c7ed56330",
+    "server_version": "2.15.4",
+    "observations": [
+      "AUDIT CONNECTED",
+      "AUDIT READY",
+      "AUDIT RECEIVE_ERROR ConnectionClosed",
+      "AUDIT RECEIVED 0 DROPPED 0 LOSS_ERRORS 0"
+    ],
+    "exit_code": 0,
+    "fault_events": [
+      {
+        "fault": "EOF_before_trailer"
+      }
+    ],
+    "elapsed_seconds": 0.176,
+    "cleanup": {
+      "worker_reaped": true,
+      "server_reaped": true
+    },
+    "verdict": "contract_met"
+  },
+  {
+    "scenario": "truncated",
+    "client": "zig",
+    "iteration": 3,
+    "revision": "693f9dd1949b0ed3e79e250489371c67ee6f03ab+patch-sha256:28959e03928c02f911517c23acc3de7b2c8b5bfc4f1484bf00660c5c7ed56330",
+    "server_version": "2.15.4",
+    "observations": [
+      "AUDIT CONNECTED",
+      "AUDIT READY",
+      "AUDIT RECEIVE_ERROR ConnectionClosed",
+      "AUDIT RECEIVED 0 DROPPED 0 LOSS_ERRORS 0"
+    ],
+    "exit_code": 0,
+    "fault_events": [
+      {
+        "fault": "EOF_in_body"
+      }
+    ],
+    "elapsed_seconds": 0.13,
+    "cleanup": {
+      "worker_reaped": true,
+      "server_reaped": true
+    },
+    "verdict": "contract_met"
+  },
+  {
+    "scenario": "malformed_trailer",
+    "client": "zig",
+    "iteration": 3,
+    "revision": "693f9dd1949b0ed3e79e250489371c67ee6f03ab+patch-sha256:28959e03928c02f911517c23acc3de7b2c8b5bfc4f1484bf00660c5c7ed56330",
+    "server_version": "2.15.4",
+    "observations": [
+      "AUDIT CONNECTED",
+      "AUDIT READY",
+      "AUDIT RECEIVE_ERROR ConnectionClosed",
+      "AUDIT RECEIVED 0 DROPPED 0 LOSS_ERRORS 0"
+    ],
+    "exit_code": 0,
+    "fault_events": [
+      {
+        "fault": "invalid_trailer"
+      }
+    ],
+    "elapsed_seconds": 0.024,
+    "cleanup": {
+      "worker_reaped": true,
+      "server_reaped": true
+    },
+    "verdict": "contract_met"
+  },
+  {
+    "scenario": "surplus",
+    "client": "zig",
+    "iteration": 3,
+    "revision": "693f9dd1949b0ed3e79e250489371c67ee6f03ab+patch-sha256:28959e03928c02f911517c23acc3de7b2c8b5bfc4f1484bf00660c5c7ed56330",
+    "server_version": "2.15.4",
+    "observations": [
+      "AUDIT CONNECTED",
+      "AUDIT READY",
+      "AUDIT RECEIVE_ERROR ConnectionClosed",
+      "AUDIT RECEIVED 0 DROPPED 0 LOSS_ERRORS 0"
+    ],
+    "exit_code": 0,
+    "fault_events": [],
+    "elapsed_seconds": 0.024,
+    "cleanup": {
+      "worker_reaped": true,
+      "server_reaped": true
+    },
+    "verdict": "contract_met"
+  },
+  {
+    "scenario": "tabs",
+    "client": "zig",
+    "iteration": 3,
+    "revision": "693f9dd1949b0ed3e79e250489371c67ee6f03ab+patch-sha256:28959e03928c02f911517c23acc3de7b2c8b5bfc4f1484bf00660c5c7ed56330",
+    "server_version": "2.15.4",
+    "observations": [
+      "AUDIT CONNECTED",
+      "AUDIT READY",
+      "AUDIT MESSAGE 1 BYTES 1 HEADER - DATA x",
+      "AUDIT RECEIVE_ERROR Timeout",
+      "AUDIT RECEIVED 1 DROPPED 0 LOSS_ERRORS 0"
+    ],
+    "exit_code": 0,
+    "fault_events": [],
+    "elapsed_seconds": 0.231,
+    "cleanup": {
+      "worker_reaped": true,
+      "server_reaped": true
+    },
+    "verdict": "contract_met"
+  },
+  {
+    "scenario": "lowercase",
+    "client": "zig",
+    "iteration": 3,
+    "revision": "693f9dd1949b0ed3e79e250489371c67ee6f03ab+patch-sha256:28959e03928c02f911517c23acc3de7b2c8b5bfc4f1484bf00660c5c7ed56330",
+    "server_version": "2.15.4",
+    "observations": [
+      "AUDIT CONNECTED",
+      "AUDIT READY",
+      "AUDIT MESSAGE 1 BYTES 1 HEADER - DATA x",
+      "AUDIT RECEIVE_ERROR Timeout",
+      "AUDIT RECEIVED 1 DROPPED 0 LOSS_ERRORS 0"
+    ],
+    "exit_code": 0,
+    "fault_events": [],
+    "elapsed_seconds": 0.249,
+    "cleanup": {
+      "worker_reaped": true,
+      "server_reaped": true
+    },
+    "verdict": "contract_met"
+  },
+  {
+    "scenario": "header_length",
+    "client": "zig",
+    "iteration": 3,
+    "revision": "693f9dd1949b0ed3e79e250489371c67ee6f03ab+patch-sha256:28959e03928c02f911517c23acc3de7b2c8b5bfc4f1484bf00660c5c7ed56330",
+    "server_version": "2.15.4",
+    "observations": [
+      "AUDIT CONNECTED",
+      "AUDIT READY",
+      "AUDIT RECEIVE_ERROR ConnectionClosed",
+      "AUDIT RECEIVED 0 DROPPED 0 LOSS_ERRORS 0"
+    ],
+    "exit_code": 0,
+    "fault_events": [],
+    "elapsed_seconds": 0.047,
+    "cleanup": {
+      "worker_reaped": true,
+      "server_reaped": true
+    },
+    "verdict": "contract_met"
+  },
+  {
+    "scenario": "overflow",
+    "client": "zig",
+    "iteration": 3,
+    "revision": "693f9dd1949b0ed3e79e250489371c67ee6f03ab+patch-sha256:28959e03928c02f911517c23acc3de7b2c8b5bfc4f1484bf00660c5c7ed56330",
+    "server_version": "2.15.4",
+    "observations": [
+      "AUDIT CONNECTED",
+      "AUDIT READY",
+      "AUDIT RECEIVE_ERROR ConnectionClosed",
+      "AUDIT RECEIVED 0 DROPPED 0 LOSS_ERRORS 0"
+    ],
+    "exit_code": 0,
+    "fault_events": [],
+    "elapsed_seconds": 0.026,
+    "cleanup": {
+      "worker_reaped": true,
+      "server_reaped": true
+    },
+    "verdict": "contract_met"
+  },
+  {
+    "scenario": "unterminated",
+    "client": "zig",
+    "iteration": 3,
+    "revision": "693f9dd1949b0ed3e79e250489371c67ee6f03ab+patch-sha256:28959e03928c02f911517c23acc3de7b2c8b5bfc4f1484bf00660c5c7ed56330",
+    "server_version": "2.15.4",
+    "observations": [
+      "AUDIT CONNECTED",
+      "AUDIT READY",
+      "AUDIT RECEIVE_ERROR ConnectionClosed",
+      "AUDIT RECEIVED 0 DROPPED 0 LOSS_ERRORS 0"
+    ],
+    "exit_code": 0,
+    "fault_events": [],
+    "elapsed_seconds": 0.129,
+    "cleanup": {
+      "worker_reaped": true,
+      "server_reaped": true
+    },
+    "verdict": "contract_met"
+  },
+  {
+    "scenario": "drain",
+    "client": "zig",
+    "iteration": 3,
+    "revision": "693f9dd1949b0ed3e79e250489371c67ee6f03ab+patch-sha256:28959e03928c02f911517c23acc3de7b2c8b5bfc4f1484bf00660c5c7ed56330",
+    "server_version": "2.15.4",
+    "observations": [
+      "AUDIT CONNECTED",
+      "AUDIT READY",
+      "AUDIT MESSAGE 1 BYTES 1 HEADER - DATA x",
+      "AUDIT RECEIVE_ERROR ConnectionClosed",
+      "AUDIT RECEIVED 1 DROPPED 0 LOSS_ERRORS 0"
+    ],
+    "exit_code": 0,
+    "fault_events": [
+      {
+        "fault": "late_delivery_scheduled_after_unsub",
+        "delay_ms": 150
+      },
+      {
+        "fault": "delayed_pre_unsub_delivery",
+        "delay_ms": 150
+      }
+    ],
+    "elapsed_seconds": 0.38,
+    "cleanup": {
+      "worker_reaped": true,
+      "server_reaped": true
+    },
+    "verdict": "contract_met"
+  },
+  {
+    "scenario": "blackhole",
+    "client": "zig",
+    "iteration": 3,
+    "revision": "693f9dd1949b0ed3e79e250489371c67ee6f03ab+patch-sha256:28959e03928c02f911517c23acc3de7b2c8b5bfc4f1484bf00660c5c7ed56330",
+    "server_version": "2.15.4",
+    "observations": [
+      "AUDIT CONNECTED",
+      "AUDIT READY",
+      "AUDIT STATUS connection_failed"
+    ],
+    "exit_code": 0,
+    "fault_events": [
+      {
+        "fault": "withheld_pong"
+      },
+      {
+        "fault": "withheld_pong"
+      }
+    ],
+    "elapsed_seconds": 0.832,
+    "cleanup": {
+      "worker_reaped": true,
+      "server_reaped": true
+    },
+    "verdict": "contract_met"
+  },
+  {
+    "scenario": "backpressure",
+    "client": "zig",
+    "iteration": 3,
+    "revision": "693f9dd1949b0ed3e79e250489371c67ee6f03ab+patch-sha256:28959e03928c02f911517c23acc3de7b2c8b5bfc4f1484bf00660c5c7ed56330",
+    "server_version": "2.15.4",
+    "observations": [
+      "AUDIT CONNECTED",
+      "AUDIT PRESSURE_ACCEPTED 3",
+      "AUDIT CLOSED_UNDER_PRESSURE"
+    ],
+    "exit_code": 0,
+    "fault_events": [],
+    "elapsed_seconds": 0.537,
+    "cleanup": {
+      "worker_reaped": true,
+      "server_reaped": true
+    },
+    "verdict": "contract_met"
+  },
+  {
+    "scenario": "stalled_info",
+    "client": "zig",
+    "iteration": 3,
+    "revision": "693f9dd1949b0ed3e79e250489371c67ee6f03ab+patch-sha256:28959e03928c02f911517c23acc3de7b2c8b5bfc4f1484bf00660c5c7ed56330",
+    "server_version": "2.15.4",
+    "observations": [
+      "AUDIT CONNECT_ERROR Timeout"
+    ],
+    "exit_code": 0,
+    "fault_events": [],
+    "elapsed_seconds": 0.423,
+    "cleanup": {
+      "worker_reaped": true,
+      "server_reaped": true
+    },
+    "verdict": "contract_met"
+  },
+  {
+    "scenario": "stalled_pong",
+    "client": "zig",
+    "iteration": 3,
+    "revision": "693f9dd1949b0ed3e79e250489371c67ee6f03ab+patch-sha256:28959e03928c02f911517c23acc3de7b2c8b5bfc4f1484bf00660c5c7ed56330",
+    "server_version": "2.15.4",
+    "observations": [
+      "AUDIT CONNECT_ERROR Timeout"
+    ],
+    "exit_code": 0,
+    "fault_events": [],
+    "elapsed_seconds": 0.433,
+    "cleanup": {
+      "worker_reaped": true,
+      "server_reaped": true
+    },
+    "verdict": "contract_met"
+  },
+  {
+    "scenario": "concurrent",
+    "client": "zig",
+    "iteration": 3,
+    "revision": "693f9dd1949b0ed3e79e250489371c67ee6f03ab+patch-sha256:28959e03928c02f911517c23acc3de7b2c8b5bfc4f1484bf00660c5c7ed56330",
+    "server_version": "2.15.4",
+    "observations": [
+      "AUDIT CONNECTED",
+      "AUDIT COMPLETED 80"
+    ],
+    "exit_code": 0,
+    "echo_replies": 80,
+    "fault_events": [],
+    "server_config": "listen: 127.0.0.1:49999\nmax_payload: 2097152\njetstream { store_dir: \"/Users/nevendrean/code/zig/nats.zig/audit/parser-remediation/results/concurrent-zig-3/store\" }\n",
+    "elapsed_seconds": 0.249,
+    "cleanup": {
+      "worker_reaped": true,
+      "server_reaped": true
+    },
+    "verdict": "contract_met"
+  },
+  {
+    "scenario": "cancel",
+    "client": "zig",
+    "iteration": 3,
+    "revision": "693f9dd1949b0ed3e79e250489371c67ee6f03ab+patch-sha256:28959e03928c02f911517c23acc3de7b2c8b5bfc4f1484bf00660c5c7ed56330",
+    "server_version": "2.15.4",
+    "observations": [
+      "AUDIT CONNECTED",
+      "AUDIT CANCELED 20 PENDING 0"
+    ],
+    "exit_code": 0,
+    "echo_replies": 1,
+    "fault_events": [],
+    "server_config": "listen: 127.0.0.1:50006\nmax_payload: 2097152\njetstream { store_dir: \"/Users/nevendrean/code/zig/nats.zig/audit/parser-remediation/results/cancel-zig-3/store\" }\n",
+    "elapsed_seconds": 0.457,
+    "cleanup": {
+      "worker_reaped": true,
+      "server_reaped": true
+    },
+    "verdict": "contract_met"
+  },
+  {
+    "scenario": "slow",
+    "client": "zig",
+    "iteration": 3,
+    "revision": "693f9dd1949b0ed3e79e250489371c67ee6f03ab+patch-sha256:28959e03928c02f911517c23acc3de7b2c8b5bfc4f1484bf00660c5c7ed56330",
+    "server_version": "2.15.4",
+    "observations": [
+      "AUDIT CONNECTED",
+      "AUDIT READY",
+      "AUDIT RECEIVE_ERROR SlowConsumer",
+      "AUDIT MESSAGE 1 BYTES 1 HEADER - DATA x",
+      "AUDIT MESSAGE 2 BYTES 1 HEADER - DATA x",
+      "AUDIT MESSAGE 3 BYTES 1 HEADER - DATA x",
+      "AUDIT MESSAGE 4 BYTES 1 HEADER - DATA x",
+      "AUDIT MESSAGE 5 BYTES 1 HEADER - DATA x",
+      "AUDIT MESSAGE 6 BYTES 1 HEADER - DATA x",
+      "AUDIT MESSAGE 7 BYTES 1 HEADER - DATA x",
+      "AUDIT MESSAGE 8 BYTES 1 HEADER - DATA x",
+      "AUDIT RECEIVE_ERROR Timeout",
+      "AUDIT RECEIVED 8 DROPPED 56 LOSS_ERRORS 1"
+    ],
+    "exit_code": 0,
+    "fault_events": [],
+    "server_config": "listen: 127.0.0.1:50013\nmax_payload: 2097152\njetstream { store_dir: \"/Users/nevendrean/code/zig/nats.zig/audit/parser-remediation/results/slow-zig-3/store\" }\n",
+    "elapsed_seconds": 0.976,
+    "cleanup": {
+      "worker_reaped": true,
+      "server_reaped": true
+    },
+    "verdict": "contract_met"
+  },
+  {
+    "scenario": "restart_core",
+    "client": "zig",
+    "iteration": 3,
+    "revision": "693f9dd1949b0ed3e79e250489371c67ee6f03ab+patch-sha256:28959e03928c02f911517c23acc3de7b2c8b5bfc4f1484bf00660c5c7ed56330",
+    "server_version": "2.15.4",
+    "observations": [
+      "AUDIT CONNECTED",
+      "AUDIT READY",
+      "AUDIT FIRST before",
+      "AUDIT RESTORED",
+      "AUDIT SECOND after"
+    ],
+    "exit_code": 0,
+    "fault_events": [],
+    "server_config": "listen: 127.0.0.1:50021\nmax_payload: 2097152\njetstream { store_dir: \"/Users/nevendrean/code/zig/nats.zig/audit/parser-remediation/results/restart_core-zig-3/store\" }\n",
+    "elapsed_seconds": 0.486,
+    "cleanup": {
+      "worker_reaped": true,
+      "server_reaped": true
+    },
+    "verdict": "contract_met"
+  },
+  {
+    "scenario": "restart_proxy",
+    "client": "zig",
+    "iteration": 3,
+    "revision": "693f9dd1949b0ed3e79e250489371c67ee6f03ab+patch-sha256:28959e03928c02f911517c23acc3de7b2c8b5bfc4f1484bf00660c5c7ed56330",
+    "server_version": "2.15.4",
+    "observations": [
+      "AUDIT CONNECTED",
+      "AUDIT READY",
+      "AUDIT FIRST before",
+      "AUDIT RESTORED",
+      "AUDIT SECOND after"
+    ],
+    "exit_code": 0,
+    "fault_events": [
+      {
+        "fault": "reset_connections"
+      }
+    ],
+    "server_config": "listen: 127.0.0.1:50040\nmax_payload: 2097152\njetstream { store_dir: \"/Users/nevendrean/code/zig/nats.zig/audit/parser-remediation/results/restart_proxy-zig-3/store\" }\n",
+    "elapsed_seconds": 0.289,
+    "cleanup": {
+      "worker_reaped": true,
+      "server_reaped": true
+    },
+    "verdict": "contract_met"
+  },
+  {
+    "scenario": "restart_pull",
+    "client": "zig",
+    "iteration": 3,
+    "revision": "693f9dd1949b0ed3e79e250489371c67ee6f03ab+patch-sha256:28959e03928c02f911517c23acc3de7b2c8b5bfc4f1484bf00660c5c7ed56330",
+    "server_version": "2.15.4",
+    "observations": [
+      "AUDIT CONNECTED",
+      "AUDIT READY",
+      "AUDIT FETCH_ERROR ConsumerSequenceMismatch",
+      "AUDIT RESTORED",
+      "AUDIT REISSUING",
+      "AUDIT FETCHED 1",
+      "AUDIT ACK_RETURNED SEQ 1"
+    ],
+    "consumer_after_restart": {
+      "type": "io.nats.jetstream.api.v1.consumer_info_response",
+      "stream_name": "AUDIT",
+      "name": "D",
+      "created": "2026-12-27T19:48:23.673244Z",
+      "config": {
+        "durable_name": "D",
+        "name": "D",
+        "deliver_policy": "all",
+        "ack_policy": "explicit",
+        "ack_wait": 300000000,
+        "max_deliver": 5,
+        "replay_policy": "instant",
+        "max_waiting": 512,
+        "max_ack_pending": 1000,
+        "num_replicas": 0,
+        "metadata": {
+          "_nats.level": "5",
+          "_nats.req.level": "0",
+          "_nats.ver": "2.15.4"
+        }
+      },
+      "delivered": {
+        "consumer_seq": 0,
+        "stream_seq": 0
+      },
+      "ack_floor": {
+        "consumer_seq": 0,
+        "stream_seq": 0
+      },
+      "num_ack_pending": 0,
+      "num_redelivered": 0,
+      "num_waiting": 0,
+      "num_pending": 0,
+      "ts": "2026-12-27T19:48:23.915573Z"
+    },
+    "published_after_restart": {
+      "stream": "AUDIT",
+      "seq": 1
+    },
+    "exit_code": 0,
+    "consumer_final": {
+      "type": "io.nats.jetstream.api.v1.consumer_info_response",
+      "stream_name": "AUDIT",
+      "name": "D",
+      "created": "2026-12-27T19:48:23.673244Z",
+      "config": {
+        "durable_name": "D",
+        "name": "D",
+        "deliver_policy": "all",
+        "ack_policy": "explicit",
+        "ack_wait": 300000000,
+        "max_deliver": 5,
+        "replay_policy": "instant",
+        "max_waiting": 512,
+        "max_ack_pending": 1000,
+        "num_replicas": 0,
+        "metadata": {
+          "_nats.level": "5",
+          "_nats.req.level": "0",
+          "_nats.ver": "2.15.4"
+        }
+      },
+      "delivered": {
+        "consumer_seq": 1,
+        "stream_seq": 1,
+        "last_active": "2026-12-27T19:48:23.954853Z"
+      },
+      "ack_floor": {
+        "consumer_seq": 1,
+        "stream_seq": 1,
+        "last_active": "2026-12-27T19:48:23.95524Z"
+      },
+      "num_ack_pending": 0,
+      "num_redelivered": 0,
+      "num_waiting": 0,
+      "num_pending": 0,
+      "ts": "2026-12-27T19:48:24.064034Z"
+    },
+    "stream_final": {
+      "type": "io.nats.jetstream.api.v1.stream_info_response",
+      "total": 0,
+      "offset": 0,
+      "limit": 0,
+      "config": {
+        "name": "AUDIT",
+        "subjects": [
+          "audit.data"
+        ],
+        "retention": "limits",
+        "max_consumers": -1,
+        "max_msgs": -1,
+        "max_bytes": -1,
+        "max_age": 0,
+        "max_msgs_per_subject": -1,
+        "max_msg_size": -1,
+        "discard": "old",
+        "storage": "file",
+        "num_replicas": 1,
+        "duplicate_window": 60000000000,
+        "compression": "none",
+        "allow_direct": false,
+        "mirror_direct": false,
+        "sealed": false,
+        "deny_delete": false,
+        "deny_purge": false,
+        "allow_rollup_hdrs": false,
+        "consumer_limits": {},
+        "allow_msg_ttl": false,
+        "metadata": {
+          "_nats.level": "5",
+          "_nats.req.level": "0",
+          "_nats.ver": "2.15.4"
+        }
+      },
+      "created": "2026-12-27T19:48:23.669767Z",
+      "state": {
+        "messages": 1,
+        "bytes": 45,
+        "first_seq": 1,
+        "first_ts": "2026-12-27T19:48:23.954546Z",
+        "last_seq": 1,
+        "last_ts": "2026-12-27T19:48:23.954546Z",
+        "num_subjects": 1,
+        "consumer_count": 1
+      },
+      "cluster": {
+        "leader": "NBS24TPJVQNDFX75OBLNWDW3QDFTUAWYTDEIGDDL75JFUIKFERFAP6LY"
+      },
+      "ts": "2026-12-27T19:48:24.064284Z"
+    },
+    "fault_events": [],
+    "server_config": "listen: 127.0.0.1:50050\nmax_payload: 2097152\njetstream { store_dir: \"/Users/nevendrean/code/zig/nats.zig/audit/parser-remediation/results/restart_pull-zig-3/store\" }\n",
+    "elapsed_seconds": 0.5,
+    "cleanup": {
+      "worker_reaped": true,
+      "server_reaped": true
+    },
+    "verdict": "contract_met"
+  },
+  {
+    "scenario": "mem_restart",
+    "client": "zig",
+    "iteration": 3,
+    "revision": "693f9dd1949b0ed3e79e250489371c67ee6f03ab+patch-sha256:28959e03928c02f911517c23acc3de7b2c8b5bfc4f1484bf00660c5c7ed56330",
+    "server_version": "2.15.4",
+    "observations": [
+      "AUDIT CONNECTED",
+      "AUDIT READY",
+      "AUDIT FETCH_ERROR ConsumerSequenceMismatch",
+      "AUDIT RESTORED",
+      "AUDIT REISSUING",
+      "AUDIT RETRY_FETCH_ERROR NoResponders"
+    ],
+    "consumer_after_restart": {
+      "type": "io.nats.jetstream.api.v1.consumer_info_response",
+      "error": {
+        "code": 404,
+        "err_code": 10014,
+        "description": "consumer not found"
+      }
+    },
+    "published_after_restart": {
+      "stream": "AUDIT",
+      "seq": 1
+    },
+    "exit_code": 0,
+    "consumer_final": {
+      "type": "io.nats.jetstream.api.v1.consumer_info_response",
+      "error": {
+        "code": 404,
+        "err_code": 10014,
+        "description": "consumer not found"
+      }
+    },
+    "stream_final": {
+      "type": "io.nats.jetstream.api.v1.stream_info_response",
+      "total": 0,
+      "offset": 0,
+      "limit": 0,
+      "config": {
+        "name": "AUDIT",
+        "subjects": [
+          "audit.data"
+        ],
+        "retention": "limits",
+        "max_consumers": -1,
+        "max_msgs": -1,
+        "max_bytes": -1,
+        "max_age": 0,
+        "max_msgs_per_subject": -1,
+        "max_msg_size": -1,
+        "discard": "old",
+        "storage": "file",
+        "num_replicas": 1,
+        "duplicate_window": 60000000000,
+        "compression": "none",
+        "allow_direct": false,
+        "mirror_direct": false,
+        "sealed": false,
+        "deny_delete": false,
+        "deny_purge": false,
+        "allow_rollup_hdrs": false,
+        "consumer_limits": {},
+        "allow_msg_ttl": false,
+        "metadata": {
+          "_nats.level": "5",
+          "_nats.req.level": "0",
+          "_nats.ver": "2.15.4"
+        }
+      },
+      "created": "2026-12-27T19:48:24.152628Z",
+      "state": {
+        "messages": 1,
+        "bytes": 45,
+        "first_seq": 1,
+        "first_ts": "2026-12-27T19:48:24.434887Z",
+        "last_seq": 1,
+        "last_ts": "2026-12-27T19:48:24.434887Z",
+        "num_subjects": 1,
+        "consumer_count": 0
+      },
+      "cluster": {
+        "leader": "NAIBUAKBOAZLK32OIABYQWUT53CMLICAEIUVRKAHDZ2ITMFXFQKBGV6T"
+      },
+      "ts": "2026-12-27T19:48:24.548014Z"
+    },
+    "fault_events": [],
+    "server_config": "listen: 127.0.0.1:50072\nmax_payload: 2097152\njetstream { store_dir: \"/Users/nevendrean/code/zig/nats.zig/audit/parser-remediation/results/mem_restart-zig-3/store\" }\n",
+    "elapsed_seconds": 0.484,
+    "cleanup": {
+      "worker_reaped": true,
+      "server_reaped": true
+    },
+    "verdict": "configuration_effect"
+  },
+  {
+    "scenario": "ack_control",
+    "client": "zig",
+    "iteration": 3,
+    "revision": "693f9dd1949b0ed3e79e250489371c67ee6f03ab+patch-sha256:28959e03928c02f911517c23acc3de7b2c8b5bfc4f1484bf00660c5c7ed56330",
+    "server_version": "2.15.4",
+    "observations": [
+      "AUDIT CONNECTED",
+      "AUDIT READY",
+      "AUDIT FETCHED 1",
+      "AUDIT ACK_RETURNED SEQ 1",
+      "AUDIT SECOND_ERROR Timeout"
+    ],
+    "exit_code": 0,
+    "consumer_final": {
+      "type": "io.nats.jetstream.api.v1.consumer_info_response",
+      "stream_name": "AUDIT",
+      "name": "D",
+      "created": "2026-12-27T19:48:24.643969Z",
+      "config": {
+        "durable_name": "D",
+        "name": "D",
+        "deliver_policy": "all",
+        "ack_policy": "explicit",
+        "ack_wait": 300000000,
+        "max_deliver": 5,
+        "replay_policy": "instant",
+        "max_waiting": 512,
+        "max_ack_pending": 1000,
+        "num_replicas": 0,
+        "metadata": {
+          "_nats.level": "5",
+          "_nats.req.level": "0",
+          "_nats.ver": "2.15.4"
+        }
+      },
+      "delivered": {
+        "consumer_seq": 1,
+        "stream_seq": 1,
+        "last_active": "2026-12-27T19:48:24.671166Z"
+      },
+      "ack_floor": {
+        "consumer_seq": 1,
+        "stream_seq": 1,
+        "last_active": "2026-12-27T19:48:24.67173Z"
+      },
+      "num_ack_pending": 0,
+      "num_redelivered": 0,
+      "num_waiting": 0,
+      "num_pending": 0,
+      "ts": "2026-12-27T19:48:27.159632Z"
+    },
+    "stream_final": {
+      "type": "io.nats.jetstream.api.v1.stream_info_response",
+      "total": 0,
+      "offset": 0,
+      "limit": 0,
+      "config": {
+        "name": "AUDIT",
+        "subjects": [
+          "audit.data"
+        ],
+        "retention": "limits",
+        "max_consumers": -1,
+        "max_msgs": -1,
+        "max_bytes": -1,
+        "max_age": 0,
+        "max_msgs_per_subject": -1,
+        "max_msg_size": -1,
+        "discard": "old",
+        "storage": "file",
+        "num_replicas": 1,
+        "duplicate_window": 60000000000,
+        "compression": "none",
+        "allow_direct": false,
+        "mirror_direct": false,
+        "sealed": false,
+        "deny_delete": false,
+        "deny_purge": false,
+        "allow_rollup_hdrs": false,
+        "consumer_limits": {},
+        "allow_msg_ttl": false,
+        "metadata": {
+          "_nats.level": "5",
+          "_nats.req.level": "0",
+          "_nats.ver": "2.15.4"
+        }
+      },
+      "created": "2026-12-27T19:48:24.641317Z",
+      "state": {
+        "messages": 1,
+        "bytes": 48,
+        "first_seq": 1,
+        "first_ts": "2026-12-27T19:48:24.645961Z",
+        "last_seq": 1,
+        "last_ts": "2026-12-27T19:48:24.645961Z",
+        "num_subjects": 1,
+        "consumer_count": 1
+      },
+      "cluster": {
+        "leader": "NBOXH5K3V2AV64KJLE4ST3DGZ2DZ6LWKI3H67CX67TN6VV2SJEZ2YOXV"
+      },
+      "ts": "2026-12-27T19:48:27.159876Z"
+    },
+    "fault_events": [],
+    "server_config": "listen: 127.0.0.1:50094\nmax_payload: 2097152\njetstream { store_dir: \"/Users/nevendrean/code/zig/nats.zig/audit/parser-remediation/results/ack_control-zig-3/store\" }\n",
+    "elapsed_seconds": 2.576,
+    "cleanup": {
+      "worker_reaped": true,
+      "server_reaped": true
+    },
+    "verdict": "contract_met"
+  },
+  {
+    "scenario": "ack_loss",
+    "client": "zig",
+    "iteration": 3,
+    "revision": "693f9dd1949b0ed3e79e250489371c67ee6f03ab+patch-sha256:28959e03928c02f911517c23acc3de7b2c8b5bfc4f1484bf00660c5c7ed56330",
+    "server_version": "2.15.4",
+    "observations": [
+      "AUDIT CONNECTED",
+      "AUDIT READY",
+      "AUDIT FETCHED 1",
+      "AUDIT ACK_RETURNED SEQ 1",
+      "AUDIT REDELIVERED 1",
+      "AUDIT REDELIVERY_SEQ 1 DELIVERIES 2"
+    ],
+    "exit_code": 0,
+    "consumer_final": {
+      "type": "io.nats.jetstream.api.v1.consumer_info_response",
+      "stream_name": "AUDIT",
+      "name": "D",
+      "created": "2026-12-27T19:48:27.216856Z",
+      "config": {
+        "durable_name": "D",
+        "name": "D",
+        "deliver_policy": "all",
+        "ack_policy": "explicit",
+        "ack_wait": 300000000,
+        "max_deliver": 5,
+        "replay_policy": "instant",
+        "max_waiting": 512,
+        "max_ack_pending": 1000,
+        "num_replicas": 0,
+        "metadata": {
+          "_nats.level": "5",
+          "_nats.req.level": "0",
+          "_nats.ver": "2.15.4"
+        }
+      },
+      "delivered": {
+        "consumer_seq": 2,
+        "stream_seq": 1,
+        "last_active": "2026-12-27T19:48:27.537827Z"
+      },
+      "ack_floor": {
+        "consumer_seq": 2,
+        "stream_seq": 1,
+        "last_active": "2026-12-27T19:48:27.539008Z"
+      },
+      "num_ack_pending": 0,
+      "num_redelivered": 0,
+      "num_waiting": 0,
+      "num_pending": 0,
+      "ts": "2026-12-27T19:48:27.650041Z"
+    },
+    "stream_final": {
+      "type": "io.nats.jetstream.api.v1.stream_info_response",
+      "total": 0,
+      "offset": 0,
+      "limit": 0,
+      "config": {
+        "name": "AUDIT",
+        "subjects": [
+          "audit.data"
+        ],
+        "retention": "limits",
+        "max_consumers": -1,
+        "max_msgs": -1,
+        "max_bytes": -1,
+        "max_age": 0,
+        "max_msgs_per_subject": -1,
+        "max_msg_size": -1,
+        "discard": "old",
+        "storage": "file",
+        "num_replicas": 1,
+        "duplicate_window": 60000000000,
+        "compression": "none",
+        "allow_direct": false,
+        "mirror_direct": false,
+        "sealed": false,
+        "deny_delete": false,
+        "deny_purge": false,
+        "allow_rollup_hdrs": false,
+        "consumer_limits": {},
+        "allow_msg_ttl": false,
+        "metadata": {
+          "_nats.level": "5",
+          "_nats.req.level": "0",
+          "_nats.ver": "2.15.4"
+        }
+      },
+      "created": "2026-12-27T19:48:27.215403Z",
+      "state": {
+        "messages": 1,
+        "bytes": 48,
+        "first_seq": 1,
+        "first_ts": "2026-12-27T19:48:27.21821Z",
+        "last_seq": 1,
+        "last_ts": "2026-12-27T19:48:27.21821Z",
+        "num_subjects": 1,
+        "consumer_count": 1
+      },
+      "cluster": {
+        "leader": "NBEJE6YMAEBOGMZSGV6UNZ7UU37RQEZEU5WJPKTXSSBZOGJEGE4O2JT3"
+      },
+      "ts": "2026-12-27T19:48:27.650545Z"
+    },
+    "fault_events": [
+      {
+        "fault": "drop_consumer_ack",
+        "subject": "$JS.ACK.AUDIT.D.1.1.1.1798400907218210000.0"
+      }
+    ],
+    "server_config": "listen: 127.0.0.1:50102\nmax_payload: 2097152\njetstream { store_dir: \"/Users/nevendrean/code/zig/nats.zig/audit/parser-remediation/results/ack_loss-zig-3/store\" }\n",
+    "elapsed_seconds": 0.553,
+    "cleanup": {
+      "worker_reaped": true,
+      "server_reaped": true
+    },
+    "verdict": "contract_met"
+  },
+  {
+    "scenario": "publish_ack_loss",
+    "client": "zig",
+    "iteration": 3,
+    "revision": "693f9dd1949b0ed3e79e250489371c67ee6f03ab+patch-sha256:28959e03928c02f911517c23acc3de7b2c8b5bfc4f1484bf00660c5c7ed56330",
+    "server_version": "2.15.4",
+    "observations": [
+      "AUDIT CONNECTED",
+      "AUDIT FIRST_ACK_ERROR Timeout",
+      "AUDIT RETRY_SEQ 1 DUPLICATE true"
+    ],
+    "exit_code": 0,
+    "consumer_final": {
+      "type": "io.nats.jetstream.api.v1.consumer_info_response",
+      "stream_name": "AUDIT",
+      "name": "D",
+      "created": "2026-12-27T19:48:27.775775Z",
+      "config": {
+        "durable_name": "D",
+        "name": "D",
+        "deliver_policy": "all",
+        "ack_policy": "explicit",
+        "ack_wait": 300000000,
+        "max_deliver": 5,
+        "replay_policy": "instant",
+        "max_waiting": 512,
+        "max_ack_pending": 1000,
+        "num_replicas": 0,
+        "metadata": {
+          "_nats.level": "5",
+          "_nats.req.level": "0",
+          "_nats.ver": "2.15.4"
+        }
+      },
+      "delivered": {
+        "consumer_seq": 0,
+        "stream_seq": 0
+      },
+      "ack_floor": {
+        "consumer_seq": 0,
+        "stream_seq": 0
+      },
+      "num_ack_pending": 0,
+      "num_redelivered": 0,
+      "num_waiting": 0,
+      "num_pending": 1,
+      "ts": "2026-12-27T19:48:28.310142Z"
+    },
+    "stream_final": {
+      "type": "io.nats.jetstream.api.v1.stream_info_response",
+      "total": 0,
+      "offset": 0,
+      "limit": 0,
+      "config": {
+        "name": "AUDIT",
+        "subjects": [
+          "audit.data"
+        ],
+        "retention": "limits",
+        "max_consumers": -1,
+        "max_msgs": -1,
+        "max_bytes": -1,
+        "max_age": 0,
+        "max_msgs_per_subject": -1,
+        "max_msg_size": -1,
+        "discard": "old",
+        "storage": "file",
+        "num_replicas": 1,
+        "duplicate_window": 60000000000,
+        "compression": "none",
+        "allow_direct": false,
+        "mirror_direct": false,
+        "sealed": false,
+        "deny_delete": false,
+        "deny_purge": false,
+        "allow_rollup_hdrs": false,
+        "consumer_limits": {},
+        "allow_msg_ttl": false,
+        "metadata": {
+          "_nats.level": "5",
+          "_nats.req.level": "0",
+          "_nats.ver": "2.15.4"
+        }
+      },
+      "created": "2026-12-27T19:48:27.773833Z",
+      "state": {
+        "messages": 1,
+        "bytes": 92,
+        "first_seq": 1,
+        "first_ts": "2026-12-27T19:48:27.798106Z",
+        "last_seq": 1,
+        "last_ts": "2026-12-27T19:48:27.798106Z",
+        "num_subjects": 1,
+        "consumer_count": 1
+      },
+      "cluster": {
+        "leader": "NDNZ5TNEXPM7MFH7AC3FCKX5TE7ZJLNWPHQZD6ULS34Z55QIJDTCEDM4"
+      },
+      "ts": "2026-12-27T19:48:28.310522Z"
+    },
+    "fault_events": [
+      {
+        "fault": "drop_publish_ack",
+        "seq": 1
+      }
+    ],
+    "server_config": "listen: 127.0.0.1:50134\nmax_payload: 2097152\njetstream { store_dir: \"/Users/nevendrean/code/zig/nats.zig/audit/parser-remediation/results/publish_ack_loss-zig-3/store\" }\n",
+    "elapsed_seconds": 0.655,
+    "cleanup": {
+      "worker_reaped": true,
+      "server_reaped": true
+    },
+    "verdict": "contract_met"
+  },
+  {
+    "scenario": "auth_wrong",
+    "client": "zig",
+    "iteration": 3,
+    "revision": "693f9dd1949b0ed3e79e250489371c67ee6f03ab+patch-sha256:28959e03928c02f911517c23acc3de7b2c8b5bfc4f1484bf00660c5c7ed56330",
+    "server_version": "2.15.4",
+    "observations": [
+      "AUDIT CONNECT_ERROR AuthorizationViolation"
+    ],
+    "exit_code": 0,
+    "server_config": "listen: 127.0.0.1:50177\nmax_payload: 2097152\njetstream { store_dir: \"/Users/nevendrean/code/zig/nats.zig/audit/parser-remediation/results/auth_wrong-zig-3/store\" }\nauthorization { token: \"audit-good-token\" }\n",
+    "elapsed_seconds": 0.038,
+    "cleanup": {
+      "worker_reaped": true,
+      "server_reaped": true
+    },
+    "verdict": "contract_met"
+  },
+  {
+    "scenario": "tls_valid",
+    "client": "zig",
+    "iteration": 3,
+    "revision": "693f9dd1949b0ed3e79e250489371c67ee6f03ab+patch-sha256:28959e03928c02f911517c23acc3de7b2c8b5bfc4f1484bf00660c5c7ed56330",
+    "server_version": "2.15.4",
+    "observations": [
+      "AUDIT CONNECTED"
+    ],
+    "exit_code": 0,
+    "server_config": "listen: 127.0.0.1:50184\nmax_payload: 2097152\njetstream { store_dir: \"/Users/nevendrean/code/zig/nats.zig/audit/parser-remediation/results/tls_valid-zig-3/store\" }\ntls { cert_file: \"/Users/nevendrean/code/zig/nats.zig/audit/parser-remediation/results/tls_valid-zig-3/cert.pem\", key_file: \"/Users/nevendrean/code/zig/nats.zig/audit/parser-remediation/results/tls_valid-zig-3/key.pem\" }\n",
+    "elapsed_seconds": 0.183,
+    "cleanup": {
+      "worker_reaped": true,
+      "server_reaped": true
+    },
+    "verdict": "contract_met"
+  },
+  {
+    "scenario": "tls_unknown",
+    "client": "zig",
+    "iteration": 3,
+    "revision": "693f9dd1949b0ed3e79e250489371c67ee6f03ab+patch-sha256:28959e03928c02f911517c23acc3de7b2c8b5bfc4f1484bf00660c5c7ed56330",
+    "server_version": "2.15.4",
+    "observations": [
+      "AUDIT CONNECT_ERROR CertificateIssuerNotFound"
+    ],
+    "exit_code": 0,
+    "server_config": "listen: 127.0.0.1:50205\nmax_payload: 2097152\njetstream { store_dir: \"/Users/nevendrean/code/zig/nats.zig/audit/parser-remediation/results/tls_unknown-zig-3/store\" }\ntls { cert_file: \"/Users/nevendrean/code/zig/nats.zig/audit/parser-remediation/results/tls_unknown-zig-3/cert.pem\", key_file: \"/Users/nevendrean/code/zig/nats.zig/audit/parser-remediation/results/tls_unknown-zig-3/key.pem\" }\n",
+    "elapsed_seconds": 0.175,
+    "cleanup": {
+      "worker_reaped": true,
+      "server_reaped": true
+    },
+    "verdict": "contract_met"
+  },
+  {
+    "scenario": "tls_mismatch",
+    "client": "zig",
+    "iteration": 3,
+    "revision": "693f9dd1949b0ed3e79e250489371c67ee6f03ab+patch-sha256:28959e03928c02f911517c23acc3de7b2c8b5bfc4f1484bf00660c5c7ed56330",
+    "server_version": "2.15.4",
+    "observations": [
+      "AUDIT CONNECT_ERROR CertificateHostMismatch"
+    ],
+    "exit_code": 0,
+    "server_config": "listen: 127.0.0.1:50243\nmax_payload: 2097152\njetstream { store_dir: \"/Users/nevendrean/code/zig/nats.zig/audit/parser-remediation/results/tls_mismatch-zig-3/store\" }\ntls { cert_file: \"/Users/nevendrean/code/zig/nats.zig/audit/parser-remediation/results/tls_mismatch-zig-3/cert.pem\", key_file: \"/Users/nevendrean/code/zig/nats.zig/audit/parser-remediation/results/tls_mismatch-zig-3/key.pem\" }\n",
+    "elapsed_seconds": 0.133,
+    "cleanup": {
+      "worker_reaped": true,
+      "server_reaped": true
+    },
+    "verdict": "contract_met"
+  }
+]

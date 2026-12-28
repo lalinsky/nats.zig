@@ -15,6 +15,7 @@ const std = @import("std");
 
 // Re-export key types and functions
 pub const Connection = @import("connection.zig").Connection;
+pub const ParserLimits = @import("parser.zig").Parser.Limits;
 pub const ConnectionOptions = @import("connection.zig").ConnectionOptions;
 pub const TlsOptions = @import("connection.zig").TlsOptions;
 pub const ConnectionStatus = @import("connection.zig").ConnectionStatus;

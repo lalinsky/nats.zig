@@ -1,0 +1,104 @@
+[0Kconnection.test.audit fault worker .. (nats/debug): Manager loop started
+(nats/debug): Connecting to server: 127.0.0.1:49709 (1 retries)
+(nats/debug): Reader loop started
+(nats/debug): Handshake state: .waiting_for_info
+(nats/debug): Flusher loop started
+(nats/debug): Read 400 bytes: INFO {"server_id":"NAYL7YY3XS6PRLIIHF55ETVAJZPJGTSAIZW4GKKZXXUXR7SB7LD772VH","server_name":"NAYL7YY3XS6PRLIIHF55ETVAJZPJGTSAIZW4GKKZXXUXR7SB7LD772VH","version":"2.15.4","proto":1,"go":"go1.27.5","host":"127.0.0.1","port":49705,"headers":true,"max_payload":2097152,"jetstream":true,"client_id":6,"client_ip":"127.0.0.1","api_lvl":5,"xkey":"XCPT4Q4J6PACKMSQ6RI367DNMJINZZ6BIUUNPCQLCNOI33CEWGDCYE3T"} 
+
+(nats/debug): Received INFO: {"server_id":"NAYL7YY3XS6PRLIIHF55ETVAJZPJGTSAIZW4GKKZXXUXR7SB7LD772VH","server_name":"NAYL7YY3XS6PRLIIHF55ETVAJZPJGTSAIZW4GKKZXXUXR7SB7LD772VH","version":"2.15.4","proto":1,"go":"go1.27.5","host":"127.0.0.1","port":49705,"headers":true,"max_payload":2097152,"jetstream":true,"client_id":6,"client_ip":"127.0.0.1","api_lvl":5,"xkey":"XCPT4Q4J6PACKMSQ6RI367DNMJINZZ6BIUUNPCQLCNOI33CEWGDCYE3T"} 
+(nats/debug): Parsed server info: id=NAYL7YY3XS6PRLIIHF55ETVAJZPJGTSAIZW4GKKZXXUXR7SB7LD772VH, version=2.15.4 (2.15.4), max_payload=2097152, headers=true
+(nats/debug): Sent CONNECT+PING during handshake
+(nats/debug): Handshake: sent CONNECT+PING, waiting for PONG
+(nats/debug): Handshake state: .waiting_for_pong
+(nats/debug): Read 448 bytes: PONG
+INFO {"server_id":"NAYL7YY3XS6PRLIIHF55ETVAJZPJGTSAIZW4GKKZXXUXR7SB7LD772VH","server_name":"NAYL7YY3XS6PRLIIHF55ETVAJZPJGTSAIZW4GKKZXXUXR7SB7LD772VH","version":"2.15.4","proto":1,"go":"go1.27.5","host":"127.0.0.1","port":49705,"headers":true,"max_payload":2097152,"jetstream":true,"client_id":6,"client_ip":"127.0.0.1","connect_info":true,"remote_account":"$G","api_lvl":5,"xkey":"XCPT4Q4J6PACKMSQ6RI367DNMJINZZ6BIUUNPCQLCNOI33CEWGDCYE3T"} 
+
+(nats/debug): Received INFO: {"server_id":"NAYL7YY3XS6PRLIIHF55ETVAJZPJGTSAIZW4GKKZXXUXR7SB7LD772VH","server_name":"NAYL7YY3XS6PRLIIHF55ETVAJZPJGTSAIZW4GKKZXXUXR7SB7LD772VH","version":"2.15.4","proto":1,"go":"go1.27.5","host":"127.0.0.1","port":49705,"headers":true,"max_payload":2097152,"jetstream":true,"client_id":6,"client_ip":"127.0.0.1","connect_info":true,"remote_account":"$G","api_lvl":5,"xkey":"XCPT4Q4J6PACKMSQ6RI367DNMJINZZ6BIUUNPCQLCNOI33CEWGDCYE3T"} 
+(nats/debug): Re-establishing subscriptions
+(nats/debug): Parsed server info: id=NAYL7YY3XS6PRLIIHF55ETVAJZPJGTSAIZW4GKKZXXUXR7SB7LD772VH, version=2.15.4 (2.15.4), max_payload=2097152, headers=true
+(nats/debug): Connected successfully to nats://127.0.0.1:49709
+(nats/debug): Connected successfully
+AUDIT CONNECTED
+(nats/debug): Subscribed to audit.data with sid 1 (sync)
+(nats/debug): Sent PING with ping_id=1, waiting for PONG
+(nats/debug): Read 6 bytes: PONG
+
+(nats/debug): Flush completed, received PONG for ping_id=1
+AUDIT READY
+(nats/debug): Read 28 bytes: MSG audit.data 1 6
+before
+
+(nats/debug): Delivering message to subscription 1: before
+AUDIT FIRST before
+(nats/debug): Connection closed by server (EOF)
+(nats/debug): Reader loop exited
+(nats/debug): Flusher loop stopped
+(nats/debug): Disconnected
+(nats/debug): Connecting to server: 127.0.0.1:49709 (1 retries)
+(nats/debug): Reader loop started
+(nats/debug): Handshake state: .waiting_for_info
+(nats/debug): Flusher loop started
+(nats/debug): Connection closed by server (EOF)
+(nats/debug): Reader loop exited
+(nats/debug): Flusher loop stopped
+(nats/info): Connection failed: error.ConnectionFailed
+(nats/debug): Waiting 50ms before reconnection attempt 2
+(nats/debug): Connecting to server: 127.0.0.1:49709 (2 retries)
+(nats/debug): Reader loop started
+(nats/debug): Handshake state: .waiting_for_info
+(nats/debug): Flusher loop started
+(nats/debug): Connection closed by server (EOF)
+(nats/debug): Reader loop exited
+(nats/debug): Flusher loop stopped
+(nats/info): Connection failed: error.ConnectionFailed
+(nats/debug): Waiting 50ms before reconnection attempt 3
+(nats/debug): Connecting to server: 127.0.0.1:49709 (3 retries)
+(nats/debug): Reader loop started
+(nats/debug): Handshake state: .waiting_for_info
+(nats/debug): Flusher loop started
+(nats/debug): Connection closed by server (EOF)
+(nats/debug): Reader loop exited
+(nats/debug): Flusher loop stopped
+(nats/info): Connection failed: error.ConnectionFailed
+(nats/debug): Waiting 50ms before reconnection attempt 4
+(nats/debug): Connecting to server: 127.0.0.1:49709 (4 retries)
+(nats/debug): Reader loop started
+(nats/debug): Handshake state: .waiting_for_info
+(nats/debug): Flusher loop started
+(nats/debug): Read 400 bytes: INFO {"server_id":"NC4C6R3ETWSNRXINTKL4BVIA7MRRB7BXXORPI532F7AHDCGWXTT3ZZ2X","server_name":"NC4C6R3ETWSNRXINTKL4BVIA7MRRB7BXXORPI532F7AHDCGWXTT3ZZ2X","version":"2.15.4","proto":1,"go":"go1.27.5","host":"127.0.0.1","port":49705,"headers":true,"max_payload":2097152,"jetstream":true,"client_id":6,"client_ip":"127.0.0.1","api_lvl":5,"xkey":"XBH4KBGJQNNVDABBMWRTSW5JIMDDOAJKYMXRNZRKOKY7PD5BV3YQMJIO"} 
+
+(nats/debug): Received INFO: {"server_id":"NC4C6R3ETWSNRXINTKL4BVIA7MRRB7BXXORPI532F7AHDCGWXTT3ZZ2X","server_name":"NC4C6R3ETWSNRXINTKL4BVIA7MRRB7BXXORPI532F7AHDCGWXTT3ZZ2X","version":"2.15.4","proto":1,"go":"go1.27.5","host":"127.0.0.1","port":49705,"headers":true,"max_payload":2097152,"jetstream":true,"client_id":6,"client_ip":"127.0.0.1","api_lvl":5,"xkey":"XBH4KBGJQNNVDABBMWRTSW5JIMDDOAJKYMXRNZRKOKY7PD5BV3YQMJIO"} 
+(nats/debug): Parsed server info: id=NC4C6R3ETWSNRXINTKL4BVIA7MRRB7BXXORPI532F7AHDCGWXTT3ZZ2X, version=2.15.4 (2.15.4), max_payload=2097152, headers=true
+(nats/debug): Sent CONNECT+PING during handshake
+(nats/debug): Handshake: sent CONNECT+PING, waiting for PONG
+(nats/debug): Handshake state: .waiting_for_pong
+(nats/debug): Read 6 bytes: PONG
+
+(nats/debug): Read 442 bytes: INFO {"server_id":"NC4C6R3ETWSNRXINTKL4BVIA7MRRB7BXXORPI532F7AHDCGWXTT3ZZ2X","server_name":"NC4C6R3ETWSNRXINTKL4BVIA7MRRB7BXXORPI532F7AHDCGWXTT3ZZ2X","version":"2.15.4","proto":1,"go":"go1.27.5","host":"127.0.0.1","port":49705,"headers":true,"max_payload":2097152,"jetstream":true,"client_id":6,"client_ip":"127.0.0.1","connect_info":true,"remote_account":"$G","api_lvl":5,"xkey":"XBH4KBGJQNNVDABBMWRTSW5JIMDDOAJKYMXRNZRKOKY7PD5BV3YQMJIO"} 
+
+(nats/debug): Received INFO: {"server_id":"NC4C6R3ETWSNRXINTKL4BVIA7MRRB7BXXORPI532F7AHDCGWXTT3ZZ2X","server_name":"NC4C6R3ETWSNRXINTKL4BVIA7MRRB7BXXORPI532F7AHDCGWXTT3ZZ2X","version":"2.15.4","proto":1,"go":"go1.27.5","host":"127.0.0.1","port":49705,"headers":true,"max_payload":2097152,"jetstream":true,"client_id":6,"client_ip":"127.0.0.1","connect_info":true,"remote_account":"$G","api_lvl":5,"xkey":"XBH4KBGJQNNVDABBMWRTSW5JIMDDOAJKYMXRNZRKOKY7PD5BV3YQMJIO"} 
+(nats/debug): Parsed server info: id=NC4C6R3ETWSNRXINTKL4BVIA7MRRB7BXXORPI532F7AHDCGWXTT3ZZ2X, version=2.15.4 (2.15.4), max_payload=2097152, headers=true
+(nats/debug): Re-establishing subscriptions
+(nats/debug): Re-subscribed to audit.data with sid 1
+(nats/debug): Connected successfully to nats://127.0.0.1:49709
+AUDIT RESTORED
+(nats/debug): Read 6 bytes: PONG
+
+(nats/debug): Read 27 bytes: MSG audit.data 1 5
+after
+
+(nats/debug): Delivering message to subscription 1: after
+AUDIT SECOND after
+(nats/debug): Unsubscribed from audit.data with sid 1
+(nats/debug): Closing connection
+(nats/debug): Flusher loop stopped
+(nats/debug): Reader loop exited
+(nats/debug): Disconnected
+(nats/debug): Manager loop exited
+[32mOK[0m (297.61ms)
+[32m
+1 of 1 test passed
+[0m
+Slowest 1 test: 
+  297.61ms	connection.test.audit fault worker
+

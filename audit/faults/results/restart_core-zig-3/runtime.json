@@ -1,0 +1,6 @@
+{
+  "url": "nats://127.0.0.1:59063",
+  "scenario": "restart_core",
+  "ca": null,
+  "token": null
+}

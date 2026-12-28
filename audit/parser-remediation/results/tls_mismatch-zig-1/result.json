@@ -1,0 +1,18 @@
+{
+  "scenario": "tls_mismatch",
+  "client": "zig",
+  "iteration": 1,
+  "revision": "693f9dd1949b0ed3e79e250489371c67ee6f03ab+patch-sha256:28959e03928c02f911517c23acc3de7b2c8b5bfc4f1484bf00660c5c7ed56330",
+  "server_version": "2.15.4",
+  "observations": [
+    "AUDIT CONNECT_ERROR CertificateHostMismatch"
+  ],
+  "exit_code": 0,
+  "server_config": "listen: 127.0.0.1:65487\nmax_payload: 2097152\njetstream { store_dir: \"/Users/nevendrean/code/zig/nats.zig/audit/parser-remediation/results/tls_mismatch-zig-1/store\" }\ntls { cert_file: \"/Users/nevendrean/code/zig/nats.zig/audit/parser-remediation/results/tls_mismatch-zig-1/cert.pem\", key_file: \"/Users/nevendrean/code/zig/nats.zig/audit/parser-remediation/results/tls_mismatch-zig-1/key.pem\" }\n",
+  "elapsed_seconds": 0.126,
+  "cleanup": {
+    "worker_reaped": true,
+    "server_reaped": true
+  },
+  "verdict": "contract_met"
+}

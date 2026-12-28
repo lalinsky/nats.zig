@@ -1,0 +1,62 @@
+[0Kconnection.test.audit fault worker .. (nats/debug): Manager loop started
+(nats/debug): Connecting to server: 127.0.0.1:59233 (1 retries)
+(nats/debug): Reader loop started
+(nats/debug): Handshake state: .waiting_for_info
+(nats/debug): Flusher loop started
+(nats/debug): Read 401 bytes: INFO {"server_id":"NCDM5Y6CBGFVMDXDBGA52RLQYOIFPT2E4J46PHYFAMGR4YONZZZJX62M","server_name":"NCDM5Y6CBGFVMDXDBGA52RLQYOIFPT2E4J46PHYFAMGR4YONZZZJX62M","version":"2.15.4","proto":1,"go":"go1.27.5","host":"127.0.0.1","port":59229,"headers":true,"max_payload":2097152,"jetstream":true,"client_id":12,"client_ip":"127.0.0.1","api_lvl":5,"xkey":"XC4YIFH26BMV6G7XSYHXLVRICHLWBRD7DZMP2LRW35UNYZH5VVVHA5KI"} 
+
+(nats/debug): Received INFO: {"server_id":"NCDM5Y6CBGFVMDXDBGA52RLQYOIFPT2E4J46PHYFAMGR4YONZZZJX62M","server_name":"NCDM5Y6CBGFVMDXDBGA52RLQYOIFPT2E4J46PHYFAMGR4YONZZZJX62M","version":"2.15.4","proto":1,"go":"go1.27.5","host":"127.0.0.1","port":59229,"headers":true,"max_payload":2097152,"jetstream":true,"client_id":12,"client_ip":"127.0.0.1","api_lvl":5,"xkey":"XC4YIFH26BMV6G7XSYHXLVRICHLWBRD7DZMP2LRW35UNYZH5VVVHA5KI"} 
+(nats/debug): Parsed server info: id=NCDM5Y6CBGFVMDXDBGA52RLQYOIFPT2E4J46PHYFAMGR4YONZZZJX62M, version=2.15.4 (2.15.4), max_payload=2097152, headers=true
+(nats/debug): Sent CONNECT+PING during handshake
+(nats/debug): Handshake: sent CONNECT+PING, waiting for PONG
+(nats/debug): Handshake state: .waiting_for_pong
+(nats/debug): Read 6 bytes: PONG
+
+(nats/debug): Handshake completed successfully
+(nats/debug): Re-establishing subscriptions
+(nats/debug): Read 443 bytes: INFO {"server_id":"NCDM5Y6CBGFVMDXDBGA52RLQYOIFPT2E4J46PHYFAMGR4YONZZZJX62M","server_name":"NCDM5Y6CBGFVMDXDBGA52RLQYOIFPT2E4J46PHYFAMGR4YONZZZJX62M","version":"2.15.4","proto":1,"go":"go1.27.5","host":"127.0.0.1","port":59229,"headers":true,"max_payload":2097152,"jetstream":true,"client_id":12,"client_ip":"127.0.0.1","connect_info":true,"remote_account":"$G","api_lvl":5,"xkey":"XC4YIFH26BMV6G7XSYHXLVRICHLWBRD7DZMP2LRW35UNYZH5VVVHA5KI"} 
+
+(nats/debug): Received INFO: {"server_id":"NCDM5Y6CBGFVMDXDBGA52RLQYOIFPT2E4J46PHYFAMGR4YONZZZJX62M","server_name":"NCDM5Y6CBGFVMDXDBGA52RLQYOIFPT2E4J46PHYFAMGR4YONZZZJX62M","version":"2.15.4","proto":1,"go":"go1.27.5","host":"127.0.0.1","port":59229,"headers":true,"max_payload":2097152,"jetstream":true,"client_id":12,"client_ip":"127.0.0.1","connect_info":true,"remote_account":"$G","api_lvl":5,"xkey":"XC4YIFH26BMV6G7XSYHXLVRICHLWBRD7DZMP2LRW35UNYZH5VVVHA5KI"} 
+(nats/debug): Connected successfully
+AUDIT CONNECTED
+(nats/debug): Connected successfully to nats://127.0.0.1:59233
+(nats/debug): Parsed server info: id=NCDM5Y6CBGFVMDXDBGA52RLQYOIFPT2E4J46PHYFAMGR4YONZZZJX62M, version=2.15.4 (2.15.4), max_payload=2097152, headers=true
+(nats/debug): Subscribed to _INBOX.9H07IK6CNLBK78W5RUIOIN.* with sid 1 (async)
+(nats/debug): Initialized response manager with prefix: _INBOX.9H07IK6CNLBK78W5RUIOIN., wildcard: _INBOX.9H07IK6CNLBK78W5RUIOIN.*
+(nats/debug): Handler fiber started for subscription 1
+(nats/debug): Published message to audit.data with reply _INBOX.9H07IK6CNLBK78W5RUIOIN.0
+(nats/debug): Read 6 bytes: PONG
+
+(nats/debug): Received PONG for ping_id=1
+(nats/debug): Read 6 bytes: PONG
+
+(nats/debug): Received PONG for ping_id=2
+(nats/debug): Read 6 bytes: PONG
+
+(nats/debug): Received PONG for ping_id=3
+AUDIT FIRST_ACK_ERROR Timeout
+(nats/debug): Published message to audit.data with reply _INBOX.9H07IK6CNLBK78W5RUIOIN.1
+(nats/debug): Read 6 bytes: PONG
+
+(nats/debug): Received PONG for ping_id=4
+(nats/debug): Read 88 bytes: MSG _INBOX.9H07IK6CNLBK78W5RUIOIN.1 1 44
+{"stream":"AUDIT","seq":1,"duplicate": true}
+
+(nats/debug): Delivering message to subscription 1: {"stream":"AUDIT","seq":1,"duplicate": true}
+AUDIT RETRY_SEQ 1 DUPLICATE true
+(nats/debug): Closing connection
+(nats/debug): Flusher loop stopped
+(nats/debug): Subscription 1 queue closed, stopping handler
+(nats/debug): Handler fiber stopped for subscription 1
+(nats/debug): Reader loop exited
+(nats/debug): Disconnected
+(nats/debug): Manager loop exited
+(nats/debug): connection already closed; UNSUB for sid 1 not sent (the server drops it anyway)
+(nats/debug): Unsubscribed from _INBOX.9H07IK6CNLBK78W5RUIOIN.* with sid 1
+[32mOK[0m (410.87ms)
+[32m
+1 of 1 test passed
+[0m
+Slowest 1 test: 
+  410.87ms	connection.test.audit fault worker
+

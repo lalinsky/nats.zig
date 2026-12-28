@@ -1,0 +1,11 @@
+[0K[32m
+152 of 152 tests passed
+[0m[33m2 tests skipped
+[0m
+Slowest 5 tests: 
+  12.62ms	queue.test.getSlice handles queue closure with indefinite wait
+  22.21ms	queue.test.waitForSpace returns when space is freed
+  24.93ms	queue.test.close wakes waitForSpace
+  25.31ms	queue.test.wake ends a reader's wait early, and does not hide queued data
+  205.65ms	tls_test.test.tls: close during a stalled handshake does not hang
+

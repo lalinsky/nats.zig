@@ -1,0 +1,6 @@
+{
+  "url": "nats://127.0.0.1:49870",
+  "scenario": "auth_wrong",
+  "ca": null,
+  "token": "audit-wrong-token"
+}

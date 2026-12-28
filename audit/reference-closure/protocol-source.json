@@ -1,0 +1,9 @@
+{
+  "repository": "nats-io/nats.docs",
+  "path": "reference/nats-protocol/nats-protocol/README.md",
+  "git_blob_sha": "638444ef979c87a9631765a591191e15e8700adb",
+  "sha256": "f4289d91b81f3c49e0b2b5af92bd3c7dedb4b8370b1465f58864cbfed06f38b6",
+  "url": "https://github.com/nats-io/nats.docs/blob/master/reference/nats-protocol/nats-protocol/README.md",
+  "verification": "official blob retrieved via GitHub API; field delimiter section permits tab",
+  "review_date": "2026-12-28"
+}

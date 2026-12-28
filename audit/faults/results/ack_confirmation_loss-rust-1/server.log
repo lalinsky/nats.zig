@@ -1,0 +1,30 @@
+[54012] 2026/12/27 14:56:04.618454 [INF] Starting nats-server
+[54012] 2026/12/27 14:56:04.618626 [INF]   Version:  2.15.4
+[54012] 2026/12/27 14:56:04.618643 [INF]   Git:      [not set]
+[54012] 2026/12/27 14:56:04.618650 [INF]   Name:     NCMO3URNMRI7RWTGXHVVUIL7EG4D6FS4TCWAZDL5UYD7HPTFRE3KE3CM
+[54012] 2026/12/27 14:56:04.618662 [INF]   Node:     2ICrb7gM
+[54012] 2026/12/27 14:56:04.618670 [INF]   ID:       NCMO3URNMRI7RWTGXHVVUIL7EG4D6FS4TCWAZDL5UYD7HPTFRE3KE3CM
+[54012] 2026/12/27 14:56:04.618698 [INF] Using configuration file: /Users/nevendrean/code/zig/nats.zig/audit/faults/results/ack_confirmation_loss-rust-1/server.conf (sha256:9eca204d44ad57d23ad645a31488f38094fe6868274e66d20902fc952525a54e)
+[54012] 2026/12/27 14:56:04.619082 [INF] Starting JetStream
+[54012] 2026/12/27 14:56:04.619568 [INF]     _ ___ _____ ___ _____ ___ ___   _   __  __
+[54012] 2026/12/27 14:56:04.619578 [INF]  _ | | __|_   _/ __|_   _| _ \ __| /_\ |  \/  |
+[54012] 2026/12/27 14:56:04.619584 [INF] | || | _|  | | \__ \ | | |   / _| / _ \| |\/| |
+[54012] 2026/12/27 14:56:04.619589 [INF]  \__/|___| |_| |___/ |_| |_|_\___/_/ \_\_|  |_|
+[54012] 2026/12/27 14:56:04.619595 [INF] 
+[54012] 2026/12/27 14:56:04.619601 [INF]          https://docs.nats.io/jetstream
+[54012] 2026/12/27 14:56:04.619606 [INF] 
+[54012] 2026/12/27 14:56:04.619611 [INF] ---------------- JETSTREAM ----------------
+[54012] 2026/12/27 14:56:04.619616 [INF]   Strict:          true
+[54012] 2026/12/27 14:56:04.619622 [INF]   Max Memory:      12.00 GB
+[54012] 2026/12/27 14:56:04.619627 [INF]   Max Storage:     88.09 GB
+[54012] 2026/12/27 14:56:04.619632 [INF]   Store Directory: "/Users/nevendrean/code/zig/nats.zig/audit/faults/results/ack_confirmation_loss-rust-1/store/jetstream"
+[54012] 2026/12/27 14:56:04.619637 [INF]   API Level:       5
+[54012] 2026/12/27 14:56:04.619643 [INF] -------------------------------------------
+[54012] 2026/12/27 14:56:04.620447 [INF] Took 1.3125ms to start JetStream
+[54012] 2026/12/27 14:56:04.620621 [INF] Listening for client connections on 127.0.0.1:58514
+[54012] 2026/12/27 14:56:04.620643 [INF] Server is ready
+[54012] 2026/12/27 14:56:05.299696 [INF] Trapped "terminated" signal
+[54012] 2026/12/27 14:56:05.300333 [INF] Initiating Shutdown...
+[54012] 2026/12/27 14:56:05.300505 [INF] Initiating JetStream Shutdown...
+[54012] 2026/12/27 14:56:05.302091 [INF] JetStream Shutdown
+[54012] 2026/12/27 14:56:05.302317 [INF] Server Exiting..

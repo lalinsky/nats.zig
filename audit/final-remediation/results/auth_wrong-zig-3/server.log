@@ -1,0 +1,31 @@
+[92851] 2026/12/28 08:10:54.623150 [INF] Starting nats-server
+[92851] 2026/12/28 08:10:54.623225 [INF]   Version:  2.15.4
+[92851] 2026/12/28 08:10:54.623232 [INF]   Git:      [not set]
+[92851] 2026/12/28 08:10:54.623236 [INF]   Name:     NCEU36ZFPSYMKVILTMX5KBXZL5EDSLMNJGLZCT2IKS532ZWTORBIDQGY
+[92851] 2026/12/28 08:10:54.623243 [INF]   Node:     FA3HAnYC
+[92851] 2026/12/28 08:10:54.623247 [INF]   ID:       NCEU36ZFPSYMKVILTMX5KBXZL5EDSLMNJGLZCT2IKS532ZWTORBIDQGY
+[92851] 2026/12/28 08:10:54.623261 [INF] Using configuration file: /Users/nevendrean/code/zig/nats.zig/audit/final-remediation/results/auth_wrong-zig-3/server.conf (sha256:a227004190a7cb2493b68e0bbd0db88baf351573f76600413b6386755220eb8a)
+[92851] 2026/12/28 08:10:54.623405 [INF] Starting JetStream
+[92851] 2026/12/28 08:10:54.623679 [INF]     _ ___ _____ ___ _____ ___ ___   _   __  __
+[92851] 2026/12/28 08:10:54.623685 [INF]  _ | | __|_   _/ __|_   _| _ \ __| /_\ |  \/  |
+[92851] 2026/12/28 08:10:54.623689 [INF] | || | _|  | | \__ \ | | |   / _| / _ \| |\/| |
+[92851] 2026/12/28 08:10:54.623693 [INF]  \__/|___| |_| |___/ |_| |_|_\___/_/ \_\_|  |_|
+[92851] 2026/12/28 08:10:54.623696 [INF] 
+[92851] 2026/12/28 08:10:54.623699 [INF]          https://docs.nats.io/jetstream
+[92851] 2026/12/28 08:10:54.623702 [INF] 
+[92851] 2026/12/28 08:10:54.623705 [INF] ---------------- JETSTREAM ----------------
+[92851] 2026/12/28 08:10:54.623708 [INF]   Strict:          true
+[92851] 2026/12/28 08:10:54.623712 [INF]   Max Memory:      12.00 GB
+[92851] 2026/12/28 08:10:54.623715 [INF]   Max Storage:     87.88 GB
+[92851] 2026/12/28 08:10:54.623718 [INF]   Store Directory: "/Users/nevendrean/code/zig/nats.zig/audit/final-remediation/results/auth_wrong-zig-3/store/jetstream"
+[92851] 2026/12/28 08:10:54.623721 [INF]   API Level:       5
+[92851] 2026/12/28 08:10:54.623724 [INF] -------------------------------------------
+[92851] 2026/12/28 08:10:54.623943 [INF] Took 527.292µs to start JetStream
+[92851] 2026/12/28 08:10:54.624005 [INF] Listening for client connections on 127.0.0.1:58409
+[92851] 2026/12/28 08:10:54.624012 [INF] Server is ready
+[92851] 2026/12/28 08:10:54.649530 [ERR] 127.0.0.1:58412 - cid:6 - authentication error - Token "[REDACTED]"
+[92851] 2026/12/28 08:10:54.651770 [INF] Trapped "terminated" signal
+[92851] 2026/12/28 08:10:54.651829 [INF] Initiating Shutdown...
+[92851] 2026/12/28 08:10:54.651839 [INF] Initiating JetStream Shutdown...
+[92851] 2026/12/28 08:10:54.651845 [INF] JetStream Shutdown
+[92851] 2026/12/28 08:10:54.651884 [INF] Server Exiting..

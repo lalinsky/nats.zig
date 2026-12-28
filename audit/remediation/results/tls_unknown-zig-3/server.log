@@ -1,0 +1,33 @@
+[63821] 2026/12/27 15:52:44.366297 [INF] Starting nats-server
+[63821] 2026/12/27 15:52:44.366367 [INF]   Version:  2.15.4
+[63821] 2026/12/27 15:52:44.366373 [INF]   Git:      [not set]
+[63821] 2026/12/27 15:52:44.366378 [INF]   Name:     NBZ5FMFPOKYVKVFVK7PKIYB46PR377TOI6Z2XYVKDUZVABWF3J4IRX7X
+[63821] 2026/12/27 15:52:44.366383 [INF]   Node:     fTSJqT7a
+[63821] 2026/12/27 15:52:44.366387 [INF]   ID:       NBZ5FMFPOKYVKVFVK7PKIYB46PR377TOI6Z2XYVKDUZVABWF3J4IRX7X
+[63821] 2026/12/27 15:52:44.366397 [INF] Using configuration file: /Users/nevendrean/code/zig/nats.zig/audit/remediation/results/tls_unknown-zig-3/server.conf (sha256:372ba831b9f8897ae22bdb78a5754bddd4be649a3150af1aa588308d35012e98)
+[63821] 2026/12/27 15:52:44.366538 [INF] Starting JetStream
+[63821] 2026/12/27 15:52:44.366827 [INF]     _ ___ _____ ___ _____ ___ ___   _   __  __
+[63821] 2026/12/27 15:52:44.366838 [INF]  _ | | __|_   _/ __|_   _| _ \ __| /_\ |  \/  |
+[63821] 2026/12/27 15:52:44.366843 [INF] | || | _|  | | \__ \ | | |   / _| / _ \| |\/| |
+[63821] 2026/12/27 15:52:44.366847 [INF]  \__/|___| |_| |___/ |_| |_|_\___/_/ \_\_|  |_|
+[63821] 2026/12/27 15:52:44.366851 [INF] 
+[63821] 2026/12/27 15:52:44.366855 [INF]          https://docs.nats.io/jetstream
+[63821] 2026/12/27 15:52:44.366859 [INF] 
+[63821] 2026/12/27 15:52:44.366864 [INF] ---------------- JETSTREAM ----------------
+[63821] 2026/12/27 15:52:44.366867 [INF]   Strict:          true
+[63821] 2026/12/27 15:52:44.366872 [INF]   Max Memory:      12.00 GB
+[63821] 2026/12/27 15:52:44.366877 [INF]   Max Storage:     87.91 GB
+[63821] 2026/12/27 15:52:44.366881 [INF]   Store Directory: "/Users/nevendrean/code/zig/nats.zig/audit/remediation/results/tls_unknown-zig-3/store/jetstream"
+[63821] 2026/12/27 15:52:44.366886 [INF]   API Level:       5
+[63821] 2026/12/27 15:52:44.366890 [INF] -------------------------------------------
+[63821] 2026/12/27 15:52:44.367122 [INF] Took 572.291µs to start JetStream
+[63821] 2026/12/27 15:52:44.367176 [INF] Listening for client connections on 127.0.0.1:62768
+[63821] 2026/12/27 15:52:44.367181 [INF] TLS required for client connections
+[63821] 2026/12/27 15:52:44.367188 [INF] Server is ready
+[63821] 2026/12/27 15:52:44.378994 [ERR] 127.0.0.1:62770 - cid:5 - TLS handshake error: EOF
+[63821] 2026/12/27 15:52:44.406675 [ERR] 127.0.0.1:62772 - cid:6 - TLS handshake error: EOF
+[63821] 2026/12/27 15:52:44.408379 [INF] Trapped "terminated" signal
+[63821] 2026/12/27 15:52:44.408435 [INF] Initiating Shutdown...
+[63821] 2026/12/27 15:52:44.408453 [INF] Initiating JetStream Shutdown...
+[63821] 2026/12/27 15:52:44.408461 [INF] JetStream Shutdown
+[63821] 2026/12/27 15:52:44.408495 [INF] Server Exiting..

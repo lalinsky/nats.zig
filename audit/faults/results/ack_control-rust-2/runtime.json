@@ -1,0 +1,6 @@
+{
+  "url": "nats://127.0.0.1:58844",
+  "scenario": "ack_control",
+  "ca": null,
+  "token": null
+}

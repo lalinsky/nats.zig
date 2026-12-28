@@ -259,6 +259,10 @@ pub const ConsumerConfig = struct {
     /// exclude `$JS.API.CONSUMER.DELETE`. Null (the default) keeps upstream behaviour:
     /// the consumer persists until deleted.
     inactive_threshold: ?u64 = null,
+    /// Keep the consumer's state in memory instead of inheriting the stream's storage. On a
+    /// file stream the server otherwise rewrites the consumer's state file as it acknowledges.
+    /// The consumer does not survive a server restart. Null: the server's default.
+    mem_storage: ?bool = null,
 };
 
 pub const ConsumerInfo = struct {
@@ -798,11 +802,11 @@ pub const PullSubscription = struct {
                     // does not work: which request a message answers is the server's
                     // business, and the client's oldest-first guess measured wrong.) Every
                     // other 409 (Consumer Deleted, Exceeded MaxWaiting, …) stays an error.
-                    const routine = if (raw_msg.headerGet("Description")) |d|
-                        std.mem.eql(u8, std.mem.trim(u8, d, " \t"), "Message Size Exceeds MaxBytes")
-                    else
-                        false;
-                    raw_msg.deinit();
+                    // Keep the frame alive through diagnostics: Description
+                    // borrows its arena. Preserve the legacy error identity.
+                    const description = raw_msg.headerGet("Description") orelse "<missing>";
+                    const routine = std.mem.eql(u8, std.mem.trim(u8, description, " \t"), "Message Size Exceeds MaxBytes");
+                    defer raw_msg.deinit();
                     if (routine) {
                         if (messages.items.len > 0) {
                             batch_complete = true;
@@ -814,6 +818,13 @@ pub const PullSubscription = struct {
                             continue;
                         }
                     }
+                    // Peer text is bounded and escaped to keep one diagnostic
+                    // from forging extra log lines or dumping an entire frame.
+                    log.warn("JetStream pull request ended: status={d}, description=\"{f}\"{s}", .{
+                        raw_msg.status_code,
+                        std.zig.fmtString(description[0..@min(description.len, 256)]),
+                        if (description.len > 256) " (truncated)" else "",
+                    });
                     fetch_error = error.ConsumerSequenceMismatch;
                     batch_complete = true;
                     break;
@@ -2526,4 +2537,68 @@ test "apiSubject: no domain is $JS.API., a domain is $JS.<domain>.API." {
     const s2 = try hub.apiSubject(a, "{s}", .{"INFO"});
     defer a.free(s2);
     try std.testing.expectEqualStrings("$JS.hub.API.INFO", s2);
+}
+
+test "F10 pull terminal statuses preserve legacy results" {
+    const Case = struct { description: ?[]const u8, code: u16 = 409, expected: anyerror = error.ConsumerSequenceMismatch, repeat: usize = 1 };
+    const long_description: [300]u8 = @splat('A');
+    const cases = [_]Case{
+        .{ .description = "Server Shutdown" },
+        .{ .description = "Exceeded MaxWaiting" },
+        .{ .description = "Consumer Sequence Mismatch" },
+        .{ .description = null },
+        .{ .description = "Consumer Deleted", .expected = error.NoResponders },
+        .{ .description = "Message Size Exceeds MaxBytes", .repeat = max_bytes_empty_ends + 1 },
+        .{ .description = "No Responders", .code = 503, .expected = error.NoResponders },
+        .{ .description = "Request Timeout", .code = 408, .expected = error.Timeout },
+        .{ .description = "No Messages", .code = 404, .expected = error.Timeout },
+        .{ .description = "Server Shutdown\nFORGED\x1b[31m" },
+        .{ .description = &long_description },
+    };
+    const a = std.testing.allocator;
+    const io = std.testing.io;
+    const timeout: Io.Timeout = .{ .duration = .{ .raw = .fromSeconds(1), .clock = .awake } };
+    for (cases) |case| {
+        var nc = Connection.init(a, io, .{});
+        defer nc.deinit();
+        // A connected, unflushed local queue permits deterministic status
+        // delivery without a broker, scheduler race or network timeout.
+        nc.status = .connected;
+        const sub = try nc.subscribeSync("_INBOX.audit.f10.*");
+        defer sub.deinit();
+        const info = try Result(ConsumerInfo).init(a, .{
+            .name = "D",
+            .stream_name = "AUDIT",
+            .config = .{},
+            .delivered = .{ .consumer_seq = 0, .stream_seq = 0 },
+            .ack_floor = .{ .consumer_seq = 0, .stream_seq = 0 },
+            .num_ack_pending = 0,
+            .num_redelivered = 0,
+            .num_waiting = 0,
+            .num_pending = 0,
+            .created = "",
+        });
+        defer info.deinit();
+        const prefix = try a.dupe(u8, "_INBOX.audit.f10.");
+        defer a.free(prefix);
+        var pull: PullSubscription = .{
+            .js = nc.jetstream(.{}),
+            .consumer_info = info,
+            .inbox_subscription = sub,
+            .inbox_prefix = prefix,
+            .fetch_id_counter = 1,
+            .max_bytes = 32,
+        };
+        pull.requestStart("_INBOX.audit.f10.1", 1, timeout.toDeadline(io));
+        for (0..case.repeat) |index| {
+            const msg = try nc.newMsg();
+            errdefer msg.deinit();
+            msg.subject = try std.fmt.allocPrint(msg.arena.allocator(), "_INBOX.audit.f10.{d}", .{index + 1});
+            msg.sid = sub.sid;
+            msg.status_code = case.code;
+            if (case.description) |description| try msg.headerSet("Description", description);
+            try nc.processMsg(msg);
+        }
+        try std.testing.expectError(case.expected, pull.fetch(1, timeout));
+    }
 }

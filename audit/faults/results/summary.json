@@ -1,0 +1,564 @@
+{
+  "executions": 183,
+  "paired_scenarios": 30,
+  "reference_only_scenarios": 1,
+  "repeats": 3,
+  "counts": {
+    "contract_met": 150,
+    "contract_not_met": 27,
+    "configuration_effect": 6
+  },
+  "harness_errors": 0,
+  "workers_and_servers_reaped": true,
+  "groups": {
+    "fragmented/zig": {
+      "verdict": "contract_met",
+      "repeats": 3,
+      "elapsed_seconds": [
+        0.255,
+        0.26,
+        0.257
+      ]
+    },
+    "fragmented/rust": {
+      "verdict": "contract_met",
+      "repeats": 3,
+      "elapsed_seconds": [
+        0.669,
+        0.316,
+        0.315
+      ]
+    },
+    "empty/zig": {
+      "verdict": "contract_met",
+      "repeats": 3,
+      "elapsed_seconds": [
+        0.25,
+        0.254,
+        0.252
+      ]
+    },
+    "empty/rust": {
+      "verdict": "contract_met",
+      "repeats": 3,
+      "elapsed_seconds": [
+        0.285,
+        0.285,
+        0.281
+      ]
+    },
+    "early_delivery/zig": {
+      "verdict": "contract_not_met",
+      "repeats": 3,
+      "elapsed_seconds": [
+        0.209,
+        0.184,
+        0.182
+      ]
+    },
+    "early_delivery/rust": {
+      "verdict": "contract_met",
+      "repeats": 3,
+      "elapsed_seconds": [
+        1.271,
+        1.271,
+        1.273
+      ]
+    },
+    "truncated/zig": {
+      "verdict": "contract_met",
+      "repeats": 3,
+      "elapsed_seconds": [
+        0.137,
+        0.151,
+        0.156
+      ]
+    },
+    "truncated/rust": {
+      "verdict": "contract_met",
+      "repeats": 3,
+      "elapsed_seconds": [
+        1.265,
+        1.272,
+        1.273
+      ]
+    },
+    "malformed_trailer/zig": {
+      "verdict": "contract_not_met",
+      "repeats": 3,
+      "elapsed_seconds": [
+        0.254,
+        0.233,
+        0.234
+      ]
+    },
+    "malformed_trailer/rust": {
+      "verdict": "contract_not_met",
+      "repeats": 3,
+      "elapsed_seconds": [
+        0.288,
+        0.279,
+        0.284
+      ]
+    },
+    "surplus/zig": {
+      "verdict": "contract_not_met",
+      "repeats": 3,
+      "elapsed_seconds": [
+        0.254,
+        0.254,
+        0.234
+      ]
+    },
+    "surplus/rust": {
+      "verdict": "contract_met",
+      "repeats": 3,
+      "elapsed_seconds": [
+        1.274,
+        1.279,
+        1.273
+      ]
+    },
+    "tabs/zig": {
+      "verdict": "contract_not_met",
+      "repeats": 3,
+      "elapsed_seconds": [
+        0.045,
+        0.047,
+        0.024
+      ]
+    },
+    "tabs/rust": {
+      "verdict": "contract_not_met",
+      "repeats": 3,
+      "elapsed_seconds": [
+        1.266,
+        1.267,
+        1.261
+      ]
+    },
+    "lowercase/zig": {
+      "verdict": "contract_met",
+      "repeats": 3,
+      "elapsed_seconds": [
+        0.232,
+        0.233,
+        0.23
+      ]
+    },
+    "lowercase/rust": {
+      "verdict": "contract_not_met",
+      "repeats": 3,
+      "elapsed_seconds": [
+        1.273,
+        1.274,
+        1.27
+      ]
+    },
+    "header_length/zig": {
+      "verdict": "contract_met",
+      "repeats": 3,
+      "elapsed_seconds": [
+        0.048,
+        0.048,
+        0.025
+      ]
+    },
+    "header_length/rust": {
+      "verdict": "contract_met",
+      "repeats": 3,
+      "elapsed_seconds": [
+        1.268,
+        1.267,
+        1.261
+      ]
+    },
+    "overflow/zig": {
+      "verdict": "contract_met",
+      "repeats": 3,
+      "elapsed_seconds": [
+        0.024,
+        0.026,
+        0.024
+      ]
+    },
+    "overflow/rust": {
+      "verdict": "contract_met",
+      "repeats": 3,
+      "elapsed_seconds": [
+        1.264,
+        1.263,
+        1.263
+      ]
+    },
+    "unterminated/zig": {
+      "verdict": "contract_met",
+      "repeats": 3,
+      "elapsed_seconds": [
+        0.132,
+        0.132,
+        0.129
+      ]
+    },
+    "unterminated/rust": {
+      "verdict": "contract_met",
+      "repeats": 3,
+      "elapsed_seconds": [
+        1.269,
+        1.269,
+        1.271
+      ]
+    },
+    "drain/zig": {
+      "verdict": "contract_not_met",
+      "repeats": 3,
+      "elapsed_seconds": [
+        0.644,
+        0.645,
+        0.641
+      ]
+    },
+    "drain/rust": {
+      "verdict": "contract_not_met",
+      "repeats": 3,
+      "elapsed_seconds": [
+        0.289,
+        0.289,
+        0.287
+      ]
+    },
+    "blackhole/zig": {
+      "verdict": "contract_met",
+      "repeats": 3,
+      "elapsed_seconds": [
+        0.836,
+        0.838,
+        0.835
+      ]
+    },
+    "blackhole/rust": {
+      "verdict": "contract_met",
+      "repeats": 3,
+      "elapsed_seconds": [
+        0.873,
+        0.872,
+        0.861
+      ]
+    },
+    "backpressure/zig": {
+      "verdict": "contract_met",
+      "repeats": 3,
+      "elapsed_seconds": [
+        0.555,
+        0.559,
+        0.536
+      ]
+    },
+    "backpressure/rust": {
+      "verdict": "contract_met",
+      "repeats": 3,
+      "elapsed_seconds": [
+        0.581,
+        0.58,
+        0.575
+      ]
+    },
+    "stalled_info/zig": {
+      "verdict": "contract_met",
+      "repeats": 3,
+      "elapsed_seconds": [
+        0.435,
+        0.433,
+        0.425
+      ]
+    },
+    "stalled_info/rust": {
+      "verdict": "contract_met",
+      "repeats": 3,
+      "elapsed_seconds": [
+        0.466,
+        0.469,
+        0.467
+      ]
+    },
+    "stalled_pong/zig": {
+      "verdict": "contract_met",
+      "repeats": 3,
+      "elapsed_seconds": [
+        0.434,
+        0.436,
+        0.432
+      ]
+    },
+    "stalled_pong/rust": {
+      "verdict": "contract_met",
+      "repeats": 3,
+      "elapsed_seconds": [
+        0.467,
+        0.469,
+        0.464
+      ]
+    },
+    "concurrent/zig": {
+      "verdict": "contract_met",
+      "repeats": 3,
+      "elapsed_seconds": [
+        0.291,
+        0.253,
+        0.242
+      ]
+    },
+    "concurrent/rust": {
+      "verdict": "contract_met",
+      "repeats": 3,
+      "elapsed_seconds": [
+        0.3,
+        0.291,
+        0.295
+      ]
+    },
+    "cancel/zig": {
+      "verdict": "contract_met",
+      "repeats": 3,
+      "elapsed_seconds": [
+        0.453,
+        0.456,
+        0.472
+      ]
+    },
+    "cancel/rust": {
+      "verdict": "contract_met",
+      "repeats": 3,
+      "elapsed_seconds": [
+        0.49,
+        0.497,
+        0.497
+      ]
+    },
+    "slow/zig": {
+      "verdict": "contract_met",
+      "repeats": 3,
+      "elapsed_seconds": [
+        0.955,
+        0.96,
+        0.976
+      ]
+    },
+    "slow/rust": {
+      "verdict": "contract_met",
+      "repeats": 3,
+      "elapsed_seconds": [
+        0.99,
+        0.998,
+        0.921
+      ]
+    },
+    "restart_core/zig": {
+      "verdict": "contract_met",
+      "repeats": 3,
+      "elapsed_seconds": [
+        0.427,
+        0.427,
+        0.446
+      ]
+    },
+    "restart_core/rust": {
+      "verdict": "contract_met",
+      "repeats": 3,
+      "elapsed_seconds": [
+        0.492,
+        0.486,
+        0.511
+      ]
+    },
+    "restart_proxy/zig": {
+      "verdict": "contract_met",
+      "repeats": 3,
+      "elapsed_seconds": [
+        0.282,
+        0.306,
+        0.286
+      ]
+    },
+    "restart_proxy/rust": {
+      "verdict": "contract_met",
+      "repeats": 3,
+      "elapsed_seconds": [
+        0.367,
+        0.387,
+        0.403
+      ]
+    },
+    "restart_pull/zig": {
+      "verdict": "contract_met",
+      "repeats": 3,
+      "elapsed_seconds": [
+        0.494,
+        0.491,
+        0.485
+      ]
+    },
+    "restart_pull/rust": {
+      "verdict": "contract_met",
+      "repeats": 3,
+      "elapsed_seconds": [
+        0.521,
+        0.526,
+        0.518
+      ]
+    },
+    "mem_restart/zig": {
+      "verdict": "configuration_effect",
+      "repeats": 3,
+      "elapsed_seconds": [
+        0.507,
+        0.489,
+        0.482
+      ]
+    },
+    "mem_restart/rust": {
+      "verdict": "configuration_effect",
+      "repeats": 3,
+      "elapsed_seconds": [
+        0.522,
+        0.523,
+        0.515
+      ]
+    },
+    "ack_control/zig": {
+      "verdict": "contract_met",
+      "repeats": 3,
+      "elapsed_seconds": [
+        1.069,
+        1.063,
+        1.066
+      ]
+    },
+    "ack_control/rust": {
+      "verdict": "contract_met",
+      "repeats": 3,
+      "elapsed_seconds": [
+        1.099,
+        1.103,
+        1.098
+      ]
+    },
+    "ack_loss/zig": {
+      "verdict": "contract_met",
+      "repeats": 3,
+      "elapsed_seconds": [
+        0.555,
+        0.555,
+        0.552
+      ]
+    },
+    "ack_loss/rust": {
+      "verdict": "contract_met",
+      "repeats": 3,
+      "elapsed_seconds": [
+        0.6,
+        0.618,
+        0.599
+      ]
+    },
+    "publish_ack_loss/zig": {
+      "verdict": "contract_met",
+      "repeats": 3,
+      "elapsed_seconds": [
+        0.655,
+        0.656,
+        0.656
+      ]
+    },
+    "publish_ack_loss/rust": {
+      "verdict": "contract_met",
+      "repeats": 3,
+      "elapsed_seconds": [
+        0.727,
+        0.7,
+        0.725
+      ]
+    },
+    "ack_confirmation_loss/rust": {
+      "verdict": "contract_met",
+      "repeats": 3,
+      "elapsed_seconds": [
+        0.71,
+        0.707,
+        0.699
+      ]
+    },
+    "auth_wrong/zig": {
+      "verdict": "contract_met",
+      "repeats": 3,
+      "elapsed_seconds": [
+        0.048,
+        0.048,
+        0.044
+      ]
+    },
+    "auth_wrong/rust": {
+      "verdict": "contract_met",
+      "repeats": 3,
+      "elapsed_seconds": [
+        0.084,
+        0.084,
+        0.084
+      ]
+    },
+    "tls_valid/zig": {
+      "verdict": "contract_met",
+      "repeats": 3,
+      "elapsed_seconds": [
+        0.196,
+        0.183,
+        0.168
+      ]
+    },
+    "tls_valid/rust": {
+      "verdict": "contract_met",
+      "repeats": 3,
+      "elapsed_seconds": [
+        0.234,
+        0.182,
+        0.181
+      ]
+    },
+    "tls_unknown/zig": {
+      "verdict": "contract_met",
+      "repeats": 3,
+      "elapsed_seconds": [
+        0.192,
+        0.154,
+        0.161
+      ]
+    },
+    "tls_unknown/rust": {
+      "verdict": "contract_met",
+      "repeats": 3,
+      "elapsed_seconds": [
+        0.327,
+        0.33,
+        0.343
+      ]
+    },
+    "tls_mismatch/zig": {
+      "verdict": "contract_met",
+      "repeats": 3,
+      "elapsed_seconds": [
+        0.133,
+        0.192,
+        0.209
+      ]
+    },
+    "tls_mismatch/rust": {
+      "verdict": "contract_met",
+      "repeats": 3,
+      "elapsed_seconds": [
+        0.251,
+        0.228,
+        0.157
+      ]
+    }
+  }
+}

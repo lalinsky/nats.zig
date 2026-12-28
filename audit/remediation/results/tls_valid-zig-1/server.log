@@ -1,0 +1,32 @@
+[63210] 2026/12/27 15:52:23.373388 [INF] Starting nats-server
+[63210] 2026/12/27 15:52:23.373463 [INF]   Version:  2.15.4
+[63210] 2026/12/27 15:52:23.373470 [INF]   Git:      [not set]
+[63210] 2026/12/27 15:52:23.373475 [INF]   Name:     NBRKYXUQ54ZSYEG7NCORC5IVJ4VQLLGLEIZYGFSM7BRYXZBXTN4UAFS2
+[63210] 2026/12/27 15:52:23.373479 [INF]   Node:     g79BUhEl
+[63210] 2026/12/27 15:52:23.373483 [INF]   ID:       NBRKYXUQ54ZSYEG7NCORC5IVJ4VQLLGLEIZYGFSM7BRYXZBXTN4UAFS2
+[63210] 2026/12/27 15:52:23.373496 [INF] Using configuration file: /Users/nevendrean/code/zig/nats.zig/audit/remediation/results/tls_valid-zig-1/server.conf (sha256:32d39bc367330b53f564a6261234cc3800750d6c0022c730b8202cb0333fea1a)
+[63210] 2026/12/27 15:52:23.373638 [INF] Starting JetStream
+[63210] 2026/12/27 15:52:23.373930 [INF]     _ ___ _____ ___ _____ ___ ___   _   __  __
+[63210] 2026/12/27 15:52:23.373937 [INF]  _ | | __|_   _/ __|_   _| _ \ __| /_\ |  \/  |
+[63210] 2026/12/27 15:52:23.373941 [INF] | || | _|  | | \__ \ | | |   / _| / _ \| |\/| |
+[63210] 2026/12/27 15:52:23.373945 [INF]  \__/|___| |_| |___/ |_| |_|_\___/_/ \_\_|  |_|
+[63210] 2026/12/27 15:52:23.373949 [INF] 
+[63210] 2026/12/27 15:52:23.373952 [INF]          https://docs.nats.io/jetstream
+[63210] 2026/12/27 15:52:23.373955 [INF] 
+[63210] 2026/12/27 15:52:23.373958 [INF] ---------------- JETSTREAM ----------------
+[63210] 2026/12/27 15:52:23.373961 [INF]   Strict:          true
+[63210] 2026/12/27 15:52:23.373965 [INF]   Max Memory:      12.00 GB
+[63210] 2026/12/27 15:52:23.373969 [INF]   Max Storage:     87.96 GB
+[63210] 2026/12/27 15:52:23.373973 [INF]   Store Directory: "/Users/nevendrean/code/zig/nats.zig/audit/remediation/results/tls_valid-zig-1/store/jetstream"
+[63210] 2026/12/27 15:52:23.373981 [INF]   API Level:       5
+[63210] 2026/12/27 15:52:23.373984 [INF] -------------------------------------------
+[63210] 2026/12/27 15:52:23.374227 [INF] Took 579.25µs to start JetStream
+[63210] 2026/12/27 15:52:23.374285 [INF] Listening for client connections on 127.0.0.1:61419
+[63210] 2026/12/27 15:52:23.374292 [INF] TLS required for client connections
+[63210] 2026/12/27 15:52:23.374299 [INF] Server is ready
+[63210] 2026/12/27 15:52:23.385392 [ERR] 127.0.0.1:61421 - cid:5 - TLS handshake error: read tcp 127.0.0.1:61419->127.0.0.1:61421: read: connection reset by peer
+[63210] 2026/12/27 15:52:23.418197 [INF] Trapped "terminated" signal
+[63210] 2026/12/27 15:52:23.418228 [INF] Initiating Shutdown...
+[63210] 2026/12/27 15:52:23.418240 [INF] Initiating JetStream Shutdown...
+[63210] 2026/12/27 15:52:23.418247 [INF] JetStream Shutdown
+[63210] 2026/12/27 15:52:23.418283 [INF] Server Exiting..

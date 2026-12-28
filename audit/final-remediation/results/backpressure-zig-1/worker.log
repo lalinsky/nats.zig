@@ -1,0 +1,34 @@
+[0Kconnection.test.audit fault worker .. (nats/debug): Manager loop started
+(nats/debug): Connecting to server: 127.0.0.1:56354 (1 retries)
+(nats/debug): Reader loop started
+(nats/debug): Read 136 bytes
+(nats/debug): Handshake state: .waiting_for_info
+(nats/debug): Received INFO (129 bytes)
+(nats/debug): Flusher loop started
+(nats/debug): Parsed server info: id=audit, version=2.15.4 (2.15.4), max_payload=2097152, headers=true
+(nats/debug): Sent CONNECT+PING during handshake
+(nats/debug): Handshake: sent CONNECT+PING, waiting for PONG
+(nats/debug): Handshake state: .waiting_for_pong
+(nats/debug): Read 6 bytes
+(nats/debug): Re-establishing subscriptions
+(nats/debug): Connected successfully to 127.0.0.1:56354
+(nats/debug): Connected successfully
+AUDIT CONNECTED
+(nats/debug): Published message to audit.out
+(nats/debug): Published message to audit.out
+(nats/debug): Published message to audit.out
+(nats/debug): Closing connection
+(nats/debug): Flusher loop stopped
+(nats/debug): Reader loop exited
+AUDIT PRESSURE_ACCEPTED 3
+AUDIT CLOSED_UNDER_PRESSURE
+(nats/debug): Closing connection
+(nats/debug): Disconnected
+(nats/debug): Manager loop exited
+[32mOK[0m (504.10ms)
+[32m
+1 of 1 test passed
+[0m
+Slowest 1 test: 
+  504.10ms	connection.test.audit fault worker
+

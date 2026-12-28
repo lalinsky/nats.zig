@@ -1,0 +1,241 @@
+ Downloading crates ...
+  Downloaded generic-array v0.14.7
+  Downloaded base64ct v1.8.3
+  Downloaded const-oid v0.9.6
+  Downloaded crypto-common v0.1.7
+  Downloaded cpufeatures v0.2.17
+  Downloaded signature v2.2.0
+  Downloaded rustc_version v0.4.1
+  Downloaded sha1_smol v1.0.1
+  Downloaded block-buffer v0.10.4
+  Downloaded spki v0.7.3
+  Downloaded pem-rfc7468 v0.7.0
+  Downloaded pkcs8 v0.10.2
+  Downloaded ed25519 v2.2.3
+  Downloaded digest v0.10.7
+  Downloaded data-encoding v2.11.1
+  Downloaded tryhard v0.5.2
+  Downloaded nkeys v0.4.5
+  Downloaded sha2 v0.10.9
+  Downloaded semver v1.0.28
+  Downloaded der v0.7.10
+  Downloaded base64 v0.22.1
+  Downloaded ed25519-dalek v2.2.0
+  Downloaded http v1.6.0
+  Downloaded typenum v1.20.1
+  Downloaded signatory v0.27.1
+  Downloaded curve25519-dalek v4.1.4
+  Downloaded tokio-websockets v0.13.4
+   Compiling generic-array v0.14.7
+   Compiling typenum v1.20.1
+   Compiling tokio v1.55.0
+   Compiling semver v1.0.28
+   Compiling base64ct v1.8.3
+   Compiling const-oid v0.9.6
+   Compiling simdutf8 v0.1.5
+   Compiling cpufeatures v0.2.17
+   Compiling http v1.6.0
+   Compiling sha1_smol v1.0.1
+   Compiling encoding_rs v0.8.44
+   Compiling pem-rfc7468 v0.7.0
+   Compiling rustc_version v0.4.1
+   Compiling data-encoding v2.11.1
+   Compiling base64 v0.22.1
+   Compiling der v0.7.10
+   Compiling curve25519-dalek v4.1.4
+   Compiling block-buffer v0.10.4
+   Compiling crypto-common v0.1.7
+   Compiling digest v0.10.7
+   Compiling spki v0.7.3
+   Compiling signature v2.2.0
+   Compiling sha2 v0.10.9
+   Compiling ed25519 v2.2.3
+   Compiling pkcs8 v0.10.2
+   Compiling signatory v0.27.1
+   Compiling ed25519-dalek v2.2.0
+   Compiling nkeys v0.4.5
+   Compiling tokio-util v0.7.20
+   Compiling tokio-native-tls v0.3.1
+   Compiling tryhard v0.5.2
+   Compiling tokio-rustls v0.26.6
+   Compiling tokio-stream v0.1.19
+   Compiling criterion v0.5.1
+   Compiling h2 v0.3.27
+   Compiling tokio-websockets v0.13.4
+   Compiling async-nats v0.53.0 (/private/tmp/nats-rs-audit/async-nats)
+   Compiling hyper v0.14.32
+warning: use of deprecated associated function `tokio_rustls::rustls::ClientConfig::builder`: use `builder_with_provider()` instead
+   --> async-nats/src/tls.rs:144:41
+    |
+144 |             let builder = ClientConfig::builder().with_root_certificates(root_store);
+    |                                         ^^^^^^^
+    |
+    = note: `#[warn(deprecated)]` on by default
+
+   Compiling hyper-tls v0.5.0
+   Compiling reqwest v0.11.27
+   Compiling jsonschema v0.17.1
+warning: `async-nats` (lib) generated 1 warning
+warning: use of deprecated associated function `tokio_rustls::rustls::ClientConfig::builder`: use `builder_with_provider()` instead
+    --> async-nats/src/connector.rs:1677:55
+     |
+1677 |         let tls_client_config = rustls::ClientConfig::builder()
+     |                                                       ^^^^^^^
+
+warning: `async-nats` (lib test) generated 2 warnings (1 duplicate)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 13.62s
+     Running unittests src/lib.rs (target/debug/deps/async_nats-35bfa8ee3945f80a)
+
+running 149 tests
+test client::server_version_tests::negative_arguments_match_any_parsed_version ... ok
+test client::server_version_tests::compares_three_numbers ... ok
+test client::server_version_tests::pre_release_counts_as_its_release ... ok
+test client::server_version_tests::unparsable_version_is_not_compatible ... ok
+test connection::read_op::msg_with_non_utf8_subject_returns_error ... ok
+test connection::read_op::msg_with_oversized_length_returns_error ... ok
+test connection::read_op::ok ... ok
+test connection::read_op::hmsg_with_oversized_length_returns_error ... ok
+test connection::read_op::hmsg_with_non_utf8_subject_returns_error ... ok
+test connection::read_op::err_without_message_returns_error ... ok
+test connection::read_op::ping ... ok
+test connection::read_op::pong ... ok
+test connection::read_op::error ... ok
+test connection::write_op::ping ... ok
+test connection::write_op::pong ... ok
+test connection::write_op::connect ... ok
+test connection::write_op::subscribe ... ok
+test connection::write_op::unsubscribe ... ok
+test connection::read_op::info ... ok
+test connection::write_op::publish ... ok
+test connection::write_op::publish_with_headers_over_flatten_threshold ... ok
+test connection::read_op::unknown ... ok
+test connection::read_op::message ... ok
+test connection::read_op::message_header_value_with_carriage_return ... ok
+test connector::tests::a_discovered_server_gains_tls_and_never_loses_it ... ok
+test connector::tests::a_discovered_server_without_a_name_is_skipped ... ok
+test connector::tests::a_server_learned_over_tls_is_verified_against_the_name_it_was_learned_under ... ok
+test connector::tests::a_pool_made_from_the_listed_pool_keeps_the_state_of_each_server ... ok
+test connector::tests::a_server_that_drops_out_of_the_list_is_learned_again ... ok
+test connector::tests::a_server_learned_without_tls_follows_the_configured_name ... ok
+test connector::tests::a_server_given_in_a_pool_keeps_the_tls_it_was_learned_with ... ok
+test connector::tests::a_server_the_pool_left_out_lends_no_name_to_what_it_lists ... ok
+test connector::tests::an_entry_for_a_known_server_adds_nothing ... ok
+test connector::tests::a_server_given_in_a_pool_is_verified_as_configured ... ok
+test connector::tests::connect_urls_entries_are_host_port ... ok
+test connector::tests::skipped_entries_are_quoted_escaped_and_cut ... ok
+test connector::tests::the_error_without_a_name_names_the_settings_that_give_one ... ok
+test connector::tests::a_ws_url_given_in_a_pool_is_dialed_as_written ... ok
+test connector::tests::tls_optional_asks_for_no_tls ... ok
+test connector::tests::reconnect_delay_callback_duration ... ok
+test connector::tests::discovered_servers_keep_the_transport_and_tls_they_were_learned_on ... ok
+test connector::tests::quotes_the_pool_url_that_asks_for_tls_cut_at_256_bytes ... ok
+test connector::tests::waits_after_the_first_pong_only_for_2_12_0_and_later ... ok
+test datetime::tests::parse_rfc3339_matches_from_nanos ... ok
+test datetime::tests::datetime_is_time_by_default ... ok
+test datetime::tests::from_nanos_handles_negative_sub_second ... ok
+test connector::tests::tls_server_name_overrides_every_name ... ok
+test connector::tests::a_failed_name_check_names_the_expected_and_presented_names ... ok
+test datetime::tests::parse_rfc3339_normalizes_offset ... ok
+test datetime::tests::parse_rfc3339_server_format_variants ... ok
+test connector::tests::verify_discovered_servers_by_ip_verifies_a_discovered_ip_against_itself ... ok
+test datetime::tests::rfc3339_full_precision_is_byte_identical ... ok
+test datetime::tests::rfc3339_roundtrips ... ok
+test datetime::tests::rfc3339_option_serde ... ok
+test datetime::tests::rfc3339_trailing_zero_fractions_are_instant_equal ... ok
+test error::test::display_without_source ... ok
+test error::test::from ... ok
+test error::test::kind ... ok
+test error::test::new ... ok
+test error::test::with_source ... ok
+test header::standard_header_tests::from_str ... ok
+test header::tests::dollar_header_name ... ok
+test header::tests::append ... ok
+test connector::tests::tls_is_asked_for_by_every_tls_setting ... ok
+test header::tests::from_static_eq ... ok
+test header::tests::get_string ... ok
+test connector::tests::cuts_the_url_in_the_warning_for_a_skipped_server ... ok
+test header::tests::header_map_empty_cases ... ok
+test header::tests::header_map_backward_compatible_deserialization ... ok
+test header::tests::header_map_insert_replaces_line_breaks ... ok
+test header::tests::header_map_invalid_format_error ... ok
+test header::tests::header_map_mixed_legacy_detection ... ok
+test header::tests::header_map_roundtrip_compatibility ... ok
+test header::tests::header_map_serialization_new_format ... ok
+test header::tests::header_name_from_string ... ok
+test header::tests::header_name_try_from_str ... ok
+test header::tests::header_name_serde ... ok
+test header::tests::header_name_try_from_string ... ok
+test header::tests::header_value_from_lossy_replaces_line_breaks ... ok
+test header::tests::header_value_from_string_with_trait ... ok
+test header::tests::header_value_try_from_string ... ok
+test header::tests::header_value_try_from_rejects_line_breaks ... ok
+test header::tests::header_value_try_from_string_ref ... ok
+test header::tests::insert ... ok
+test header::tests::header_name_into_trait_rejects_lf - should panic ... ok
+test header::tests::header_name_from_string_rejects_control_chars - should panic ... ok
+test header::tests::header_name_into_trait_rejects_space - should panic ... ok
+test header::tests::header_name_into_trait_rejects_cr - should panic ... ok
+test header::tests::invalid_header_name_with_space ... ok
+test header::tests::invalid_header_name_with_special_chars ... ok
+test header::tests::header_name_into_trait_rejects_colon - should panic ... ok
+test header::tests::is_empty ... ok
+test header::tests::parse_errors_are_comparable ... ok
+test header::tests::parse_value ... ok
+test header::tests::serialize ... ok
+test header::tests::try_from ... ok
+test header::tests::valid_header_name ... ok
+test header::tests::valid_header_names_still_work ... ok
+test header::tests::valid_header_values_still_work ... ok
+test header::tests::wire_len_matches_serialized ... ok
+test header::tests::header_map_large_headers ... ok
+test jetstream::message::tests::expected_stream_replaces_line_breaks ... ok
+test id_generator::tests::test_next_reasonable_length ... ok
+test id_generator::tests::test_next_alphanumeric ... ok
+test id_generator::tests::test_next_generates_unique ... ok
+test id_generator::tests::test_next_generates_non_empty ... ok
+test jetstream::message::tests::parses_v1_nine_token_reply ... ok
+test jetstream::message::tests::ignores_tokens_beyond_twelve ... ok
+test jetstream::message::tests::parses_v2_eleven_token_reply_with_domain ... ok
+test jetstream::message::tests::parses_v2_eleven_token_reply_without_domain ... ok
+test jetstream::message::tests::parses_v2_twelve_token_reply_with_trailing_token ... ok
+test jetstream::message::tests::rejects_eight_token_reply ... ok
+test jetstream::message::tests::rejects_non_numeric_sequence ... ok
+test jetstream::message::tests::rejects_ten_token_reply ... ok
+test jetstream::message::tests::rejects_wrong_prefix ... ok
+test jetstream::tests::test_is_valid_name ... ok
+test service::endpoint::tests::error_serde ... ok
+test jetstream::stream::tests::consumer_limits_omitted_when_none ... ok
+test service::error::tests::display_prints_code_then_status ... ok
+test jetstream::stream::tests::consumer_limits_de ... ok
+test jetstream::stream::tests::raw_message_header_value_with_carriage_return ... ok
+test tests::connect_info_debug_redacts_secrets ... ok
+test tests::drop_subscriber_outside_runtime_full_command_channel_is_best_effort ... ok
+test tests::drop_subscriber_outside_runtime_closed_command_channel_does_not_panic ... ok
+test tests::drop_subscriber_in_runtime_full_command_channel_eventually_unsubscribes ... ok
+test tests::drop_subscriber_in_runtime_closed_command_channel_does_not_panic ... ok
+test tests::drop_subscriber_outside_runtime_open_command_channel_sends_unsubscribe ... ok
+test tests::multiplexer_prunes_abandoned_requests ... ok
+test tests::multiplexer_keeps_pending_requests ... ok
+test tests::idle_multiplexer_is_not_prunable ... ok
+test tests::multiplexer_does_not_prune_under_steady_load ... ok
+test tests::server_address_domain ... ok
+test tests::server_address_ipv4 ... ok
+test tests::server_address_ipv6 ... ok
+test tests::server_address_scheme_is_compared_without_case ... ok
+test tests::to_server_addrs_arr_str ... ok
+test tests::to_server_addrs_arr_string ... ok
+test tests::to_server_addrs_vec_str ... ok
+test tests::to_server_addrs_vec_string ... ok
+test tests::to_server_ports_arr_string ... ok
+test tests::multiplexer_keeps_capacity_while_a_quarter_of_its_peak_is_pending ... ok
+test tests::multiplexer_prunes_abandoned_requests_after_burst ... ok
+test tests::multiplexer_releases_capacity_once_fewer_than_an_eighth_of_it_is_pending ... ok
+test tests::multiplexer_prunes_rarely_while_requests_grow ... ok
+test tests::multiplexer_releases_capacity_after_burst ... ok
+test service::tests::test_group_with_queue_group ... ok
+test service::tests::test_respond_with_headers_preserves_headers_on_success ... ok
+test service::tests::test_respond_with_headers_overrides_error_headers ... ok
+test connector::tests::config_tls_loads_the_platform_roots_off_the_runtime_thread ... ok
+
+test result: ok. 149 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.02s
+

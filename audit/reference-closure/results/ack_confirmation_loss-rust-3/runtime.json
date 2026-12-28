@@ -1,0 +1,6 @@
+{
+  "url": "nats://127.0.0.1:60109",
+  "scenario": "ack_confirmation_loss",
+  "ca": null,
+  "token": null
+}

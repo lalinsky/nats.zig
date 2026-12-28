@@ -1,0 +1,14 @@
+[
+  {
+    "key": "sync",
+    "value": "5s",
+    "exit_code": 0,
+    "output": "nats-server: configuration file /private/tmp/nats-f10-review/sync.conf is valid (sha256:94279b097bb602ad094ee5052a4548c97c4b90093ff36524cbf9f7a31091b33d)\n"
+  },
+  {
+    "key": "sync_interval",
+    "value": "5s",
+    "exit_code": 0,
+    "output": "nats-server: configuration file /private/tmp/nats-f10-review/sync_interval.conf is valid (sha256:1df295107969192b0433a8789e90994e854789036c6a86640aa2a4bb321613c3)\n"
+  }
+]

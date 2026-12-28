@@ -1,0 +1,6 @@
+{
+  "url": "nats://127.0.0.1:58927",
+  "scenario": "fragmented",
+  "ca": null,
+  "token": null
+}

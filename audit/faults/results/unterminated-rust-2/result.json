@@ -1,0 +1,22 @@
+{
+  "scenario": "unterminated",
+  "client": "rust",
+  "iteration": 2,
+  "revision": "cb32876970b63e55710cc3871e37e48df8eb1f06",
+  "server_version": "2.15.4",
+  "observations": [
+    "AUDIT CONNECTED",
+    "AUDIT RESTORED",
+    "AUDIT READY",
+    "AUDIT RECEIVE_ERROR Err(Elapsed(()))",
+    "AUDIT RECEIVED 0 DROPPED 0"
+  ],
+  "exit_code": 0,
+  "fault_events": [],
+  "elapsed_seconds": 1.269,
+  "cleanup": {
+    "worker_reaped": true,
+    "server_reaped": true
+  },
+  "verdict": "contract_met"
+}

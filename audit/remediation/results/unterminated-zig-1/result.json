@@ -1,0 +1,21 @@
+{
+  "scenario": "unterminated",
+  "client": "zig",
+  "iteration": 1,
+  "revision": "170ac12628bcc86c19e615342e005d414780d6a0+patch-sha256:af065a14698777fdce0b5a54a8fdad8916e058f8f747845ade6b88f92fe8c974",
+  "server_version": "2.15.4",
+  "observations": [
+    "AUDIT CONNECTED",
+    "AUDIT READY",
+    "AUDIT RECEIVE_ERROR ConnectionClosed",
+    "AUDIT RECEIVED 0 DROPPED 0 LOSS_ERRORS 0"
+  ],
+  "exit_code": 0,
+  "fault_events": [],
+  "elapsed_seconds": 0.126,
+  "cleanup": {
+    "worker_reaped": true,
+    "server_reaped": true
+  },
+  "verdict": "contract_met"
+}

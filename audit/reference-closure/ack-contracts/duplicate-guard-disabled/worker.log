@@ -1,0 +1,30 @@
+[0Kjetstream_message.test.F09 final ACK state is local and duplicate admission is rejected .. expected error.AlreadyAcked, found void
+[31mFAIL[0m (0.63ms)
+================================================================================
+[31m"jetstream_message.test.F09 final ACK state is local and duplicate admission is rejected" - TestExpectedError
+[0mTest output:
+(nats/debug): Published message to $JS.ACK.AUDIT.D.1.1.1.123.0
+(nats/debug): Published message to $JS.ACK.AUDIT.D.1.1.1.123.0
+(nats/debug): Closing connection
+================================================================================
+/Users/nevendrean/.zvm/0.17.1/lib/std/testing.zig:634:9: 0x104b7cb07 in expectError__func_3323 (test)
+        return error.TestExpectedError;
+        ^
+/private/tmp/nats-ack-contract-duplicate-guard-disabled/src/jetstream_message.zig:304:9: 0x104b7e2b3 in test.F09 final ACK state is local and duplicate admission is rejected (test)
+        try std.testing.expectError(error.AlreadyAcked, finalAck(&msg));
+        ^
+jetstream_message.test.F09 failed final ACK admission restores retry eligibility .. [32mOK[0m (0.58ms)
+jetstream_message.test.F09 progress remains repeatable without reserving the final ACK .. [32mOK[0m (0.16ms)
+jetstream_message.test.F09 absent reply preserves the existing no op acknowledgement .. [32mOK[0m (0.04ms)
+[31m
+3 of 4 tests passed
+[0m
+Failed tests:
+  jetstream_message.test.F09 final ACK state is local and duplicate admission is rejected
+
+Slowest 4 tests: 
+  0.04ms	jetstream_message.test.F09 absent reply preserves the existing no op acknowledgement
+  0.16ms	jetstream_message.test.F09 progress remains repeatable without reserving the final ACK
+  0.58ms	jetstream_message.test.F09 failed final ACK admission restores retry eligibility
+  0.63ms	jetstream_message.test.F09 final ACK state is local and duplicate admission is rejected
+

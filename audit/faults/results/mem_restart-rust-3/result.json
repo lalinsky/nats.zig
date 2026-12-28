@@ -1,0 +1,97 @@
+{
+  "scenario": "mem_restart",
+  "client": "rust",
+  "iteration": 3,
+  "revision": "cb32876970b63e55710cc3871e37e48df8eb1f06",
+  "server_version": "2.15.4",
+  "observations": [
+    "AUDIT CONNECTED",
+    "AUDIT RESTORED",
+    "AUDIT READY",
+    "AUDIT FETCH_ERROR Ok(Some(Err(Custom { kind: Other, error: \"error while processing messages from the stream: 409, Some(\\\"Server Shutdown\\\")\" })))",
+    "AUDIT RESTORED",
+    "AUDIT REISSUING",
+    "AUDIT RETRY_FETCH_ERROR Ok(Some(Err(Custom { kind: Other, error: \"error while processing messages from the stream: 503, None\" })))"
+  ],
+  "consumer_after_restart": {
+    "type": "io.nats.jetstream.api.v1.consumer_info_response",
+    "error": {
+      "code": 404,
+      "err_code": 10014,
+      "description": "consumer not found"
+    }
+  },
+  "published_after_restart": {
+    "stream": "AUDIT",
+    "seq": 1
+  },
+  "exit_code": 0,
+  "consumer_final": {
+    "type": "io.nats.jetstream.api.v1.consumer_info_response",
+    "error": {
+      "code": 404,
+      "err_code": 10014,
+      "description": "consumer not found"
+    }
+  },
+  "stream_final": {
+    "type": "io.nats.jetstream.api.v1.stream_info_response",
+    "total": 0,
+    "offset": 0,
+    "limit": 0,
+    "config": {
+      "name": "AUDIT",
+      "subjects": [
+        "audit.data"
+      ],
+      "retention": "limits",
+      "max_consumers": -1,
+      "max_msgs": -1,
+      "max_bytes": -1,
+      "max_age": 0,
+      "max_msgs_per_subject": -1,
+      "max_msg_size": -1,
+      "discard": "old",
+      "storage": "file",
+      "num_replicas": 1,
+      "duplicate_window": 60000000000,
+      "compression": "none",
+      "allow_direct": false,
+      "mirror_direct": false,
+      "sealed": false,
+      "deny_delete": false,
+      "deny_purge": false,
+      "allow_rollup_hdrs": false,
+      "consumer_limits": {},
+      "allow_msg_ttl": false,
+      "metadata": {
+        "_nats.level": "5",
+        "_nats.req.level": "0",
+        "_nats.ver": "2.15.4"
+      }
+    },
+    "created": "2026-12-27T13:57:04.246518Z",
+    "state": {
+      "messages": 1,
+      "bytes": 45,
+      "first_seq": 1,
+      "first_ts": "2026-12-27T13:57:04.557477Z",
+      "last_seq": 1,
+      "last_ts": "2026-12-27T13:57:04.557477Z",
+      "num_subjects": 1,
+      "consumer_count": 0
+    },
+    "cluster": {
+      "leader": "NAJG3X4L5W4VAZX35WLAYQK22NSDLH33BFVVCL6IQ3OVCW3JWBLIPJNC"
+    },
+    "ts": "2026-12-27T13:57:04.664783Z"
+  },
+  "fault_events": [],
+  "server_config": "listen: 127.0.0.1:59178\nmax_payload: 2097152\njetstream { store_dir: \"/Users/nevendrean/code/zig/nats.zig/audit/faults/results/mem_restart-rust-3/store\" }\n",
+  "elapsed_seconds": 0.515,
+  "cleanup": {
+    "worker_reaped": true,
+    "server_reaped": true
+  },
+  "verdict": "configuration_effect"
+}

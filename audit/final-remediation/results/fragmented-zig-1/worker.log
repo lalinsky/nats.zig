@@ -1,0 +1,180 @@
+[0Kconnection.test.audit fault worker .. (nats/debug): Manager loop started
+(nats/debug): Connecting to server: 127.0.0.1:56320 (1 retries)
+(nats/debug): Reader loop started
+(nats/debug): Handshake state: .waiting_for_info
+(nats/debug): Flusher loop started
+(nats/debug): Read 136 bytes
+(nats/debug): Received INFO (129 bytes)
+(nats/debug): Parsed server info: id=audit, version=2.15.4 (2.15.4), max_payload=2097152, headers=true
+(nats/debug): Sent CONNECT+PING during handshake
+(nats/debug): Handshake: sent CONNECT+PING, waiting for PONG
+(nats/debug): Handshake state: .waiting_for_pong
+(nats/debug): Read 6 bytes
+(nats/debug): Re-establishing subscriptions
+(nats/debug): Connected successfully to 127.0.0.1:56320
+(nats/debug): Connected successfully
+AUDIT CONNECTED
+(nats/debug): Subscribed to audit.data with sid 1 (sync)
+(nats/debug): Sent PING with ping_id=1, waiting for PONG
+(nats/debug): Read 6 bytes
+(nats/debug): Flush completed, received PONG for ping_id=1
+AUDIT READY
+(nats/debug): Read 7 bytes
+(nats/debug): Read 7 bytes
+(nats/debug): Read 3 bytes
+(nats/debug): Read 7 bytes
+(nats/debug): Delivering message to subscription 1 (1 bytes)
+AUDIT MESSAGE 1 BYTES 1 HEADER - DATA 0
+(nats/debug): Read 1 bytes
+(nats/debug): Read 3 bytes
+(nats/debug): Read 2 bytes
+(nats/debug): Read 1 bytes
+(nats/debug): Read 2 bytes
+(nats/debug): Read 1 bytes
+(nats/debug): Read 2 bytes
+(nats/debug): Read 1 bytes
+(nats/debug): Read 1 bytes
+(nats/debug): Read 1 bytes
+(nats/debug): Read 7 bytes
+(nats/debug): Read 1 bytes
+(nats/debug): Read 31 bytes
+(nats/debug): Delivering message to subscription 1 (1 bytes)
+AUDIT MESSAGE 2 BYTES 1 HEADER yes DATA 1
+(nats/debug): Read 1 bytes
+(nats/debug): Read 2 bytes
+(nats/debug): Read 1 bytes
+(nats/debug): Read 1 bytes
+(nats/debug): Read 31 bytes
+(nats/debug): Delivering message to subscription 1 (1 bytes)
+AUDIT MESSAGE 3 BYTES 1 HEADER - DATA 2
+(nats/debug): Read 31 bytes
+(nats/debug): Read 1 bytes
+(nats/debug): Read 3 bytes
+(nats/debug): Read 7 bytes
+(nats/debug): Delivering message to subscription 1 (1 bytes)
+AUDIT MESSAGE 4 BYTES 1 HEADER yes DATA 3
+(nats/debug): Read 1 bytes
+(nats/debug): Read 7 bytes
+(nats/debug): Read 7 bytes
+(nats/debug): Read 2 bytes
+(nats/debug): Read 3 bytes
+(nats/debug): Read 1 bytes
+(nats/debug): Delivering message to subscription 1 (1 bytes)
+AUDIT MESSAGE 5 BYTES 1 HEADER - DATA 4
+(nats/debug): Read 2 bytes
+(nats/debug): Read 7 bytes
+(nats/debug): Read 31 bytes
+(nats/debug): Read 31 bytes
+(nats/debug): Delivering message to subscription 1 (1 bytes)
+AUDIT MESSAGE 6 BYTES 1 HEADER yes DATA 5
+(nats/debug): Read 1 bytes
+(nats/debug): Read 31 bytes
+(nats/debug): Delivering message to subscription 1 (1 bytes)
+AUDIT MESSAGE 7 BYTES 1 HEADER - DATA 6
+(nats/debug): Read 1 bytes
+(nats/debug): Read 2 bytes
+(nats/debug): Read 31 bytes
+(nats/debug): Delivering message to subscription 1 (1 bytes)
+AUDIT MESSAGE 8 BYTES 1 HEADER yes DATA 7
+(nats/debug): Read 2 bytes
+(nats/debug): Read 3 bytes
+(nats/debug): Read 3 bytes
+(nats/debug): Read 2 bytes
+(nats/debug): Read 31 bytes
+(nats/debug): Delivering message to subscription 1 (1 bytes)
+AUDIT MESSAGE 9 BYTES 1 HEADER - DATA 8
+(nats/debug): Read 1 bytes
+(nats/debug): Read 1 bytes
+(nats/debug): Read 7 bytes
+(nats/debug): Read 7 bytes
+(nats/debug): Read 1 bytes
+(nats/debug): Read 31 bytes
+(nats/debug): Delivering message to subscription 1 (1 bytes)
+AUDIT MESSAGE 10 BYTES 1 HEADER yes DATA 9
+(nats/debug): Read 2 bytes
+(nats/debug): Read 7 bytes
+(nats/debug): Delivering message to subscription 1 (2 bytes)
+AUDIT MESSAGE 11 BYTES 2 HEADER - DATA 10
+(nats/debug): Read 1 bytes
+(nats/debug): Read 7 bytes
+(nats/debug): Read 7 bytes
+(nats/debug): Read 31 bytes
+(nats/debug): Read 31 bytes
+(nats/debug): Delivering message to subscription 1 (2 bytes)
+(nats/debug): Delivering message to subscription 1 (2 bytes)
+AUDIT MESSAGE 12 BYTES 2 HEADER yes DATA 11
+AUDIT MESSAGE 13 BYTES 2 HEADER - DATA 12
+(nats/debug): Read 1 bytes
+(nats/debug): Read 1 bytes
+(nats/debug): Read 1 bytes
+(nats/debug): Read 1 bytes
+(nats/debug): Read 1 bytes
+(nats/debug): Read 1 bytes
+(nats/debug): Read 1 bytes
+(nats/debug): Read 31 bytes
+(nats/debug): Read 1 bytes
+(nats/debug): Read 3 bytes
+(nats/debug): Read 3 bytes
+(nats/debug): Read 31 bytes
+(nats/debug): Delivering message to subscription 1 (2 bytes)
+AUDIT MESSAGE 14 BYTES 2 HEADER yes DATA 13
+(nats/debug): Read 1 bytes
+(nats/debug): Read 7 bytes
+(nats/debug): Delivering message to subscription 1 (2 bytes)
+AUDIT MESSAGE 15 BYTES 2 HEADER - DATA 14
+(nats/debug): Read 2 bytes
+(nats/debug): Read 1 bytes
+(nats/debug): Read 2 bytes
+(nats/debug): Read 2 bytes
+(nats/debug): Read 1 bytes
+(nats/debug): Read 31 bytes
+(nats/debug): Read 2 bytes
+(nats/debug): Read 3 bytes
+(nats/debug): Read 31 bytes
+(nats/debug): Delivering message to subscription 1 (2 bytes)
+(nats/debug): Delivering message to subscription 1 (2 bytes)
+AUDIT MESSAGE 16 BYTES 2 HEADER yes DATA 15
+AUDIT MESSAGE 17 BYTES 2 HEADER - DATA 16
+(nats/debug): Read 31 bytes
+(nats/debug): Read 2 bytes
+(nats/debug): Read 31 bytes
+(nats/debug): Delivering message to subscription 1 (2 bytes)
+AUDIT MESSAGE 18 BYTES 2 HEADER yes DATA 17
+(nats/debug): Read 2 bytes
+(nats/debug): Read 31 bytes
+(nats/debug): Delivering message to subscription 1 (2 bytes)
+AUDIT MESSAGE 19 BYTES 2 HEADER - DATA 18
+(nats/debug): Read 2 bytes
+(nats/debug): Read 7 bytes
+(nats/debug): Read 1 bytes
+(nats/debug): Read 3 bytes
+(nats/debug): Read 7 bytes
+(nats/debug): Read 1 bytes
+(nats/debug): Read 1 bytes
+(nats/debug): Read 1 bytes
+(nats/debug): Read 1 bytes
+(nats/debug): Read 1 bytes
+(nats/debug): Read 2 bytes
+(nats/debug): Read 3 bytes
+(nats/debug): Read 3 bytes
+(nats/debug): Read 1 bytes
+(nats/debug): Read 1 bytes
+(nats/debug): Delivering message to subscription 1 (2 bytes)
+AUDIT MESSAGE 20 BYTES 2 HEADER yes DATA 19
+(nats/debug): Read 6 bytes
+(nats/debug): Read 6 bytes
+AUDIT RECEIVE_ERROR Timeout
+AUDIT RECEIVED 20 DROPPED 0 LOSS_ERRORS 0
+(nats/debug): Unsubscribed from audit.data with sid 1
+(nats/debug): Closing connection
+(nats/debug): Flusher loop stopped
+(nats/debug): Reader loop exited
+(nats/debug): Disconnected
+(nats/debug): Manager loop exited
+[32mOK[0m (237.98ms)
+[32m
+1 of 1 test passed
+[0m
+Slowest 1 test: 
+  237.98ms	connection.test.audit fault worker
+

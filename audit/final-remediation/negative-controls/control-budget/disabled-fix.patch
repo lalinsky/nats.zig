@@ -1,0 +1,11 @@
+--- src/parser.zig
++++ src/parser.zig
+@@ -129,7 +129,7 @@
+             switch (self.state) {
+                 .MSG_PAYLOAD, .MSG_END, .MSG_END_LF => {},
+                 else => {
+-                    if (self.limits.max_control_line != 0 and self.control_line_bytes >= self.limits.max_control_line)
++                    if (false)
+                         return error.ControlLineTooLong;
+                     self.control_line_bytes +|= 1;
+                 },

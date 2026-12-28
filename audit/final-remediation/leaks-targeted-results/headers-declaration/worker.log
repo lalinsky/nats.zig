@@ -1,0 +1,66 @@
+leaks(93587) MallocStackLogging: could not tag MSL-related memory as no_footprint, so those pages will be included in process footprint - No such file or directory (2)
+leaks(93587) MallocStackLogging: recording malloc (and VM allocation) stacks using lite mode
+[0Kconnection.test.audit fault worker .. (nats/debug): Manager loop started
+(nats/debug): Connecting to server: 127.0.0.1:59036 (1 retries)
+(nats/debug): Reader loop started
+(nats/debug): Read 136 bytes
+(nats/debug): Received INFO (129 bytes)
+(nats/debug): Flusher loop started
+(nats/debug): Parsed server info: id=audit, version=2.15.4 (2.15.4), max_payload=2097152, headers=true
+(nats/debug): Sent CONNECT+PING during handshake
+(nats/debug): Handshake: sent CONNECT+PING, waiting for PONG
+(nats/debug): Handshake state: .waiting_for_pong
+(nats/debug): Read 6 bytes
+(nats/debug): Re-establishing subscriptions
+(nats/debug): Connected successfully to 127.0.0.1:59036
+(nats/debug): Connected successfully
+AUDIT CONNECTED
+(nats/debug): Subscribed to audit.data with sid 1 (sync)
+(nats/debug): Sent PING with ping_id=1, waiting for PONG
+(nats/debug): Read 6 bytes
+(nats/debug): Flush completed, received PONG for ping_id=1
+AUDIT READY
+(nats/debug): Read 25 bytes
+(nats/debug): Reader loop exited
+(nats/err): Error in reader loop: error.InboundHeadersTooLarge
+(nats/debug): Flusher loop stopped
+(nats/info): Connection failed: error.InboundHeadersTooLarge
+(nats/info): Reconnection is disabled, closing connection
+(nats/debug): Manager loop exited
+AUDIT RECEIVE_ERROR ConnectionClosed
+AUDIT RECEIVED 0 DROPPED 0 LOSS_ERRORS 0
+(nats/debug): connection already closed; UNSUB for sid 1 not sent (the server drops it anyway)
+(nats/debug): Unsubscribed from audit.data with sid 1
+(nats/debug): Closing connection
+[32mOK[0m (21.42ms)
+[32m
+1 of 1 test passed
+[0m
+Slowest 1 test: 
+  21.42ms	connection.test.audit fault worker
+
+Process:         test [93588]
+Path:            /private/tmp/*/test
+Load Address:    0x102240000
+Identifier:      test
+Version:         0
+Code Type:       ARM64
+Platform:        macOS
+Parent Process:  leaks [93587]
+Target Type:     live task
+
+Date/Time:       2026-12-28 08:11:10.341 +0100
+Launch Time:     2026-12-28 08:11:10.302 +0100
+OS Version:      macOS 27.2.1 (26B131)
+Report Version:  7
+Analysis Tool:   /usr/bin/leaks
+
+Physical footprint:         3168K
+Physical footprint (peak):  3680K
+Idle exit:                  untracked
+----
+
+leaks Report Version: 4.0, multi-line stacks
+Process 93588: 186 nodes malloced for 283 KB
+Process 93588: 0 leaks for 0 total leaked bytes.
+

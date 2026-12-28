@@ -1,0 +1,47 @@
+{
+  "scenario": "fragmented",
+  "client": "zig",
+  "iteration": 1,
+  "revision": "50fd917a4a2805db03e005d411654f26f3879190+patch-sha256:68e99dcd7b47fb9254e15359379d825e57894b11758af1840e1227f05508ff5c",
+  "server_version": "2.15.4",
+  "observations": [
+    "AUDIT CONNECTED",
+    "AUDIT READY",
+    "AUDIT MESSAGE 1 BYTES 1 HEADER - DATA 0",
+    "AUDIT MESSAGE 2 BYTES 1 HEADER yes DATA 1",
+    "AUDIT MESSAGE 3 BYTES 1 HEADER - DATA 2",
+    "AUDIT MESSAGE 4 BYTES 1 HEADER yes DATA 3",
+    "AUDIT MESSAGE 5 BYTES 1 HEADER - DATA 4",
+    "AUDIT MESSAGE 6 BYTES 1 HEADER yes DATA 5",
+    "AUDIT MESSAGE 7 BYTES 1 HEADER - DATA 6",
+    "AUDIT MESSAGE 8 BYTES 1 HEADER yes DATA 7",
+    "AUDIT MESSAGE 9 BYTES 1 HEADER - DATA 8",
+    "AUDIT MESSAGE 10 BYTES 1 HEADER yes DATA 9",
+    "AUDIT MESSAGE 11 BYTES 2 HEADER - DATA 10",
+    "AUDIT MESSAGE 12 BYTES 2 HEADER yes DATA 11",
+    "AUDIT MESSAGE 13 BYTES 2 HEADER - DATA 12",
+    "AUDIT MESSAGE 14 BYTES 2 HEADER yes DATA 13",
+    "AUDIT MESSAGE 15 BYTES 2 HEADER - DATA 14",
+    "AUDIT MESSAGE 16 BYTES 2 HEADER yes DATA 15",
+    "AUDIT MESSAGE 17 BYTES 2 HEADER - DATA 16",
+    "AUDIT MESSAGE 18 BYTES 2 HEADER yes DATA 17",
+    "AUDIT MESSAGE 19 BYTES 2 HEADER - DATA 18",
+    "AUDIT MESSAGE 20 BYTES 2 HEADER yes DATA 19",
+    "AUDIT RECEIVE_ERROR Timeout",
+    "AUDIT RECEIVED 20 DROPPED 0 LOSS_ERRORS 0"
+  ],
+  "exit_code": 0,
+  "fault_events": [
+    {
+      "fault": "seeded_fragmentation",
+      "seed": 163,
+      "messages": 20
+    }
+  ],
+  "elapsed_seconds": 0.253,
+  "cleanup": {
+    "worker_reaped": true,
+    "server_reaped": true
+  },
+  "verdict": "contract_met"
+}

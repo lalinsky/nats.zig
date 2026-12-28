@@ -84,6 +84,12 @@ pub const Subscription = struct {
 
     // Drain state
     draining: std.atomic.Value(bool) = std.atomic.Value(bool).init(false),
+    // Independent of pending_msgs, so the barrier neither consumes capacity
+    // nor changes the public message counters. The PING id is guarded by
+    // Connection.mutex and invalidated before a new socket resets its counters.
+    drain_barrier_pending: std.atomic.Value(bool) = .init(false),
+    drain_ping_id: u64 = 0,
+    connection_drain_counted: std.atomic.Value(bool) = .init(false),
     drain_complete: xsync.Event = .init,
     drain_succeeded: std.atomic.Value(bool) = .init(false),
     connection_closed: std.atomic.Value(bool) = .init(false),
@@ -205,7 +211,7 @@ pub const Subscription = struct {
         // subscription alive: a handler that reaches its autounsubscribe
         // limit drops the connection's reference itself, and must never be
         // the one dropping the last reference, since destroy() joins it.
-        self.messages.close();
+        self.closeFromConnection();
         self.handler_group.cancel(self.nc.io);
 
         self.nc.unsubscribe(self);
@@ -251,6 +257,13 @@ pub const Subscription = struct {
         self.connection_closed.store(true, .release);
         self.messages.close();
         self.drain_complete.set(self.nc.io);
+        if (self.connection_drain_counted.load(.seq_cst) and !self.drain_succeeded.load(.seq_cst)) {
+            // Explicit teardown or socket loss is not a successful drain.
+            // This can run under subs_mutex, so only wake the connection's
+            // waiter here; never take Connection.mutex or start a flush.
+            self.nc.drain_completion.set(self.nc.io);
+        }
+        self.finishDrainBarrier();
     }
 
     /// Set the pending limits for this subscription (0 = unlimited).
@@ -279,27 +292,32 @@ pub const Subscription = struct {
         }
     }
 
+    /// Begin an asynchronous drain. Completion requires the server's PONG
+    /// after UNSUB as well as an empty local queue and finished callbacks.
     pub fn drain(self: *Subscription) void {
-        // Temporarily increment pending, to avoid race conditions
-        incrementPending(self, 0);
-        defer decrementPending(self, 0);
-
-        // Mark as draining
-        const prev_state = self.draining.cmpxchgStrong(false, true, .acq_rel, .acquire);
-        if (prev_state != null) return; // Already draining
-
-        // Send UNSUB to server
-        self.nc.unsubscribeInternal(self.sid, null) catch |err| {
-            if (err == error.Canceled) {
-                // This is a void-returning path; re-arm the cancelation so
-                // the caller's next cancelation point still observes it.
-                self.nc.io.recancel();
-            } else {
-                // Even with this failing, once we set draining to true,
-                // messages will be dropped, so it's OK to continue
-                log.err("Failed to send UNSUB for sid {d}: {}", .{ self.sid, err });
-            }
+        self.nc.drainSubscriptionInternal(self) catch |err| {
+            self.closeFromConnection();
+            // A failed subscription barrier invalidates connection drain too.
+            if (self.nc.isDraining()) self.nc.close();
+            if (err == error.Canceled) self.nc.io.recancel();
         };
+    }
+
+    pub fn finishDrainBarrier(self: *Subscription) void {
+        if (self.drain_barrier_pending.swap(false, .acq_rel)) self.maybeCompleteDrain();
+    }
+
+    fn maybeCompleteDrain(self: *Subscription) void {
+        if (!self.isDraining() or self.connection_closed.load(.acquire) or
+            self.drain_barrier_pending.load(.acquire) or self.pending_msgs.load(.acquire) != 0) return;
+        if (self.drain_succeeded.cmpxchgStrong(false, true, .seq_cst, .seq_cst) != null) return;
+        self.messages.close();
+        self.drain_complete.set(self.nc.io);
+        self.notifyConnectionDrain();
+    }
+
+    pub fn notifyConnectionDrain(self: *Subscription) void {
+        if (self.connection_drain_counted.swap(false, .seq_cst)) self.nc.notifySubscriptionDrainComplete();
     }
 
     pub fn isDraining(self: *Subscription) bool {
@@ -522,12 +540,7 @@ pub fn decrementPending(sub: *Subscription, msg_size: usize) void {
     const remaining_msgs = sub.pending_msgs.fetchSub(1, .acq_rel);
     _ = sub.pending_bytes.fetchSub(msg_size, .acq_rel);
 
-    // Check if drain is complete (we just decremented from 1 to 0)
-    if (sub.draining.load(.acquire) and remaining_msgs == 1) {
-        if (sub.connection_closed.load(.acquire)) return;
-        log.debug("Subscription {d} drain completed", .{sub.sid});
-        sub.drain_succeeded.store(true, .release);
-        sub.drain_complete.set(sub.nc.io);
-        sub.nc.notifySubscriptionDrainComplete();
-    }
+    // The server barrier and the final local delivery can finish in either
+    // order. Both paths check completion, and only one reports success.
+    if (remaining_msgs == 1) sub.maybeCompleteDrain();
 }

@@ -1,0 +1,60 @@
+[80340] 2026/12/27 20:48:12.582708 [INF] Starting nats-server
+[80340] 2026/12/27 20:48:12.582822 [INF]   Version:  2.15.4
+[80340] 2026/12/27 20:48:12.582833 [INF]   Git:      [not set]
+[80340] 2026/12/27 20:48:12.582838 [INF]   Name:     NAYL7YY3XS6PRLIIHF55ETVAJZPJGTSAIZW4GKKZXXUXR7SB7LD772VH
+[80340] 2026/12/27 20:48:12.582843 [INF]   Node:     dIzbIr8c
+[80340] 2026/12/27 20:48:12.582847 [INF]   ID:       NAYL7YY3XS6PRLIIHF55ETVAJZPJGTSAIZW4GKKZXXUXR7SB7LD772VH
+[80340] 2026/12/27 20:48:12.582858 [INF] Using configuration file: /Users/nevendrean/code/zig/nats.zig/audit/parser-remediation/results/restart_core-zig-2/server.conf (sha256:0a10c5e1c84c42cff03960716d69fee92ea8d6f9e4c02d2af5fe02708be387b5)
+[80340] 2026/12/27 20:48:12.583054 [INF] Starting JetStream
+[80340] 2026/12/27 20:48:12.583465 [INF]     _ ___ _____ ___ _____ ___ ___   _   __  __
+[80340] 2026/12/27 20:48:12.583483 [INF]  _ | | __|_   _/ __|_   _| _ \ __| /_\ |  \/  |
+[80340] 2026/12/27 20:48:12.583503 [INF] | || | _|  | | \__ \ | | |   / _| / _ \| |\/| |
+[80340] 2026/12/27 20:48:12.583508 [INF]  \__/|___| |_| |___/ |_| |_|_\___/_/ \_\_|  |_|
+[80340] 2026/12/27 20:48:12.583513 [INF] 
+[80340] 2026/12/27 20:48:12.583517 [INF]          https://docs.nats.io/jetstream
+[80340] 2026/12/27 20:48:12.583520 [INF] 
+[80340] 2026/12/27 20:48:12.583524 [INF] ---------------- JETSTREAM ----------------
+[80340] 2026/12/27 20:48:12.583532 [INF]   Strict:          true
+[80340] 2026/12/27 20:48:12.583538 [INF]   Max Memory:      12.00 GB
+[80340] 2026/12/27 20:48:12.583542 [INF]   Max Storage:     88.78 GB
+[80340] 2026/12/27 20:48:12.583546 [INF]   Store Directory: "/Users/nevendrean/code/zig/nats.zig/audit/parser-remediation/results/restart_core-zig-2/store/jetstream"
+[80340] 2026/12/27 20:48:12.583556 [INF]   API Level:       5
+[80340] 2026/12/27 20:48:12.583560 [INF] -------------------------------------------
+[80340] 2026/12/27 20:48:12.583850 [INF] Took 784.25µs to start JetStream
+[80340] 2026/12/27 20:48:12.583914 [INF] Listening for client connections on 127.0.0.1:49705
+[80340] 2026/12/27 20:48:12.583927 [INF] Server is ready
+[80340] 2026/12/27 20:48:12.630911 [INF] Trapped "terminated" signal
+[80340] 2026/12/27 20:48:12.631003 [INF] Initiating Shutdown...
+[80340] 2026/12/27 20:48:12.631021 [INF] Initiating JetStream Shutdown...
+[80340] 2026/12/27 20:48:12.631028 [INF] JetStream Shutdown
+[80340] 2026/12/27 20:48:12.631092 [INF] Server Exiting..
+[80348] 2026/12/27 20:48:12.765241 [INF] Starting nats-server
+[80348] 2026/12/27 20:48:12.765339 [INF]   Version:  2.15.4
+[80348] 2026/12/27 20:48:12.765348 [INF]   Git:      [not set]
+[80348] 2026/12/27 20:48:12.765354 [INF]   Name:     NC4C6R3ETWSNRXINTKL4BVIA7MRRB7BXXORPI532F7AHDCGWXTT3ZZ2X
+[80348] 2026/12/27 20:48:12.765361 [INF]   Node:     70MFYGme
+[80348] 2026/12/27 20:48:12.765366 [INF]   ID:       NC4C6R3ETWSNRXINTKL4BVIA7MRRB7BXXORPI532F7AHDCGWXTT3ZZ2X
+[80348] 2026/12/27 20:48:12.765382 [INF] Using configuration file: /Users/nevendrean/code/zig/nats.zig/audit/parser-remediation/results/restart_core-zig-2/server.conf (sha256:0a10c5e1c84c42cff03960716d69fee92ea8d6f9e4c02d2af5fe02708be387b5)
+[80348] 2026/12/27 20:48:12.765595 [INF] Starting JetStream
+[80348] 2026/12/27 20:48:12.765975 [INF]     _ ___ _____ ___ _____ ___ ___   _   __  __
+[80348] 2026/12/27 20:48:12.765985 [INF]  _ | | __|_   _/ __|_   _| _ \ __| /_\ |  \/  |
+[80348] 2026/12/27 20:48:12.765991 [INF] | || | _|  | | \__ \ | | |   / _| / _ \| |\/| |
+[80348] 2026/12/27 20:48:12.765995 [INF]  \__/|___| |_| |___/ |_| |_|_\___/_/ \_\_|  |_|
+[80348] 2026/12/27 20:48:12.765999 [INF] 
+[80348] 2026/12/27 20:48:12.766003 [INF]          https://docs.nats.io/jetstream
+[80348] 2026/12/27 20:48:12.766007 [INF] 
+[80348] 2026/12/27 20:48:12.766011 [INF] ---------------- JETSTREAM ----------------
+[80348] 2026/12/27 20:48:12.766015 [INF]   Strict:          true
+[80348] 2026/12/27 20:48:12.766018 [INF]   Max Memory:      12.00 GB
+[80348] 2026/12/27 20:48:12.766023 [INF]   Max Storage:     88.78 GB
+[80348] 2026/12/27 20:48:12.766026 [INF]   Store Directory: "/Users/nevendrean/code/zig/nats.zig/audit/parser-remediation/results/restart_core-zig-2/store/jetstream"
+[80348] 2026/12/27 20:48:12.766042 [INF]   API Level:       5
+[80348] 2026/12/27 20:48:12.766045 [INF] -------------------------------------------
+[80348] 2026/12/27 20:48:12.766194 [INF] Took 403.583µs to start JetStream
+[80348] 2026/12/27 20:48:12.766263 [INF] Listening for client connections on 127.0.0.1:49705
+[80348] 2026/12/27 20:48:12.766273 [INF] Server is ready
+[80348] 2026/12/27 20:48:13.002675 [INF] Trapped "terminated" signal
+[80348] 2026/12/27 20:48:13.002776 [INF] Initiating Shutdown...
+[80348] 2026/12/27 20:48:13.002793 [INF] Initiating JetStream Shutdown...
+[80348] 2026/12/27 20:48:13.002800 [INF] JetStream Shutdown
+[80348] 2026/12/27 20:48:13.002857 [INF] Server Exiting..

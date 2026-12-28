@@ -36,8 +36,10 @@ pub const ParserState = enum {
     OP_MSG,
     OP_MSG_SPC,
     MSG_ARG,
+    MSG_ARG_LF,
     MSG_PAYLOAD,
     MSG_END,
+    MSG_END_LF,
     OP_H,
     OP_P,
     OP_PI,
@@ -64,6 +66,16 @@ pub const MsgArg = struct {
 pub const Connection = @import("connection.zig").Connection;
 
 pub const Parser = struct {
+    /// Per-frame wire budgets, independent of the server's outbound max_payload.
+    /// Zero explicitly disables a limit; it does not mean an empty frame.
+    pub const Limits = struct {
+        max_control_line: usize = 64 * 1024,
+        max_payload: usize = 64 * 1024 * 1024, // Includes raw headers.
+        max_headers: usize = 64 * 1024,
+    };
+
+    limits: Limits = .{},
+    control_line_bytes: usize = 0,
     allocator: std.mem.Allocator,
     state: ParserState = .OP_START,
     after_space: usize = 0,
@@ -94,6 +106,7 @@ pub const Parser = struct {
 
     pub fn reset(self: *Self) void {
         self.state = .OP_START;
+        self.control_line_bytes = 0;
         self.after_space = 0;
         self.drop = 0;
         self.headers = false;
@@ -106,10 +119,21 @@ pub const Parser = struct {
     }
 
     pub fn parse(self: *Self, conn: anytype, buf: []const u8) !void {
+        // Until transfer to processMsg, the parser owns the pending message.
+        // Rejecting a frame, including a failed header allocation, releases it.
+        errdefer self.reset();
         var i: usize = 0;
 
         while (i < buf.len) {
             const b = buf[i];
+            switch (self.state) {
+                .MSG_PAYLOAD, .MSG_END, .MSG_END_LF => {},
+                else => {
+                    if (self.limits.max_control_line != 0 and self.control_line_bytes >= self.limits.max_control_line)
+                        return error.ControlLineTooLong;
+                    self.control_line_bytes +|= 1;
+                },
+            }
 
             switch (self.state) {
                 .OP_START => {
@@ -173,68 +197,57 @@ pub const Parser = struct {
 
                 .MSG_ARG => {
                     switch (b) {
-                        '\r' => self.drop = 1,
-                        '\n' => {
-                            // Process message arguments using C-style two-mode approach
-                            const arg_start = if (self.arg_buf) |arg_buf|
-                                arg_buf.items // Slow path: accumulated from split buffer
-                            else
-                                buf[self.after_space .. i - self.drop]; // Fast path: direct slice
-
-                            try self.processMsgArgs(arg_start);
-
-                            self.drop = 0;
-                            self.after_space = i + 1;
-                            self.state = .MSG_PAYLOAD;
-
-                            // Clear split buffer mode
-                            if (self.arg_buf) |_| {
-                                self.arg_buf = null;
-                                self.arg_buf_rec.clearRetainingCapacity();
-                            }
+                        '\r' => {
+                            self.drop = 1;
+                            self.state = .MSG_ARG_LF;
                         },
+                        '\n' => return error.InvalidProtocol,
                         else => {
-                            // Only accumulate if we're in split buffer mode
-                            if (self.arg_buf) |arg_buf| {
-                                try arg_buf.append(self.allocator, b);
-                            }
+                            if (self.arg_buf) |arg_buf| try arg_buf.append(self.allocator, b);
                         },
                     }
+                },
+
+                .MSG_ARG_LF => {
+                    if (b != '\n') return error.InvalidProtocol;
+                    const args = if (self.arg_buf) |arg_buf|
+                        arg_buf.items
+                    else
+                        buf[self.after_space .. i - self.drop];
+                    try self.processMsgArgs(args);
+                    self.control_line_bytes = 0;
+                    self.drop = 0;
+                    self.after_space = i + 1;
+                    self.state = if (self.ma.payload_buffer.len == 0) .MSG_END else .MSG_PAYLOAD;
+                    self.arg_buf = null;
+                    self.arg_buf_rec.clearRetainingCapacity();
                 },
 
                 .MSG_PAYLOAD => {
-                    const msg = self.ma.msg orelse unreachable;
-
-                    var needed = self.ma.payload_buffer.len - self.ma.payload_pos;
-                    const available = buf.len - i;
-                    const to_copy = @min(needed, available);
-
-                    if (to_copy > 0) {
-                        @memcpy(self.ma.payload_buffer[self.ma.payload_pos..][0..to_copy], buf[i .. i + to_copy]);
-                        self.ma.payload_pos += to_copy;
-                        i += to_copy - 1;
-                        needed -= to_copy;
-                    }
-
-                    if (needed == 0) {
-                        try msg.parseHeaders(); // Parse headers before processing message
-                        self.ma.msg = null; // transfer ownership
-                        try conn.processMsg(msg);
-                        self.state = .MSG_END;
-                    }
+                    const needed = self.ma.payload_buffer.len - self.ma.payload_pos;
+                    const to_copy = @min(needed, buf.len - i);
+                    @memcpy(self.ma.payload_buffer[self.ma.payload_pos..][0..to_copy], buf[i .. i + to_copy]);
+                    self.ma.payload_pos += to_copy;
+                    i += to_copy - 1;
+                    if (self.ma.payload_pos == self.ma.payload_buffer.len) self.state = .MSG_END;
                 },
 
                 .MSG_END => {
-                    switch (b) {
-                        '\n' => {
-                            self.drop = 0;
-                            self.after_space = i + 1;
-                            self.state = .OP_START;
-                        },
-                        else => {
-                            // Skip characters until newline, like C parser
-                        },
-                    }
+                    if (b != '\r') return error.InvalidProtocol;
+                    self.state = .MSG_END_LF;
+                },
+
+                .MSG_END_LF => {
+                    if (b != '\n') return error.InvalidProtocol;
+                    const msg = self.ma.msg orelse unreachable;
+                    try msg.parseHeaders();
+                    // The callback owns the message even if it returns an error.
+                    // Clear parser ownership and state before making that call.
+                    self.ma = .{};
+                    self.drop = 0;
+                    self.after_space = i + 1;
+                    self.state = .OP_START;
+                    try conn.processMsg(msg);
                 },
 
                 // PING/PONG parsing
@@ -473,11 +486,12 @@ pub const Parser = struct {
                 },
             }
 
+            if (self.state == .OP_START) self.control_line_bytes = 0;
             i += 1;
         }
 
         // Check for split buffer scenarios (like C parser)
-        if ((self.state == .MSG_ARG or
+        if ((self.state == .MSG_ARG or self.state == .MSG_ARG_LF or
             self.state == .MINUS_ERR_ARG or
             self.state == .INFO_ARG) and
             self.arg_buf == null)
@@ -496,7 +510,7 @@ pub const Parser = struct {
     }
 
     fn processMsgArgs(self: *Self, args: []const u8) !void {
-        var parts = std.mem.tokenizeScalar(u8, args, ' ');
+        var parts = std.mem.tokenizeAny(u8, args, " \t");
 
         const subject = parts.next() orelse return error.InvalidProtocol;
         const sid_str = parts.next() orelse return error.InvalidProtocol;
@@ -537,6 +551,8 @@ pub const Parser = struct {
             }
         }
 
+        if (parts.next() != null) return error.InvalidProtocol;
+
         const sid = try std.fmt.parseInt(u64, sid_str, 10);
 
         const total_len = try std.fmt.parseInt(usize, total_len_str, 10);
@@ -549,6 +565,11 @@ pub const Parser = struct {
         if (hdr_len > total_len) {
             return error.InvalidProtocol;
         }
+
+        // Reject hostile lengths before acquiring a message, duplicating
+        // subjects/replies or allocating the advertised payload.
+        if (self.limits.max_payload != 0 and total_len > self.limits.max_payload) return error.InboundPayloadTooLarge;
+        if (self.limits.max_headers != 0 and hdr_len > self.limits.max_headers) return error.InboundHeadersTooLarge;
 
         var msg = try self.msg_pool.acquire();
         errdefer msg.deinit();
@@ -817,13 +838,8 @@ test "parser split info" {
 }
 
 test "parser multiple lines" {
-    const data =
-        \\INFO {"server_id":"test","version":"2.0.0"}
-        \\PING
-        \\MSG foo 1 11
-        \\hello world
-        \\
-    ;
+    const data = "INFO {\"server_id\":\"test\",\"version\":\"2.0.0\"}\r\n" ++
+        "PING\r\nMSG foo 1 11\r\nhello world\r\n";
 
     for (1..data.len) |chunk_size| {
         log.info("chunk_size: {}", .{chunk_size});
@@ -850,4 +866,203 @@ test "parser multiple lines" {
             try std.testing.expect(false);
         }
     }
+}
+
+test "parser regression valid MSG and HMSG at every pair of split points" {
+    const cases = [_]struct { frame: []const u8, data: []const u8, reply: ?[]const u8 }{
+        .{ .frame = "MSG foo 1 0\r\n\r\n", .data = "", .reply = null },
+        .{ .frame = "msg\tfoo\t 1\t reply\t 1\r\nx\r\n", .data = "x", .reply = "reply" },
+        .{ .frame = "HMSG foo 1 12 12\r\nNATS/1.0\r\n\r\n\r\n", .data = "", .reply = null },
+        .{ .frame = "hmsg\tfoo 1\treply\t26\t27\r\nNATS/1.0\r\nX-Audit: yes\r\n\r\nx\r\n", .data = "x", .reply = "reply" },
+    };
+    for (cases) |case| {
+        for (0..case.frame.len + 1) |first| {
+            for (first..case.frame.len + 1) |second| {
+                var parser = Parser.init(std.testing.allocator, std.testing.io);
+                defer parser.deinit();
+                var capture: MockConnection = .{};
+                defer capture.deinit();
+                try parser.parse(&capture, case.frame[0..first]);
+                if (first < case.frame.len) try std.testing.expectEqual(@as(u32, 0), capture.msg_count);
+                try parser.parse(&capture, case.frame[first..second]);
+                if (second < case.frame.len) try std.testing.expectEqual(@as(u32, 0), capture.msg_count);
+                try parser.parse(&capture, case.frame[second..]);
+                try std.testing.expectEqual(@as(u32, 1), capture.msg_count);
+                try std.testing.expectEqualStrings(case.data, capture.last_msg.?.data);
+                if (case.reply) |reply| try std.testing.expectEqualStrings(reply, capture.last_msg.?.reply.?);
+                if (std.mem.startsWith(u8, case.frame, "hmsg")) {
+                    try std.testing.expectEqualStrings("yes", capture.last_msg.?.headerGet("X-Audit").?);
+                }
+            }
+        }
+    }
+}
+
+test "parser regression malformed delimiters and surplus arguments never deliver" {
+    const frames = [_][]const u8{
+        "MSG foo 1 1\r\nxZZ\r\n",
+        "MSG foo 1 1\r\nx\n",
+        "MSG foo 1 0\r\n\n",
+        "MSG foo 1 0\r\n\rX",
+        "MSG foo 1 0\n\r\n",
+        "MSG foo 1 0\rX\r\n",
+        "MSG foo 1 reply 1 extra\r\nx\r\n",
+        "HMSG foo 1 reply 12 12 extra\r\nNATS/1.0\r\n\r\n\r\n",
+        "HMSG foo 1 12 12\r\nNATS/1.0\r\n\r\nZZ\r\n",
+    };
+    for (frames) |frame| {
+        for (0..frame.len + 1) |split| {
+            var parser = Parser.init(std.testing.allocator, std.testing.io);
+            defer parser.deinit();
+            var capture: MockConnection = .{};
+            defer capture.deinit();
+            const result = result: {
+                parser.parse(&capture, frame[0..split]) catch |err| break :result err;
+                break :result parser.parse(&capture, frame[split..]);
+            };
+            try std.testing.expectError(error.InvalidProtocol, result);
+            try std.testing.expectEqual(@as(u32, 0), capture.msg_count);
+            try std.testing.expectEqual(null, parser.ma.msg);
+            // Errors discard the incomplete frame and leave reusable state.
+            try parser.parse(&capture, "MSG foo 1 0\r\n\r\n");
+            try std.testing.expectEqual(@as(u32, 1), capture.msg_count);
+        }
+    }
+}
+
+test "parser regression reset releases partial payload and trailer ownership" {
+    for ([_][]const u8{ "MSG foo 1 5\r\nhe", "MSG foo 1 1\r\nx", "MSG foo 1 0\r\n\r" }) |prefix| {
+        var parser = Parser.init(std.testing.allocator, std.testing.io);
+        defer parser.deinit();
+        var capture: MockConnection = .{};
+        defer capture.deinit();
+        try parser.parse(&capture, prefix);
+        try std.testing.expectEqual(@as(u32, 0), capture.msg_count);
+        try std.testing.expect(parser.ma.msg != null);
+        parser.reset();
+        try std.testing.expectEqual(null, parser.ma.msg);
+        try parser.parse(&capture, "MSG foo 1 0\r\n\r\n");
+        try std.testing.expectEqual(@as(u32, 1), capture.msg_count);
+    }
+}
+
+test "parser regression callback owns the message even on error" {
+    const Consumer = struct {
+        calls: usize = 0,
+        pub fn processMsg(self: *@This(), msg: *Message) !void {
+            self.calls += 1;
+            msg.deinit();
+            return error.ConsumerFailed;
+        }
+        pub fn processPing(_: *@This()) !void {}
+        pub fn processPong(_: *@This()) !void {}
+        pub fn processOK(_: *@This()) !void {}
+        pub fn processInfo(_: *@This(), _: []const u8) !void {}
+        pub fn processErr(_: *@This(), _: []const u8) !void {}
+    };
+    var parser = Parser.init(std.testing.allocator, std.testing.io);
+    defer parser.deinit();
+    var consumer: Consumer = .{};
+    try std.testing.expectError(error.ConsumerFailed, parser.parse(&consumer, "MSG foo 1 1\r\nx\r\n"));
+    try std.testing.expectEqual(@as(usize, 1), consumer.calls);
+    try std.testing.expectEqual(null, parser.ma.msg);
+    try parser.parse(&consumer, "PING\r\n");
+}
+
+test "parser regression fragmented headers clean up at every allocation failure" {
+    const Exercise = struct {
+        fn run(allocator: std.mem.Allocator) !void {
+            const headers = "NATS/1.0 503 No Responders\r\nX-Audit: yes\r\n\r\n";
+            const frame = std.fmt.comptimePrint("HMSG audit.subject 1 audit.reply {d} {d}\r\n{s}payload\r\n", .{ headers.len, headers.len + 7, headers });
+            var parser = Parser.init(allocator, std.testing.io);
+            defer parser.deinit();
+            var capture: MockConnection = .{};
+            defer capture.deinit();
+            try parser.parse(&capture, frame[0..17]);
+            try parser.parse(&capture, frame[17..]);
+            try std.testing.expectEqual(@as(u32, 1), capture.msg_count);
+            try std.testing.expectEqualStrings("payload", capture.last_msg.?.data);
+            try std.testing.expectEqualStrings("yes", capture.last_msg.?.headerGet("X-Audit").?);
+        }
+    };
+    var baseline = std.testing.FailingAllocator.init(std.testing.allocator, .{ .resize_fail_index = 0 });
+    try Exercise.run(baseline.allocator());
+    const allocation_count = baseline.alloc_index;
+    try std.testing.expectEqual(baseline.allocated_bytes, baseline.freed_bytes);
+    for (0..allocation_count) |index| {
+        var failing = std.testing.FailingAllocator.init(std.testing.allocator, .{
+            .fail_index = index,
+            .resize_fail_index = 0,
+        });
+        // Arenas may retry a smaller growth allocation, and pool retention
+        // is best-effort. Recovery is valid only if the full message remains
+        // correct; OutOfMemory must also unwind every owned allocation.
+        Exercise.run(failing.allocator()) catch |err| switch (err) {
+            error.OutOfMemory => {},
+            else => return err,
+        };
+        try std.testing.expect(failing.has_induced_failure);
+        try std.testing.expectEqual(failing.allocated_bytes, failing.freed_bytes);
+    }
+}
+
+test "budget rejects advertised payload and header sizes before any allocation" {
+    var failing = std.testing.FailingAllocator.init(std.testing.allocator, .{ .fail_index = 0 });
+    var parser = Parser.init(failing.allocator(), std.testing.io);
+    defer parser.deinit();
+    parser.limits = .{ .max_payload = 32, .max_headers = 12 };
+    var capture: MockConnection = .{};
+    defer capture.deinit();
+    try std.testing.expectError(error.InboundPayloadTooLarge, parser.parse(&capture, "MSG foo 1 33\r\n"));
+    try std.testing.expectError(error.InboundHeadersTooLarge, parser.parse(&capture, "HMSG foo 1 13 13\r\n"));
+    const huge = std.fmt.comptimePrint("MSG foo 1 {d}\r\n", .{std.math.maxInt(usize)});
+    try std.testing.expectError(error.InboundPayloadTooLarge, parser.parse(&capture, huge));
+    try std.testing.expectEqual(@as(usize, 0), failing.allocated_bytes);
+    try std.testing.expectEqual(@as(u32, 0), capture.msg_count);
+}
+
+test "budget fragmented control limits cover every control operation" {
+    for ([_][]const u8{ "INFO {", "-ERR '", "MSG foo 1 ", "HMSG foo 1 ", "PING", "PONG", "+OK" }) |prefix| {
+        for ([_]usize{ 1, 7, 64 }) |chunk| {
+            var parser = Parser.init(std.testing.allocator, std.testing.io);
+            defer parser.deinit();
+            parser.limits.max_control_line = 32;
+            var capture: MockConnection = .{};
+            defer capture.deinit();
+            var data: [64]u8 = @splat(' ');
+            @memcpy(data[0..prefix.len], prefix);
+            var offset: usize = 0;
+            while (offset < 32) {
+                const end = @min(32, offset + chunk);
+                try parser.parse(&capture, data[offset..end]);
+                offset = end;
+            }
+            try std.testing.expectError(error.ControlLineTooLong, parser.parse(&capture, data[32..]));
+            try std.testing.expectEqual(@as(u32, 0), capture.info_count + capture.err_count + capture.msg_count + capture.ping_count + capture.pong_count + capture.ok_count);
+            try std.testing.expectEqual(@as(usize, 0), parser.control_line_bytes);
+        }
+    }
+}
+
+test "budget exact control boundary and independent payload boundaries" {
+    const line = "HMSG foo 1 12 13\r\n";
+    var parser = Parser.init(std.testing.allocator, std.testing.io);
+    defer parser.deinit();
+    parser.limits = .{ .max_control_line = line.len, .max_payload = 13, .max_headers = 12 };
+    var capture: MockConnection = .{};
+    defer capture.deinit();
+    try parser.parse(&capture, line ++ "NATS/1.0\r\n\r\nx\r\nPING\r\n");
+    try std.testing.expectEqualStrings("x", capture.last_msg.?.data);
+    try std.testing.expectEqual(@as(u32, 1), capture.ping_count);
+    try std.testing.expectEqual(@as(usize, 0), parser.control_line_bytes);
+}
+
+test "budget explicit zero limits preserve opt out" {
+    var parser = Parser.init(std.testing.allocator, std.testing.io);
+    defer parser.deinit();
+    parser.limits = .{ .max_control_line = 0, .max_payload = 0, .max_headers = 0 };
+    var capture: MockConnection = .{};
+    defer capture.deinit();
+    try parser.parse(&capture, "HMSG foo 1 reply 12 12\r\nNATS/1.0\r\n\r\n\r\n");
+    try std.testing.expectEqual(@as(u32, 1), capture.msg_count);
 }

@@ -1,0 +1,110 @@
+diff --git a/src/jetstream_message.zig b/src/jetstream_message.zig
+index 041f9c7..9650383 100644
+--- a/src/jetstream_message.zig
++++ b/src/jetstream_message.zig
+@@ -52,7 +52,8 @@ pub const JetStreamMessage = struct {
+     nc: *Connection,
+     /// JetStream metadata (parsed from the reply subject)
+     metadata: MsgMetadata = .{},
+-    /// Atomic flag to track acknowledgment status (prevents duplicate ack/nak)
++    /// Local final-ack admission guard for ACK/NAK/TERM, not a server receipt.
++    /// Reserved before publishing; immediate admission failure restores false.
+     acked: std.atomic.Value(bool) = std.atomic.Value(bool).init(false),
+     /// Who frees the message. A push subscription's handler owns it and may `deinit` it, but
+     /// the subscription still auto-acks it after the handler returns: while the handler runs,
+@@ -76,7 +77,10 @@ pub const JetStreamMessage = struct {
+         self.msg.deinit();
+     }
+ 
+-    /// Acknowledge successful processing
++    /// Queue an acknowledgement of successful processing. Success means local
++    /// publish admission, not server receipt, fsync or an application commit.
++    /// Lost ACKs can cause redelivery; application processing must be replay-safe.
++    /// With no reply subject this retains the existing no-op behavior.
+     pub fn ack(self: *JetStreamMessage) !void {
+         try self.sendAck(.ack, null);
+     }
+@@ -102,7 +106,9 @@ pub const JetStreamMessage = struct {
+         try self.sendAck(.progress, null);
+     }
+ 
+-    /// Check if message has been acknowledged
++    /// Read the local final-ack guard, shared by ACK, NAK and TERM.
++    /// It can be true while admission is in progress; failure rolls it back.
++    /// It is not proof of broker receipt, persistence or successful processing.
+     pub fn isAcked(self: *JetStreamMessage) bool {
+         return self.acked.load(.acquire);
+     }
+@@ -278,3 +284,72 @@ test "a push handler's deinit waits for the subscription's ack, then the message
+     try std.testing.expectEqual(JetStreamMessage.Lifetime.owned, k.lifetime.load(.acquire));
+     k.deinit();
+ }
++
++test "F09 final ACK state is local and duplicate admission is rejected" {
++    inline for (.{ JetStreamMessage.ack, JetStreamMessage.nak, JetStreamMessage.term }) |finalAck| {
++        var nc = Connection.init(std.testing.allocator, std.testing.io, .{});
++        defer nc.deinit();
++        // No socket, reader or broker: admission to this queue must not be
++        // confused with the remote acknowledgement of a delivered message.
++        nc.status = .connected;
++        var raw = Message.init(std.testing.allocator);
++        defer raw.deinit();
++        raw.reply = "$JS.ACK.AUDIT.D.1.1.1.123.0";
++        var msg: JetStreamMessage = .{ .nc = &nc, .msg = &raw };
++        try std.testing.expect(!msg.isAcked());
++        try finalAck(&msg);
++        try std.testing.expect(msg.isAcked());
++        const admitted = nc.write_buffer.queue.getItemsAvailable();
++        try std.testing.expect(admitted > 0);
++        try std.testing.expectError(error.AlreadyAcked, finalAck(&msg));
++        try std.testing.expectEqual(admitted, nc.write_buffer.queue.getItemsAvailable());
++    }
++}
++
++test "F09 failed final ACK admission restores retry eligibility" {
++    inline for (.{ JetStreamMessage.ack, JetStreamMessage.nak, JetStreamMessage.term }) |finalAck| {
++        var nc = Connection.init(std.testing.allocator, std.testing.io, .{});
++        defer nc.deinit();
++        var raw = Message.init(std.testing.allocator);
++        defer raw.deinit();
++        raw.reply = "$JS.ACK.AUDIT.D.1.1.1.123.0";
++        var msg: JetStreamMessage = .{ .nc = &nc, .msg = &raw };
++        try std.testing.expectError(error.ConnectionClosed, finalAck(&msg));
++        try std.testing.expect(!msg.isAcked());
++        try std.testing.expectEqual(@as(usize, 0), nc.write_buffer.queue.getItemsAvailable());
++        nc.status = .connected;
++        try finalAck(&msg);
++        try std.testing.expect(msg.isAcked());
++    }
++}
++
++test "F09 progress remains repeatable without reserving the final ACK" {
++    var nc = Connection.init(std.testing.allocator, std.testing.io, .{});
++    defer nc.deinit();
++    nc.status = .connected;
++    var raw = Message.init(std.testing.allocator);
++    defer raw.deinit();
++    raw.reply = "$JS.ACK.AUDIT.D.1.1.1.123.0";
++    var msg: JetStreamMessage = .{ .nc = &nc, .msg = &raw };
++    try msg.inProgress();
++    const first = nc.write_buffer.queue.getItemsAvailable();
++    try msg.inProgress();
++    try std.testing.expect(nc.write_buffer.queue.getItemsAvailable() > first);
++    try std.testing.expect(!msg.isAcked());
++    try msg.ack();
++    try std.testing.expect(msg.isAcked());
++}
++
++test "F09 absent reply preserves the existing no op acknowledgement" {
++    var nc = Connection.init(std.testing.allocator, std.testing.io, .{});
++    defer nc.deinit();
++    var raw = Message.init(std.testing.allocator);
++    defer raw.deinit();
++    var msg: JetStreamMessage = .{ .nc = &nc, .msg = &raw };
++    try msg.ack();
++    try msg.nak();
++    try msg.term();
++    try msg.inProgress();
++    try std.testing.expect(!msg.isAcked());
++    try std.testing.expectEqual(@as(usize, 0), nc.write_buffer.queue.getItemsAvailable());
++}

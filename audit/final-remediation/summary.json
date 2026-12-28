@@ -1,0 +1,26 @@
+{
+  "scope": [
+    "F-06",
+    "F-07",
+    "F-08"
+  ],
+  "production_patch_sha256": "68e99dcd7b47fb9254e15359379d825e57894b11758af1840e1227f05508ff5c",
+  "unit_debug_passed": 169,
+  "unit_release_safe_passed": 169,
+  "unit_skipped": 2,
+  "integration_debug_passed": 194,
+  "fault_executions": 90,
+  "fault_counts": {
+    "contract_met": 87,
+    "configuration_effect": 3
+  },
+  "targeted_passed": 7,
+  "independent_negative_controls": 9,
+  "leaks_reported": 0,
+  "tsan_unit_passed": 170,
+  "tsan_unit_skipped": 2,
+  "tsan_faults_passed": 7,
+  "tsan_client_races_reported": 0,
+  "deliberate_race_control_detected": true,
+  "baseline_worker_compatibility_passed": true
+}

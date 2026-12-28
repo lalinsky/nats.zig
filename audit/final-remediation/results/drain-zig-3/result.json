@@ -1,0 +1,31 @@
+{
+  "scenario": "drain",
+  "client": "zig",
+  "iteration": 3,
+  "revision": "50fd917a4a2805db03e005d411654f26f3879190+patch-sha256:68e99dcd7b47fb9254e15359379d825e57894b11758af1840e1227f05508ff5c",
+  "server_version": "2.15.4",
+  "observations": [
+    "AUDIT CONNECTED",
+    "AUDIT READY",
+    "AUDIT MESSAGE 1 BYTES 1 HEADER - DATA x",
+    "AUDIT RECEIVE_ERROR ConnectionClosed",
+    "AUDIT RECEIVED 1 DROPPED 0 LOSS_ERRORS 0"
+  ],
+  "exit_code": 0,
+  "fault_events": [
+    {
+      "fault": "late_delivery_scheduled_after_unsub",
+      "delay_ms": 150
+    },
+    {
+      "fault": "delayed_pre_unsub_delivery",
+      "delay_ms": 150
+    }
+  ],
+  "elapsed_seconds": 0.372,
+  "cleanup": {
+    "worker_reaped": true,
+    "server_reaped": true
+  },
+  "verdict": "contract_met"
+}

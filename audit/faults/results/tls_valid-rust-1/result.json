@@ -1,0 +1,19 @@
+{
+  "scenario": "tls_valid",
+  "client": "rust",
+  "iteration": 1,
+  "revision": "cb32876970b63e55710cc3871e37e48df8eb1f06",
+  "server_version": "2.15.4",
+  "observations": [
+    "AUDIT CONNECTED",
+    "AUDIT RESTORED"
+  ],
+  "exit_code": 0,
+  "server_config": "listen: 127.0.0.1:58535\nmax_payload: 2097152\njetstream { store_dir: \"/Users/nevendrean/code/zig/nats.zig/audit/faults/results/tls_valid-rust-1/store\" }\ntls { cert_file: \"/Users/nevendrean/code/zig/nats.zig/audit/faults/results/tls_valid-rust-1/cert.pem\", key_file: \"/Users/nevendrean/code/zig/nats.zig/audit/faults/results/tls_valid-rust-1/key.pem\" }\n",
+  "elapsed_seconds": 0.234,
+  "cleanup": {
+    "worker_reaped": true,
+    "server_reaped": true
+  },
+  "verdict": "contract_met"
+}

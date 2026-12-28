@@ -380,7 +380,13 @@ pub const ResponseManager = struct {
 
             // After this call, any entry pointers become invalid due to potential HashMap modifications
             self.pending_condition.waitTimeout(self.io, &self.pending_mutex, wait_deadline) catch |err| switch (err) {
-                error.Canceled => |e| return e,
+                error.Canceled => |e| {
+                    // The operation's deadline task may cancel this same wait
+                    // as its timeout expires. Preserve the existing partial-
+                    // batch contract; an earlier external cancel still fails.
+                    if (io_util.expired(self.io, deadline) and msgs.len > 0) return msgs;
+                    return e;
+                },
                 error.Timeout => {
                     // Timeout or stall - return what we have collected so
                     // far. The map entry is left for the caller's

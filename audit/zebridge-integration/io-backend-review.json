@@ -1,0 +1,44 @@
+{
+  "review_date": "2026-12-28",
+  "scope": "narrow read-only backend identity review; no application integration or performance measurement",
+  "zebridge_commit": "6f6f666104b6850703dbee80561825683f02ed38",
+  "source_files": [
+    {
+      "path": "src/bridge.zig",
+      "sha256": "308faf69b1d97f6e2d2d4412b4a46acc585c154f276ad93c58da1388396ff337",
+      "matches_worktree": true
+    },
+    {
+      "path": "src/generation_producer.zig",
+      "sha256": "dd4071026c59d1ec2ef75f2f978e0bc51940deef564ccb2b0127a15f9c4d1fe7",
+      "matches_worktree": true
+    },
+    {
+      "path": "libzb/src/transport.zig",
+      "sha256": "e2ef0e665c2cfd59a3cb2f274b910e8cb14a1d8c9b9ae83fcb8b59b4ef4893e9",
+      "matches_worktree": true
+    },
+    {
+      "path": "libzb/src/android_io.zig",
+      "sha256": "471dfe434d1d4763e0118bf473b99c2588aa2a1ca0206216c7d4e2ae83ced092",
+      "matches_worktree": true
+    }
+  ],
+  "zig_version": "0.17.1",
+  "stdlib_files": [
+    {
+      "path": "std/start.zig",
+      "sha256": "a188446c210c1eb03ce74b80a2ef0f9e6717684ae796e1b403125237db6eec6e"
+    },
+    {
+      "path": "std/testing.zig",
+      "sha256": "daf4d901e3007c21b3f8c4cd09720f1b5a5b0b0149f917ec2184b4577b6c14ca"
+    }
+  ],
+  "current_backend": "stdlib std.Io.Threaded: bridge init.io; libzb owned threaded instances with platform helper",
+  "audit_backend": "stdlib std.testing.io (Io.Threaded); no zio backend run",
+  "external_documentation": "https://github.com/lalinsky/zio/blob/main/README.md",
+  "zio_revision_tested": null,
+  "backend_migration": "deferred to integration; current backend retained",
+  "changes": "documentation only; no application, library, compiler, dependency or server configuration changes"
+}

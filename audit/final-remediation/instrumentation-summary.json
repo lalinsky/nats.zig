@@ -1,0 +1,6 @@
+{
+  "debug_exit_code": 0,
+  "leaks_exit_code": 0,
+  "leaks_zero_report": true,
+  "tsan_probe_exit_code": 0
+}

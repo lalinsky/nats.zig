@@ -1,5 +1,16 @@
 # NATS.zig
 
+**Objective of this fork:** match the coverage and observable guarantees of
+**all tests in the official Rust [nats-io/nats.rs](https://github.com/nats-io/nats.rs)
+(`async-nats`) test suite**, using equivalent tests adapted to Zig and the Python
+fault harness. Zig, the pinned compiler and the existing public API remain the
+implementation foundation. The NATS protocol specification determines expected
+behavior where reference behavior differs.
+
+Verified coverage and remaining gaps are tracked in [TEST_COVERAGE.md](TEST_COVERAGE.md).
+The cumulative ZeBridge changes against the original repository are summarized in
+[the fork drift review](audit/FORK_DRIFT.md).
+
 A Zig client library for NATS, built on top of Zig's standard library I/O interface (`std.Io`).
 It supports most of the functionality found in the official client libraries, and works with any
 `std.Io` implementation (see [Selecting the I/O Backend](#selecting-the-io-backend)).
@@ -117,6 +128,16 @@ captured once it returns. Destroying a connection that still has live
 subscriptions panics with the number outstanding rather than leaving them
 pointing at freed connection state.
 
+For graceful shutdown, `sub.drain()` starts an asynchronous unsubscribe barrier.
+Keep consuming a synchronous subscription's pending messages, then call
+`sub.waitForDrainCompletion(timeout)`: completion waits for the server's PONG
+and all queued messages or callbacks. A completed receiver returns
+`error.ConnectionClosed`. `nc.drain()` drains all subscriptions, permits finishing
+callbacks to publish replies, then confirms the final publication flush. Wait
+with `nc.waitForDrainCompletion(timeout)` before destroying the connection.
+Explicit teardown or a lost connection during drain reports failure; `deinit()`
+is still required to release owned subscriptions and connection resources.
+
 ### Send request and wait for reply
 
 ```zig
@@ -227,6 +248,23 @@ for (batch.messages) |js_msg| {
     try js_msg.ack();
 }
 ```
+
+`ack()` succeeds when the acknowledgement is admitted to the local publish
+queue. It does not wait for a server confirmation or a disk sync. If the ACK
+is lost, JetStream can redeliver the message; commit application effects and
+handle replay before acknowledging.
+
+`isAcked()` reads the local final-operation guard shared by ACK, NAK and TERM.
+It can be true during admission, and immediate publish failure clears it so
+the operation can be retried. Repeating a final operation after local admission
+returns `AlreadyAcked`; `inProgress()` is repeatable and does not reserve that
+guard. With no reply subject, acknowledgement methods retain their existing
+no-op behavior. There is currently no server-confirmed/double-ACK API.
+
+Consumer ACKs, JetStream publish acknowledgements and server disk syncing are
+separate guarantees. For example, ZeBridge's WAL confirmation hold and recovery
+handling remain application safeguards; adding consumer ACK confirmation would
+not replace them.
 
 ### Authentication
 
@@ -357,16 +395,25 @@ fail with `error.TlsNotConfigured`.
 
 ## Selecting the I/O Backend
 
-The examples above use `init.io`, the threaded I/O implementation from the stdlib. This is suitable for development
-or applications with a small number of connections.
+The examples above use `init.io`, the threaded I/O implementation from the stdlib.
+It is a supported option for applications with a small number of connections.
+ZeBridge currently uses this backend, and the audit's Zig tests and fault workers
+also use the stdlib threaded implementation.
 
-For production use, it's recommended to use [zio](https://github.com/lalinsky/zio), which provides a coroutine-based
-async I/O runtime. Each connection runs several internal tasks (socket reader, flusher, async subscription handlers),
-and with zio these are lightweight coroutines multiplexed over a few OS threads instead of dedicated threads.
-In the future, you can also use `std.Io.Evented`, but that implementation is not finished yet, it's missing any
-networking functionality, so use zio for now.
+[zio](https://github.com/lalinsky/zio/blob/main/README.md) provides an alternative
+implementation of `std.Io` using coroutine-based async I/O. Each connection runs
+several internal tasks (socket reader, flusher and async subscription handlers).
+Coroutine scheduling can reduce the OS-thread resources needed for many waiting
+tasks. Its value for ZeBridge has not been measured.
 
-Add it as a dependency:
+A ZeBridge backend change is deferred to integration. First measure its current
+connection/task counts, thread count, memory, CPU, throughput and tail latency.
+If those results justify evaluating zio, use a revision compatible with the pinned
+Zig compiler and repeat cancellation, timeout, TLS, reconnect and drain tests.
+Keep the current backend as the integration baseline; this audit adds no runtime
+dependency. See [the integration plan](audit/zebridge-integration/README.md#io-backend-baseline).
+
+For an application choosing zio, add it as a dependency:
 
 ```sh
 zig fetch --save "git+https://github.com/lalinsky/zio"

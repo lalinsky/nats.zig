@@ -1,0 +1,45 @@
+[0Kconnection.test.audit fault worker .. (nats/debug): Manager loop started
+(nats/debug): Connecting to server: 127.0.0.1:65501 (1 retries)
+(nats/debug): Reader loop started
+(nats/debug): Handshake state: .waiting_for_info
+(nats/debug): Flusher loop started
+(nats/debug): Read 136 bytes: INFO {"server_id":"audit","version":"2.15.4","go":"go1","host":"127.0.0.1","port":4222,"headers":true,"max_payload":2097152,"proto":1}
+
+(nats/debug): Received INFO: {"server_id":"audit","version":"2.15.4","go":"go1","host":"127.0.0.1","port":4222,"headers":true,"max_payload":2097152,"proto":1}
+(nats/debug): Parsed server info: id=audit, version=2.15.4 (2.15.4), max_payload=2097152, headers=true
+(nats/debug): Sent CONNECT+PING during handshake
+(nats/debug): Handshake: sent CONNECT+PING, waiting for PONG
+(nats/debug): Handshake state: .waiting_for_pong
+(nats/debug): Read 6 bytes: PONG
+
+(nats/debug): Re-establishing subscriptions
+(nats/debug): Connected successfully to nats://127.0.0.1:65501
+(nats/debug): Connected successfully
+AUDIT CONNECTED
+(nats/debug): Subscribed to audit.data with sid 1 (sync)
+(nats/debug): Sent PING with ping_id=1, waiting for PONG
+(nats/debug): Read 6 bytes: PONG
+
+(nats/debug): Flush completed, received PONG for ping_id=1
+AUDIT READY
+(nats/debug): Read 35 bytes: MSG audit.data 1 reply 1 extra
+x
+
+(nats/debug): Reader loop exited
+(nats/err): Error in reader loop: error.InvalidProtocol
+(nats/debug): Flusher loop stopped
+(nats/info): Connection failed: error.InvalidProtocol
+(nats/info): Reconnection is disabled, closing connection
+(nats/debug): Manager loop exited
+AUDIT RECEIVE_ERROR ConnectionClosed
+AUDIT RECEIVED 0 DROPPED 0 LOSS_ERRORS 0
+(nats/debug): connection already closed; UNSUB for sid 1 not sent (the server drops it anyway)
+(nats/debug): Unsubscribed from audit.data with sid 1
+(nats/debug): Closing connection
+[32mOK[0m (10.19ms)
+[32m
+1 of 1 test passed
+[0m
+Slowest 1 test: 
+  10.19ms	connection.test.audit fault worker
+

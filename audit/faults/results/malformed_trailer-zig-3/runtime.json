@@ -1,0 +1,6 @@
+{
+  "url": "nats://127.0.0.1:58947",
+  "scenario": "malformed_trailer",
+  "ca": null,
+  "token": null
+}
