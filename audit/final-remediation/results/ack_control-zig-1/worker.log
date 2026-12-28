@@ -1,0 +1,71 @@
+[0Kconnection.test.audit fault worker .. (nats/debug): Manager loop started
+(nats/debug): Connecting to server: 127.0.0.1:56863 (1 retries)
+(nats/debug): Reader loop started
+(nats/debug): Handshake state: .waiting_for_info
+(nats/debug): Flusher loop started
+(nats/debug): Read 401 bytes
+(nats/debug): Received INFO (394 bytes)
+(nats/debug): Parsed server info: id=NCXFNY35N77IB6LQS47UAFM235KY72CLN7OBGTQL27EYLPWBT4OIVFTD, version=2.15.4 (2.15.4), max_payload=2097152, headers=true
+(nats/debug): Sent CONNECT+PING during handshake
+(nats/debug): Handshake: sent CONNECT+PING, waiting for PONG
+(nats/debug): Handshake state: .waiting_for_pong
+(nats/debug): Read 6 bytes
+(nats/debug): Read 443 bytes
+(nats/debug): Re-establishing subscriptions
+(nats/debug): Connected successfully to 127.0.0.1:56863
+(nats/debug): Connected successfully
+(nats/debug): Received INFO (436 bytes)
+AUDIT CONNECTED
+(nats/debug): Parsed server info: id=NCXFNY35N77IB6LQS47UAFM235KY72CLN7OBGTQL27EYLPWBT4OIVFTD, version=2.15.4 (2.15.4), max_payload=2097152, headers=true
+(nats/debug): Subscribed to _INBOX.QSD9AND33SJH5V5RLXNYWX.* with sid 1 (sync)
+(nats/debug): adding consumer
+(nats/debug): Subscribed to _INBOX.QSD9AND33SJH5V5RLXNZ5U.* with sid 2 (async)
+(nats/debug): Initialized response manager with prefix: _INBOX.QSD9AND33SJH5V5RLXNZ5U., wildcard: _INBOX.QSD9AND33SJH5V5RLXNZ5U.*
+(nats/debug): Handler fiber started for subscription 2
+(nats/debug): Published message to $JS.API.CONSUMER.CREATE.AUDIT.D.audit.data with reply _INBOX.QSD9AND33SJH5V5RLXNZ5U.0
+(nats/debug): Read 183 bytes
+(nats/debug): Delivering message to subscription 2 (138 bytes)
+(nats/debug): JetStream error: code=400 err_code=10148 description=consumer already exists
+(nats/debug): Full response: {"type":"io.nats.jetstream.api.v1.consumer_create_response","error":{"code":400,"err_code":10148,"description":"consumer already exists"}}
+(nats/debug): Published message to $JS.API.CONSUMER.INFO.AUDIT.D with reply _INBOX.QSD9AND33SJH5V5RLXNZ5U.1
+(nats/debug): Read 658 bytes
+(nats/debug): Delivering message to subscription 2 (613 bytes)
+(nats/debug): Found existing consumer: D
+AUDIT READY
+(nats/debug): Published message to $JS.API.CONSUMER.MSG.NEXT.AUDIT.D with reply _INBOX.QSD9AND33SJH5V5RLXNYWX.1
+(nats/debug): Read 74 bytes
+(nats/debug): Delivering message to subscription 1 (8 bytes)
+(nats/debug): Message: subject=audit.data, reply=$JS.ACK.AUDIT.D.1.1.1.1798441832329797000.0, data='original'
+AUDIT FETCHED 1
+(nats/debug): Published message to $JS.ACK.AUDIT.D.1.1.1.1798441832329797000.0
+(nats/debug): Sent PING with ping_id=1, waiting for PONG
+(nats/debug): Read 6 bytes
+(nats/debug): Flush completed, received PONG for ping_id=1
+AUDIT ACK_RETURNED SEQ 1
+(nats/debug): Published message to $JS.API.CONSUMER.MSG.NEXT.AUDIT.D with reply _INBOX.QSD9AND33SJH5V5RLXNYWX.2
+(nats/debug): Read 6 bytes
+(nats/debug): Read 6 bytes
+(nats/debug): Read 6 bytes
+(nats/debug): Read 6 bytes
+(nats/debug): Read 6 bytes
+(nats/debug): Read 6 bytes
+(nats/debug): Read 6 bytes
+AUDIT SECOND_ERROR Timeout
+(nats/debug): Unsubscribed from _INBOX.QSD9AND33SJH5V5RLXNYWX.* with sid 1
+(nats/debug): Read 129 bytes
+(nats/debug): Closing connection
+(nats/debug): Flusher loop stopped
+(nats/debug): Subscription 2 queue closed, stopping handler
+(nats/debug): Handler fiber stopped for subscription 2
+(nats/debug): Reader loop exited
+(nats/debug): Disconnected
+(nats/debug): Manager loop exited
+(nats/debug): connection already closed; UNSUB for sid 2 not sent (the server drops it anyway)
+(nats/debug): Unsubscribed from _INBOX.QSD9AND33SJH5V5RLXNZ5U.* with sid 2
+[32mOK[0m (809.93ms)
+[32m
+1 of 1 test passed
+[0m
+Slowest 1 test: 
+  809.93ms	connection.test.audit fault worker
+

@@ -1,0 +1,4 @@
+{
+  "scenario": "restart_core",
+  "url": "nats://AUDIT_USER:AUDIT_PASSWORD@127.0.0.1:58889/AUDIT_PATH_SECRET"
+}

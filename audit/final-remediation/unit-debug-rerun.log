@@ -1,0 +1,11 @@
+[0K[32m
+169 of 169 tests passed
+[0m[33m2 tests skipped
+[0m
+Slowest 5 tests: 
+  85.90ms	connection.test.deadline flush includes reconnect wait before sending its ping
+  168.28ms	connection.test.deadline request and requestMany include full write admission
+  168.86ms	connection.test.deadline initial connect cancels stalled DNS and IP dialing
+  207.32ms	tls_test.test.tls: close during a stalled handshake does not hang
+  797.54ms	parser.test.parser regression valid MSG and HMSG at every pair of split points
+

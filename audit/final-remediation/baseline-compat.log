@@ -1,0 +1,1 @@
+{"scenario": "empty", "client": "zig", "iteration": 1, "exit_code": 0, "verdict": "contract_met", "harness_error": null, "observations": ["AUDIT CONNECTED", "AUDIT READY", "AUDIT MESSAGE 1 BYTES 0 HEADER - DATA ", "AUDIT RECEIVE_ERROR Timeout", "AUDIT RECEIVED 1 DROPPED 0 LOSS_ERRORS 0"]}

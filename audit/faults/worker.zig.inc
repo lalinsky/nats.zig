@@ -1,5 +1,6 @@
 const AuditFault = struct {
-    const Config = struct { url: []const u8, scenario: []const u8, ca: ?[]const u8 = null, token: ?[]const u8 = null };
+    const ReadLimits = if (@hasDecl(Parser, "Limits")) Parser.Limits else struct {};
+    const Config = struct { url: []const u8, scenario: []const u8, ca: ?[]const u8 = null, token: ?[]const u8 = null, read_limits: ReadLimits = .{} };
     fn bound(ms: i64) Io.Timeout { return .{ .duration = .{ .raw = .fromMilliseconds(ms), .clock = .awake } }; }
     fn restored(_: *Connection) void { std.debug.print("AUDIT RESTORED\n", .{}); }
     fn task(nc: *Connection, completed: *std.atomic.Value(u32)) Io.Cancelable!void {
@@ -34,12 +35,14 @@ const AuditFault = struct {
         const cfg = parsed.value;
         const s = cfg.scenario;
         const restart = std.mem.startsWith(u8, s, "restart") or std.mem.eql(u8, s, "mem_restart");
-        var nc = Connection.init(std.testing.allocator, io, .{
+        var options: ConnectionOptions = .{
             .timeout = bound(400), .ping_interval = if (std.mem.eql(u8, s, "backpressure")) .zero else .fromMilliseconds(100), .max_pings_out = 2,
             .reconnect = .{ .allow_reconnect = restart, .max_reconnect = 30, .reconnect_wait = .fromMilliseconds(50), .reconnect_jitter = .zero },
             .callbacks = .{ .reconnected_cb = restored }, .write_buffer_limit = 2 * 1024 * 1024,
             .token = cfg.token, .tls = if (cfg.ca) |ca| .{ .ca_file = ca } else null,
-        });
+        };
+        if (@hasField(ConnectionOptions, "read_limits")) options.read_limits = cfg.read_limits;
+        var nc = Connection.init(std.testing.allocator, io, options);
         defer nc.deinit();
         nc.connect(cfg.url) catch |err| { std.debug.print("AUDIT CONNECT_ERROR {s}\n", .{@errorName(err)}); return; };
         std.debug.print("AUDIT CONNECTED\n", .{});

@@ -1,0 +1,88 @@
+[0Kconnection.test.audit fault worker .. (nats/debug): Manager loop started
+(nats/debug): Connecting to server: 127.0.0.1:59188 (1 retries)
+(nats/debug): Reader loop started
+(nats/debug): Read 400 bytes
+(nats/debug): Received INFO (393 bytes)
+(nats/debug): Parsed server info: id=NDHEN7UDVWKVF6IDHAJ5Y6C5A6VIZFQB37JEWBZDYRBZGOUJYUYZSZUR, version=2.15.4 (2.15.4), max_payload=2097152, headers=true
+(nats/debug): Flusher loop started
+(nats/debug): Sent CONNECT+PING during handshake
+(nats/debug): Handshake: sent CONNECT+PING, waiting for PONG
+(nats/debug): Handshake state: .waiting_for_pong
+(nats/debug): Read 6 bytes
+(nats/debug): Read 442 bytes
+(nats/debug): Re-establishing subscriptions
+(nats/debug): Connected successfully to 127.0.0.1:59188
+(nats/debug): Received INFO (435 bytes)
+(nats/debug): Connected successfully
+AUDIT CONNECTED
+(nats/debug): Parsed server info: id=NDHEN7UDVWKVF6IDHAJ5Y6C5A6VIZFQB37JEWBZDYRBZGOUJYUYZSZUR, version=2.15.4 (2.15.4), max_payload=2097152, headers=true
+(nats/debug): Subscribed to audit.data with sid 1 (sync)
+(nats/debug): Sent PING with ping_id=1, waiting for PONG
+(nats/debug): Read 6 bytes
+(nats/debug): Flush completed, received PONG for ping_id=1
+AUDIT READY
+(nats/debug): Read 28 bytes
+(nats/debug): Delivering message to subscription 1 (6 bytes)
+AUDIT FIRST before
+(nats/debug): Connection closed by server (EOF)
+(nats/debug): Reader loop exited
+(nats/debug): Flusher loop stopped
+(nats/debug): Disconnected
+(nats/debug): Connecting to server: 127.0.0.1:59188 (1 retries)
+(nats/debug): Reader loop started
+(nats/debug): Connection closed by server (EOF)
+(nats/debug): Reader loop exited
+(nats/debug): Flusher loop started
+(nats/debug): Flusher loop stopped
+(nats/info): Connection failed: error.ConnectionFailed
+(nats/debug): Waiting 50ms before reconnection attempt 2
+(nats/debug): Connecting to server: 127.0.0.1:59188 (2 retries)
+(nats/debug): Reader loop started
+(nats/debug): Connection closed by server (EOF)
+(nats/debug): Reader loop exited
+(nats/debug): Flusher loop started
+(nats/debug): Flusher loop stopped
+(nats/info): Connection failed: error.ConnectionFailed
+(nats/debug): Waiting 50ms before reconnection attempt 3
+(nats/debug): Connecting to server: 127.0.0.1:59188 (3 retries)
+(nats/debug): Reader loop started
+(nats/debug): Connection closed by server (EOF)
+(nats/debug): Reader loop exited
+(nats/debug): Flusher loop started
+(nats/debug): Flusher loop stopped
+(nats/info): Connection failed: error.ConnectionFailed
+(nats/debug): Waiting 50ms before reconnection attempt 4
+(nats/debug): Connecting to server: 127.0.0.1:59188 (4 retries)
+(nats/debug): Reader loop started
+(nats/debug): Read 400 bytes
+(nats/debug): Received INFO (393 bytes)
+(nats/debug): Parsed server info: id=NAYQUCPCCAHBYPSX7BATAWCTBP2TH23IYV65RVRYWEV32YZXKG3GX5VI, version=2.15.4 (2.15.4), max_payload=2097152, headers=true
+(nats/debug): Sent CONNECT+PING during handshake
+(nats/debug): Handshake: sent CONNECT+PING, waiting for PONG
+(nats/debug): Flusher loop started
+(nats/debug): Handshake state: .waiting_for_pong
+(nats/debug): Read 6 bytes
+(nats/debug): Read 442 bytes
+(nats/debug): Re-establishing subscriptions
+(nats/debug): Received INFO (435 bytes)
+(nats/debug): Parsed server info: id=NAYQUCPCCAHBYPSX7BATAWCTBP2TH23IYV65RVRYWEV32YZXKG3GX5VI, version=2.15.4 (2.15.4), max_payload=2097152, headers=true
+(nats/debug): Re-subscribed to audit.data with sid 1
+(nats/debug): Connected successfully to 127.0.0.1:59188
+AUDIT RESTORED
+(nats/debug): Read 6 bytes
+(nats/debug): Read 27 bytes
+(nats/debug): Delivering message to subscription 1 (5 bytes)
+AUDIT SECOND after
+(nats/debug): Unsubscribed from audit.data with sid 1
+(nats/debug): Closing connection
+(nats/debug): Flusher loop stopped
+(nats/debug): Reader loop exited
+(nats/debug): Disconnected
+(nats/debug): Manager loop exited
+[32mOK[0m (344.07ms)
+[32m
+1 of 1 test passed
+[0m
+Slowest 1 test: 
+  344.07ms	connection.test.audit fault worker
+

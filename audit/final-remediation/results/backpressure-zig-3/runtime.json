@@ -1,0 +1,6 @@
+{
+  "url": "nats://127.0.0.1:57747",
+  "scenario": "backpressure",
+  "ca": null,
+  "token": null
+}

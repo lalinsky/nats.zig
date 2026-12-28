@@ -1,0 +1,10 @@
+[0K[32m
+7 of 7 tests passed
+[0m
+Slowest 5 tests: 
+  1.05ms	io_util.test.deadline external cancellation joins and cleans a late resource
+  38.79ms	io_util.test.deadline cancellation cleans a resource returned by a losing operation
+  90.91ms	connection.test.deadline flush includes reconnect wait before sending its ping
+  168.28ms	connection.test.deadline initial connect cancels stalled DNS and IP dialing
+  174.70ms	connection.test.deadline request and requestMany include full write admission
+

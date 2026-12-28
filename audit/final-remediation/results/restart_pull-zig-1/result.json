@@ -1,0 +1,155 @@
+{
+  "scenario": "restart_pull",
+  "client": "zig",
+  "iteration": 1,
+  "revision": "50fd917a4a2805db03e005d411654f26f3879190+patch-sha256:68e99dcd7b47fb9254e15359379d825e57894b11758af1840e1227f05508ff5c",
+  "server_version": "2.15.4",
+  "observations": [
+    "AUDIT CONNECTED",
+    "AUDIT READY",
+    "AUDIT FETCH_ERROR ConsumerSequenceMismatch",
+    "AUDIT RESTORED",
+    "AUDIT REISSUING",
+    "AUDIT FETCHED 1",
+    "AUDIT ACK_RETURNED SEQ 1"
+  ],
+  "consumer_after_restart": {
+    "type": "io.nats.jetstream.api.v1.consumer_info_response",
+    "stream_name": "AUDIT",
+    "name": "D",
+    "created": "2026-12-28T07:10:31.39889Z",
+    "config": {
+      "durable_name": "D",
+      "name": "D",
+      "deliver_policy": "all",
+      "ack_policy": "explicit",
+      "ack_wait": 300000000,
+      "max_deliver": 5,
+      "replay_policy": "instant",
+      "max_waiting": 512,
+      "max_ack_pending": 1000,
+      "num_replicas": 0,
+      "metadata": {
+        "_nats.level": "5",
+        "_nats.req.level": "0",
+        "_nats.ver": "2.15.4"
+      }
+    },
+    "delivered": {
+      "consumer_seq": 0,
+      "stream_seq": 0
+    },
+    "ack_floor": {
+      "consumer_seq": 0,
+      "stream_seq": 0
+    },
+    "num_ack_pending": 0,
+    "num_redelivered": 0,
+    "num_waiting": 0,
+    "num_pending": 0,
+    "ts": "2026-12-28T07:10:31.621634Z"
+  },
+  "published_after_restart": {
+    "stream": "AUDIT",
+    "seq": 1
+  },
+  "exit_code": 0,
+  "consumer_final": {
+    "type": "io.nats.jetstream.api.v1.consumer_info_response",
+    "stream_name": "AUDIT",
+    "name": "D",
+    "created": "2026-12-28T07:10:31.39889Z",
+    "config": {
+      "durable_name": "D",
+      "name": "D",
+      "deliver_policy": "all",
+      "ack_policy": "explicit",
+      "ack_wait": 300000000,
+      "max_deliver": 5,
+      "replay_policy": "instant",
+      "max_waiting": 512,
+      "max_ack_pending": 1000,
+      "num_replicas": 0,
+      "metadata": {
+        "_nats.level": "5",
+        "_nats.req.level": "0",
+        "_nats.ver": "2.15.4"
+      }
+    },
+    "delivered": {
+      "consumer_seq": 1,
+      "stream_seq": 1,
+      "last_active": "2026-12-28T07:10:31.656662Z"
+    },
+    "ack_floor": {
+      "consumer_seq": 1,
+      "stream_seq": 1,
+      "last_active": "2026-12-28T07:10:31.65731Z"
+    },
+    "num_ack_pending": 0,
+    "num_redelivered": 0,
+    "num_waiting": 0,
+    "num_pending": 0,
+    "ts": "2026-12-28T07:10:31.765935Z"
+  },
+  "stream_final": {
+    "type": "io.nats.jetstream.api.v1.stream_info_response",
+    "total": 0,
+    "offset": 0,
+    "limit": 0,
+    "config": {
+      "name": "AUDIT",
+      "subjects": [
+        "audit.data"
+      ],
+      "retention": "limits",
+      "max_consumers": -1,
+      "max_msgs": -1,
+      "max_bytes": -1,
+      "max_age": 0,
+      "max_msgs_per_subject": -1,
+      "max_msg_size": -1,
+      "discard": "old",
+      "storage": "file",
+      "num_replicas": 1,
+      "duplicate_window": 60000000000,
+      "compression": "none",
+      "allow_direct": false,
+      "mirror_direct": false,
+      "sealed": false,
+      "deny_delete": false,
+      "deny_purge": false,
+      "allow_rollup_hdrs": false,
+      "consumer_limits": {},
+      "allow_msg_ttl": false,
+      "metadata": {
+        "_nats.level": "5",
+        "_nats.req.level": "0",
+        "_nats.ver": "2.15.4"
+      }
+    },
+    "created": "2026-12-28T07:10:31.395778Z",
+    "state": {
+      "messages": 1,
+      "bytes": 45,
+      "first_seq": 1,
+      "first_ts": "2026-12-28T07:10:31.656327Z",
+      "last_seq": 1,
+      "last_ts": "2026-12-28T07:10:31.656327Z",
+      "num_subjects": 1,
+      "consumer_count": 1
+    },
+    "cluster": {
+      "leader": "NBHEG2ZRIWQV5T7VHGUEWJZODZIKEGLL2C5CJN7EIE23KZTEF756KQIP"
+    },
+    "ts": "2026-12-28T07:10:31.767189Z"
+  },
+  "fault_events": [],
+  "server_config": "listen: 127.0.0.1:56743\nmax_payload: 2097152\njetstream { store_dir: \"/Users/nevendrean/code/zig/nats.zig/audit/final-remediation/results/restart_pull-zig-1/store\" }\n",
+  "elapsed_seconds": 0.459,
+  "cleanup": {
+    "worker_reaped": true,
+    "server_reaped": true
+  },
+  "verdict": "contract_met"
+}

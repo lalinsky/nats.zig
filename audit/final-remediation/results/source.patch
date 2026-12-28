@@ -1,0 +1,646 @@
+diff --git a/src/connection.zig b/src/connection.zig
+index 87b5235..5bd8cff 100644
+--- a/src/connection.zig
++++ b/src/connection.zig
+@@ -385,6 +385,9 @@ pub const TlsOptions = struct {
+ 
+ pub const ConnectionOptions = struct {
+     name: ?[]const u8 = null,
++    /// Total initial-connect/flush budget and each reconnect establishment
++    /// budget. Includes cancelable DNS/dial, handshake and waiting stages.
++    /// User callbacks/allocators must cooperate; timeout cleanup joins tasks.
+     timeout: Io.Timeout = .{ .duration = .{ .raw = .fromMilliseconds(5000), .clock = .awake } },
+     verbose: bool = false,
+     send_asap: bool = false,
+@@ -404,6 +407,10 @@ pub const ConnectionOptions = struct {
+     /// small control frames (PING, SUB, ...) always go through.
+     write_buffer_limit: usize = 8 * 1024 * 1024,
+ 
++    /// Per-message wire budgets. Zero explicitly opts out of a particular
++    /// safety limit. This does not bound aggregate subscription/arena RSS.
++    read_limits: Parser.Limits = .{},
++
+     // Authentication
+     user: ?[]const u8 = null,
+     password: ?[]const u8 = null,
+@@ -583,7 +590,11 @@ pub const Connection = struct {
+             .write_buffer = WriteBuffer.init(allocator, io, .{ .max_size = options.write_buffer_limit, .soft_limit = true }),
+             .subscriptions = std.AutoHashMap(u64, *Subscription).init(allocator),
+             .response_manager = ResponseManager.init(allocator, io, options.inbox_prefix),
+-            .parser = Parser.init(allocator, io),
++            .parser = parser: {
++                var value = Parser.init(allocator, io);
++                value.limits = options.read_limits;
++                break :parser value;
++            },
+             .scratch = std.heap.ArenaAllocator.init(allocator),
+             .ping_time = io_util.now(io),
+         };
+@@ -680,11 +691,27 @@ pub const Connection = struct {
+     }
+ 
+     pub fn connect(self: *Self, url: []const u8) !void {
++        io_util.ensureAwakeClock(self.io) catch |err| {
++            self.close();
++            return err;
++        };
++        const deadline = io_util.deadline(self.io, self.options.timeout);
++        var manager_started = false;
++        return io_util.runWithDeadline(self.io, deadline, connectInternal, .{ self, url, &manager_started }, io_util.discardVoid, false) catch |err| {
++            self.close();
++            if (manager_started) self.manager_task.cancel(self.io);
++            // An attempt timer can report generic pool failure while the
++            // caller's timer is also ready. Keep the deadline verdict stable.
++            if (err == error.ConnectionFailed and io_util.expired(self.io, deadline)) return error.Timeout;
++            return err;
++        };
++    }
++
++    fn connectInternal(self: *Self, url: []const u8, manager_started: *bool) !void {
+         errdefer self.close();
+         // Registered before the mutex-unlock defer below, so error unwinding
+         // releases the mutex before synchronously joining the manager task.
+-        var manager_started = false;
+-        errdefer if (manager_started) self.manager_task.cancel(self.io);
++        errdefer if (manager_started.*) self.manager_task.cancel(self.io);
+ 
+         try io_util.ensureAwakeClock(self.io);
+ 
+@@ -785,7 +812,7 @@ pub const Connection = struct {
+         }
+ 
+         try self.manager_task.concurrent(self.io, managerTask, .{self});
+-        manager_started = true;
++        manager_started.* = true;
+ 
+         while (true) {
+             if (self.status == .closed) return error.ConnectionClosed;
+@@ -1327,6 +1354,11 @@ pub const Connection = struct {
+     }
+ 
+     pub fn flush(self: *Self) !void {
++        const deadline = io_util.deadline(self.io, self.options.timeout);
++        return io_util.runWithDeadline(self.io, deadline, flushInternal, .{ self, deadline }, io_util.discardVoid, false);
++    }
++
++    fn flushInternal(self: *Self, deadline: Io.Timeout) !void {
+         try self.mutex.lock(self.io);
+         defer self.mutex.unlock(self.io);
+ 
+@@ -1342,8 +1374,6 @@ pub const Connection = struct {
+ 
+         log.debug("Sent PING with ping_id={}, waiting for PONG", .{our_ping_id});
+ 
+-        const deadline = io_util.deadline(self.io, self.options.timeout);
+-
+         while (self.incoming_pongs < our_ping_id) {
+             if (self.status != .connected) {
+                 log.debug("Flush interrupted, no longer connected", .{});
+@@ -1382,7 +1412,22 @@ pub const Connection = struct {
+         return inbox.newInboxWithPrefix(allocator, self.options.inbox_prefix);
+     }
+ 
++    /// The budget includes reply-mux setup, write admission and response wait.
+     pub fn requestMsg(self: *Self, msg: *Message, timeout: Io.Timeout) !*Message {
++        const deadline = io_util.deadline(self.io, timeout);
++        return io_util.runWithDeadline(self.io, deadline, requestMsgInternal, .{ self, msg, deadline }, discardReply, false);
++    }
++
++    fn discardReply(_: Io, result: anyerror!*Message) void {
++        if (result) |msg| msg.deinit() else |_| {}
++    }
++
++    fn discardReplies(_: Io, result: anyerror!MessageList) void {
++        var messages = result catch return;
++        while (messages.pop()) |msg| msg.deinit();
++    }
++
++    fn requestMsgInternal(self: *Self, msg: *Message, timeout: Io.Timeout) !*Message {
+         if (self.options.trace) {
+             log.debug("Sending request message to {s} with timeout {any}", .{ msg.subject, timeout });
+         }
+@@ -1426,6 +1471,13 @@ pub const Connection = struct {
+     }
+ 
+     pub fn requestManyMsg(self: *Self, msg: *Message, timeout: Io.Timeout, options: RequestManyOptions) !MessageList {
++        const deadline = io_util.deadline(self.io, timeout);
++        // Unlike a single reply, a multi-response receive returns its already
++        // collected partial batch at expiry, including a timer/cancel race.
++        return io_util.runWithDeadline(self.io, deadline, requestManyMsgInternal, .{ self, msg, deadline, options }, discardReplies, true);
++    }
++
++    fn requestManyMsgInternal(self: *Self, msg: *Message, timeout: Io.Timeout, options: RequestManyOptions) !MessageList {
+         if (self.options.trace) {
+             log.debug("Sending request-many message to {s} with timeout {any}", .{ msg.subject, timeout });
+         }
+@@ -1729,7 +1781,12 @@ pub const Connection = struct {
+         return stream;
+     }
+ 
++    fn discardStream(io: Io, result: anyerror!net.Stream) void {
++        if (result) |stream| stream.close(io) else |_| {}
++    }
++
+     fn runConnection(self: *Self, attempts: *u32) !void {
++        const deadline = io_util.deadline(self.io, self.options.timeout);
+         const server = try self.selectNextServer();
+ 
+         // The pool-wide TLS decision from connect()/addServer(). Sticky:
+@@ -1754,7 +1811,7 @@ pub const Connection = struct {
+             tls_rt = &tls_rt_storage;
+         }
+ 
+-        var stream = try self.establishConnection(server);
++        var stream = try io_util.runWithDeadline(self.io, deadline, establishConnection, .{ self, server }, discardStream, false);
+         defer stream.close(self.io);
+ 
+         var exit_signal: ExitSignal = .{};
+@@ -1793,7 +1850,7 @@ pub const Connection = struct {
+         var was_reconnect = false;
+ 
+         try self.mutex.lock(self.io);
+-        self.waitForHandshakeCompletion() catch |err| {
++        self.waitForHandshakeCompletion(deadline) catch |err| {
+             // Track authentication errors per server: a server that rejects
+             // the same credentials twice in a row will keep rejecting them,
+             // so stop burning reconnect attempts on it (nats.go behavior).
+@@ -1805,7 +1862,7 @@ pub const Connection = struct {
+                         // expired — re-enroll") instead of a generic ConnectionClosed.
+                         self.final_auth_error = err;
+                         self.mutex.unlock(self.io);
+-                        log.err("Same authentication error twice from {s}, giving up: {}", .{ server.parsed_url.full_url, err });
++                        log.err("Same authentication error twice from {s}, giving up: {}", .{ server.key, err });
+                         return error.ShouldClose;
+                     }
+                 }
+@@ -1845,7 +1902,7 @@ pub const Connection = struct {
+ 
+         // A caller-initiated connect is not an event; a RE-connect after a drop is,
+         // and the reconnect machinery announces that at warn on its own.
+-        log.debug("Connected successfully to {s}", .{server.parsed_url.full_url});
++        log.debug("Connected successfully to {s}", .{server.key});
+ 
+         // Invoke reconnected callback last, so it observes a connection with
+         // subscriptions restored and buffered publishes already queued ahead
+@@ -1977,7 +2034,7 @@ pub const Connection = struct {
+             error.ReadFailed => return stream_reader.err.?,
+         };
+ 
+-        log.debug("Read {} bytes: {s}", .{ line.len, line });
++        log.debug("Read {} bytes", .{line.len});
+         try self.parser.parse(self, line);
+ 
+         try self.mutex.lock(self.io);
+@@ -2007,7 +2064,7 @@ pub const Connection = struct {
+             const data = reader.buffered();
+             if (data.len == 0) continue;
+ 
+-            log.debug("Read {} bytes: {s}", .{ data.len, data });
++            log.debug("Read {} bytes", .{data.len});
+             try self.parser.parse(self, data);
+             reader.toss(data.len);
+         }
+@@ -2026,7 +2083,7 @@ pub const Connection = struct {
+             rt.forwardKeyUpdateRequest();
+ 
+             if (res.cleartext.len > 0) {
+-                log.debug("Read {} decrypted bytes: {s}", .{ res.cleartext.len, res.cleartext });
++                log.debug("Read {} decrypted bytes", .{res.cleartext.len});
+                 try self.parser.parse(self, res.cleartext);
+             }
+             if (res.closed) {
+@@ -2281,7 +2338,7 @@ pub const Connection = struct {
+             subscription_mod.incrementPending(s, message.data.len);
+ 
+             // Log before consuming message (to avoid use-after-free)
+-            log.debug("Delivering message to subscription {d}: {s}", .{ message.sid, message.data });
++            log.debug("Delivering message to subscription {d} ({} bytes)", .{ message.sid, message.data.len });
+ 
+             // Queue message for subscription (both sync and async use the queue)
+             // For async subscriptions, the handler fiber will pick it up
+@@ -2453,7 +2510,7 @@ pub const Connection = struct {
+     }
+ 
+     pub fn processInfo(self: *Self, info_json: []const u8) !void {
+-        log.debug("Received INFO: {s}", .{info_json});
++        log.debug("Received INFO ({} bytes)", .{info_json.len});
+ 
+         try self.mutex.lock(self.io);
+         defer self.mutex.unlock(self.io);
+@@ -2505,11 +2562,12 @@ pub const Connection = struct {
+             for (urls) |url| {
+                 // Add as implicit server (discovered, not explicitly configured)
+                 const was_added = self.server_pool.addServer(url, true) catch |err| {
+-                    log.warn("Failed to add discovered server {s}: {}", .{ url, err });
++                    log.warn("Failed to add discovered server: {}", .{err});
+                     continue;
+                 };
+                 if (was_added) {
+-                    log.info("Discovered new server: {s}", .{url});
++                    const servers = self.server_pool.servers.values();
++                    log.info("Discovered new server: {s}", .{servers[servers.len - 1].key});
+                 }
+             }
+         }
+@@ -2603,7 +2661,9 @@ pub const Connection = struct {
+         // Parse the protocol error once
+         const protocol_err = parseProtocolError(err_msg, self.allocator);
+ 
+-        log.err("Server protocol error: {} - {s}", .{ protocol_err, err_msg });
++        // Raw peer errors can echo credentials. The application callback still
++        // receives the original message; routine logs use only the classification.
++        log.err("Server protocol error: {}", .{protocol_err});
+ 
+         // Record an auth verdict the moment the server states it — a mid-session
+         // expiry/revocation arrives here on the live socket, not through the reconnect
+@@ -2856,9 +2916,7 @@ pub const Connection = struct {
+ 
+     /// Waits for handshake completion with timeout (assumes mutex is held)
+     /// Returns error if handshake fails or times out
+-    fn waitForHandshakeCompletion(self: *Self) !void {
+-        const deadline = io_util.deadline(self.io, self.options.timeout);
+-
++    fn waitForHandshakeCompletion(self: *Self, deadline: Io.Timeout) !void {
+         while (!self.handshake_state.isFinished()) {
+             if (self.status == .closed or self.status == .connection_failed) {
+                 return error.ConnectionClosed;
+@@ -3580,3 +3638,91 @@ test "critical explicit subscription teardown fails an enrolled connection drain
+     try std.testing.expectError(error.ConnectionClosed, connection.waitForDrainCompletion(.none));
+     try std.testing.expect(!connection.isDrainComplete());
+ }
++
++fn budgetTestTimeout() Io.Timeout {
++    return .{ .duration = .{ .raw = .fromMilliseconds(80), .clock = .awake } };
++}
++
++test "budget connection options reach the inbound parser" {
++    var nc = Connection.init(std.testing.allocator, std.testing.io, .{
++        .read_limits = .{ .max_control_line = 128, .max_payload = 1024, .max_headers = 256 },
++    });
++    defer nc.deinit();
++    try std.testing.expectEqual(@as(usize, 128), nc.parser.limits.max_control_line);
++    try std.testing.expectEqual(@as(usize, 1024), nc.parser.limits.max_payload);
++    try std.testing.expectEqual(@as(usize, 256), nc.parser.limits.max_headers);
++}
++
++test "deadline initial connect cancels stalled DNS and IP dialing" {
++    const Backend = struct {
++        fn dial(_: ?*anyopaque, _: *const net.IpAddress, _: net.IpAddress.ConnectOptions) net.IpAddress.ConnectError!net.Socket {
++            try std.testing.io.sleep(.fromSeconds(3), .awake);
++            return error.ConnectionRefused;
++        }
++        fn lookup(_: ?*anyopaque, _: net.HostName, queue: *Io.Queue(net.HostName.LookupResult), _: net.HostName.LookupOptions) net.HostName.LookupError!void {
++            defer queue.close(std.testing.io);
++            try std.testing.io.sleep(.fromSeconds(3), .awake);
++            return error.UnknownHostName;
++        }
++    };
++    const base = std.testing.io;
++    for ([_]bool{ false, true }) |dns| {
++        var vtable = base.vtable.*;
++        if (dns) vtable.netLookup = Backend.lookup else vtable.netConnectIp = Backend.dial;
++        const io: Io = .{ .userdata = base.userdata, .vtable = &vtable };
++        var nc = Connection.init(std.testing.allocator, io, .{ .timeout = budgetTestTimeout() });
++        defer nc.deinit();
++        const start = io_util.now(io);
++        try std.testing.expectError(error.Timeout, nc.connect(if (dns) "nats://audit.invalid:4222" else "nats://127.0.0.1:4222"));
++        try std.testing.expect(start.untilNow(io, .awake).nanoseconds < Io.Duration.fromSeconds(1).nanoseconds);
++        try std.testing.expect(!nc.isConnected());
++    }
++}
++
++test "deadline request and requestMany include full write admission" {
++    const Watchdog = struct {
++        fn release(nc: *Connection) void {
++            nc.io.sleep(.fromSeconds(2), .awake) catch return;
++            nc.write_buffer.reset();
++        }
++    };
++    const io = std.testing.io;
++    for ([_]bool{ false, true }) |many| {
++        var nc = Connection.init(std.testing.allocator, io, .{ .write_buffer_limit = 8 });
++        defer nc.deinit();
++        nc.status = .connected;
++        try nc.write_buffer.appendUnmetered("occupied");
++        var watchdog = try io.concurrent(Watchdog.release, .{&nc});
++        defer watchdog.cancel(io);
++        const start = io_util.now(io);
++        if (many) {
++            try std.testing.expectError(error.Timeout, nc.requestMany("blocked", "x", budgetTestTimeout(), .{}));
++        } else {
++            try std.testing.expectError(error.Timeout, nc.request("blocked", "x", budgetTestTimeout()));
++        }
++        try std.testing.expect(start.untilNow(io, .awake).nanoseconds < Io.Duration.fromSeconds(1).nanoseconds);
++        nc.response_manager.pending_mutex.lockUncancelable(io);
++        const pending = nc.response_manager.pending_responses.count();
++        nc.response_manager.pending_mutex.unlock(io);
++        try std.testing.expectEqual(@as(u32, 0), pending);
++    }
++}
++
++test "deadline flush includes reconnect wait before sending its ping" {
++    const Watchdog = struct {
++        fn closeLater(nc: *Connection) void {
++            nc.io.sleep(.fromSeconds(2), .awake) catch return;
++            nc.close();
++        }
++    };
++    const io = std.testing.io;
++    var nc = Connection.init(std.testing.allocator, io, .{ .timeout = budgetTestTimeout() });
++    defer nc.deinit();
++    nc.status = .reconnecting;
++    var watchdog = try io.concurrent(Watchdog.closeLater, .{&nc});
++    defer watchdog.cancel(io);
++    const start = io_util.now(io);
++    try std.testing.expectError(error.Timeout, nc.flush());
++    try std.testing.expectEqual(@as(u64, 0), nc.outgoing_pings);
++    try std.testing.expect(start.untilNow(io, .awake).nanoseconds < Io.Duration.fromSeconds(1).nanoseconds);
++}
+diff --git a/src/io_util.zig b/src/io_util.zig
+index ff6f7df..43a7451 100644
+--- a/src/io_util.zig
++++ b/src/io_util.zig
+@@ -68,3 +68,115 @@ pub fn earlierDeadline(a: Io.Timeout, b: Io.Timeout) Io.Timeout {
+ pub fn now(io: Io) Io.Timestamp {
+     return .now(io, .awake);
+ }
++
++/// Race cancelable I/O against one absolute deadline. Both losing tasks are
++/// joined before returning. Cleanup handles a success racing cancellation,
++/// so callers returning a socket/message must not use a discard-only cancel.
++/// CPU work, custom callbacks and allocators must themselves cooperate.
++pub fn runWithDeadline(
++    io: Io,
++    timeout: Io.Timeout,
++    comptime operation: anytype,
++    args: std.meta.ArgsTuple(@TypeOf(operation)),
++    comptime cleanup: anytype,
++    comptime preserve_completed_on_timeout: bool,
++) (Io.Cancelable || Io.ConcurrentError || error{Timeout} || @typeInfo(@typeInfo(@TypeOf(operation)).@"fn".return_type.?).error_union.error_set)!@typeInfo(@typeInfo(@TypeOf(operation)).@"fn".return_type.?).error_union.payload {
++    const Result = @typeInfo(@TypeOf(operation)).@"fn".return_type.?;
++    const bound = deadline(io, timeout);
++    if (bound == .none) return @call(.auto, operation, args);
++    if (expired(io, bound)) return error.Timeout;
++    const Event = union(enum) { result: Result, timer: Io.Cancelable!void };
++    var buffer: [2]Event = undefined;
++    var select: Io.Select(Event) = .init(io, &buffer);
++    defer while (select.cancel()) |event| switch (event) {
++        .result => |result| cleanup(io, result),
++        .timer => {},
++    };
++    try select.concurrent(.timer, Io.Timeout.sleep, .{ bound, io });
++    try select.concurrent(.result, operation, args);
++    return switch (try select.await()) {
++        .result => |result| result,
++        .timer => |result| blk: {
++            try result;
++            while (select.cancel()) |event| switch (event) {
++                .result => |completed| {
++                    if (preserve_completed_on_timeout) {
++                        if (completed) |value| return value else |_| {}
++                    }
++                    cleanup(io, completed);
++                },
++                .timer => {},
++            };
++            break :blk error.Timeout;
++        },
++    };
++}
++
++pub fn discardVoid(_: Io, result: anyerror!void) void {
++    _ = result catch {};
++}
++
++test "deadline cancellation cleans a resource returned by a losing operation" {
++    const Exercise = struct {
++        fn allocateLate(io: Io) !*u8 {
++            const value = try std.testing.allocator.create(u8);
++            // Simulate an operation which completed successfully as cancel
++            // arrived, and therefore returns a resource instead of Canceled.
++            io.sleep(.fromSeconds(3), .awake) catch {};
++            return value;
++        }
++        fn cleanup(_: Io, result: anyerror!*u8) void {
++            if (result) |value| std.testing.allocator.destroy(value) else |_| {}
++        }
++    };
++    try std.testing.expectError(error.Timeout, runWithDeadline(std.testing.io, .{ .duration = .{ .raw = .fromMilliseconds(30), .clock = .awake } }, Exercise.allocateLate, .{std.testing.io}, Exercise.cleanup, false));
++}
++
++test "deadline none returns caller owned success without discarding it" {
++    const Exercise = struct {
++        fn allocate() !*u8 {
++            const value = try std.testing.allocator.create(u8);
++            value.* = 42;
++            return value;
++        }
++        fn cleanup(_: Io, result: anyerror!*u8) void {
++            if (result) |value| std.testing.allocator.destroy(value) else |_| {}
++        }
++    };
++    const value = try runWithDeadline(std.testing.io, .none, Exercise.allocate, .{}, Exercise.cleanup, false);
++    defer std.testing.allocator.destroy(value);
++    try std.testing.expectEqual(@as(u8, 42), value.*);
++}
++
++test "deadline external cancellation joins and cleans a late resource" {
++    const Exercise = struct {
++        fn allocateLate(started: *Io.Event) !*u8 {
++            const value = try std.testing.allocator.create(u8);
++            started.set(std.testing.io);
++            std.testing.io.sleep(.fromSeconds(3), .awake) catch {};
++            return value;
++        }
++        fn cleanup(_: Io, result: anyerror!*u8) void {
++            if (result) |value| std.testing.allocator.destroy(value) else |_| {}
++        }
++        fn run(started: *Io.Event) !*u8 {
++            return runWithDeadline(std.testing.io, .{ .duration = .{ .raw = .fromSeconds(2), .clock = .awake } }, allocateLate, .{started}, cleanup, false);
++        }
++    };
++    var started: Io.Event = .unset;
++    var task = try std.testing.io.concurrent(Exercise.run, .{&started});
++    try started.wait(std.testing.io);
++    try std.testing.expectError(error.Canceled, task.cancel(std.testing.io));
++}
++
++test "deadline already expired does not start the operation" {
++    const Exercise = struct {
++        fn run(called: *bool) !void {
++            called.* = true;
++        }
++    };
++    var called = false;
++    const bound = deadline(std.testing.io, .{ .duration = .{ .raw = .zero, .clock = .awake } });
++    try std.testing.expectError(error.Timeout, runWithDeadline(std.testing.io, bound, Exercise.run, .{&called}, discardVoid, false));
++    try std.testing.expect(!called);
++}
+diff --git a/src/parser.zig b/src/parser.zig
+index c5daac0..35f88af 100644
+--- a/src/parser.zig
++++ b/src/parser.zig
+@@ -66,6 +66,16 @@ pub const MsgArg = struct {
+ pub const Connection = @import("connection.zig").Connection;
+ 
+ pub const Parser = struct {
++    /// Per-frame wire budgets, independent of the server's outbound max_payload.
++    /// Zero explicitly disables a limit; it does not mean an empty frame.
++    pub const Limits = struct {
++        max_control_line: usize = 64 * 1024,
++        max_payload: usize = 64 * 1024 * 1024, // Includes raw headers.
++        max_headers: usize = 64 * 1024,
++    };
++
++    limits: Limits = .{},
++    control_line_bytes: usize = 0,
+     allocator: std.mem.Allocator,
+     state: ParserState = .OP_START,
+     after_space: usize = 0,
+@@ -96,6 +106,7 @@ pub const Parser = struct {
+ 
+     pub fn reset(self: *Self) void {
+         self.state = .OP_START;
++        self.control_line_bytes = 0;
+         self.after_space = 0;
+         self.drop = 0;
+         self.headers = false;
+@@ -115,6 +126,14 @@ pub const Parser = struct {
+ 
+         while (i < buf.len) {
+             const b = buf[i];
++            switch (self.state) {
++                .MSG_PAYLOAD, .MSG_END, .MSG_END_LF => {},
++                else => {
++                    if (self.limits.max_control_line != 0 and self.control_line_bytes >= self.limits.max_control_line)
++                        return error.ControlLineTooLong;
++                    self.control_line_bytes +|= 1;
++                },
++            }
+ 
+             switch (self.state) {
+                 .OP_START => {
+@@ -196,6 +215,7 @@ pub const Parser = struct {
+                     else
+                         buf[self.after_space .. i - self.drop];
+                     try self.processMsgArgs(args);
++                    self.control_line_bytes = 0;
+                     self.drop = 0;
+                     self.after_space = i + 1;
+                     self.state = if (self.ma.payload_buffer.len == 0) .MSG_END else .MSG_PAYLOAD;
+@@ -466,6 +486,7 @@ pub const Parser = struct {
+                 },
+             }
+ 
++            if (self.state == .OP_START) self.control_line_bytes = 0;
+             i += 1;
+         }
+ 
+@@ -545,6 +566,11 @@ pub const Parser = struct {
+             return error.InvalidProtocol;
+         }
+ 
++        // Reject hostile lengths before acquiring a message, duplicating
++        // subjects/replies or allocating the advertised payload.
++        if (self.limits.max_payload != 0 and total_len > self.limits.max_payload) return error.InboundPayloadTooLarge;
++        if (self.limits.max_headers != 0 and hdr_len > self.limits.max_headers) return error.InboundHeadersTooLarge;
++
+         var msg = try self.msg_pool.acquire();
+         errdefer msg.deinit();
+ 
+@@ -979,3 +1005,64 @@ test "parser regression fragmented headers clean up at every allocation failure"
+         try std.testing.expectEqual(failing.allocated_bytes, failing.freed_bytes);
+     }
+ }
++
++test "budget rejects advertised payload and header sizes before any allocation" {
++    var failing = std.testing.FailingAllocator.init(std.testing.allocator, .{ .fail_index = 0 });
++    var parser = Parser.init(failing.allocator(), std.testing.io);
++    defer parser.deinit();
++    parser.limits = .{ .max_payload = 32, .max_headers = 12 };
++    var capture: MockConnection = .{};
++    defer capture.deinit();
++    try std.testing.expectError(error.InboundPayloadTooLarge, parser.parse(&capture, "MSG foo 1 33\r\n"));
++    try std.testing.expectError(error.InboundHeadersTooLarge, parser.parse(&capture, "HMSG foo 1 13 13\r\n"));
++    const huge = std.fmt.comptimePrint("MSG foo 1 {d}\r\n", .{std.math.maxInt(usize)});
++    try std.testing.expectError(error.InboundPayloadTooLarge, parser.parse(&capture, huge));
++    try std.testing.expectEqual(@as(usize, 0), failing.allocated_bytes);
++    try std.testing.expectEqual(@as(u32, 0), capture.msg_count);
++}
++
++test "budget fragmented control limits cover every control operation" {
++    for ([_][]const u8{ "INFO {", "-ERR '", "MSG foo 1 ", "HMSG foo 1 ", "PING", "PONG", "+OK" }) |prefix| {
++        for ([_]usize{ 1, 7, 64 }) |chunk| {
++            var parser = Parser.init(std.testing.allocator, std.testing.io);
++            defer parser.deinit();
++            parser.limits.max_control_line = 32;
++            var capture: MockConnection = .{};
++            defer capture.deinit();
++            var data: [64]u8 = @splat(' ');
++            @memcpy(data[0..prefix.len], prefix);
++            var offset: usize = 0;
++            while (offset < 32) {
++                const end = @min(32, offset + chunk);
++                try parser.parse(&capture, data[offset..end]);
++                offset = end;
++            }
++            try std.testing.expectError(error.ControlLineTooLong, parser.parse(&capture, data[32..]));
++            try std.testing.expectEqual(@as(u32, 0), capture.info_count + capture.err_count + capture.msg_count + capture.ping_count + capture.pong_count + capture.ok_count);
++            try std.testing.expectEqual(@as(usize, 0), parser.control_line_bytes);
++        }
++    }
++}
++
++test "budget exact control boundary and independent payload boundaries" {
++    const line = "HMSG foo 1 12 13\r\n";
++    var parser = Parser.init(std.testing.allocator, std.testing.io);
++    defer parser.deinit();
++    parser.limits = .{ .max_control_line = line.len, .max_payload = 13, .max_headers = 12 };
++    var capture: MockConnection = .{};
++    defer capture.deinit();
++    try parser.parse(&capture, line ++ "NATS/1.0\r\n\r\nx\r\nPING\r\n");
++    try std.testing.expectEqualStrings("x", capture.last_msg.?.data);
++    try std.testing.expectEqual(@as(u32, 1), capture.ping_count);
++    try std.testing.expectEqual(@as(usize, 0), parser.control_line_bytes);
++}
++
++test "budget explicit zero limits preserve opt out" {
++    var parser = Parser.init(std.testing.allocator, std.testing.io);
++    defer parser.deinit();
++    parser.limits = .{ .max_control_line = 0, .max_payload = 0, .max_headers = 0 };
++    var capture: MockConnection = .{};
++    defer capture.deinit();
++    try parser.parse(&capture, "HMSG foo 1 reply 12 12\r\nNATS/1.0\r\n\r\n\r\n");
++    try std.testing.expectEqual(@as(u32, 1), capture.msg_count);
++}
+diff --git a/src/response_manager.zig b/src/response_manager.zig
+index 2ac3823..0c7adf2 100644
+--- a/src/response_manager.zig
++++ b/src/response_manager.zig
+@@ -380,7 +380,13 @@ pub const ResponseManager = struct {
+ 
+             // After this call, any entry pointers become invalid due to potential HashMap modifications
+             self.pending_condition.waitTimeout(self.io, &self.pending_mutex, wait_deadline) catch |err| switch (err) {
+-                error.Canceled => |e| return e,
++                error.Canceled => |e| {
++                    // The operation's deadline task may cancel this same wait
++                    // as its timeout expires. Preserve the existing partial-
++                    // batch contract; an earlier external cancel still fails.
++                    if (io_util.expired(self.io, deadline) and msgs.len > 0) return msgs;
++                    return e;
++                },
+                 error.Timeout => {
+                     // Timeout or stall - return what we have collected so
+                     // far. The map entry is left for the caller's
+diff --git a/src/root.zig b/src/root.zig
+index ef2734c..d79987c 100644
+--- a/src/root.zig
++++ b/src/root.zig
+@@ -15,6 +15,7 @@ const std = @import("std");
+ 
+ // Re-export key types and functions
+ pub const Connection = @import("connection.zig").Connection;
++pub const ParserLimits = @import("parser.zig").Parser.Limits;
+ pub const ConnectionOptions = @import("connection.zig").ConnectionOptions;
+ pub const TlsOptions = @import("connection.zig").TlsOptions;
+ pub const ConnectionStatus = @import("connection.zig").ConnectionStatus;

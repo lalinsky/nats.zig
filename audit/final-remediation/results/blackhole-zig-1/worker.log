@@ -1,0 +1,37 @@
+[0Kconnection.test.audit fault worker .. (nats/debug): Manager loop started
+(nats/debug): Connecting to server: 127.0.0.1:56344 (1 retries)
+(nats/debug): Reader loop started
+(nats/debug): Read 136 bytes
+(nats/debug): Received INFO (129 bytes)
+(nats/debug): Flusher loop started
+(nats/debug): Parsed server info: id=audit, version=2.15.4 (2.15.4), max_payload=2097152, headers=true
+(nats/debug): Sent CONNECT+PING during handshake
+(nats/debug): Handshake: sent CONNECT+PING, waiting for PONG
+(nats/debug): Handshake state: .waiting_for_pong
+(nats/debug): Read 6 bytes
+(nats/debug): Re-establishing subscriptions
+(nats/debug): Connected successfully to 127.0.0.1:56344
+(nats/debug): Connected successfully
+AUDIT CONNECTED
+(nats/debug): Subscribed to audit.data with sid 1 (sync)
+(nats/debug): Sent PING with ping_id=1, waiting for PONG
+(nats/debug): Read 6 bytes
+(nats/debug): Flush completed, received PONG for ping_id=1
+AUDIT READY
+(nats/warn): Stale connection: 3 unanswered PINGs
+(nats/debug): Flusher loop stopped
+(nats/debug): Reader loop exited
+(nats/info): Connection failed: error.StaleConnection
+(nats/info): Reconnection is disabled, closing connection
+(nats/debug): Manager loop exited
+AUDIT STATUS connection_failed
+(nats/debug): connection already closed; UNSUB for sid 1 not sent (the server drops it anyway)
+(nats/debug): Unsubscribed from audit.data with sid 1
+(nats/debug): Closing connection
+[32mOK[0m (804.69ms)
+[32m
+1 of 1 test passed
+[0m
+Slowest 1 test: 
+  804.69ms	connection.test.audit fault worker
+

@@ -236,7 +236,7 @@ class Echo:
 FAKE=['fragmented','empty','early_delivery','truncated','malformed_trailer','surplus','tabs','lowercase','header_length','overflow','unterminated','drain','blackhole','backpressure','stalled_info','stalled_pong']
 REAL=['concurrent','cancel','slow','restart_core','restart_proxy','restart_pull','mem_restart','ack_control','ack_loss','publish_ack_loss','ack_confirmation_loss','auth_wrong','tls_valid','tls_unknown','tls_mismatch']
 
-def build(args):
+def build(args, transform_zig=None):
     zig=args.zig_work;zig.mkdir(exist_ok=True,parents=True)
     archive=subprocess.check_output(['git','archive','HEAD' if args.zig_worktree else ZREV],cwd=ROOT)
     with tarfile.open(fileobj=io.BytesIO(archive)) as t:t.extractall(zig,filter='data')
@@ -244,6 +244,7 @@ def build(args):
         for path in subprocess.check_output(['git','diff','HEAD','--name-only','--diff-filter=ACMRT','--','src','tests','build.zig','build.zig.zon'],cwd=ROOT,text=True).splitlines():
             (zig/path).parent.mkdir(exist_ok=True,parents=True)
             shutil.copyfile(ROOT/path,zig/path)
+    if transform_zig is not None:transform_zig(zig)
     f=zig/'src/connection.zig';f.write_bytes(f.read_bytes()+b'\n'+(ROOT/'audit/faults/worker.zig.inc').read_bytes())
     env=os.environ.copy();env['TEST_FILTER']='doesnotexist'
     with (OUT/'zig-build.log').open('w') as log:subprocess.run(['zig','build','test-unit'],cwd=zig,env=env,stdout=log,stderr=subprocess.STDOUT,check=True,timeout=180)

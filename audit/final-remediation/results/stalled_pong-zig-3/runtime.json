@@ -1,0 +1,6 @@
+{
+  "url": "nats://127.0.0.1:57775",
+  "scenario": "stalled_pong",
+  "ca": null,
+  "token": null
+}

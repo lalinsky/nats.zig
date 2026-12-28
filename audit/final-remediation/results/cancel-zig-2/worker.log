@@ -1,0 +1,84 @@
+[0Kconnection.test.audit fault worker .. (nats/debug): Manager loop started
+(nats/debug): Connecting to server: 127.0.0.1:57501 (1 retries)
+(nats/debug): Reader loop started
+(nats/debug): Handshake state: .waiting_for_info
+(nats/debug): Flusher loop started
+(nats/debug): Read 400 bytes
+(nats/debug): Received INFO (393 bytes)
+(nats/debug): Parsed server info: id=NA7VKHMUL2GD7XIX2AC353QJJNMJA5JGMDBMEUQCSIW5GBCPIBZQXDH7, version=2.15.4 (2.15.4), max_payload=2097152, headers=true
+(nats/debug): Sent CONNECT+PING during handshake
+(nats/debug): Handshake: sent CONNECT+PING, waiting for PONG
+(nats/debug): Handshake state: .waiting_for_pong
+(nats/debug): Read 6 bytes
+(nats/debug): Read 442 bytes
+(nats/debug): Re-establishing subscriptions
+(nats/debug): Connected successfully to 127.0.0.1:57501
+(nats/debug): Connected successfully
+(nats/debug): Received INFO (435 bytes)
+AUDIT CONNECTED
+(nats/debug): Parsed server info: id=NA7VKHMUL2GD7XIX2AC353QJJNMJA5JGMDBMEUQCSIW5GBCPIBZQXDH7, version=2.15.4 (2.15.4), max_payload=2097152, headers=true
+(nats/debug): Subscribed to _INBOX.152IQIZZYX84AVTORSMCPE.* with sid 1 (async)
+(nats/debug): Initialized response manager with prefix: _INBOX.152IQIZZYX84AVTORSMCPE., wildcard: _INBOX.152IQIZZYX84AVTORSMCPE.*
+(nats/debug): Handler fiber started for subscription 1
+(nats/debug): Published message to audit.silent with reply _INBOX.152IQIZZYX84AVTORSMCPE.0
+(nats/debug): Cleaned up request map entry with rid: 0
+(nats/debug): Published message to audit.silent with reply _INBOX.152IQIZZYX84AVTORSMCPE.1
+(nats/debug): Cleaned up request map entry with rid: 1
+(nats/debug): Published message to audit.silent with reply _INBOX.152IQIZZYX84AVTORSMCPE.2
+(nats/debug): Cleaned up request map entry with rid: 2
+(nats/debug): Published message to audit.silent with reply _INBOX.152IQIZZYX84AVTORSMCPE.3
+(nats/debug): Cleaned up request map entry with rid: 3
+(nats/debug): Published message to audit.silent with reply _INBOX.152IQIZZYX84AVTORSMCPE.4
+(nats/debug): Cleaned up request map entry with rid: 4
+(nats/debug): Published message to audit.silent with reply _INBOX.152IQIZZYX84AVTORSMCPE.5
+(nats/debug): Cleaned up request map entry with rid: 5
+(nats/debug): Published message to audit.silent with reply _INBOX.152IQIZZYX84AVTORSMCPE.6
+(nats/debug): Cleaned up request map entry with rid: 6
+(nats/debug): Published message to audit.silent with reply _INBOX.152IQIZZYX84AVTORSMCPE.7
+(nats/debug): Cleaned up request map entry with rid: 7
+(nats/debug): Published message to audit.silent with reply _INBOX.152IQIZZYX84AVTORSMCPE.8
+(nats/debug): Read 6 bytes
+(nats/debug): Cleaned up request map entry with rid: 8
+(nats/debug): Published message to audit.silent with reply _INBOX.152IQIZZYX84AVTORSMCPE.9
+(nats/debug): Cleaned up request map entry with rid: 9
+(nats/debug): Published message to audit.silent with reply _INBOX.152IQIZZYX84AVTORSMCPE.10
+(nats/debug): Cleaned up request map entry with rid: 10
+(nats/debug): Published message to audit.silent with reply _INBOX.152IQIZZYX84AVTORSMCPE.11
+(nats/debug): Cleaned up request map entry with rid: 11
+(nats/debug): Published message to audit.silent with reply _INBOX.152IQIZZYX84AVTORSMCPE.12
+(nats/debug): Cleaned up request map entry with rid: 12
+(nats/debug): Published message to audit.silent with reply _INBOX.152IQIZZYX84AVTORSMCPE.13
+(nats/debug): Cleaned up request map entry with rid: 13
+(nats/debug): Published message to audit.silent with reply _INBOX.152IQIZZYX84AVTORSMCPE.14
+(nats/debug): Cleaned up request map entry with rid: 14
+(nats/debug): Published message to audit.silent with reply _INBOX.152IQIZZYX84AVTORSMCPE.15
+(nats/debug): Cleaned up request map entry with rid: 15
+(nats/debug): Published message to audit.silent with reply _INBOX.152IQIZZYX84AVTORSMCPE.16
+(nats/debug): Read 6 bytes
+(nats/debug): Cleaned up request map entry with rid: 16
+(nats/debug): Published message to audit.silent with reply _INBOX.152IQIZZYX84AVTORSMCPE.17
+(nats/debug): Cleaned up request map entry with rid: 17
+(nats/debug): Published message to audit.silent with reply _INBOX.152IQIZZYX84AVTORSMCPE.18
+(nats/debug): Cleaned up request map entry with rid: 18
+(nats/debug): Published message to audit.silent with reply _INBOX.152IQIZZYX84AVTORSMCPE.19
+(nats/debug): Cleaned up request map entry with rid: 19
+(nats/debug): Published message to audit.echo with reply _INBOX.152IQIZZYX84AVTORSMCPE.20
+(nats/debug): Read 48 bytes
+(nats/debug): Delivering message to subscription 1 (4 bytes)
+AUDIT CANCELED 20 PENDING 0
+(nats/debug): Closing connection
+(nats/debug): Flusher loop stopped
+(nats/debug): Subscription 1 queue closed, stopping handler
+(nats/debug): Handler fiber stopped for subscription 1
+(nats/debug): Reader loop exited
+(nats/debug): Disconnected
+(nats/debug): Manager loop exited
+(nats/debug): connection already closed; UNSUB for sid 1 not sent (the server drops it anyway)
+(nats/debug): Unsubscribed from _INBOX.152IQIZZYX84AVTORSMCPE.* with sid 1
+[32mOK[0m (253.36ms)
+[32m
+1 of 1 test passed
+[0m
+Slowest 1 test: 
+  253.36ms	connection.test.audit fault worker
+

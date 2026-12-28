@@ -68,3 +68,115 @@ pub fn earlierDeadline(a: Io.Timeout, b: Io.Timeout) Io.Timeout {
 pub fn now(io: Io) Io.Timestamp {
     return .now(io, .awake);
 }
+
+/// Race cancelable I/O against one absolute deadline. Both losing tasks are
+/// joined before returning. Cleanup handles a success racing cancellation,
+/// so callers returning a socket/message must not use a discard-only cancel.
+/// CPU work, custom callbacks and allocators must themselves cooperate.
+pub fn runWithDeadline(
+    io: Io,
+    timeout: Io.Timeout,
+    comptime operation: anytype,
+    args: std.meta.ArgsTuple(@TypeOf(operation)),
+    comptime cleanup: anytype,
+    comptime preserve_completed_on_timeout: bool,
+) (Io.Cancelable || Io.ConcurrentError || error{Timeout} || @typeInfo(@typeInfo(@TypeOf(operation)).@"fn".return_type.?).error_union.error_set)!@typeInfo(@typeInfo(@TypeOf(operation)).@"fn".return_type.?).error_union.payload {
+    const Result = @typeInfo(@TypeOf(operation)).@"fn".return_type.?;
+    const bound = deadline(io, timeout);
+    if (bound == .none) return @call(.auto, operation, args);
+    if (expired(io, bound)) return error.Timeout;
+    const Event = union(enum) { result: Result, timer: Io.Cancelable!void };
+    var buffer: [2]Event = undefined;
+    var select: Io.Select(Event) = .init(io, &buffer);
+    defer while (select.cancel()) |event| switch (event) {
+        .result => |result| cleanup(io, result),
+        .timer => {},
+    };
+    try select.concurrent(.timer, Io.Timeout.sleep, .{ bound, io });
+    try select.concurrent(.result, operation, args);
+    return switch (try select.await()) {
+        .result => |result| result,
+        .timer => |result| blk: {
+            try result;
+            while (select.cancel()) |event| switch (event) {
+                .result => |completed| {
+                    if (preserve_completed_on_timeout) {
+                        if (completed) |value| return value else |_| {}
+                    }
+                    cleanup(io, completed);
+                },
+                .timer => {},
+            };
+            break :blk error.Timeout;
+        },
+    };
+}
+
+pub fn discardVoid(_: Io, result: anyerror!void) void {
+    _ = result catch {};
+}
+
+test "deadline cancellation cleans a resource returned by a losing operation" {
+    const Exercise = struct {
+        fn allocateLate(io: Io) !*u8 {
+            const value = try std.testing.allocator.create(u8);
+            // Simulate an operation which completed successfully as cancel
+            // arrived, and therefore returns a resource instead of Canceled.
+            io.sleep(.fromSeconds(3), .awake) catch {};
+            return value;
+        }
+        fn cleanup(_: Io, result: anyerror!*u8) void {
+            if (result) |value| std.testing.allocator.destroy(value) else |_| {}
+        }
+    };
+    try std.testing.expectError(error.Timeout, runWithDeadline(std.testing.io, .{ .duration = .{ .raw = .fromMilliseconds(30), .clock = .awake } }, Exercise.allocateLate, .{std.testing.io}, Exercise.cleanup, false));
+}
+
+test "deadline none returns caller owned success without discarding it" {
+    const Exercise = struct {
+        fn allocate() !*u8 {
+            const value = try std.testing.allocator.create(u8);
+            value.* = 42;
+            return value;
+        }
+        fn cleanup(_: Io, result: anyerror!*u8) void {
+            if (result) |value| std.testing.allocator.destroy(value) else |_| {}
+        }
+    };
+    const value = try runWithDeadline(std.testing.io, .none, Exercise.allocate, .{}, Exercise.cleanup, false);
+    defer std.testing.allocator.destroy(value);
+    try std.testing.expectEqual(@as(u8, 42), value.*);
+}
+
+test "deadline external cancellation joins and cleans a late resource" {
+    const Exercise = struct {
+        fn allocateLate(started: *Io.Event) !*u8 {
+            const value = try std.testing.allocator.create(u8);
+            started.set(std.testing.io);
+            std.testing.io.sleep(.fromSeconds(3), .awake) catch {};
+            return value;
+        }
+        fn cleanup(_: Io, result: anyerror!*u8) void {
+            if (result) |value| std.testing.allocator.destroy(value) else |_| {}
+        }
+        fn run(started: *Io.Event) !*u8 {
+            return runWithDeadline(std.testing.io, .{ .duration = .{ .raw = .fromSeconds(2), .clock = .awake } }, allocateLate, .{started}, cleanup, false);
+        }
+    };
+    var started: Io.Event = .unset;
+    var task = try std.testing.io.concurrent(Exercise.run, .{&started});
+    try started.wait(std.testing.io);
+    try std.testing.expectError(error.Canceled, task.cancel(std.testing.io));
+}
+
+test "deadline already expired does not start the operation" {
+    const Exercise = struct {
+        fn run(called: *bool) !void {
+            called.* = true;
+        }
+    };
+    var called = false;
+    const bound = deadline(std.testing.io, .{ .duration = .{ .raw = .zero, .clock = .awake } });
+    try std.testing.expectError(error.Timeout, runWithDeadline(std.testing.io, bound, Exercise.run, .{&called}, discardVoid, false));
+    try std.testing.expect(!called);
+}

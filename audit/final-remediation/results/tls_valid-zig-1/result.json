@@ -1,0 +1,18 @@
+{
+  "scenario": "tls_valid",
+  "client": "zig",
+  "iteration": 1,
+  "revision": "50fd917a4a2805db03e005d411654f26f3879190+patch-sha256:68e99dcd7b47fb9254e15359379d825e57894b11758af1840e1227f05508ff5c",
+  "server_version": "2.15.4",
+  "observations": [
+    "AUDIT CONNECTED"
+  ],
+  "exit_code": 0,
+  "server_config": "listen: 127.0.0.1:56975\nmax_payload: 2097152\njetstream { store_dir: \"/Users/nevendrean/code/zig/nats.zig/audit/final-remediation/results/tls_valid-zig-1/store\" }\ntls { cert_file: \"/Users/nevendrean/code/zig/nats.zig/audit/final-remediation/results/tls_valid-zig-1/cert.pem\", key_file: \"/Users/nevendrean/code/zig/nats.zig/audit/final-remediation/results/tls_valid-zig-1/key.pem\" }\n",
+  "elapsed_seconds": 0.165,
+  "cleanup": {
+    "worker_reaped": true,
+    "server_reaped": true
+  },
+  "verdict": "contract_met"
+}

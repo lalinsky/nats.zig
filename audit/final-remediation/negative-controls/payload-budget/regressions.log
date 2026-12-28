@@ -1,0 +1,46 @@
+[0Kconnection.test.budget connection options reach the inbound parser .. [32mOK[0m (0.34ms)
+parser.test.budget rejects advertised payload and header sizes before any allocation .. expected error.InboundPayloadTooLarge, found error.OutOfMemory
+[31mFAIL[0m (0.31ms)
+================================================================================
+[31m"parser.test.budget rejects advertised payload and header sizes before any allocation" - TestUnexpectedError
+[0m================================================================================
+/Users/nevendrean/.zvm/0.17.1/lib/std/mem/Allocator.zig:325:82: 0x1024647b7 in allocBytesAligned__func_2385 (test)
+    const byte_ptr = self.rawAlloc(byte_count, alignment, return_address) orelse return error.OutOfMemory;
+                                                                                 ^
+/Users/nevendrean/.zvm/0.17.1/lib/std/mem/Allocator.zig:195:53: 0x10246458b in createAdvancedWithRetAddr (test)
+    const ptr: *align(a.toByteUnits()) T = @ptrCast(try self.allocBytesAligned(a, @sizeOf(T), return_address));
+                                                    ^
+/Users/nevendrean/.zvm/0.17.1/lib/std/mem/Allocator.zig:171:5: 0x1024645f7 in create__func_1950 (test)
+    return a.createAdvancedWithRetAddr(T, null, @returnAddress());
+    ^
+/private/tmp/nats-final-negative-payload-budget/src/message.zig:354:21: 0x102336e53 in acquire (test)
+        const msg = try self.allocator.create(Message);
+                    ^
+/private/tmp/nats-final-negative-payload-budget/src/parser.zig:574:19: 0x10233763b in processMsgArgs (test)
+        var msg = try self.msg_pool.acquire();
+                  ^
+/private/tmp/nats-final-negative-payload-budget/src/parser.zig:217:21: 0x102561eeb in parse__func_3416 (test)
+                    try self.processMsgArgs(args);
+                    ^
+/Users/nevendrean/.zvm/0.17.1/lib/std/testing.zig:641:13: 0x1025639a7 in expectError__func_3417 (test)
+            return error.TestUnexpectedError;
+            ^
+/private/tmp/nats-final-negative-payload-budget/src/parser.zig:1016:5: 0x10256427b in test.budget rejects advertised payload and header sizes before any allocation (test)
+    try std.testing.expectError(error.InboundPayloadTooLarge, parser.parse(&capture, "MSG foo 1 33\r\n"));
+    ^
+parser.test.budget fragmented control limits cover every control operation .. [32mOK[0m (1.03ms)
+parser.test.budget exact control boundary and independent payload boundaries .. [32mOK[0m (0.20ms)
+parser.test.budget explicit zero limits preserve opt out .. [32mOK[0m (0.16ms)
+[31m
+4 of 5 tests passed
+[0m
+Failed tests:
+  parser.test.budget rejects advertised payload and header sizes before any allocation
+
+Slowest 5 tests: 
+  0.16ms	parser.test.budget explicit zero limits preserve opt out
+  0.20ms	parser.test.budget exact control boundary and independent payload boundaries
+  0.31ms	parser.test.budget rejects advertised payload and header sizes before any allocation
+  0.34ms	connection.test.budget connection options reach the inbound parser
+  1.03ms	parser.test.budget fragmented control limits cover every control operation
+

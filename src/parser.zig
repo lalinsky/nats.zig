@@ -66,6 +66,16 @@ pub const MsgArg = struct {
 pub const Connection = @import("connection.zig").Connection;
 
 pub const Parser = struct {
+    /// Per-frame wire budgets, independent of the server's outbound max_payload.
+    /// Zero explicitly disables a limit; it does not mean an empty frame.
+    pub const Limits = struct {
+        max_control_line: usize = 64 * 1024,
+        max_payload: usize = 64 * 1024 * 1024, // Includes raw headers.
+        max_headers: usize = 64 * 1024,
+    };
+
+    limits: Limits = .{},
+    control_line_bytes: usize = 0,
     allocator: std.mem.Allocator,
     state: ParserState = .OP_START,
     after_space: usize = 0,
@@ -96,6 +106,7 @@ pub const Parser = struct {
 
     pub fn reset(self: *Self) void {
         self.state = .OP_START;
+        self.control_line_bytes = 0;
         self.after_space = 0;
         self.drop = 0;
         self.headers = false;
@@ -115,6 +126,14 @@ pub const Parser = struct {
 
         while (i < buf.len) {
             const b = buf[i];
+            switch (self.state) {
+                .MSG_PAYLOAD, .MSG_END, .MSG_END_LF => {},
+                else => {
+                    if (self.limits.max_control_line != 0 and self.control_line_bytes >= self.limits.max_control_line)
+                        return error.ControlLineTooLong;
+                    self.control_line_bytes +|= 1;
+                },
+            }
 
             switch (self.state) {
                 .OP_START => {
@@ -196,6 +215,7 @@ pub const Parser = struct {
                     else
                         buf[self.after_space .. i - self.drop];
                     try self.processMsgArgs(args);
+                    self.control_line_bytes = 0;
                     self.drop = 0;
                     self.after_space = i + 1;
                     self.state = if (self.ma.payload_buffer.len == 0) .MSG_END else .MSG_PAYLOAD;
@@ -466,6 +486,7 @@ pub const Parser = struct {
                 },
             }
 
+            if (self.state == .OP_START) self.control_line_bytes = 0;
             i += 1;
         }
 
@@ -544,6 +565,11 @@ pub const Parser = struct {
         if (hdr_len > total_len) {
             return error.InvalidProtocol;
         }
+
+        // Reject hostile lengths before acquiring a message, duplicating
+        // subjects/replies or allocating the advertised payload.
+        if (self.limits.max_payload != 0 and total_len > self.limits.max_payload) return error.InboundPayloadTooLarge;
+        if (self.limits.max_headers != 0 and hdr_len > self.limits.max_headers) return error.InboundHeadersTooLarge;
 
         var msg = try self.msg_pool.acquire();
         errdefer msg.deinit();
@@ -978,4 +1004,65 @@ test "parser regression fragmented headers clean up at every allocation failure"
         try std.testing.expect(failing.has_induced_failure);
         try std.testing.expectEqual(failing.allocated_bytes, failing.freed_bytes);
     }
+}
+
+test "budget rejects advertised payload and header sizes before any allocation" {
+    var failing = std.testing.FailingAllocator.init(std.testing.allocator, .{ .fail_index = 0 });
+    var parser = Parser.init(failing.allocator(), std.testing.io);
+    defer parser.deinit();
+    parser.limits = .{ .max_payload = 32, .max_headers = 12 };
+    var capture: MockConnection = .{};
+    defer capture.deinit();
+    try std.testing.expectError(error.InboundPayloadTooLarge, parser.parse(&capture, "MSG foo 1 33\r\n"));
+    try std.testing.expectError(error.InboundHeadersTooLarge, parser.parse(&capture, "HMSG foo 1 13 13\r\n"));
+    const huge = std.fmt.comptimePrint("MSG foo 1 {d}\r\n", .{std.math.maxInt(usize)});
+    try std.testing.expectError(error.InboundPayloadTooLarge, parser.parse(&capture, huge));
+    try std.testing.expectEqual(@as(usize, 0), failing.allocated_bytes);
+    try std.testing.expectEqual(@as(u32, 0), capture.msg_count);
+}
+
+test "budget fragmented control limits cover every control operation" {
+    for ([_][]const u8{ "INFO {", "-ERR '", "MSG foo 1 ", "HMSG foo 1 ", "PING", "PONG", "+OK" }) |prefix| {
+        for ([_]usize{ 1, 7, 64 }) |chunk| {
+            var parser = Parser.init(std.testing.allocator, std.testing.io);
+            defer parser.deinit();
+            parser.limits.max_control_line = 32;
+            var capture: MockConnection = .{};
+            defer capture.deinit();
+            var data: [64]u8 = @splat(' ');
+            @memcpy(data[0..prefix.len], prefix);
+            var offset: usize = 0;
+            while (offset < 32) {
+                const end = @min(32, offset + chunk);
+                try parser.parse(&capture, data[offset..end]);
+                offset = end;
+            }
+            try std.testing.expectError(error.ControlLineTooLong, parser.parse(&capture, data[32..]));
+            try std.testing.expectEqual(@as(u32, 0), capture.info_count + capture.err_count + capture.msg_count + capture.ping_count + capture.pong_count + capture.ok_count);
+            try std.testing.expectEqual(@as(usize, 0), parser.control_line_bytes);
+        }
+    }
+}
+
+test "budget exact control boundary and independent payload boundaries" {
+    const line = "HMSG foo 1 12 13\r\n";
+    var parser = Parser.init(std.testing.allocator, std.testing.io);
+    defer parser.deinit();
+    parser.limits = .{ .max_control_line = line.len, .max_payload = 13, .max_headers = 12 };
+    var capture: MockConnection = .{};
+    defer capture.deinit();
+    try parser.parse(&capture, line ++ "NATS/1.0\r\n\r\nx\r\nPING\r\n");
+    try std.testing.expectEqualStrings("x", capture.last_msg.?.data);
+    try std.testing.expectEqual(@as(u32, 1), capture.ping_count);
+    try std.testing.expectEqual(@as(usize, 0), parser.control_line_bytes);
+}
+
+test "budget explicit zero limits preserve opt out" {
+    var parser = Parser.init(std.testing.allocator, std.testing.io);
+    defer parser.deinit();
+    parser.limits = .{ .max_control_line = 0, .max_payload = 0, .max_headers = 0 };
+    var capture: MockConnection = .{};
+    defer capture.deinit();
+    try parser.parse(&capture, "HMSG foo 1 reply 12 12\r\nNATS/1.0\r\n\r\n\r\n");
+    try std.testing.expectEqual(@as(u32, 1), capture.msg_count);
 }

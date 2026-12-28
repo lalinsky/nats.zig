@@ -1,0 +1,119 @@
+leaks(93676) MallocStackLogging: could not tag MSL-related memory as no_footprint, so those pages will be included in process footprint - No such file or directory (2)
+leaks(93676) MallocStackLogging: recording malloc (and VM allocation) stacks using lite mode
+[0Kconnection.test.audit fault worker .. (nats/debug): Manager loop started
+(nats/debug): Connecting to server: 127.0.0.1:59044 (1 retries)
+(nats/debug): Reader loop started
+(nats/debug): Handshake state: .waiting_for_info
+(nats/debug): Flusher loop started
+(nats/debug): Read 326 bytes
+(nats/debug): Received INFO (319 bytes)
+(nats/debug): Parsed server info: id=audit, version=2.15.4 (2.15.4), max_payload=2097152, headers=true
+(nats/debug): Sent CONNECT+PING during handshake
+(nats/debug): Handshake: sent CONNECT+PING, waiting for PONG
+(nats/info): Discovered new server: 127.0.0.1:59045
+(nats/warn): Failed to add discovered server: error.InvalidUrl
+(nats/debug): Read 6 bytes
+(nats/debug): Handshake state: .waiting_for_pong
+(nats/debug): Re-establishing subscriptions
+(nats/debug): Connected successfully to 127.0.0.1:59044
+(nats/debug): Connected successfully
+AUDIT CONNECTED
+(nats/debug): Subscribed to audit.data with sid 1 (sync)
+(nats/debug): Sent PING with ping_id=1, waiting for PONG
+(nats/debug): Read 6 bytes
+(nats/debug): Flush completed, received PONG for ping_id=1
+(nats/debug): Read 28 bytes
+AUDIT READY
+(nats/debug): Delivering message to subscription 1 (6 bytes)
+AUDIT FIRST before
+(nats/debug): Connection closed by server (EOF)
+(nats/debug): Reader loop exited
+(nats/debug): Flusher loop stopped
+(nats/debug): Disconnected
+(nats/debug): Connecting to server: 127.0.0.1:59045 (1 retries)
+(nats/debug): Reader loop started
+(nats/debug): Read 326 bytes
+(nats/debug): Received INFO (319 bytes)
+(nats/debug): Flusher loop started
+(nats/debug): Parsed server info: id=audit, version=2.15.4 (2.15.4), max_payload=2097152, headers=true
+(nats/debug): Sent CONNECT+PING during handshake
+(nats/debug): Handshake: sent CONNECT+PING, waiting for PONG
+(nats/warn): Failed to add discovered server: error.InvalidUrl
+(nats/debug): Read 50 bytes
+(nats/debug): Handshake state: .waiting_for_pong
+(nats/err): Server protocol error: error.AuthorizationViolation
+(nats/debug): Handshake failed: error.AuthorizationViolation
+(nats/debug): Flusher loop stopped
+(nats/debug): Reader loop exited
+(nats/info): Connection failed: error.AuthorizationViolation
+(nats/debug): Waiting 50ms before reconnection attempt 2
+(nats/debug): Connecting to server: 127.0.0.1:59044 (1 retries)
+(nats/debug): Reader loop started
+(nats/debug): Read 326 bytes
+(nats/debug): Received INFO (319 bytes)
+(nats/debug): Flusher loop started
+(nats/debug): Parsed server info: id=audit, version=2.15.4 (2.15.4), max_payload=2097152, headers=true
+(nats/debug): Sent CONNECT+PING during handshake
+(nats/debug): Handshake: sent CONNECT+PING, waiting for PONG
+(nats/warn): Failed to add discovered server: error.InvalidUrl
+(nats/debug): Read 50 bytes
+(nats/debug): Handshake state: .waiting_for_pong
+(nats/err): Server protocol error: error.AuthorizationViolation
+(nats/debug): Handshake failed: error.AuthorizationViolation
+(nats/debug): Flusher loop stopped
+(nats/debug): Reader loop exited
+(nats/info): Connection failed: error.AuthorizationViolation
+(nats/debug): Waiting 50ms before reconnection attempt 3
+(nats/debug): Connecting to server: 127.0.0.1:59045 (2 retries)
+(nats/debug): Reader loop started
+(nats/debug): Read 326 bytes
+(nats/debug): Received INFO (319 bytes)
+(nats/debug): Flusher loop started
+(nats/debug): Parsed server info: id=audit, version=2.15.4 (2.15.4), max_payload=2097152, headers=true
+(nats/debug): Sent CONNECT+PING during handshake
+(nats/debug): Handshake: sent CONNECT+PING, waiting for PONG
+(nats/warn): Failed to add discovered server: error.InvalidUrl
+(nats/debug): Read 50 bytes
+(nats/debug): Handshake state: .waiting_for_pong
+(nats/err): Server protocol error: error.AuthorizationViolation
+(nats/debug): Handshake failed: error.AuthorizationViolation
+(nats/err): Same authentication error twice from 127.0.0.1:59045, giving up: error.AuthorizationViolation
+(nats/debug): Flusher loop stopped
+(nats/debug): Reader loop exited
+(nats/debug): Manager loop exited
+AUDIT SECOND_ERROR ConnectionClosed
+(nats/debug): connection already closed; UNSUB for sid 1 not sent (the server drops it anyway)
+(nats/debug): Unsubscribed from audit.data with sid 1
+(nats/debug): Closing connection
+[32mOK[0m (165.65ms)
+[32m
+1 of 1 test passed
+[0m
+Slowest 1 test: 
+  165.65ms	connection.test.audit fault worker
+
+Process:         test [93677]
+Path:            /private/tmp/*/test
+Load Address:    0x104f10000
+Identifier:      test
+Version:         0
+Code Type:       ARM64
+Platform:        macOS
+Parent Process:  leaks [93676]
+Target Type:     live task
+
+Date/Time:       2026-12-28 08:11:15.337 +0100
+Launch Time:     2026-12-28 08:11:15.154 +0100
+OS Version:      macOS 27.2.1 (26B131)
+Report Version:  7
+Analysis Tool:   /usr/bin/leaks
+
+Physical footprint:         3248K
+Physical footprint (peak):  3776K
+Idle exit:                  untracked
+----
+
+leaks Report Version: 4.0, multi-line stacks
+Process 93677: 186 nodes malloced for 283 KB
+Process 93677: 0 leaks for 0 total leaked bytes.
+

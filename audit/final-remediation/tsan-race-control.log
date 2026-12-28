@@ -1,0 +1,37 @@
+1/1 tsan-race-control.test.thread sanitizer detects the deliberately racy control...==================
+WARNING: ThreadSanitizer: data race (pid=86898)
+  Write of size 4 at 0x00016d8450bc by thread T1:
+    #0 tsan-race-control.write <null>:45983560 (nats-final-tsan-race-control:arm64+0x100192df4)
+    #1 Io.concurrent__func_999.TypeErased.start <null>:45983560 (nats-final-tsan-race-control:arm64+0x100192d3c)
+    #2 Io.Threaded.Future.start <null>:45983560 (nats-final-tsan-race-control:arm64+0x100148d3c)
+    #3 Io.Threaded.worker <null>:45983560 (nats-final-tsan-race-control:arm64+0x100145c38)
+    #4 Thread.callFn__func_754 <null>:45983560 (nats-final-tsan-race-control:arm64+0x10014571c)
+    #5 Thread.PosixThreadImpl.spawn__func_750.Instance.entryFn <null>:45983560 (nats-final-tsan-race-control:arm64+0x100145524)
+
+  Previous write of size 4 at 0x00016d8450bc by main thread:
+    #0 tsan-race-control.write <null>:45983560 (nats-final-tsan-race-control:arm64+0x100192df4)
+    #1 tsan-race-control.test.thread sanitizer detects the deliberately racy control <null>:45983560 (nats-final-tsan-race-control:arm64+0x1001928f0)
+    #2 test_runner.mainTerminal <null>:45983560 (nats-final-tsan-race-control:arm64+0x100166900)
+    #3 test_runner.main <null>:45983560 (nats-final-tsan-race-control:arm64+0x10016638c)
+    #4 main <null>:45983560 (nats-final-tsan-race-control:arm64+0x100163f70)
+
+  Location is stack of main thread.
+
+  Thread T1 (tid=1997723, running) created by main thread at:
+    #0 pthread_create tsan_interceptors_posix.cpp:1078 (libclang_rt.tsan_osx_dynamic.dylib:arm64+0x3c8dc)
+    #1 Thread.PosixThreadImpl.spawn__func_750 <null>:45983560 (nats-final-tsan-race-control:arm64+0x100145034)
+    #2 Thread.spawn__func_749 <null>:45983560 (nats-final-tsan-race-control:arm64+0x1001452b0)
+    #3 Io.Threaded.concurrent <null>:45983560 (nats-final-tsan-race-control:arm64+0x100147e0c)
+    #4 Io.concurrent__func_999 <null>:45983560 (nats-final-tsan-race-control:arm64+0x100192a54)
+    #5 tsan-race-control.test.thread sanitizer detects the deliberately racy control <null>:45983560 (nats-final-tsan-race-control:arm64+0x100192894)
+    #6 test_runner.mainTerminal <null>:45983560 (nats-final-tsan-race-control:arm64+0x100166900)
+    #7 test_runner.main <null>:45983560 (nats-final-tsan-race-control:arm64+0x10016638c)
+    #8 main <null>:45983560 (nats-final-tsan-race-control:arm64+0x100163f70)
+
+SUMMARY: ThreadSanitizer: data race (nats-final-tsan-race-control:arm64+0x100192df4) in tsan-race-control.write+0x78
+==================
+OK
+All 1 tests passed.
+ThreadSanitizer: reported 1 warnings
+error: the following test command terminated with signal ABRT:
+/private/tmp/nats-final-tsan-race-control --seed=0x48cbe499

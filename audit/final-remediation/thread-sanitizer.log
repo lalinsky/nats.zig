@@ -1,0 +1,40 @@
+{
+  "unit_exit_code": 0,
+  "faults": [
+    {
+      "scenario": "concurrent",
+      "verdict": "contract_met",
+      "exit_code": 0
+    },
+    {
+      "scenario": "cancel",
+      "verdict": "contract_met",
+      "exit_code": 0
+    },
+    {
+      "scenario": "drain",
+      "verdict": "contract_met",
+      "exit_code": 0
+    },
+    {
+      "scenario": "backpressure",
+      "verdict": "contract_met",
+      "exit_code": 0
+    },
+    {
+      "scenario": "restart_core",
+      "verdict": "contract_met",
+      "exit_code": 0
+    },
+    {
+      "scenario": "restart_proxy",
+      "verdict": "contract_met",
+      "exit_code": 0
+    },
+    {
+      "scenario": "slow",
+      "verdict": "contract_met",
+      "exit_code": 0
+    }
+  ]
+}
