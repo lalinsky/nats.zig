@@ -1,0 +1,71 @@
+[0Kjetstream.test.F10 pull terminal statuses preserve legacy results .. (nats/debug): Subscribed to _INBOX.audit.f10.* with sid 1 (sync)
+(nats/debug): Delivering message to subscription 1 (0 bytes)
+(nats/debug): Message: subject=_INBOX.audit.f10.1, reply=none, data=''
+(nats/debug): Unsubscribed from _INBOX.audit.f10.* with sid 1
+(nats/debug): Closing connection
+(nats/debug): Subscribed to _INBOX.audit.f10.* with sid 1 (sync)
+(nats/debug): Delivering message to subscription 1 (0 bytes)
+(nats/debug): Message: subject=_INBOX.audit.f10.1, reply=none, data=''
+(nats/debug): Unsubscribed from _INBOX.audit.f10.* with sid 1
+(nats/debug): Closing connection
+(nats/debug): Subscribed to _INBOX.audit.f10.* with sid 1 (sync)
+(nats/debug): Delivering message to subscription 1 (0 bytes)
+(nats/debug): Message: subject=_INBOX.audit.f10.1, reply=none, data=''
+(nats/debug): Unsubscribed from _INBOX.audit.f10.* with sid 1
+(nats/debug): Closing connection
+(nats/debug): Subscribed to _INBOX.audit.f10.* with sid 1 (sync)
+(nats/debug): Delivering message to subscription 1 (0 bytes)
+(nats/debug): Message: subject=_INBOX.audit.f10.1, reply=none, data=''
+(nats/debug): Unsubscribed from _INBOX.audit.f10.* with sid 1
+(nats/debug): Closing connection
+(nats/debug): Subscribed to _INBOX.audit.f10.* with sid 1 (sync)
+(nats/debug): Delivering message to subscription 1 (0 bytes)
+(nats/debug): Message: subject=_INBOX.audit.f10.1, reply=none, data=''
+(nats/debug): Unsubscribed from _INBOX.audit.f10.* with sid 1
+(nats/debug): Closing connection
+(nats/debug): Subscribed to _INBOX.audit.f10.* with sid 1 (sync)
+(nats/debug): Delivering message to subscription 1 (0 bytes)
+(nats/debug): Delivering message to subscription 1 (0 bytes)
+(nats/debug): Delivering message to subscription 1 (0 bytes)
+(nats/debug): Delivering message to subscription 1 (0 bytes)
+(nats/debug): Message: subject=_INBOX.audit.f10.1, reply=none, data=''
+(nats/debug): Published message to $JS.API.CONSUMER.MSG.NEXT.AUDIT.D with reply _INBOX.audit.f10.2
+(nats/debug): Message: subject=_INBOX.audit.f10.2, reply=none, data=''
+(nats/debug): Published message to $JS.API.CONSUMER.MSG.NEXT.AUDIT.D with reply _INBOX.audit.f10.3
+(nats/debug): Message: subject=_INBOX.audit.f10.3, reply=none, data=''
+(nats/debug): Published message to $JS.API.CONSUMER.MSG.NEXT.AUDIT.D with reply _INBOX.audit.f10.4
+(nats/debug): Message: subject=_INBOX.audit.f10.4, reply=none, data=''
+(nats/debug): Unsubscribed from _INBOX.audit.f10.* with sid 1
+(nats/debug): Closing connection
+(nats/debug): Subscribed to _INBOX.audit.f10.* with sid 1 (sync)
+(nats/debug): Delivering message to subscription 1 (0 bytes)
+(nats/debug): Message: subject=_INBOX.audit.f10.1, reply=none, data=''
+(nats/debug): Unsubscribed from _INBOX.audit.f10.* with sid 1
+(nats/debug): Closing connection
+(nats/debug): Subscribed to _INBOX.audit.f10.* with sid 1 (sync)
+(nats/debug): Delivering message to subscription 1 (0 bytes)
+(nats/debug): Message: subject=_INBOX.audit.f10.1, reply=none, data=''
+(nats/debug): Unsubscribed from _INBOX.audit.f10.* with sid 1
+(nats/debug): Closing connection
+(nats/debug): Subscribed to _INBOX.audit.f10.* with sid 1 (sync)
+(nats/debug): Delivering message to subscription 1 (0 bytes)
+(nats/debug): Message: subject=_INBOX.audit.f10.1, reply=none, data=''
+(nats/debug): Unsubscribed from _INBOX.audit.f10.* with sid 1
+(nats/debug): Closing connection
+(nats/debug): Subscribed to _INBOX.audit.f10.* with sid 1 (sync)
+(nats/debug): Delivering message to subscription 1 (0 bytes)
+(nats/debug): Message: subject=_INBOX.audit.f10.1, reply=none, data=''
+(nats/debug): Unsubscribed from _INBOX.audit.f10.* with sid 1
+(nats/debug): Closing connection
+(nats/debug): Subscribed to _INBOX.audit.f10.* with sid 1 (sync)
+(nats/debug): Delivering message to subscription 1 (0 bytes)
+(nats/debug): Message: subject=_INBOX.audit.f10.1, reply=none, data=''
+(nats/debug): Unsubscribed from _INBOX.audit.f10.* with sid 1
+(nats/debug): Closing connection
+[32mOK[0m (11.27ms)
+[32m
+1 of 1 test passed
+[0m
+Slowest 1 test: 
+  11.27ms	jetstream.test.F10 pull terminal statuses preserve legacy results
+

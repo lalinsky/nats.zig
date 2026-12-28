@@ -1,0 +1,105 @@
+leaks(97521) MallocStackLogging: could not tag MSL-related memory as no_footprint, so those pages will be included in process footprint - No such file or directory (2)
+leaks(97521) MallocStackLogging: recording malloc (and VM allocation) stacks using lite mode
+[0Kjetstream.test.F10 pull terminal statuses preserve legacy results .. (nats/debug): Subscribed to _INBOX.audit.f10.* with sid 1 (sync)
+(nats/debug): Delivering message to subscription 1 (0 bytes)
+(nats/debug): Message: subject=_INBOX.audit.f10.1, reply=none, data=''
+(nats/warn): JetStream pull request ended: status=409, description="Server Shutdown"
+(nats/debug): Unsubscribed from _INBOX.audit.f10.* with sid 1
+(nats/debug): Closing connection
+(nats/debug): Subscribed to _INBOX.audit.f10.* with sid 1 (sync)
+(nats/debug): Delivering message to subscription 1 (0 bytes)
+(nats/debug): Message: subject=_INBOX.audit.f10.1, reply=none, data=''
+(nats/warn): JetStream pull request ended: status=409, description="Exceeded MaxWaiting"
+(nats/debug): Unsubscribed from _INBOX.audit.f10.* with sid 1
+(nats/debug): Closing connection
+(nats/debug): Subscribed to _INBOX.audit.f10.* with sid 1 (sync)
+(nats/debug): Delivering message to subscription 1 (0 bytes)
+(nats/debug): Message: subject=_INBOX.audit.f10.1, reply=none, data=''
+(nats/warn): JetStream pull request ended: status=409, description="Consumer Sequence Mismatch"
+(nats/debug): Unsubscribed from _INBOX.audit.f10.* with sid 1
+(nats/debug): Closing connection
+(nats/debug): Subscribed to _INBOX.audit.f10.* with sid 1 (sync)
+(nats/debug): Delivering message to subscription 1 (0 bytes)
+(nats/debug): Message: subject=_INBOX.audit.f10.1, reply=none, data=''
+(nats/warn): JetStream pull request ended: status=409, description="<missing>"
+(nats/debug): Unsubscribed from _INBOX.audit.f10.* with sid 1
+(nats/debug): Closing connection
+(nats/debug): Subscribed to _INBOX.audit.f10.* with sid 1 (sync)
+(nats/debug): Delivering message to subscription 1 (0 bytes)
+(nats/debug): Message: subject=_INBOX.audit.f10.1, reply=none, data=''
+(nats/debug): Unsubscribed from _INBOX.audit.f10.* with sid 1
+(nats/debug): Closing connection
+(nats/debug): Subscribed to _INBOX.audit.f10.* with sid 1 (sync)
+(nats/debug): Delivering message to subscription 1 (0 bytes)
+(nats/debug): Delivering message to subscription 1 (0 bytes)
+(nats/debug): Delivering message to subscription 1 (0 bytes)
+(nats/debug): Delivering message to subscription 1 (0 bytes)
+(nats/debug): Message: subject=_INBOX.audit.f10.1, reply=none, data=''
+(nats/debug): Published message to $JS.API.CONSUMER.MSG.NEXT.AUDIT.D with reply _INBOX.audit.f10.2
+(nats/debug): Message: subject=_INBOX.audit.f10.2, reply=none, data=''
+(nats/debug): Published message to $JS.API.CONSUMER.MSG.NEXT.AUDIT.D with reply _INBOX.audit.f10.3
+(nats/debug): Message: subject=_INBOX.audit.f10.3, reply=none, data=''
+(nats/debug): Published message to $JS.API.CONSUMER.MSG.NEXT.AUDIT.D with reply _INBOX.audit.f10.4
+(nats/debug): Message: subject=_INBOX.audit.f10.4, reply=none, data=''
+(nats/warn): JetStream pull request ended: status=409, description="Message Size Exceeds MaxBytes"
+(nats/debug): Unsubscribed from _INBOX.audit.f10.* with sid 1
+(nats/debug): Closing connection
+(nats/debug): Subscribed to _INBOX.audit.f10.* with sid 1 (sync)
+(nats/debug): Delivering message to subscription 1 (0 bytes)
+(nats/debug): Message: subject=_INBOX.audit.f10.1, reply=none, data=''
+(nats/debug): Unsubscribed from _INBOX.audit.f10.* with sid 1
+(nats/debug): Closing connection
+(nats/debug): Subscribed to _INBOX.audit.f10.* with sid 1 (sync)
+(nats/debug): Delivering message to subscription 1 (0 bytes)
+(nats/debug): Message: subject=_INBOX.audit.f10.1, reply=none, data=''
+(nats/debug): Unsubscribed from _INBOX.audit.f10.* with sid 1
+(nats/debug): Closing connection
+(nats/debug): Subscribed to _INBOX.audit.f10.* with sid 1 (sync)
+(nats/debug): Delivering message to subscription 1 (0 bytes)
+(nats/debug): Message: subject=_INBOX.audit.f10.1, reply=none, data=''
+(nats/debug): Unsubscribed from _INBOX.audit.f10.* with sid 1
+(nats/debug): Closing connection
+(nats/debug): Subscribed to _INBOX.audit.f10.* with sid 1 (sync)
+(nats/debug): Delivering message to subscription 1 (0 bytes)
+(nats/debug): Message: subject=_INBOX.audit.f10.1, reply=none, data=''
+(nats/warn): JetStream pull request ended: status=409, description="Server Shutdown\nFORGED\x1b[31m"
+(nats/debug): Unsubscribed from _INBOX.audit.f10.* with sid 1
+(nats/debug): Closing connection
+(nats/debug): Subscribed to _INBOX.audit.f10.* with sid 1 (sync)
+(nats/debug): Delivering message to subscription 1 (0 bytes)
+(nats/debug): Message: subject=_INBOX.audit.f10.1, reply=none, data=''
+(nats/warn): JetStream pull request ended: status=409, description="AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA" (truncated)
+(nats/debug): Unsubscribed from _INBOX.audit.f10.* with sid 1
+(nats/debug): Closing connection
+[32mOK[0m (10.71ms)
+[32m
+1 of 1 test passed
+[0m
+Slowest 1 test: 
+  10.71ms	jetstream.test.F10 pull terminal statuses preserve legacy results
+
+Process:         test [97522]
+Path:            /private/tmp/*/test
+Load Address:    0x104990000
+Identifier:      test
+Version:         0
+Code Type:       ARM64
+Platform:        macOS
+Parent Process:  leaks [97521]
+Target Type:     live task
+
+Date/Time:       2026-12-28 08:29:45.868 +0100
+Launch Time:     2026-12-28 08:29:45.837 +0100
+OS Version:      macOS 27.2.1 (26B131)
+Report Version:  7
+Analysis Tool:   /usr/bin/leaks
+
+Physical footprint:         3040K
+Physical footprint (peak):  3168K
+Idle exit:                  untracked
+----
+
+leaks Report Version: 4.0, multi-line stacks
+Process 97522: 186 nodes malloced for 283 KB
+Process 97522: 0 leaks for 0 total leaked bytes.
+

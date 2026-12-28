@@ -4,9 +4,11 @@ Assessment date: 2026-12-27. Primary Zig target: `163f8ab28d63da9767444f39f3b7cd
 
 Updated after the native differential fault campaign: **183 client executions**, comprising 30 paired scenarios plus one Rust-only confirmed-ACK control, three repeats each. Results: 150 contract observations met, 27 did not meet the stated contract, 6 expected memory-consumer configuration effects; zero final harness errors. Repeated failures are not independent bugs. All private workers/servers were reaped. Those baseline runs used unchanged 163f8ab. **Approved critical remediation F-01/F-02 is now implemented on the audit branch**; see [post-remediation validation](audit/remediation/README.md). This is bounded evidence, not exhaustive certification; remaining gaps are explicitly listed. See [campaign results](audit/faults/RESULTS.md). **Latest, 2026-12-28:** F-06/F-07/F-08 are implemented on the same audit branch: per-frame resource budgets, total connect/flush/request deadline scope, and credential-safe routine diagnostics. Debug and ReleaseSafe units, all 194 integration tests, 90 fault executions, selected red/green negative controls and macOS `leaks` checks pass. See [final remediation evidence and limitations](audit/final-remediation/README.md); baseline and prior-stage evidence remain historical.
 
+**F-10 update, 2026-12-28:** terminal 409 status/Description diagnostics are implemented while preserving `ConsumerSequenceMismatch`. The identical captured-log regression fails on pre-fix 57d36e9 and passes with the fix; all suites and selected 2.15.4 / five-second-sync fault cases pass. See [F-10 evidence](audit/shutdown-remediation/README.md) and [F-09 versus the supplied Jepsen report](audit/shutdown-remediation/JEPSEN_CONTEXT.md).
+
 ## Reading the evidence
 
-High severity indicates a potentially serious effect under the stated preconditions, not proof that ZeBridge has already suffered it. “Confirmed” can mean an isolated deterministic API/parser reproduction; it does not mean a successful remote exploit or a completed real-network fault test. Source-only concerns are distinguished below. Descriptions/source links below describe the pinned baseline. F-01 and F-02 are now fixed on the audit branch under user approval, with the separate post-remediation evidence linked above. F-03 through F-08 are also fixed and separately validated. F-09 remains an informational capability distinction; F-10 remains an open diagnostic limitation. Descriptions explicitly labeled baseline retain their original revision identities.
+High severity indicates a potentially serious effect under the stated preconditions, not proof that ZeBridge has already suffered it. “Confirmed” can mean an isolated deterministic API/parser reproduction; it does not mean a successful remote exploit or a completed real-network fault test. Source-only concerns are distinguished below. Descriptions/source links below describe the pinned baseline. F-01 and F-02 are now fixed on the audit branch under user approval, with the separate post-remediation evidence linked above. F-03 through F-08 are also fixed and separately validated. F-09 remains an informational capability distinction; F-10 diagnostics are now corrected while its legacy error identity remains intentionally unchanged. Descriptions explicitly labeled baseline retain their original revision identities.
 
 | ID | Priority | Status |
 |---|---|---|
@@ -21,7 +23,7 @@ High severity indicates a potentially serious effect under the stated preconditi
 | F-09 | Informational | Ordinary ACK guarantee / absent confirmed-ACK capability |
 | R-01 | Reference caveat | Executed reference parser discrepancies |
 | R-02 | Reference caveat | Confirmed deferred-delivery drain loss in Rust, 3/3 TCP runs |
-| F-10 | Low | Confirmed coarse 409 error mapping; diagnostic limitation, recovery succeeds |
+| F-10 | Low | Diagnostic fixed; status/reason preserved in warnings; legacy ConsumerSequenceMismatch retained |
 
 ## F-01 — publishMsg omits validation of Message.reply
 
@@ -137,6 +139,8 @@ High severity indicates a potentially serious effect under the stated preconditi
 - **Regression:** Both captured-log cases pass with all ten dummy strings absent. Restoring each full-URL log call independently in disposable source makes both password/token assertions fail, establishing separate working negative controls. No actual credentials were read or tested. Application callbacks still receive original peer text and must apply their own logging policy; arbitrary peer metadata and all dependency/application logs are not certified secret-free.
 ## F-09 — Ordinary consumer ACK is not server-confirmed
 
+**Jepsen clarification:** the supplied report defines its acknowledged writes as publish-acknowledged inputs, separately from consumer ACKs (page 1, footnote 1). F-09 concerns lost consumer ACK/redelivery; confirmed consumer ACKs do not repair loss of unsynced publications. NATS 2.15.4 and a five-second periodic sync interval require a separate durability assessment. See [version/configuration analysis](audit/shutdown-remediation/JEPSEN_CONTEXT.md); no Jepsen power-failure campaign was executed.
+
 - **Severity / confidence:** Informational capability gap; High source evidence.
 - **Classification:** Unsupported confirmed-ack feature / intentional ordinary-ack semantics.
 - **Zig:** [src/jetstream_message.zig:111](https://github.com/ndrean/nats.zig/blob/163f8ab28d63da9767444f39f3b7cdcd98d4a2a7/src/jetstream_message.zig#L111).
@@ -175,6 +179,8 @@ High severity indicates a potentially serious effect under the stated preconditi
 
 ## F-10 — Server shutdown is reported as ConsumerSequenceMismatch
 
+**Diagnostic remediated, legacy error preserved:** [src/jetstream.zig:807](src/jetstream.zig#L807) keeps the frame alive; [line 823](src/jetstream.zig#L823) logs the numeric status and escaped/bounded Description before release. Shutdown still returns ConsumerSequenceMismatch. The following source links/discrepancy describe 163f8ab. [Red/green and integration evidence](audit/shutdown-remediation/README.md).
+
 - **Severity / confidence:** Low diagnostic risk; high confidence in observed mapping, three real-server restart repeats in both durable and memory-consumer configurations.
 - **Classification:** Intentional coarse implementation mapping with a confirmed diagnostic limitation; not evidence of sequence corruption or failed recovery. Finite fetch interruption is permitted; explicit retry after reconnection succeeds for the durable consumer in both clients.
 - **Zig:** [src/jetstream.zig:788](https://github.com/ndrean/nats.zig/blob/163f8ab28d63da9767444f39f3b7cdcd98d4a2a7/src/jetstream.zig#L788), catch-all non-routine 409 path at [line 821](https://github.com/ndrean/nats.zig/blob/163f8ab28d63da9767444f39f3b7cdcd98d4a2a7/src/jetstream.zig#L821).
@@ -183,8 +189,8 @@ High severity indicates a potentially serious effect under the stated preconditi
 - **Discrepancy:** During an outstanding fetch, terminating the private NATS server emits 409 Server Shutdown. Zig's non-routine 409 fallback returns ConsumerSequenceMismatch, losing the reason. Rust returns the actual 409/description. In `restart_pull`, an explicit second fetch after a new connected event receives the subsequently published sequence 1 in both clients.
 - **ZeBridge impact:** libzb `transport.zig:204-218` and `client.zig:4536` currently group ConsumerSequenceMismatch with NoResponders for recreation, so a sequence-corruption conclusion is not established. The misleading result can cause unnecessary consumer recreation and diagnostics; changing its error identity must preserve those downstream recovery paths. The actual ZeBridge application was not run in this campaign.
 - **Reproduction:** `python3 audit/faults/campaign.py --scenarios restart_pull mem_restart --repeat 3`. Wait for broker num_waiting>0, SIGTERM and restart the owned server using the same store. [Zig durable evidence](audit/faults/results/restart_pull-zig-1/result.json), [Rust durable evidence](audit/faults/results/restart_pull-rust-1/result.json). The mem_storage case also returns the initial shutdown error, then broker INFO confirms consumer absence (404) after restart.
-- **Minimal proposed Zig correction:** Preserve the broker status/description in existing diagnostics before deinitializing the message, while retaining the legacy error identity for compatibility. Only change the typed mapping after reviewing downstream exhaustive catch sets. Do not globally treat 409 as timeout/success or silently recreate consumers inside every finite fetch.
-- **Regression:** Keep the real-server pending-fetch/reissue fixture and add a table-driven status classifier test for shutdown, consumer deletion, exceeded MaxWaiting, routine max-bytes and actual sequence mismatch. Each must preserve an appropriate distinct outcome.
+- **Minimal correction implemented:** Emit a warning with status and Description before deinitializing the message. Escape control/invalid bytes, limit description input to 256 bytes and mark truncation/missing values. Keep ConsumerSequenceMismatch and all existing NoResponders/Timeout/routine max-bytes paths. No public type or automatic consumer recreation is added.
+- **Regression:** Eleven queue-to-fetch cases preserve legacy results while asserting seven captured fallback diagnostics. Exact pre-fix 57d36e9 plus only the identical test exits 1 on missing diagnostics; patched code exits 0. Six real 2.15.4 restart cases configured with sync_interval 5s log 409 / Server Shutdown before the unchanged error; durable reissue succeeds and memory-consumer absence remains an expected configuration effect. Full Debug/ReleaseSafe units, all 194 integrations and focused leaks pass. This does not test OS-cache loss, storage corruption or a hard five-second recovery-point bound.
 
 ## Differences that are not established bugs
 

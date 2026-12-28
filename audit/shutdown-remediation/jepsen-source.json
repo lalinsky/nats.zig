@@ -1,0 +1,20 @@
+{
+  "source_path": "/Users/nevendrean/Downloads/jepsen-nats-2.12.1-report",
+  "sha256": "14bf08ee398b97bf6c6348aa7928c22783e3c0c9d6361b8dbc5a80bcfa059e57",
+  "size_bytes": 220257,
+  "title": "NATS 2.12.1",
+  "author": "Kyle Kingsbury",
+  "publication_date": "2025-12-08",
+  "pages": 6,
+  "relevant_pages": [
+    1,
+    3,
+    4,
+    5,
+    6
+  ],
+  "review_date": "2026-12-28",
+  "user_reported_server": "2.15.4",
+  "user_reported_sync_interval": "5s",
+  "running_deployment_configuration_verified": false
+}
