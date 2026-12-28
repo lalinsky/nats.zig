@@ -27,6 +27,10 @@ jobs:
       timeout-minutes: 5
       run: zig build test-unit
 
+    - name: Run ReleaseSafe unit tests
+      timeout-minutes: 5
+      run: zig build test-unit -Doptimize=ReleaseSafe
+
     # A deadlock in the client shows up here as a test that never returns, so
     # this step needs a bound of its own rather than relying on the job one.
     - name: Run integration tests
