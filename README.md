@@ -8,7 +8,7 @@ implementation foundation. The NATS protocol specification determines expected
 behavior where reference behavior differs.
 
 Verified coverage and remaining gaps are tracked in [TEST_COVERAGE.md](TEST_COVERAGE.md).
-The earlier ZeBridge changes and PR lineage are summarized in
+The cumulative ZeBridge changes against the original repository are summarized in
 [the fork drift review](audit/FORK_DRIFT.md).
 
 A Zig client library for NATS, built on top of Zig's standard library I/O interface (`std.Io`).

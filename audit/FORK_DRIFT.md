@@ -2,16 +2,18 @@
 
 Reviewed 2026-12-28 from the Git history, NATS_ZIG_NOTES.md and GitHub PR metadata. This describes the user's pre-audit work separately from the subsequent comparative audit corrections.
 
-## Exact lineage
+The user clarified that both PR #187 and fork PR #1 were created by mistake. Their diffs are comparison snapshots of the user's cumulative changes against the original repository. Review that cumulative delta once; the two PRs do not represent additional sets of changes to add together. Their recorded open/closed/merge metadata is incidental to this drift assessment.
+
+## Comparison baseline and snapshots
 
 - Upstream: `lalinsky/nats.zig`, main `b8ffdd9285a30b0251123122a4fa9e3a12a74fb9`. The GitHub API still reports that revision as main at review time.
 - [Upstream PR #187, Zebridge](https://github.com/lalinsky/nats.zig/pull/187): author ndrean; closed **without merging**, 2026-11-11. Head `4fa1fb0985d6b593ec441715e2e3f2b157e87ce7`; 28 files, +3186/-164. It stops before the benchmark cleanup.
 - [Fork PR #1, Zebridge](https://github.com/ndrean/nats.zig/pull/1): merged in the user's fork on 2026-11-11 as `135c0da6d69c5e8dfe041217718d455319d2fdae`. Base b8ffdd9, head `ce084ac1cd2da17e6c38cd358f03f0bd53362299`; **45 commits, 32 files, +3204/-180**, including a 1370-line change ledger. These are diff totals, not a count of behavior changes.
 - ZeBridge's active client revision `163f8ab28d63da9767444f39f3b7cdcd98d4a2a7` adds `ConsumerConfig.mem_storage` after that PR: four source lines plus eight ledger lines. This is the deployment baseline used for the audit.
 
-PR metadata is preserved under reference-closure/fork-pr-1.json and upstream-pr-187.json. Local merge parents match the recorded base/head. Do not describe the fork PR as merged upstream.
+PR metadata is preserved under reference-closure/fork-pr-1.json and upstream-pr-187.json. Local merge parents match the recorded base/head. The complete pre-audit comparison is original b8ffdd9 to active 163f8ab: 32 files, +3216/-180, including the ledger and the later mem_storage addition. The audit changes follow that baseline separately.
 
-## What the user's series changed
+## Pre-audit changes against the original repository
 
 | Area | Main drift from upstream b8ffdd9 |
 |---|---|
