@@ -6,6 +6,8 @@ Updated after the native differential fault campaign: **183 client executions**,
 
 **F-10 update, 2026-12-28:** terminal 409 status/Description diagnostics are implemented while preserving `ConsumerSequenceMismatch`. The identical captured-log regression fails on pre-fix 57d36e9 and passes with the fix; all suites and selected 2.15.4 / five-second-sync fault cases pass. See [F-10 evidence](audit/shutdown-remediation/README.md) and [F-09 versus the supplied Jepsen report](audit/shutdown-remediation/JEPSEN_CONTEXT.md).
 
+**ZeBridge application update, 2026-12-28:** source review confirms the existing six-second PostgreSQL confirmation gate and generation-object repair (4bcf605), paired with five-second NATS sync. The user reports real kernel-crash recovery, including a zero-hold negative control and 14/14 passes after repair. Preserve that application design alongside the client fixes; their combined integration remains pending. See [source evidence, reported results and integration acceptance](audit/zebridge-integration/README.md).
+
 ## Fault campaign completed
 
 The final campaign ran **183 client executions** with Zig 0.17.1 native Debug and pinned Rust default features, using NATS 2.15.4 and separate private stores. Thirty scenarios were paired; confirmed-ACK response loss was Rust-only because Zig has no such API. Each applicable worker was run three times. All 183 completed with exit 0 and no final harness errors, but the behavioral oracles record **150 contract met / 27 contract not met / 6 expected configuration effects**. An executable exiting successfully is not counted as client correctness.
