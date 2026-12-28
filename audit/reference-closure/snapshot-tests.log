@@ -1,0 +1,42 @@
+{
+  "base_revision": "534a607e2ef10989051092540270b9585b9cf99d",
+  "ack_runtime_unchanged": true,
+  "baseline_contracts_passed": 4,
+  "fixed_contracts_passed": 4,
+  "fixture_sha256": "aa9f2223d925f4aefd173934785fd05edd5359dc670ccb5a4f6c7a9508372e5d",
+  "runtime_prefix_sha256": "df316394411e259721ebd1d349519d91f7d0dd63c68e3aad6797b02aba0ff53d",
+  "records": [
+    {
+      "mode": "baseline",
+      "exit_code": 0,
+      "expected_failure": false,
+      "worker_reaped": true
+    },
+    {
+      "mode": "fixed",
+      "exit_code": 0,
+      "expected_failure": false,
+      "worker_reaped": true,
+      "leaks_exit_code": 0,
+      "leaks_reported": 0
+    },
+    {
+      "mode": "rollback-disabled",
+      "exit_code": 1,
+      "expected_failure": true,
+      "worker_reaped": true
+    },
+    {
+      "mode": "duplicate-guard-disabled",
+      "exit_code": 1,
+      "expected_failure": true,
+      "worker_reaped": true
+    },
+    {
+      "mode": "progress-made-final",
+      "exit_code": 1,
+      "expected_failure": true,
+      "worker_reaped": true
+    }
+  ]
+}

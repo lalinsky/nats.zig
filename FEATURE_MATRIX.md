@@ -8,6 +8,8 @@ Updated after the native differential fault campaign: **183 client executions**,
 
 **ZeBridge application update, 2026-12-28:** source review confirms the existing six-second PostgreSQL confirmation gate and generation-object repair (4bcf605), paired with five-second NATS sync. The user reports real kernel-crash recovery, including a zero-hold negative control and 14/14 passes after repair. Preserve that application design alongside the client fixes; their combined integration remains pending. See [source evidence, reported results and integration acceptance](audit/zebridge-integration/README.md).
 
+**F-09 / reference completion, 2026-12-28:** F-09 is closed as a documented/tested ordinary-ACK contract; confirmed ACK remains an intentional capability gap. R-01/R-02 audit triage is complete with fresh paired reproductions and upstream-ready packets; the pinned Rust discrepancies remain external and are not claimed fixed. See [completion evidence](audit/reference-closure/README.md). The README now states the all-Rust-test parity objective, and [the fork drift review](audit/FORK_DRIFT.md) distinguishes the earlier PR series from this audit.
+
 ## Revisions and environment
 
 | Item | Exact identity / evidence |
@@ -107,3 +109,9 @@ The final stage passes 169 Debug/ReleaseSafe units, all 194 integrations, seven 
 ## Compatible pull-status diagnostics
 
 F-10 now retains the existing fetch error identity while exposing the actual terminal 409 status and bounded/escaped Description in warning logs. Consumer-deleted/503, 404/408 and routine max-bytes handling remain unchanged. No server-confirmed ACK capability was added. The new stage passes 170 Debug/ReleaseSafe units (2 skipped), all 194 integration tests, the failing/passing captured-log regression and 15 selected faults on private 2.15.4 servers with five-second sync. These are client/recovery observations, not the attached report's replicated power-failure workload. See [F-10 validation](audit/shutdown-remediation/README.md).
+
+## Completed ACK/reference classification
+
+Ordinary consumer ACK remains local admission, with no confirmed-ACK API added. The public README and API comments now document the shared ACK/NAK/TERM guard, rollback, repeatable progress and no-reply behavior. Four new contracts cover those semantics; all 27 selected Zig fault executions meet their oracles. The pinned Rust reference retains 12 expected failures across its parser and drain cases. See [closure evidence](audit/reference-closure/README.md). This closes the required client action without claiming full Rust-test parity or external fixes.
+
+The user's pre-audit delta is separately summarized in [FORK_DRIFT.md](audit/FORK_DRIFT.md): upstream PR #187 was closed unmerged; fork PR #1 merged the 45-commit series; 163f8ab adds mem_storage afterward. The current README states the broader all-Rust-test objective while the matrix retains unsupported/unexecuted areas explicitly.

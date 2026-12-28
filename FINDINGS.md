@@ -8,9 +8,11 @@ Updated after the native differential fault campaign: **183 client executions**,
 
 **ZeBridge application update, 2026-12-28:** source review confirms the existing six-second PostgreSQL confirmation gate and generation-object repair (4bcf605), paired with five-second NATS sync. The user reports real kernel-crash recovery, including a zero-hold negative control and 14/14 passes after repair. Preserve that application design alongside the client fixes; their combined integration remains pending. See [source evidence, reported results and integration acceptance](audit/zebridge-integration/README.md).
 
+**F-09 / reference completion, 2026-12-28:** F-09 is closed as a documented/tested ordinary-ACK contract; confirmed ACK remains an intentional capability gap. R-01/R-02 audit triage is complete with fresh paired reproductions and upstream-ready packets; the pinned Rust discrepancies remain external and are not claimed fixed. See [completion evidence](audit/reference-closure/README.md). The README now states the all-Rust-test parity objective, and [the fork drift review](audit/FORK_DRIFT.md) distinguishes the earlier PR series from this audit.
+
 ## Reading the evidence
 
-High severity indicates a potentially serious effect under the stated preconditions, not proof that ZeBridge has already suffered it. “Confirmed” can mean an isolated deterministic API/parser reproduction; it does not mean a successful remote exploit or a completed real-network fault test. Source-only concerns are distinguished below. Descriptions/source links below describe the pinned baseline. F-01 and F-02 are now fixed on the audit branch under user approval, with the separate post-remediation evidence linked above. F-03 through F-08 are also fixed and separately validated. F-09 remains an informational capability distinction; F-10 diagnostics are now corrected while its legacy error identity remains intentionally unchanged. Descriptions explicitly labeled baseline retain their original revision identities.
+High severity indicates a potentially serious effect under the stated preconditions, not proof that ZeBridge has already suffered it. “Confirmed” can mean an isolated deterministic API/parser reproduction; it does not mean a successful remote exploit or a completed real-network fault test. Source-only concerns are distinguished below. Descriptions/source links below describe the pinned baseline. F-01 and F-02 are now fixed on the audit branch under user approval, with the separate post-remediation evidence linked above. F-03 through F-08 are also fixed and separately validated. F-09 is closed as a documented/tested informational contract and intentional capability distinction; F-10 diagnostics are now corrected while its legacy error identity remains intentionally unchanged. Descriptions explicitly labeled baseline retain their original revision identities.
 
 | ID | Priority | Status |
 |---|---|---|
@@ -22,9 +24,9 @@ High severity indicates a potentially serious effect under the stated preconditi
 | F-06 | High conditional | Fixed per-frame bounds on audit branch; allocation and wire regressions pass; aggregate RSS remains unbounded by this change |
 | F-07 | Medium | Fixed connect/flush/request deadline scope; deterministic stalled-stage regressions pass |
 | F-08 | Medium | Fixed routine endpoint/peer logging; dummy-credential capture passes for success, discovery and repeated auth errors |
-| F-09 | Informational | Ordinary ACK guarantee / absent confirmed-ACK capability |
-| R-01 | Reference caveat | Executed reference parser discrepancies |
-| R-02 | Reference caveat | Confirmed deferred-delivery drain loss in Rust, 3/3 TCP runs |
+| F-09 | Informational | Closed: documented/tested ordinary-ACK contract; confirmed ACK intentionally unsupported |
+| R-01 | Reference caveat | Triage complete; parser discrepancies reproduced at pinned Rust; external fixes not claimed |
+| R-02 | Reference caveat | Triage complete; delayed drain still fails pinned Rust 3/3; patched Zig passes 3/3 |
 | F-10 | Low | Diagnostic fixed; status/reason preserved in warnings; legacy ConsumerSequenceMismatch retained |
 
 ## F-01 — publishMsg omits validation of Message.reply
@@ -141,6 +143,8 @@ High severity indicates a potentially serious effect under the stated preconditi
 - **Regression:** Both captured-log cases pass with all ten dummy strings absent. Restoring each full-URL log call independently in disposable source makes both password/token assertions fail, establishing separate working negative controls. No actual credentials were read or tested. Application callbacks still receive original peer text and must apply their own logging policy; arbitrary peer metadata and all dependency/application logs are not certified secret-free.
 ## F-09 — Ordinary consumer ACK is not server-confirmed
 
+**Closed as a retained contract:** ack/isAcked API documentation and README now define local admission, final-operation reservation and rollback, repeatable progress and absent-reply behavior. Four new tests pass on the pre-existing implementation as well as current source; three deliberate broken-contract variants fail. Runtime ACK behavior and the public API are unchanged. [Evidence](audit/reference-closure/README.md).
+
 **Jepsen clarification:** the supplied report defines its acknowledged writes as publish-acknowledged inputs, separately from consumer ACKs (page 1, footnote 1). F-09 concerns lost consumer ACK/redelivery; confirmed consumer ACKs do not repair loss of unsynced publications. ZeBridge already couples five-second periodic sync with a six-second WAL-confirmation hold and missing-object repair, preserving an upstream replay window. Those application safeguards are now source-reviewed; their reported kernel-crash results and pending integration with this client branch are recorded separately. See [version/configuration analysis](audit/shutdown-remediation/JEPSEN_CONTEXT.md); no Jepsen power-failure campaign was executed.
 
 - **Severity / confidence:** Informational capability gap; High source evidence.
@@ -151,9 +155,11 @@ High severity indicates a potentially serious effect under the stated preconditi
 - **Discrepancy:** Zig marks final acked before enqueue, rolls back only on immediate publish error, and has no separate double-ack API. Rust ordinary ack also only publishes; its double_ack requests server confirmation. Repeated local ack rejection is a chosen API policy, not proof of durable server state.
 - **ZeBridge impact:** MutationListener commits receipts/outcomes before ACK (e.g. mutation_listener.zig:2490), so durable dedup is central. Redelivery after lost ACK is expected; exactly-once database effects or receipt correctness were not established by this client audit.
 - **Reproduction:** Executed `ack_loss`: the proxy drops exactly one ACK, both ack calls return, and stream sequence 1 is redelivered with delivery count 2; after the second ACK broker num_ack_pending is zero. In `ack_control`, no redelivery is observed in the 800 ms fetch window. Rust-only `ack_confirmation_loss` drops the confirmation after receipt: double_ack times out even though broker num_ack_pending is zero. Three repeats each; [ordinary ACK evidence](audit/faults/results/ack_loss-zig-1/result.json), [confirmation evidence](audit/faults/results/ack_confirmation_loss-rust-1/result.json).
-- **Minimal proposed Zig correction:** No required change to ordinary ack. Clarify isAcked semantics. Add a separate timeout-bounded ackSync/double-ack method only if a concrete ZeBridge use needs confirmation; do not silently make existing ack block.
+- **Completed Zig action:** Documented ordinary ack and isAcked precisely and added local admission/failure/retry/progress/no-reply contracts. No behavior change or new ACK API is required for the inspected ZeBridge use. A confirmed-ACK API remains a future additive capability if a concrete requirement arises; ordinary ack remains nonblocking with respect to server confirmation.
 - **Regression:** Executed ACK-loss fixtures preserve the redelivery/ambiguous-confirmation observations. `publish_ack_loss` also drops a publish acknowledgement: retrying the same message ID yields seq=1/duplicate=true and one stored message, in both clients. The user has now supplied application kernel-crash validation for the hold/replay and object-repair design; those are not executions of the audited client branch. Combined integration remains pending. Do not equate any client result with exactly-once business effects.
 ## R-01 — Reference parser is not a protocol oracle
+
+**Audit triage complete; external findings retained:** the pinned reference fails three explicit parser contracts and passes two controls. The new paired TCP runs retain the same three parser discrepancies while current Zig meets their oracles. [Upstream-ready packet](audit/reference-closure/R-01-parser.md); no public issue or Rust implementation patch was submitted. Latest upstream Rust was not retested.
 
 - **Severity / confidence:** Low reference interoperability; medium shared malformed-input robustness; High; executed observations.
 - **Classification:** Potential reference defects; Zig is correct for lowercase operation.
@@ -162,11 +168,13 @@ High severity indicates a potentially serious effect under the stated preconditi
 - **Requirement:** [Wire protocol](https://docs.nats.io/reference/protocols/client) specifies case-insensitive operation names; official grammar also permits tab delimiters and requires CRLF framing.
 - **Discrepancy:** Pinned Rust rejects lowercase ping and tab-delimited MSG; it accepts an invalid payload trailer. Zig accepts lowercase ping, shares the tab/trailer gaps, and additionally dispatches without a complete trailer.
 - **ZeBridge impact:** Do not change Zig to reject lowercase commands to match Rust. Server-generated operations are normally uppercase, so ordinary production incompatibility was not demonstrated. Zig-specific corrections F-03/F-05 are now implemented and validated; the unchanged reference observations remain historical evidence.
-- **Reproduction:** Run run_rust_parser_observations.py; exact five results in rust-parser-observations.log. Zig lowercase preservation test passes.
-- **Minimal proposed Zig correction:** Retain Zig case-insensitive dispatch; fix F-03 and F-05 against grammar. No Rust code or upstream issue was submitted.
+- **Reproduction:** New assertion-based rust_parser_contracts.rs.inc plus reference_tests.py records expected Rust exit 101: three failures (case, tabs, trailer) and two controls (incomplete trailer, surplus fields). The original observation logs remain unchanged. Paired TCP repeats corroborate all three discrepancies. The official archived protocol blob was independently retrieved and its SHA-256 matches audit/protocol-source.sha256.
+- **Completed client action:** Retain Zig case-insensitive dispatch and the implemented F-03/F-05 framing/delimiter corrections. The parser packet contains explicit failing reference assertions and correction directions. No Rust implementation change or public issue was submitted.
 - **Regression:** Passing lowercase Zig regression plus tab/trailer desired-behavior tests. Any upstream report should attach the pinned observations and grammar rather than claim a production exploit.
 
 ## R-02 — Rust drain does not explicitly correlate completion with PONG
+
+**Audit triage complete; external finding retained:** new paired repeats deliver one deferred message with patched Zig and zero with the unchanged pinned Rust reference, three times each. [Upstream-ready packet](audit/reference-closure/R-02-drain.md). This closes the local reproduction/reporting action, not the external reference defect.
 
 - **Severity / confidence:** Medium reliability risk under deferred inbound delivery; high confidence, source plus 3/3 paired TCP observations.
 - **Classification:** Confirmed reference drain behavior violating the deferred-delivery fixture contract; no claim that Zig is vindicated by it.
@@ -176,8 +184,8 @@ High severity indicates a potentially serious effect under the stated preconditi
 - **Discrepancy:** The handler drains currently readable operations, then removes all drain_pings subscriptions on the next poll. The code comment assumes this proves drain complete; there is no explicit linkage to receipt of the matching PONG. The deferred-delivery TCP fixture confirms early detachment when drain is followed by local flush before the delayed delivery arrives.
 - **ZeBridge impact:** Rust is only the audit reference; this does not affect the deployed Zig runtime directly. It changes the correction strategy: build a protocol-ordered barrier rather than translating this Rust state machine.
 - **Reproduction:** Executed `drain`: after SUB, start drain plus flush, defer authorized MSG 150 ms after UNSUB and only then return PONG. Rust ends its subscriber before the deferred delivery and delivers zero, 3/3 repeats. [First repeat evidence](audit/faults/results/drain-rust-1/result.json) includes the scheduled delivery and connection closing before its arrival. Zig also drops it, F-02.
-- **Minimal proposed Zig correction:** Use the F-02 explicit correlated barrier, not Rust's next-read-pass assumption. No Rust modification/upstream report has been made.
-- **Regression:** Executed paired delayed-arrival/PONG fixture remains red for both. Future fixes must deliver the authorized message and preserve cancellation/reconnect ordering; further multi-message and callback-drain tests remain necessary.
+- **Completed client action:** Retain the implemented F-02 correlated barrier and its passing regressions. The drain packet records the pinned reference failure and a proposed barrier-based correction direction; no Rust implementation change or public issue was submitted.
+- **Regression:** The original baseline is red for both clients. Current paired delayed-arrival/PONG runs are green for patched Zig and remain red for the pinned Rust reference, 3/3 each. Zig cancellation/reconnect/callback barrier regressions remain in the full suites. The external repair and broader schedule coverage remain separate from this completed triage.
 
 ## F-10 — Server shutdown is reported as ConsumerSequenceMismatch
 

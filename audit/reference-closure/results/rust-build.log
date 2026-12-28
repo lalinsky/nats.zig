@@ -1,0 +1,11 @@
+   Compiling async-nats v0.53.0 (/private/tmp/nats-rs-audit/async-nats)
+warning: use of deprecated associated function `tokio_rustls::rustls::ClientConfig::builder`: use `builder_with_provider()` instead
+   --> async-nats/src/tls.rs:144:41
+    |
+144 |             let builder = ClientConfig::builder().with_root_certificates(root_store);
+    |                                         ^^^^^^^
+    |
+    = note: `#[warn(deprecated)]` on by default
+
+warning: `async-nats` (lib) generated 1 warning
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 2.94s

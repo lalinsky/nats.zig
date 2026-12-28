@@ -1,0 +1,7 @@
+{
+  "sha": "b8ffdd9285a30b0251123122a4fa9e3a12a74fb9",
+  "commit": {
+    "message": "Run the test suite against nats-server 2.15 (#186)\n\nThe suite ran on 2.10, which predates features the client already\nsupports, such as per-message TTLs and subject delete markers, so no\ntest could exercise them. Every existing test passes unchanged on 2.15.\n\nAdd the end-to-end test for #163 that this makes possible: a key whose\nTTL expires must read as purged, not as a live value."
+  },
+  "html_url": "https://github.com/lalinsky/nats.zig/commit/b8ffdd9285a30b0251123122a4fa9e3a12a74fb9"
+}

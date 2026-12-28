@@ -1,0 +1,4 @@
+{
+  "old": "if (was_acked != null) {",
+  "replacement": "if (was_acked != null and false) {"
+}

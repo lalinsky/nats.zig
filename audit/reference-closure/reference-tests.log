@@ -1,0 +1,12 @@
+{
+  "revision": "cb32876970b63e55710cc3871e37e48df8eb1f06",
+  "rust": "1.89.0",
+  "expected_contract_exit_code": 101,
+  "actual_contract_exit_code": 101,
+  "passing_controls": 2,
+  "failing_contracts": 3,
+  "fixture_sha256": "504b3fbd922ef56ee3a6b85375c981737860afd9c4c935d43056a243969b5298",
+  "reference_source_sha256": "1780bc6975a675e85d69744d92fe52ec7c3c0de9eb8b6a0b33c65f2223efeaac",
+  "source_restored": true,
+  "scope": "pinned reference only; not a claim about latest upstream"
+}

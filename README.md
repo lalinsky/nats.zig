@@ -1,5 +1,16 @@
 # NATS.zig
 
+**Objective of this fork:** match the coverage and observable guarantees of
+**all tests in the official Rust [nats-io/nats.rs](https://github.com/nats-io/nats.rs)
+(`async-nats`) test suite**, using equivalent tests adapted to Zig and the Python
+fault harness. Zig, the pinned compiler and the existing public API remain the
+implementation foundation. The NATS protocol specification determines expected
+behavior where reference behavior differs.
+
+Verified coverage and remaining gaps are tracked in [TEST_COVERAGE.md](TEST_COVERAGE.md).
+The earlier ZeBridge changes and PR lineage are summarized in
+[the fork drift review](audit/FORK_DRIFT.md).
+
 A Zig client library for NATS, built on top of Zig's standard library I/O interface (`std.Io`).
 It supports most of the functionality found in the official client libraries, and works with any
 `std.Io` implementation (see [Selecting the I/O Backend](#selecting-the-io-backend)).
@@ -237,6 +248,23 @@ for (batch.messages) |js_msg| {
     try js_msg.ack();
 }
 ```
+
+`ack()` succeeds when the acknowledgement is admitted to the local publish
+queue. It does not wait for a server confirmation or a disk sync. If the ACK
+is lost, JetStream can redeliver the message; commit application effects and
+handle replay before acknowledging.
+
+`isAcked()` reads the local final-operation guard shared by ACK, NAK and TERM.
+It can be true during admission, and immediate publish failure clears it so
+the operation can be retried. Repeating a final operation after local admission
+returns `AlreadyAcked`; `inProgress()` is repeatable and does not reserve that
+guard. With no reply subject, acknowledgement methods retain their existing
+no-op behavior. There is currently no server-confirmed/double-ACK API.
+
+Consumer ACKs, JetStream publish acknowledgements and server disk syncing are
+separate guarantees. For example, ZeBridge's WAL confirmation hold and recovery
+handling remain application safeguards; adding consumer ACK confirmation would
+not replace them.
 
 ### Authentication
 
