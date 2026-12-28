@@ -12,6 +12,8 @@ Updated after the native differential fault campaign: **183 client executions**,
 
 ## Approval boundary and target
 
+**I/O integration decision:** retain ZeBridge's existing stdlib threaded backend (`init.io`) for the first integration. A zio migration is deferred and its benefit is unmeasured. Record connection/task counts, threads, RSS, CPU, throughput and tail latency before considering a runtime comparison. Any candidate must retain the compiler pin and pass the same correctness/recovery oracles, including cancellation, timeouts, TLS, reconnect and drain. No backend migration or dependency addition is part of these client fixes. [Source evidence and acceptance](audit/zebridge-integration/README.md#io-backend-baseline).
+
 All remediation must target **ZeBridge's active 163f8ab branch/revision**, not assume the reporting workspace HEAD is deployed. Keep ConsumerConfig.mem_storage and its existing users. Do not change Zig 0.17.1, dependency pins, public method signatures, ownership conventions or fetch defaults simply for Rust parity.
 
 The user approved critical findings and subsequently F-03 through F-08. F-01 through F-08 and the subsequently approved F-10 diagnostic correction are implemented and tested on the audit branch. F-09 documentation/contracts are now complete; broader verification work remains as described below; no deployment or ZeBridge submodule update has been performed. The original baseline evidence remains intact.

@@ -20,6 +20,8 @@ Replay: `python3 audit/faults/campaign.py --repeat 3`, then `python3 audit/fault
 
 ## Executed evidence
 
+**Backend scope:** the recorded Zig units, integrations and fault workers use the stdlib threaded backend. In pinned Zig 0.17.1, `std.testing.io` is backed by `std.Io.Threaded`; process `init.io` uses the stdlib startup's threaded instance. No zio run or threaded-versus-zio performance comparison is included. This matches ZeBridge's current backend choice but does not replace combined application integration. See [source identities and the integration baseline](audit/zebridge-integration/README.md#io-backend-baseline).
+
 | Experiment | Exact target / configuration | Result | Evidence |
 |---|---|---|---|
 | Zig baseline | Archive of 163f8ab; Zig 0.17.1, native Debug, TLS enabled | 145 passed, 2 skipped | audit/unit-163f8ab.log |

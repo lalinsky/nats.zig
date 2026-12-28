@@ -395,16 +395,25 @@ fail with `error.TlsNotConfigured`.
 
 ## Selecting the I/O Backend
 
-The examples above use `init.io`, the threaded I/O implementation from the stdlib. This is suitable for development
-or applications with a small number of connections.
+The examples above use `init.io`, the threaded I/O implementation from the stdlib.
+It is a supported option for applications with a small number of connections.
+ZeBridge currently uses this backend, and the audit's Zig tests and fault workers
+also use the stdlib threaded implementation.
 
-For production use, it's recommended to use [zio](https://github.com/lalinsky/zio), which provides a coroutine-based
-async I/O runtime. Each connection runs several internal tasks (socket reader, flusher, async subscription handlers),
-and with zio these are lightweight coroutines multiplexed over a few OS threads instead of dedicated threads.
-In the future, you can also use `std.Io.Evented`, but that implementation is not finished yet, it's missing any
-networking functionality, so use zio for now.
+[zio](https://github.com/lalinsky/zio/blob/main/README.md) provides an alternative
+implementation of `std.Io` using coroutine-based async I/O. Each connection runs
+several internal tasks (socket reader, flusher and async subscription handlers).
+Coroutine scheduling can reduce the OS-thread resources needed for many waiting
+tasks. Its value for ZeBridge has not been measured.
 
-Add it as a dependency:
+A ZeBridge backend change is deferred to integration. First measure its current
+connection/task counts, thread count, memory, CPU, throughput and tail latency.
+If those results justify evaluating zio, use a revision compatible with the pinned
+Zig compiler and repeat cancellation, timeout, TLS, reconnect and drain tests.
+Keep the current backend as the integration baseline; this audit adds no runtime
+dependency. See [the integration plan](audit/zebridge-integration/README.md#io-backend-baseline).
+
+For an application choosing zio, add it as a dependency:
 
 ```sh
 zig fetch --save "git+https://github.com/lalinsky/zio"

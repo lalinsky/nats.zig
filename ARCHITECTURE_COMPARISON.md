@@ -18,6 +18,8 @@ Zig manager owns each socket iteration and concurrently running reader/flusher (
 
 ## Mechanism comparison
 
+**I/O backend clarification, 2026-12-28:** ZeBridge uses the stdlib threaded backend through `init.io`; the audit workers use `std.testing.io`, also backed by `std.Io.Threaded` in pinned Zig 0.17.1. The libzb consumer transport separately owns threaded instances. These results establish no zio backend equivalence or performance gain. Backend migration is deferred to integration, starting with the existing threaded implementation. Connection/task counts, OS threads, memory and tail latency determine whether a comparison is useful; adopting another scheduler also requires cancellation, timeout, TLS, reconnect and drain validation. See [backend source evidence and integration scope](audit/zebridge-integration/README.md#io-backend-baseline).
+
 | Concern | Zig mechanism and location | Rust mechanism and location | Consequence / review status |
 |---|---|---|---|
 | Threading | std.Io.concurrent manager/reader/flusher; callback task per subscription, connection.zig:1720; subscription.zig:141 | Tokio ConnectionHandler polling socket, timers and commands, lib.rs:565/610; Subscriber stream | Zig has genuine shared-memory lock/cancellation ordering to verify; Rust's task serialization is not an available implicit guarantee. |

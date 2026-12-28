@@ -25,6 +25,8 @@ PR metadata is preserved under reference-closure/fork-pr-1.json and upstream-pr-
 
 The ledger [NATS_ZIG_NOTES.md](../NATS_ZIG_NOTES.md) explains the original symptoms and evidence. Its entry numbers differ from patch numbers; the missing patch 03 and ledger commit mean the 45-commit total is not “45 independent bugs.” Historical test claims there were not all rerun as part of this PR review.
 
+The user also confirms that ZeBridge itself uses stdlib threaded I/O through `init.io`, beyond the benchmark change listed above. Its libzb consumer transport owns threaded instances too. A switch to zio is deferred to the application integration phase; its compatibility and workload benefit have not been established by this audit. Preserve the threaded backend as that phase's baseline. [Backend evidence and integration criteria](zebridge-integration/README.md#io-backend-baseline).
+
 ## What the audit adds afterward
 
 The audit branch starts at 163f8ab and adds reply validation, protocol-correct framing/tokenization, correlated drain barriers, inbound resource limits, broader operation timeout scopes, credential-safe connection diagnostics and compatible pull-status diagnostics. F-09 completion documents/tests the existing ordinary-ACK contract without adding a confirmed-ACK API. R-01/R-02 record shortcomings of the pinned Rust reference instead of copying them.

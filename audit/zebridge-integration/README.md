@@ -63,6 +63,18 @@ The repository also contains gate unit cases for age/zero-hold/coalescing and de
 
 ## Acceptance for the later integration
 
+### I/O backend baseline
+
+The user confirms that ZeBridge uses `init.io`, the stdlib threaded backend, rather than zio. A separate narrow source review at ZeBridge `6f6f666104b6850703dbee80561825683f02ed38` confirms `src/bridge.zig:840` takes `init.io`; `src/generation_producer.zig` passes its stored I/O interface to NATS connections. The libzb real-consumer transport also owns `std.Io.Threaded` through its platform helper. On Android that helper substitutes DNS lookup and manages process signal-handler lifetime; these consumer-specific paths are not certified by the macOS client tests. This review does not replace the earlier durability review's pinned revision. Exact file hashes and scope are in [io-backend-review.json](io-backend-review.json).
+
+The audited fault worker uses `std.testing.io`; the pinned Zig 0.17.1 `std/testing.zig:23` declares that instance as `Io.Threaded`. The normal process startup likewise constructs `std.Io.Threaded` for `init.io`. Existing audit passes therefore concern the threaded backend. No zio integration or performance comparison was executed.
+
+[zio's README](https://github.com/lalinsky/zio/blob/main/README.md) describes an alternative `std.Io` implementation that schedules coroutines across OS threads. Keep ZeBridge's existing threaded backend for the first combined integration. The README's small-connection guidance is not an observed resource limit or evidence that ZeBridge needs migration; count waiting tasks and consumer instances as well as sockets.
+
+Measure thread count, RSS, CPU/context switches, throughput and p95/p99 latency under representative connection/subscription counts, bursts, backpressure and recovery. Include WAL retention/replay and shutdown time. If this exposes a runtime bottleneck, assess a compiler-compatible pinned zio revision separately against the same workload and cancellation, deadline, TLS, reconnect and drain oracles. Runtime construction, blocking work and consumer platform helpers need review in that phase. No migration, dependency change or promised performance gain is part of this audit.
+
+### Durability and recovery acceptance
+
 Run on an explicitly owned ZeBridge test stack, with the exact application/client/server revisions and effective settings recorded:
 
 1. Retain the five-second sync, six-second hold and 4bcf605 repair. Check the effective settings on every relevant NATS server and the bridge instance.

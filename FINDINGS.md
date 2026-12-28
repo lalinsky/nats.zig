@@ -12,6 +12,8 @@ Updated after the native differential fault campaign: **183 client executions**,
 
 ## Reading the evidence
 
+**Backend scope, 2026-12-28:** ZeBridge uses stdlib threaded I/O, as do the audited Zig tests/fault workers. No measured thread/memory/latency result here establishes a need to migrate to zio. Keep the current backend for integration and assess alternatives only against that workload; [backend scope and acceptance](audit/zebridge-integration/README.md#io-backend-baseline). Backend selection adds no new confirmed defect or remediation requirement in this audit.
+
 High severity indicates a potentially serious effect under the stated preconditions, not proof that ZeBridge has already suffered it. “Confirmed” can mean an isolated deterministic API/parser reproduction; it does not mean a successful remote exploit or a completed real-network fault test. Source-only concerns are distinguished below. Descriptions/source links below describe the pinned baseline. F-01 and F-02 are now fixed on the audit branch under user approval, with the separate post-remediation evidence linked above. F-03 through F-08 are also fixed and separately validated. F-09 is closed as a documented/tested informational contract and intentional capability distinction; F-10 diagnostics are now corrected while its legacy error identity remains intentionally unchanged. Descriptions explicitly labeled baseline retain their original revision identities.
 
 | ID | Priority | Status |

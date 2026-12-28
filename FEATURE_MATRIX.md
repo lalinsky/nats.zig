@@ -28,6 +28,8 @@ Updated after the native differential fault campaign: **183 client executions**,
 
 ## Feature families
 
+**Backend in use:** ZeBridge uses stdlib threaded I/O (`init.io`), and the audited Zig tests/fault workers use that backend through `std.testing.io`. zio is an optional alternative, with compatibility, integration behavior and benefit untested here. Preserve the current backend for the first integration; see [the deferred backend assessment](audit/zebridge-integration/README.md#io-backend-baseline).
+
 “Present” means source/API support, not end-to-end equivalence. “Observed” means a source call site; absence is reported as “not observed”, not proof of non-use. Full public declarations and tests are indexed in `audit/zig-inventory.tsv` and `audit/rust-inventory.tsv`.
 
 | Zig surface / location | async-nats equivalent | Zig support and limits | ZeBridge usage evidence |
