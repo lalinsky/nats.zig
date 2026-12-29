@@ -479,12 +479,6 @@ pub const Connection = struct {
     /// twice (expired/revoked/violation). Readable after close so callers can turn
     /// "ConnectionClosed" into an actionable auth verdict.
     final_auth_error: ?anyerror = null,
-    /// Count of `-ERR 'Permissions Violation …'` received on this connection, like nats.go's
-    /// `LastError`, but a count: a caller reads it before a request and again after a failure,
-    /// so a refusal of an earlier request is never taken for this one's. A refused request is
-    /// otherwise only a timeout, the same as a server that does not answer.
-    /// 32 bits, as `reconnect_epoch`: armv7 has no 64-bit atomics, and a caller only compares.
-    permission_refusals: std.atomic.Value(u32) = .init(0),
     status_cond: xsync.Condition = .init,
     /// Latched when the first NATS handshake and restoration complete, so
     /// connect() cannot miss a short-lived `.connected` state if the socket
@@ -886,11 +880,6 @@ pub const Connection = struct {
     /// The auth error that terminally closed this connection, if any.
     pub fn lastAuthError(self: *Self) ?anyerror {
         return self.final_auth_error;
-    }
-
-    /// How many permission violations the server has reported on this connection (see the field).
-    pub fn permissionRefusals(self: *Self) u32 {
-        return self.permission_refusals.load(.acquire);
     }
 
     pub fn close(self: *Self) void {
@@ -1447,7 +1436,7 @@ pub const Connection = struct {
         try self.response_manager.ensureInitialized(self);
 
         // Create request handle
-        const handle = try self.response_manager.createRequest();
+        const handle = try self.response_manager.createRequest(msg.subject);
         defer self.response_manager.cleanupRequest(handle);
 
         // Get reply subject for the request (like C library)
@@ -2661,10 +2650,23 @@ pub const Connection = struct {
         return ProtocolError.UnknownServerError; // Unrecognized error
     }
 
+    /// The subject in `Permissions Violation for Publish to "<subject>"`, or null (a refused
+    /// subscription, or another wording).
+    fn refusedPublishSubject(err_msg: []const u8) ?[]const u8 {
+        const marker = "publish to \"";
+        const at = std.ascii.findIgnoreCase(err_msg, marker) orelse return null;
+        const rest = err_msg[at + marker.len ..];
+        const end = std.mem.indexOfScalar(u8, rest, '"') orelse return null;
+        return if (end == 0) null else rest[0..end];
+    }
+
     pub fn processErr(self: *Self, err_msg: []const u8) !void {
         // Call the callback outside of mutex, if provided
         var callback: @TypeOf(self.options.callbacks.error_cb) = null;
         defer if (callback) |cb| cb(self, err_msg);
+        // Fail the requests the server refused, after the connection mutex is released.
+        var refused_subject: ?[]const u8 = null;
+        defer if (refused_subject) |subject| self.response_manager.refuse(subject);
 
         try self.mutex.lock(self.io);
         defer self.mutex.unlock(self.io);
@@ -2674,8 +2676,8 @@ pub const Connection = struct {
 
         // Raw peer errors can echo credentials. The application callback still
         // receives the original message; routine logs use only the classification.
-        // A permission violation answers one request the account may not make; the connection is
-        // fine, and the caller sees the refusal (`permissionRefusals`), so it is only a warning.
+        // A permission violation answers one message the account may not send; the connection is
+        // fine, and a request so refused fails with it (`refusedPublishSubject`), so only a warning.
         if (protocol_err == ProtocolError.PermissionViolation)
             log.warn("Server protocol error: {}", .{protocol_err})
         else
@@ -2686,7 +2688,7 @@ pub const Connection = struct {
         // handshake, so a caller that later sees the closed connection can still name
         // the cause (§10cj: JWT expired → re-enroll, not a bare "ConnectionClosed").
         if (isAuthError(protocol_err)) self.final_auth_error = protocol_err;
-        if (protocol_err == ProtocolError.PermissionViolation) _ = self.permission_refusals.fetchAdd(1, .release);
+        if (protocol_err == ProtocolError.PermissionViolation) refused_subject = refusedPublishSubject(err_msg);
 
         // Handle handshake failure
         if (self.handshake_state.isWaiting()) {
@@ -3218,7 +3220,7 @@ test "terminal connection failure wakes all operation waiters exactly once" {
     // Keep one synthetic pending delivery so drain() remains in progress.
     subscription_mod.incrementPending(subscription, 0);
     subscription.drain();
-    const request_handle = try connection.response_manager.createRequest();
+    const request_handle = try connection.response_manager.createRequest("test.subject");
     connection.drain_state.store(.draining_pubs, .release);
 
     var flush_result: std.atomic.Value(Result) = .init(.pending);
@@ -3404,18 +3406,28 @@ test "close is safe from a reader error callback" {
     try std.testing.expectEqual(@as(u32, 1), CallbackCounter.closed.load(.monotonic));
 }
 
-test "a permission violation is counted on the connection; other errors are not" {
+test "a permission violation names the refused publish subject" {
+    try std.testing.expectEqualStrings("$JS.API.DIRECT.GET.S", Connection.refusedPublishSubject("'Permissions Violation for Publish to \"$JS.API.DIRECT.GET.S\"'").?);
+    try std.testing.expectEqualStrings("a.b", Connection.refusedPublishSubject("Permissions Violation for Publish to \"a.b\"").?);
+    try std.testing.expect(Connection.refusedPublishSubject("'Permissions Violation for Subscription to \"x\"'") == null);
+    try std.testing.expect(Connection.refusedPublishSubject("'Permissions Violation for Publish to \"\"'") == null);
+    try std.testing.expect(Connection.refusedPublishSubject("'Maximum Payload Violation'") == null);
+}
+
+test "a refused request fails at once; a refusal of another message leaves it waiting" {
     var connection = Connection.init(std.testing.allocator, std.testing.io, .{});
     defer connection.deinit();
     connection.status = .connected;
 
-    try std.testing.expectEqual(@as(u32, 0), connection.permissionRefusals());
+    const handle = try connection.response_manager.createRequest("$JS.API.DIRECT.GET.S");
+    defer connection.response_manager.cleanupRequest(handle);
+    try connection.processErr("'Permissions Violation for Publish to \"zb.denied\"'");
+    try std.testing.expectError(error.Timeout, connection.response_manager.waitForResponse(handle, .{ .duration = .{ .raw = .fromMilliseconds(10), .clock = .awake } }));
+
+    const refused = try connection.response_manager.createRequest("$JS.API.DIRECT.GET.S");
+    defer connection.response_manager.cleanupRequest(refused);
     try connection.processErr("'Permissions Violation for Publish to \"$JS.API.DIRECT.GET.S\"'");
-    try std.testing.expectEqual(@as(u32, 1), connection.permissionRefusals());
-    try connection.processErr("'Maximum Payload Violation'");
-    try std.testing.expectEqual(@as(u32, 1), connection.permissionRefusals());
-    try connection.processErr("'Permissions Violation for Subscription to \"x\"'");
-    try std.testing.expectEqual(@as(u32, 2), connection.permissionRefusals());
+    try std.testing.expectError(error.PermissionViolation, connection.response_manager.waitForResponse(refused, .{ .duration = .{ .raw = .fromSeconds(2), .clock = .awake } }));
 }
 
 test "close interrupts reconnect delay" {
