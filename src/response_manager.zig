@@ -29,6 +29,10 @@ const log = @import("log.zig").log;
 
 const SingleResponseResult = struct {
     msg: ?*Message = null,
+    /// The request's subject (owned), so a permission violation the server names can fail
+    /// the requests sent to it, as nats.js does, instead of leaving them to time out.
+    subject: []u8 = &.{},
+    refused: bool = false,
 };
 
 const MultiResponseResult = struct {
@@ -115,6 +119,7 @@ pub const ResponseManager = struct {
                         if (result.msg) |msg| {
                             msg.deinit();
                         }
+                        self.allocator.free(result.subject);
                     },
                     .multi => |*result| {
                         while (result.msgs.pop()) |msg| {
@@ -167,7 +172,10 @@ pub const ResponseManager = struct {
         log.debug("Initialized response manager with prefix: {s}, wildcard: {s}", .{ self.resp_sub_prefix, subject });
     }
 
-    pub fn createRequest(self: *ResponseManager) !RequestHandle {
+    pub fn createRequest(self: *ResponseManager, subject: []const u8) !RequestHandle {
+        const owned = try self.allocator.dupe(u8, subject);
+        errdefer self.allocator.free(owned);
+
         try self.pending_mutex.lock(self.io);
         defer self.pending_mutex.unlock(self.io);
 
@@ -176,7 +184,7 @@ pub const ResponseManager = struct {
         const rid = self.rid_counter;
         self.rid_counter += 1;
 
-        try self.pending_responses.put(self.allocator, rid, .{ .single = .{} });
+        try self.pending_responses.put(self.allocator, rid, .{ .single = .{ .subject = owned } });
 
         return RequestHandle{ .rid = rid };
     }
@@ -206,6 +214,7 @@ pub const ResponseManager = struct {
                 if (result.msg) |msg| {
                     msg.deinit();
                 }
+                self.allocator.free(result.subject);
             },
             .multi => |*result| {
                 while (result.msgs.pop()) |msg| {
@@ -256,6 +265,11 @@ pub const ResponseManager = struct {
                 return msg;
             }
 
+            if (result.refused) {
+                cleanup = true;
+                return error.PermissionViolation;
+            }
+
             if (self.is_closed) {
                 cleanup = true;
                 return error.ConnectionClosed;
@@ -273,6 +287,26 @@ pub const ResponseManager = struct {
                 error.Timeout => {}, // Continue loop to check conditions
             };
         }
+    }
+
+    /// The server refused a publish to `subject`: every single-reply request waiting on that subject
+    /// fails with `PermissionViolation` now, and only those (nats.js matches the same way). A refusal
+    /// of any other message on the connection leaves them alone.
+    /// shortcut: multi-reply requests (requestMany) still end at their timeout; none needs this yet.
+    pub fn refuse(self: *ResponseManager, subject: []const u8) void {
+        self.pending_mutex.lockUncancelable(self.io);
+        defer self.pending_mutex.unlock(self.io);
+
+        var refused = false;
+        var it = self.pending_responses.valueIterator();
+        while (it.next()) |value| switch (value.*) {
+            .single => |*result| if (std.mem.eql(u8, result.subject, subject)) {
+                result.refused = true;
+                refused = true;
+            },
+            .multi => {},
+        };
+        if (refused) self.pending_condition.broadcast(self.io);
     }
 
     /// Options for controlling requestMany behavior (ADR-47 compliant)
@@ -466,10 +500,10 @@ test "response manager basic functionality" {
     defer manager.deinit();
 
     // Test that we can create request handles with different rids
-    const handle1 = try manager.createRequest();
+    const handle1 = try manager.createRequest("test.subject");
     defer manager.cleanupRequest(handle1);
 
-    const handle2 = try manager.createRequest();
+    const handle2 = try manager.createRequest("test.subject");
     defer manager.cleanupRequest(handle2);
 
     try testing.expect(handle1.rid != handle2.rid);
@@ -484,7 +518,7 @@ test "request handle timeout functionality" {
     var manager = ResponseManager.init(allocator, std.testing.io, inbox.default_prefix);
     defer manager.deinit();
 
-    const handle = try manager.createRequest();
+    const handle = try manager.createRequest("test.subject");
     defer manager.cleanupRequest(handle);
 
     // Test timeout behavior
@@ -551,4 +585,24 @@ test "multi-response returns collected messages when manager closes" {
 
     try testing.expectEqual(@as(usize, 1), messages.len);
     try testing.expectEqualStrings("partial", messages.head.?.data);
+}
+
+test "a refusal fails the requests on its subject only, at once" {
+    var manager = ResponseManager.init(std.testing.allocator, std.testing.io, inbox.default_prefix);
+    defer manager.deinit();
+
+    const direct = try manager.createRequest("$JS.API.DIRECT.GET.S");
+    defer manager.cleanupRequest(direct);
+    const other = try manager.createRequest("$JS.API.STREAM.INFO.S");
+    defer manager.cleanupRequest(other);
+
+    // A refusal of a message that is not a request (an ack, a publish) touches neither.
+    manager.refuse("zb.denied");
+    try std.testing.expectError(error.Timeout, manager.waitForResponse(direct, .{ .duration = .{ .raw = .fromMilliseconds(10), .clock = .awake } }));
+
+    const again = try manager.createRequest("$JS.API.DIRECT.GET.S");
+    manager.refuse("$JS.API.DIRECT.GET.S");
+    // Bounded, so a regression fails instead of hanging; refused, it returns before the bound.
+    try std.testing.expectError(error.PermissionViolation, manager.waitForResponse(again, .{ .duration = .{ .raw = .fromSeconds(2), .clock = .awake } }));
+    try std.testing.expectError(error.Timeout, manager.waitForResponse(other, .{ .duration = .{ .raw = .fromMilliseconds(10), .clock = .awake } }));
 }
