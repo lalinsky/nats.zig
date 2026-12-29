@@ -17,7 +17,7 @@ const Io = std.Io;
 const net = Io.net;
 
 pub const ConnectError = net.HostName.ValidateError || net.HostName.ConnectError || Io.ConcurrentError;
-pub const SetKeepAliveError = std.posix.SetSockOptError;
+pub const SetOptionError = error{ConnectionResetByPeer} || std.posix.UnexpectedError;
 
 const connect_options: net.IpAddress.ConnectOptions = .{ .mode = .stream, .protocol = .tcp };
 
@@ -258,13 +258,24 @@ pub fn writeAll(io: Io, stream: net.Stream, bytes: []const u8) net.Stream.Writer
     }
 }
 
+/// `std.posix.setsockopt` declares EINVAL unreachable, but macOS and iOS answer it for a socket whose
+/// peer has already reset it: a server going down between our connect and this call. That was a panic
+/// in a safe build and undefined behaviour in ReleaseFast; it is a failed connection attempt.
+fn setOption(socket: net.Socket, level: i32, option: u32, value: c_int) SetOptionError!void {
+    const bytes = std.mem.asBytes(&value);
+    return switch (std.posix.errno(std.posix.system.setsockopt(socket.handle, level, option, bytes, bytes.len))) {
+        .SUCCESS => {},
+        .INVAL => error.ConnectionResetByPeer,
+        else => |err| std.posix.unexpectedErrno(err),
+    };
+}
+
 /// Enable or disable SO_KEEPALIVE. There is no socket-options API in std.Io,
 /// so this goes through the raw socket handle.
-pub fn setKeepAlive(socket: net.Socket, enabled: bool) SetKeepAliveError!void {
+pub fn setKeepAlive(socket: net.Socket, enabled: bool) SetOptionError!void {
     if (builtin.os.tag == .windows) return;
 
-    const value: c_int = @intFromBool(enabled);
-    try std.posix.setsockopt(socket.handle, std.posix.SOL.SOCKET, std.posix.SO.KEEPALIVE, std.mem.asBytes(&value));
+    return setOption(socket, std.posix.SOL.SOCKET, std.posix.SO.KEEPALIVE, @intFromBool(enabled));
 }
 
 /// Turn off Nagle's algorithm: a small write leaves at once instead of waiting for the
@@ -272,11 +283,10 @@ pub fn setKeepAlive(socket: net.Socket, enabled: bool) SetKeepAliveError!void {
 /// a PONG); with Nagle on, one held behind a delayed ACK cost a request ~200 ms (measured
 /// 2026-10-04 through a leaf over IPv6, NATS_ZIG_NOTES §32). The Go and JS clients set
 /// it by default.
-pub fn setNoDelay(socket: net.Socket, enabled: bool) SetKeepAliveError!void {
+pub fn setNoDelay(socket: net.Socket, enabled: bool) SetOptionError!void {
     if (builtin.os.tag == .windows) return;
 
-    const value: c_int = @intFromBool(enabled);
-    try std.posix.setsockopt(socket.handle, std.posix.IPPROTO.TCP, std.posix.TCP.NODELAY, std.mem.asBytes(&value));
+    return setOption(socket, std.posix.IPPROTO.TCP, std.posix.TCP.NODELAY, @intFromBool(enabled));
 }
 
 test "tcpConnectToHost with an IP literal" {
@@ -291,6 +301,38 @@ test "tcpConnectToHost with an IP literal" {
 
     try setKeepAlive(stream.socket, true);
     try setNoDelay(stream.socket, true);
+}
+
+test "a socket option on a connection the peer has reset is an error, not a panic" {
+    if (builtin.os.tag == .windows) return error.SkipZigTest;
+    const io = std.testing.io;
+
+    const listen_address: net.IpAddress = .{ .ip4 = .loopback(0) };
+    var server = try listen_address.listen(io, .{});
+    defer server.deinit(io);
+
+    const stream = try tcpConnectToHost(io, "127.0.0.1", server.socket.address.getPort());
+    defer stream.close(io);
+
+    // Closing with a zero linger sends a reset instead of an orderly end.
+    const peer = try server.accept(io);
+    const linger = [2]c_int{ 1, 0 };
+    try std.posix.setsockopt(peer.socket.handle, std.posix.SOL.SOCKET, std.posix.SO.LINGER, std.mem.asBytes(&linger));
+    peer.close(io);
+
+    // Reading until it fails: the reset has arrived.
+    var buf: [1]u8 = undefined;
+    var reader = stream.reader(io, &buf);
+    try std.testing.expectError(error.ReadFailed, reader.interface.takeByte());
+
+    if (builtin.os.tag.isDarwin()) {
+        try std.testing.expectError(error.ConnectionResetByPeer, setKeepAlive(stream.socket, true));
+        try std.testing.expectError(error.ConnectionResetByPeer, setNoDelay(stream.socket, true));
+    } else {
+        // Linux accepts the option on such a socket.
+        try setKeepAlive(stream.socket, true);
+        try setNoDelay(stream.socket, true);
+    }
 }
 
 test "tcpConnectToHost with a host name" {
