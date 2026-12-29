@@ -30,7 +30,7 @@ const log = @import("log.zig").log;
 const SingleResponseResult = struct {
     msg: ?*Message = null,
     /// The request's subject (owned), so a permission violation the server names can fail
-    /// the requests sent to it, as nats.js does, instead of leaving them to time out.
+    /// the requests sent to it, instead of leaving them to time out (see `refuse`).
     subject: []u8 = &.{},
     refused: bool = false,
 };
@@ -290,8 +290,12 @@ pub const ResponseManager = struct {
     }
 
     /// The server refused a publish to `subject`: every single-reply request waiting on that subject
-    /// fails with `PermissionViolation` now, and only those (nats.js matches the same way). A refusal
-    /// of any other message on the connection leaves them alone.
+    /// fails with `PermissionViolation` now, and only those. A refusal of any other message on the
+    /// connection leaves them alone.
+    /// nats.js correlates by subject too, but fails only the first match for each refusal. The server
+    /// does not say which message it refused: were an earlier request on the subject accepted and a
+    /// later one refused (grants changed in between), the first match would be the wrong one, and the
+    /// refused one would wait out its timeout. Failing all of them can fail that accepted request early.
     /// shortcut: multi-reply requests (requestMany) still end at their timeout; none needs this yet.
     pub fn refuse(self: *ResponseManager, subject: []const u8) void {
         self.pending_mutex.lockUncancelable(self.io);
@@ -605,4 +609,50 @@ test "a refusal fails the requests on its subject only, at once" {
     // Bounded, so a regression fails instead of hanging; refused, it returns before the bound.
     try std.testing.expectError(error.PermissionViolation, manager.waitForResponse(again, .{ .duration = .{ .raw = .fromSeconds(2), .clock = .awake } }));
     try std.testing.expectError(error.Timeout, manager.waitForResponse(other, .{ .duration = .{ .raw = .fromMilliseconds(10), .clock = .awake } }));
+}
+
+test "a refusal wakes the requests already blocked on its subject" {
+    const Waiter = struct {
+        const Outcome = struct { err: ?anyerror, elapsed_ms: i64 };
+
+        fn run(manager: *ResponseManager, handle: RequestHandle) Outcome {
+            const io = std.testing.io;
+            const start = io_util.now(io);
+            const result = manager.waitForResponse(handle, .{ .duration = .{ .raw = .fromSeconds(5), .clock = .awake } });
+            const elapsed: i64 = @intCast(@divTrunc(start.durationTo(io_util.now(io)).nanoseconds, std.time.ns_per_ms));
+            const msg = result catch |err| return .{ .err = err, .elapsed_ms = elapsed };
+            msg.deinit();
+            return .{ .err = null, .elapsed_ms = elapsed };
+        }
+    };
+
+    const io = std.testing.io;
+    var manager = ResponseManager.init(std.testing.allocator, io, inbox.default_prefix);
+    defer manager.deinit();
+
+    const first = try manager.createRequest("$JS.API.DIRECT.GET.S");
+    defer manager.cleanupRequest(first);
+    const second = try manager.createRequest("$JS.API.DIRECT.GET.S");
+    defer manager.cleanupRequest(second);
+
+    var first_wait = try io.concurrent(Waiter.run, .{ &manager, first });
+    defer _ = first_wait.cancel(io);
+    var second_wait = try io.concurrent(Waiter.run, .{ &manager, second });
+    defer _ = second_wait.cancel(io);
+
+    // A waiter registers with the condition while it holds pending_mutex and releases it only to
+    // park, so once both are counted, refuse() can only run with both blocked.
+    var polls: usize = 0;
+    while (manager.pending_condition.state.load(.acquire).waiters < 2) : (polls += 1) {
+        if (polls == 2000) return error.WaitersNeverBlocked;
+        try io.sleep(.fromMilliseconds(1), .awake);
+    }
+
+    // One refusal, both requests: every request on the subject fails, not only the first.
+    manager.refuse("$JS.API.DIRECT.GET.S");
+    for ([_]Waiter.Outcome{ first_wait.await(io), second_wait.await(io) }) |outcome| {
+        try std.testing.expectEqual(@as(?anyerror, error.PermissionViolation), outcome.err);
+        // A lost wakeup still returns this error, but only at the 5 s deadline: the time is the check.
+        try std.testing.expect(outcome.elapsed_ms < 3000);
+    }
 }
