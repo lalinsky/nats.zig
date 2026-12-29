@@ -1376,3 +1376,11 @@ green over 37.
 **Change** (`src/jetstream.zig`): `mem_storage: ?bool = null` on `ConsumerConfig`, sent only when set. An upstream candidate.
 
 **Verified:** the ZeBridge libzb builds against it, and its scenario sees the server report the consumer as `mem_storage`.
+
+## 48. Patch 47: `Connection.permissionRefusals()` (2026-12-29)
+
+**How it appeared.** ZeBridge's clients read a stream message directly to check for a power loss. A read the account may not make and a read nobody answers (a leader election in a cluster) both ended as a timeout, so the client blamed missing grants at every election. The server does say which one it is: a refused request gets `-ERR 'Permissions Violation …'` at once, which the library only passed to `error_cb`, a callback with no context pointer.
+
+**Change** (`src/connection.zig`): `permission_refusals`, an atomic 32-bit count (Android armv7 has no 64-bit atomics; a caller only compares two readings) of permission violations on the connection, and `permissionRefusals()` to read it. The violation is logged at `warn`, not `err`: it refuses one request, the connection is fine, and the caller now sees it (an `err` line also fails any Zig test that provokes one). A caller reads it before a request and again after a failure; a count rather than a stored error, so a refusal of an earlier request is never taken for this one's. nats.go keeps the same fact (`processTransientError` stores it, `Conn.LastError()` returns it); async-nats only sends `Event::ServerError` on its event channel. An upstream candidate.
+
+**Verified:** unit test `a permission violation is counted on the connection; other errors are not` (fails with the increment removed); the ZeBridge libzb test against a hub that denies `DIRECT.GET`.

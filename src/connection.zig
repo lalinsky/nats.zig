@@ -479,6 +479,12 @@ pub const Connection = struct {
     /// twice (expired/revoked/violation). Readable after close so callers can turn
     /// "ConnectionClosed" into an actionable auth verdict.
     final_auth_error: ?anyerror = null,
+    /// Count of `-ERR 'Permissions Violation …'` received on this connection, like nats.go's
+    /// `LastError`, but a count: a caller reads it before a request and again after a failure,
+    /// so a refusal of an earlier request is never taken for this one's. A refused request is
+    /// otherwise only a timeout, the same as a server that does not answer.
+    /// 32 bits, as `reconnect_epoch`: armv7 has no 64-bit atomics, and a caller only compares.
+    permission_refusals: std.atomic.Value(u32) = .init(0),
     status_cond: xsync.Condition = .init,
     /// Latched when the first NATS handshake and restoration complete, so
     /// connect() cannot miss a short-lived `.connected` state if the socket
@@ -880,6 +886,11 @@ pub const Connection = struct {
     /// The auth error that terminally closed this connection, if any.
     pub fn lastAuthError(self: *Self) ?anyerror {
         return self.final_auth_error;
+    }
+
+    /// How many permission violations the server has reported on this connection (see the field).
+    pub fn permissionRefusals(self: *Self) u32 {
+        return self.permission_refusals.load(.acquire);
     }
 
     pub fn close(self: *Self) void {
@@ -2663,13 +2674,19 @@ pub const Connection = struct {
 
         // Raw peer errors can echo credentials. The application callback still
         // receives the original message; routine logs use only the classification.
-        log.err("Server protocol error: {}", .{protocol_err});
+        // A permission violation answers one request the account may not make; the connection is
+        // fine, and the caller sees the refusal (`permissionRefusals`), so it is only a warning.
+        if (protocol_err == ProtocolError.PermissionViolation)
+            log.warn("Server protocol error: {}", .{protocol_err})
+        else
+            log.err("Server protocol error: {}", .{protocol_err});
 
         // Record an auth verdict the moment the server states it — a mid-session
         // expiry/revocation arrives here on the live socket, not through the reconnect
         // handshake, so a caller that later sees the closed connection can still name
         // the cause (§10cj: JWT expired → re-enroll, not a bare "ConnectionClosed").
         if (isAuthError(protocol_err)) self.final_auth_error = protocol_err;
+        if (protocol_err == ProtocolError.PermissionViolation) _ = self.permission_refusals.fetchAdd(1, .release);
 
         // Handle handshake failure
         if (self.handshake_state.isWaiting()) {
@@ -3387,6 +3404,20 @@ test "close is safe from a reader error callback" {
     try std.testing.expectEqual(@as(u32, 1), CallbackCounter.closed.load(.monotonic));
 }
 
+test "a permission violation is counted on the connection; other errors are not" {
+    var connection = Connection.init(std.testing.allocator, std.testing.io, .{});
+    defer connection.deinit();
+    connection.status = .connected;
+
+    try std.testing.expectEqual(@as(u32, 0), connection.permissionRefusals());
+    try connection.processErr("'Permissions Violation for Publish to \"$JS.API.DIRECT.GET.S\"'");
+    try std.testing.expectEqual(@as(u32, 1), connection.permissionRefusals());
+    try connection.processErr("'Maximum Payload Violation'");
+    try std.testing.expectEqual(@as(u32, 1), connection.permissionRefusals());
+    try connection.processErr("'Permissions Violation for Subscription to \"x\"'");
+    try std.testing.expectEqual(@as(u32, 2), connection.permissionRefusals());
+}
+
 test "close interrupts reconnect delay" {
     const Result = enum(u8) { pending, interrupted, unexpected };
     const Task = struct {
@@ -3541,7 +3572,7 @@ test "critical subscription drain retains arrivals until its own pong" {
     msg.data = "in flight";
     try connection.processMsg(msg);
     try std.testing.expectEqual(@as(u32, 1), sub.pending_msgs.load(.acquire));
-    try std.testing.expectEqual(@as(u64, 0), sub.dropped());
+    try std.testing.expectEqual(@as(u32, 0), sub.dropped());
     const received = try sub.nextMsg();
     received.deinit();
     try std.testing.expect(!sub.isDrainComplete()); // Empty, but no barrier yet.
@@ -3723,6 +3754,6 @@ test "deadline flush includes reconnect wait before sending its ping" {
     defer watchdog.cancel(io);
     const start = io_util.now(io);
     try std.testing.expectError(error.Timeout, nc.flush());
-    try std.testing.expectEqual(@as(u64, 0), nc.outgoing_pings);
+    try std.testing.expectEqual(@as(u32, 0), nc.outgoing_pings);
     try std.testing.expect(start.untilNow(io, .awake).nanoseconds < Io.Duration.fromSeconds(1).nanoseconds);
 }
