@@ -1400,3 +1400,11 @@ green over 37.
 **Change** (`src/net_util.zig`): `setKeepAlive` and `setNoDelay` go through `setOption`, which returns `error.ConnectionResetByPeer` for `EINVAL`. `establishConnection` already closes the socket and counts any error as a failed attempt. An upstream candidate.
 
 **Verified:** unit test `a socket option on a connection the peer has reset is an error, not a panic` (panics with `std.posix.setsockopt` on macOS); it also pins that Linux accepts the option.
+
+## 51. Patch 50: anything received counts as a sign of life for the keep-alive (2027-01-02)
+
+**How it appeared.** ZeBridge's client was given a 10 s `ping_interval`, to leave a vanished server in under a minute. On a 1 Mbit/s link it then cut its own snapshot download again and again (`Stale connection: 3 unanswered PINGs`) and never finished: the PONG waits behind the data being read.
+
+**Change** (`src/connection.zig`): both readers, plain and TLS, call `heardServer()` for every block received, which resets `pings_out`. A silent server is still given up at the third unanswered PING. An upstream candidate.
+
+**Verified:** `tests/keepalive_test.zig`, `a connection that receives data is not stale, whatever its PINGs wait for` (fails without the reset); in ZeBridge, 10,000 rows over 1 Mbit/s on one connection (before: 8 connections, no row).

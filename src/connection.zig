@@ -2047,6 +2047,12 @@ pub const Connection = struct {
         }
     }
 
+    /// Anything received proves the server alive: on a slow link the PONG waits behind the data being read, and a
+    /// connection in the middle of a long transfer must not be taken for a stale one.
+    fn heardServer(self: *Self) void {
+        if (self.pings_out.load(.monotonic) != 0) self.pings_out.store(0, .monotonic);
+    }
+
     fn runReaderPlain(self: *Self, stream_reader: *net.Stream.Reader) !void {
         const reader = &stream_reader.interface;
 
@@ -2065,6 +2071,7 @@ pub const Connection = struct {
             if (data.len == 0) continue;
 
             log.debug("Read {} bytes", .{data.len});
+            self.heardServer();
             try self.parser.parse(self, data);
             reader.toss(data.len);
         }
@@ -2084,6 +2091,7 @@ pub const Connection = struct {
 
             if (res.cleartext.len > 0) {
                 log.debug("Read {} decrypted bytes", .{res.cleartext.len});
+                self.heardServer();
                 try self.parser.parse(self, res.cleartext);
             }
             if (res.closed) {

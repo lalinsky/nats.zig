@@ -12,6 +12,21 @@ const fake_server_port = 14239;
 /// for the client's handshake PING), and then never responds again while
 /// keeping the socket open and draining input.
 const SilentServer = struct {
+    /// Never a PONG either, but always something: a server whose answer waits behind a long transfer.
+    fn runBusy(io: std.Io, listener: *std.Io.net.Server) void {
+        var stream = listener.accept(io) catch return;
+        defer stream.close(io);
+        var write_buf: [256]u8 = undefined;
+        var stream_writer = stream.writer(io, &write_buf);
+        const writer = &stream_writer.interface;
+        writer.writeAll("INFO {\"max_payload\":1048576}\r\nPONG\r\n") catch return;
+        while (true) {
+            writer.writeAll("+OK\r\n") catch return;
+            writer.flush() catch return;
+            io.sleep(.fromMilliseconds(20), .awake) catch return;
+        }
+    }
+
     fn run(io: std.Io, listener: *std.Io.net.Server) void {
         var stream = listener.accept(io) catch return;
         defer stream.close(io);
@@ -79,6 +94,25 @@ test "stale connection detected on unresponsive server" {
         }
         try io.sleep(.fromMilliseconds(50), .awake);
     }
+}
+
+test "a connection that receives data is not stale, whatever its PINGs wait for" {
+    const io = std.testing.io;
+
+    const address: std.Io.net.IpAddress = .{ .ip4 = .loopback(fake_server_port + 1) };
+    var listener = try address.listen(io, .{ .reuse_address = true });
+    defer listener.deinit(io);
+
+    var server_task = try io.concurrent(SilentServer.runBusy, .{ io, &listener });
+    defer server_task.cancel(io);
+
+    const url = std.fmt.comptimePrint("nats://127.0.0.1:{d}", .{fake_server_port + 1});
+    const nc = try utils.createConnectionWithUrl(io, url, .{ .ping_interval = .fromMilliseconds(100), .max_pings_out = 2 });
+    defer utils.closeConnection(nc);
+
+    // Stale after about 300 ms if only a PONG counted.
+    try io.sleep(.fromMilliseconds(1000), .awake);
+    try testing.expectEqual(.connected, nc.status);
 }
 
 test "idle connection sends keep-alive pings" {
